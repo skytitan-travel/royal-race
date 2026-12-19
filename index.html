@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#070910">
 <meta name="referrer" content="no-referrer">
-<title>مضمار الملوك الدولي — Royal Countries Race Pro v7.1 Ego Fix</title>
+<title>مضمار الملوك الدولي — Royal Countries Race Pro v7.2 TikTok-Safe Shield</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
 <script>
@@ -1537,7 +1537,7 @@ button:active, label.btn-dark:active, .monster-slot:active{
       <div id="hud-col">
         <!-- 1. Hook Banner -->
         <div class="hook-banner" id="hook-banner" title="3 نقرات سريعة لفتح الإعدادات">
-          👑 علّق بعلم بلدك لتفعيله فوراً • التكبيس والمشاركة يسرّعان حصانك! 🔥
+          🎮 لعبة تفاعلية للترفيه • التفاعل الأساسي عبر التعليقات والتكبيس • المشاركة اختيارية ✨
         </div>
 
         <!-- 2. Control & Timer Bar -->
@@ -1545,10 +1545,10 @@ button:active, label.btn-dark:active, .monster-slot:active{
           <div class="ctrl-right">
             <div class="mode-pill" id="mode-pill">
               <img id="mode-icon" referrerpolicy="no-referrer" alt="">
-              <span id="mode-label">1 عملة</span>
+              <span id="mode-label">مرحلة 1</span>
             </div>
-            <button class="auto-esc-btn" id="btn-auto-esc">تصعيد تلقائي ✓</button>
-            <button class="manual-mode-btn" id="btn-manual-mode" title="تغيير وضعية البث من الأول حتى مود الوحش">🌹 1 عملة ▸</button>
+            <button class="auto-esc-btn" id="btn-auto-esc">تطور ذكي ✓</button>
+            <button class="manual-mode-btn" id="btn-manual-mode" title="تغيير وضعية البث من الأول حتى مود الوحش">✨ مرحلة 1 ▸</button>
           </div>
 
           <div class="ctrl-center">
@@ -1588,20 +1588,20 @@ button:active, label.btn-dark:active, .monster-slot:active{
                 <span class="tag-dark" id="throne-title">✨ العرش الملكي</span>
               </div>
               <div class="throne-stats">
-                <span id="throne-coins">🪙 0</span>
+                <span id="throne-coins">⚡ 0 نقطة</span>
                 <span style="opacity:.5">•</span>
-                <span id="throne-usd">$0.00</span>
+                <span id="throne-usd">⭐ تفاعل الآن</span>
               </div>
             </div>
           </div>
 
           <div class="cta-hero-card" id="cta-hero-card">
-            <span class="cta-hero-pill">👑 اخطف العرش والإطار الملكي</span>
-            <div class="cta-hero-main">🏁 علّق بعلم بلدك ليظهر حصانك — وادعم لتتصدّر القمة!</div>
+            <span class="cta-hero-pill">👑 نافس على العرش والإطار الملكي</span>
+            <div class="cta-hero-main">🏁 علّق بعلم بلدك ليظهر حصانك — تفاعل لتتصدّر القمة!</div>
             <div class="cta-hero-steps">
+              <span class="cta-step-chip">💬 علمك</span>
               <span class="cta-step-chip">❤️ كبّس</span>
-              <span class="cta-step-chip">🔥 شارك</span>
-              <span class="cta-step-chip">🎁 إطار ملكي</span>
+              <span class="cta-step-chip">✨ تفاعل</span>
             </div>
           </div>
         </div>
@@ -2040,7 +2040,7 @@ function localizeGiftName(id, enName) {
   if (GIFT_AR_NAMES[id]) return GIFT_AR_NAMES[id];
   const low = String(enName || '').toLowerCase().trim();
   if (GIFT_EN_AR[low]) return GIFT_EN_AR[low];
-  return (enName || 'هدية').slice(0, 12);
+  return (enName || 'تيربو').slice(0, 12);
 }
 
 function emojiToSvgUri(em) {
@@ -2075,24 +2075,24 @@ const CHEAP_JOIN_GIFTS = [
 // 5 COMPLETE MODES — 8 STRICTLY UNIQUE GIFTS PER MODE (ZERO DUPLICATION ANYWHERE!)
 const GIFT_TIERS = [
   {
-    name: 'وضع 1 عملة', short: '🌹 1 عملة', minCoins: 1, beast: false,
+    name: 'المرحلة الأولى ✨', short: '✨ مرحلة 1', minCoins: 1, beast: false,
     gifts: CHEAP_JOIN_GIFTS.map(g => ({ ...g }))
   },
   {
-    name: 'وضع 5-15 عملة 🔥', short: '🫰 5 عملات', minCoins: 5, beast: false,
+    name: 'المرحلة الثانية 🔥', short: '🔥 مرحلة 2', minCoins: 5, beast: false,
     gifts: [
       { id: 5487, name: 'قلب أصابع', en: 'Finger Heart', coins: 5, img: CDN + 'a4c4dc437fd3a6632aba149769491f49~tplv-obj.webp', fallback: '🫰' },
       { id: 8913, name: 'روزا', en: 'Rosa', coins: 10, img: CDN + 'eb77ead5c3abb6da6034d3cf6cfeb438~tplv-obj.webp', fallback: '🌷' },
       { id: 5656, name: 'مصاصة', en: 'Lollipop', coins: 10, img: emojiToSvgUri('🍭'), fallback: '🍭' },
       { id: 5760, name: 'أثقال', en: 'Weights', coins: 10, img: emojiToSvgUri('🏋️'), fallback: '🏋️' },
       { id: 6592, name: 'كب كيك', en: 'Cupcake', coins: 10, img: emojiToSvgUri('🧁'), fallback: '🧁' },
-      { id: 6781, name: 'شريط هدية', en: 'Ribbon', coins: 15, img: emojiToSvgUri('🎀'), fallback: '🎀' },
+      { id: 6781, name: 'شريط ملكي', en: 'Ribbon', coins: 15, img: emojiToSvgUri('🎀'), fallback: '🎀' },
       { id: 6782, name: 'دبدوب', en: 'Tiny Bear', coins: 15, img: emojiToSvgUri('🧸'), fallback: '🧸' },
       { id: 6783, name: 'شعلة نار', en: 'Flame', coins: 15, img: emojiToSvgUri('🔥'), fallback: '🔥' }
     ]
   },
   {
-    name: 'وضع النخبة 20-99 💎', short: '💎 ناري', minCoins: 20, beast: false,
+    name: 'مرحلة النخبة 💎', short: '💎 النخبة', minCoins: 20, beast: false,
     gifts: [
       { id: 5658, name: 'عطر فاخر', en: 'Perfume', coins: 20, img: CDN + '20b8f61246c7b6032777bb81bf4ee055~tplv-obj.webp', fallback: '🧴' },
       { id: 5879, name: 'دونات', en: 'Doughnut', coins: 30, img: CDN + '4e7ad6bdf0a1d860c538f38026d4e812~tplv-obj.webp', fallback: '🍩' },
@@ -2105,7 +2105,7 @@ const GIFT_TIERS = [
     ]
   },
   {
-    name: 'وضع الملوك 299+ 👑', short: '👑 الملوك', minCoins: 299, beast: false,
+    name: 'مرحلة الملوك 👑', short: '👑 الملوك', minCoins: 299, beast: false,
     gifts: [
       { id: 6267, name: 'كورجي', en: 'Corgi', coins: 299, img: CDN + '148eef112f84f8c4746f50d998d1a000~tplv-obj.webp', fallback: '🐶' },
       { id: 6268, name: 'قفاز ملاكمة', en: 'Boxing Gloves', coins: 299, img: emojiToSvgUri('🥊'), fallback: '🥊' },
@@ -2118,7 +2118,7 @@ const GIFT_TIERS = [
     ]
   },
   {
-    name: 'وضع الوحش الأسطوري 👹', short: '👹 الوحش', minCoins: 1000, beast: true,
+    name: 'مرحلة الوحش الأسطوري 👹', short: '👹 الوحش', minCoins: 1000, beast: true,
     gifts: [
       { id: 6093, name: 'المجرة', en: 'Galaxy', coins: 1000, img: CDN + '265e25537c2c40203a0a55264f78d88a~tplv-obj.webp', fallback: '🌌' },
       { id: 6109, name: 'الحوت الأسطوري', en: 'Whale Diving', coins: 2150, img: emojiToSvgUri('🐋'), fallback: '🐋' },
@@ -2808,7 +2808,7 @@ function renderModeBar() {
   const escBtn = document.getElementById('btn-auto-esc');
   if (escBtn) {
     escBtn.classList.toggle('off', !state.autoEscalate);
-    escBtn.textContent = state.autoEscalate ? 'تصعيد تلقائي ✓' : 'تصعيد يدوي';
+    escBtn.textContent = state.autoEscalate ? 'تطور ذكي ✓' : 'تحكم يدوي';
   }
   document.body.classList.toggle('manual-mode-on', !state.autoEscalate);
   const manBtn = document.getElementById('btn-manual-mode');
@@ -2831,7 +2831,7 @@ function evaluateAutoEscalation() {
 
   if (target !== state.tierIndex) {
     setGiftTier(target, true);
-    setTicker(`⚡ التصعيد التلقائي انتقل إلى: ${GIFT_TIERS[target].name}!`);
+    setTicker(`⚡ ارتفع حماس المضمار إلى: ${GIFT_TIERS[target].name}!`);
   }
 }
 
@@ -2880,12 +2880,12 @@ function renderAllLanes() {
         <img class="lane-gift-icon" id="gimg-${lane.code}" referrerpolicy="no-referrer" src="${lane.gift.img}" alt="${lane.gift.name}">
         <div class="lane-gift-meta">
           <div class="lane-gift-name" id="gname-${lane.code}">${lane.gift.name}</div>
-          <div class="lane-gift-coin">🪙 <span id="gcoin-${lane.code}">${lane.gift.coins}</span></div>
+          <div class="lane-gift-coin">⚡ +<span id="gcoin-${lane.code}">${lane.gift.coins * 10}</span></div>
         </div>
       </div>
     `;
     const gimg = el.querySelector('.lane-gift-icon');
-    gimg.onerror = () => { gimg.onerror = null; gimg.src = emojiToSvgUri(lane.gift.fallback || '🎁'); };
+    gimg.onerror = () => { gimg.onerror = null; gimg.src = emojiToSvgUri(lane.gift.fallback || '⚡'); };
     stage.appendChild(el);
   });
   updateLanePositions();
@@ -3214,7 +3214,7 @@ function renderThrone() {
     nameEl.textContent = 'في انتظار ملك اللايف...';
     flagEl.src = getFlagUrl(state.lanes[0] ? state.lanes[0].code : 'sy');
     coinsEl.textContent = '⚡ 0 نقطة';
-    usdEl.textContent = 'ادعم أو كبّس لترتدي الإطار الملكي!';
+    usdEl.textContent = 'علّق بعلمك وكبّس لترتدي الإطار الملكي!';
     titleEl.textContent = '👑 العرش الملكي فارغ';
     titleEl.className = 'tag-tier t3';
     badgeEl.textContent = '👑';
@@ -3241,15 +3241,13 @@ function renderThrone() {
   const unifiedCountry = state.userCountry[king.key] || king.country || (state.lanes[0] ? state.lanes[0].code : 'sy');
   flagEl.src = getFlagUrl(unifiedCountry);
 
-  coinsEl.textContent = king.coins > 0
-    ? `🪙 ${king.coins.toLocaleString()} • ⚡${Math.round(king.impact)}`
-    : `⚡ ${Math.round(king.impact)} نقطة`;
+  coinsEl.textContent = `⚡ ${Math.round(king.impact).toLocaleString()} نقطة`;
 
   const parts = [];
   if (king.likes > 0) parts.push(`❤️${king.likes}`);
   if (king.comments > 0) parts.push(`💬${king.comments}`);
   if (king.shares > 0) parts.push(`🔥${king.shares}`);
-  usdEl.textContent = parts.length ? parts.join(' ') : (king.coins > 0 ? `$${(king.coins * 0.005).toFixed(2)}` : '⭐ متفاعل');
+  usdEl.textContent = parts.length ? parts.join(' ') : '⭐ نجم الساحة';
 
   titleEl.textContent = fm.label;
   titleEl.className = 'tag-tier ' + fm.tagCls;
@@ -3356,7 +3354,7 @@ function processVipQueue() {
   } else {
     lvEl.textContent = `⚡ Lv.${vip.gifterLevel}`;
     nmEl.textContent = vip.name;
-    subEl.textContent = 'دخل داعم رفيع المستوى — أهلاً بك بالمضمار 👑';
+    subEl.textContent = 'انضم نجم رفيع المستوى إلى الساحة — أهلاً بك 👑';
   }
 
   ribbon.classList.toggle('is-fire', isFire);
@@ -3571,9 +3569,9 @@ function triggerHologram(mode = 'lion', customLabel = '', durationMs = 2800, pla
 
   const isAvatarMode = mode === 'throne' && !!customAvatarUrl;
   const meta = {
-    lion:   { src: state.monsters.lion, label: '🦁 حضور الأسد الملكي — دعم أسطوري', mega: true },
-    wolf:   { src: state.monsters.wolf, label: '🐺 طيف الذئب 8D — دعم قوي جداً', mega: false },
-    fox:    { src: state.monsters.fox,  label: '🦊 طيف الثعلب 8D — تصعيد', mega: false },
+    lion:   { src: state.monsters.lion, label: '🦁 حضور الأسد الملكي — طاقة أسطورية', mega: true },
+    wolf:   { src: state.monsters.wolf, label: '🐺 طيف الذئب 8D — سرعة خارقة', mega: false },
+    fox:    { src: state.monsters.fox,  label: '🦊 طيف الثعلب 8D — اشتعال المضمار', mega: false },
     throne: { src: customAvatarUrl || state.monsters.lion, label: '👑 انقلاب بالعرش الملكي!', mega: true }
   }[mode] || { src: state.monsters.lion, label: '🦁 هولوغرام 8D ملكي', mega: true };
 
@@ -3620,7 +3618,7 @@ function checkRivalryTension() {
     _lastRivalryCallAt = now;
     const c1 = COUNTRY_MAP[sorted[0].code]?.ar || '';
     const c2 = COUNTRY_MAP[sorted[1].code]?.ar || '';
-    setTicker(`🔥 صراع ناري! ${c1} و ${c2} متقاربتان جداً — هدية واحدة تقلب النتيجة! 👑`);
+    setTicker(`🔥 صراع ناري! ${c1} و ${c2} متقاربتان جداً — من سيحسم الجولة الآن؟ 👑`);
   }
 }
 
@@ -3652,7 +3650,7 @@ function boostCountry(code, deltaProgress, userName = 'مشاهد', avatar = '',
       const pop = document.createElement('div');
       pop.className = 'boost-pop';
       pop.style.right = Math.min(80, lane.progress + 6) + '%';
-      pop.textContent = popText || (coins > 0 ? `🎁 +${coins} 🚀` : `⚡ +${Math.max(1, Math.round(deltaProgress))}`);
+      pop.textContent = popText || (coins > 0 ? `⚡ +${coins * 10} 🚀` : `⚡ +${Math.max(1, Math.round(deltaProgress))}`);
       runway.appendChild(pop);
       setTimeout(() => pop.remove(), 850);
     }
@@ -3661,7 +3659,7 @@ function boostCountry(code, deltaProgress, userName = 'مشاهد', avatar = '',
   if (coins > 0) {
     if (!skipRecord) recordContribution(uKey, { name: userName, avatar, avatarFallbacks, country: code, coins });
     sfxGift(coins);
-    setTicker(`🎁 ${userName} أرسل ${giftLabel || 'هدية'} (🪙${coins}) لدولة ${COUNTRY_MAP[code].ar}!`);
+    setTicker(`🚀 ${userName} أطلق تيربو ${giftLabel || 'خارق'} (+${coins * 10}) لحصان ${COUNTRY_MAP[code].ar}!`);
   } else {
     sfxBoost();
   }
@@ -3737,9 +3735,9 @@ function recordContribution(userKey, opts = {}) {
     }
 
     if (coins >= 100) {
-      triggerHologram('lion', `🔥 الإمبراطور ${displayName} أشعل الساحة بـ 🪙${coins}!`, 3000, true);
+      triggerHologram('lion', `🔥 الإمبراطور ${displayName} أشعل الساحة بقوة +${coins * 10}!`, 3000, true);
     } else if (coins >= 20) {
-      triggerHologram('wolf', `🐺 ${displayName} أطلق دعماً قوياً 🪙${coins}!`, 2500, true);
+      triggerHologram('wolf', `🐺 ${displayName} أطلق طاقة الذئب الخارقة +${coins * 10}!`, 2500, true);
     }
     evaluateAutoEscalation();
   }
@@ -3843,10 +3841,10 @@ function finishRound(winnerCode) {
     if (mvpRfSvg) mvpRfSvg.innerHTML = getRoyalFrameSvg(fm.tier);
     if (mvpCore) mvpCore.innerHTML = buildAvatarImgHtml(king.name, king.avatar, king.avatarFallbacks);
     mvpFlag.src = getFlagUrl(state.userCountry[king.key] || king.country || winCode);
-    mvpBadge.textContent = `${fm.label} — بطل التفاعل والدعم`;
+    mvpBadge.textContent = `${fm.label} — نجم التفاعل في الجولة`;
     mvpName.textContent = king.name;
     const st = [`⚡ ${Math.round(king.impact)} نقطة`];
-    if (king.coins > 0) st.push(`🪙 ${king.coins}`);
+    if (king.coins > 0) st.push(`🚀 +${king.coins * 10}`);
     if (king.likes > 0) st.push(`❤️ ${king.likes}`);
     if (king.shares > 0) st.push(`🔥 ${king.shares}`);
     if (king.comments > 0) st.push(`💬 ${king.comments}`);
@@ -3875,7 +3873,7 @@ function finishRound(winnerCode) {
       </div>
       <div class="vic-hero-txt">
         <div class="vic-hero-nm">${rankEmojis[i]} ${h.name}</div>
-        <div class="vic-hero-pt">${fm.short} • ⚡${Math.round(h.impact)}${h.coins > 0 ? ' • 🪙' + h.coins : ''}</div>
+        <div class="vic-hero-pt">${fm.short} • ⚡${Math.round(h.impact)} نقطة</div>
       </div>
     </div>`;
   }).join('');
@@ -3949,7 +3947,7 @@ setInterval(() => {
     updateTimerUI();
     sfxFinal10Pulse(state.timeLeft);
     if (state.timeLeft === 10) {
-      setTicker('🔥 آخر 10 ثوانٍ! هدية واحدة تقلب الصدارة وتتوّج بلدك الآن! 👑');
+      setTicker('🔥 آخر 10 ثوانٍ حاسمة! كبّس وعلّق بعلم بلدك لحسم البطولة الآن! 👑');
     } else if (state.timeLeft === 5) {
       setTicker('⚡ 5 ثوانٍ فقط قبل خط النهاية! من سيحسم التاج؟ 🔥');
     }
@@ -4100,7 +4098,7 @@ function handleTikTokEvent(d) {
   if (type === 'gift') {
     const coins = Math.max(1, Number(d.coins || (d.diamondCount || 1) * (d.repeatCount || 1)));
     const giftId = Number(d.giftId || 0);
-    const rawName = d.giftName || 'هدية';
+    const rawName = d.giftName || 'تيربو';
     const giftName = localizeGiftName(giftId, rawName);
 
     const knownCode = state.userCountry[userKey];
@@ -4108,12 +4106,12 @@ function handleTikTokEvent(d) {
       let userLane = state.lanes.find(l => l.code === knownCode);
       if (!userLane) {
         bringCountryIntoRace(knownCode, user, avatar, coins, false, userKey, avatarFallbacks);
-        setTicker(`🎁 ${user} أرسل ${giftName} (🪙${coins}) وأدخل ${COUNTRY_MAP[knownCode].ar} للمضمار فوراً!`);
+        setTicker(`🚀 ${user} أشعل سرعة ${COUNTRY_MAP[knownCode].ar} بـ ${giftName} وأدخلها للمضمار فوراً!`);
         return;
       }
       const delta = Math.min(48, 8 + Math.sqrt(coins) * 5.8);
       boostCountry(knownCode, delta, user, avatar, coins, giftName, false, '', userKey, avatarFallbacks);
-      if (coins >= 25) speakArabicAI(`شكراً ${user} على دعم ${COUNTRY_MAP[knownCode].ar}`);
+      if (coins >= 25) speakArabicAI(`شكراً ${user} على تفاعلك الرائع مع ${COUNTRY_MAP[knownCode].ar}`);
       return;
     }
 
@@ -4126,9 +4124,9 @@ function handleTikTokEvent(d) {
     const delta = Math.min(48, 8 + Math.sqrt(coins) * 5.8);
     boostCountry(targetLane.code, delta, user, avatar, coins, giftName, false, '', userKey, avatarFallbacks);
     if (!matchedExact) {
-      setTicker(`🎁 ${user} أرسل ${giftName} (🪙${coins})! علّق بعلم بلدك لنقل نقاطك لبلدك فوراً 🔥`);
+      setTicker(`⚡ ${user} أطلق دفعة ${giftName} قوية! علّق بعلم بلدك لنقل نقاطك لبلدك فوراً 🔥`);
     }
-    if (coins >= 25) speakArabicAI(`شكراً ${user} على دعم ${COUNTRY_MAP[targetLane.code].ar}`);
+    if (coins >= 25) speakArabicAI(`شكراً ${user} على تفاعلك الرائع مع ${COUNTRY_MAP[targetLane.code].ar}`);
     return;
   }
 
@@ -4250,7 +4248,7 @@ function applySyncedGiftCatalog(rawGifts) {
     seenIds.add(id); seenNames.add(normName); seenImgs.add(g.img);
     valid.push({
       id, name: arName, en: g.en || g.name || 'Gift',
-      coins: Number(g.coins), img: g.img, fallback: g.fallback || '🎁'
+      coins: Number(g.coins), img: g.img, fallback: g.fallback || '⚡'
     });
   }
   if (valid.length < 4) return;
@@ -4622,7 +4620,7 @@ document.getElementById('btn-toggle-beast').onclick = () => {
 document.getElementById('btn-test-holo').onclick = () => {
   closeSettings();
   triggerHologram('lion', '👑 حضور الأسد الملكي — هولوغرام 8D ضبابي', 3000, true);
-  setTimeout(() => triggerHologram('wolf', '🐺 طيف الذئب 8D — دعم المستوى الثالث', 2600, true), 3300);
+  setTimeout(() => triggerHologram('wolf', '🐺 طيف الذئب 8D — طاقة المستوى الثالث', 2600, true), 3300);
 };
 document.getElementById('btn-test-vip').onclick = () => {
   closeSettings();
@@ -4649,7 +4647,7 @@ document.getElementById('btn-orient').onclick = async () => {
   showToast(state.orientMode === 'landscape' ? '🖥️ وضع البث الأفقي (16:9)' : '📱 وضع البث العمودي (9:16)');
 };
 
-document.getElementById('btn-auto-esc').onclick = () => { state.autoEscalate = !state.autoEscalate; savePrefs(); renderModeBar(); if (state.autoEscalate) { evaluateAutoEscalation(); showToast('⚡ تم تفعيل التصعيد التلقائي حسب المشاهدين والدعم'); } else { showToast('🎛️ الوضع اليدوي مفعّل — اضغط زر الوضعية بجانبه للتغيير'); } };
+document.getElementById('btn-auto-esc').onclick = () => { state.autoEscalate = !state.autoEscalate; savePrefs(); renderModeBar(); if (state.autoEscalate) { evaluateAutoEscalation(); showToast('⚡ تم تفعيل التطور الذكي حسب حماس الساحة'); } else { showToast('🎛️ الوضع اليدوي مفعّل — اضغط زر الوضعية بجانبه للتغيير'); } };
 document.getElementById('btn-manual-mode').onclick = () => { cycleManualMode(); };
 
 document.querySelectorAll('.tab-btn').forEach(btn => {
