@@ -594,8 +594,33 @@ body.is-landscape .lane-gift-icon{width:34px;height:34px;}
 .vic-crown{font-size:44px;filter:drop-shadow(0 0 18px #f5c84c);animation:crownFloat 1.2s infinite;}
 .vic-flag{width:136px;height:102px;border-radius:10px;object-fit:cover;border:3px solid var(--gold);box-shadow:0 0 32px rgba(245,200,76,0.65);}
 .vic-title{font-size:24px;font-weight:900;background:linear-gradient(90deg,#fef08a,#f5c84c,#fbbf24);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
-.vic-mvp{background:rgba(245,200,76,0.12);border:1.3px solid rgba(245,200,76,0.5);border-radius:14px;padding:8px 16px;display:flex;align-items:center;gap:10px;}
-.vic-mvp img{width:46px;height:46px;border-radius:50%;border:2px solid var(--gold);object-fit:cover;}
+.vic-mvp{
+  position:relative;overflow:hidden;min-width:250px;max-width:92%;
+  background:#111522;border:1.6px solid var(--gold);border-radius:15px;
+  padding:9px 14px;display:flex;align-items:center;gap:11px;
+  box-shadow:0 0 24px rgba(245,200,76,0.35);
+}
+.vic-mvp-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0.35;z-index:0;}
+.vic-mvp-ov{position:absolute;inset:0;background:linear-gradient(270deg,rgba(9,12,20,0.45),rgba(9,12,20,0.88));z-index:1;}
+.vic-mvp-avwrap{position:relative;width:54px;height:54px;flex-shrink:0;z-index:2;}
+.vic-mvp-av{width:54px;height:54px;border-radius:50%;border:2.4px solid var(--gold);object-fit:cover;box-shadow:0 0 14px rgba(245,200,76,0.6);}
+.vic-mvp-flag{position:absolute;bottom:-2px;left:-3px;width:22px;height:16.5px;border-radius:3px;border:1.2px solid #fff;object-fit:cover;}
+.vic-mvp-info{position:relative;z-index:2;text-align:right;min-width:0;flex:1;}
+.vic-heroes{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;max-width:96%;}
+.vic-hero-frame{
+  background:rgba(17,22,36,0.92);border:1.2px solid rgba(245,200,76,0.45);
+  border-radius:12px;padding:6px 9px;display:flex;align-items:center;gap:7px;
+  min-width:110px;max-width:155px;
+}
+.vic-hero-frame.h1{border-color:#fde047;background:rgba(245,200,76,0.14);}
+.vic-hero-frame.h2{border-color:#cbd5e1;}
+.vic-hero-frame.h3{border-color:#fb923c;}
+.vic-hero-avbox{position:relative;width:36px;height:36px;flex-shrink:0;}
+.vic-hero-av{width:36px;height:36px;border-radius:50%;border:1.8px solid var(--gold);object-fit:cover;}
+.vic-hero-fl{position:absolute;bottom:-2px;left:-2px;width:15px;height:11.2px;border-radius:2px;border:1px solid #fff;object-fit:cover;}
+.vic-hero-txt{text-align:right;min-width:0;flex:1;line-height:1.2;}
+.vic-hero-nm{font-size:10.5px;font-weight:900;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.vic-hero-pt{font-size:9.5px;font-weight:800;color:var(--gold2);}
 .vic-top3{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;}
 .vic-p-card{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:10px;padding:6px 10px;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;}
 .vic-p-card img{width:26px;height:19.5px;border-radius:2px;object-fit:cover;}
@@ -898,12 +923,19 @@ button:active, label.btn-dark:active, .monster-slot:active{
     <img class="vic-flag" id="vic-flag" alt="">
     <div class="vic-title" id="vic-title">بطل الجولة: سوريا!</div>
     <div class="vic-mvp" id="vic-mvp">
-      <img id="vic-mvp-img" alt="">
-      <div style="text-align:right">
-        <div style="font-size:11px;color:#fde047;font-weight:800">🦁 أسد الجولة وأقوى داعم</div>
-        <div style="font-size:15px;font-weight:900;color:#fff" id="vic-mvp-name">—</div>
+      <div class="vic-mvp-bg" id="vic-mvp-bg"></div>
+      <div class="vic-mvp-ov"></div>
+      <div class="vic-mvp-avwrap">
+        <img class="vic-mvp-av" id="vic-mvp-img" referrerpolicy="no-referrer" alt="">
+        <img class="vic-mvp-flag" id="vic-mvp-flag" alt="">
+      </div>
+      <div class="vic-mvp-info">
+        <div style="font-size:11px;color:#fde047;font-weight:800" id="vic-mvp-badge">🦁 أسد الجولة وأكثر من أفاد اللايف</div>
+        <div style="font-size:15px;font-weight:900;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" id="vic-mvp-name">—</div>
+        <div style="font-size:10.5px;color:#cbd5e1;font-weight:800" id="vic-mvp-stats">⚡ 0 نقطة</div>
       </div>
     </div>
+    <div class="vic-heroes" id="vic-heroes"></div>
     <div class="vic-top3" id="vic-top3"></div>
     <div class="vic-tag" id="vic-tag">@monsurgani • مضمار الملوك الدولي</div>
     <div class="vic-next" id="vic-next">الجولة الجديدة تبدأ خلال 10 ثوانٍ...</div>
@@ -1129,56 +1161,80 @@ function getFlagUrl(code) {
 const CDN = 'https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/';
 
 // Quick Join Strip ALWAYS uses 1-coin gifts even when the race escalates to Royal Tier!
+const GIFT_AR_NAMES = {
+  5655: 'وردة', 5269: 'تيك توك', 5827: 'آيس كريم', 6064: 'GG', 7934: 'قلب أحبني',
+  5585: 'عصا مضيئة', 5657: 'كرة قدم', 5486: 'تنس', 5760: 'أثقال', 5656: 'أحبك',
+  5487: 'قلب أصابع', 8913: 'روزا', 5658: 'عطر فاخر', 5879: 'دونات',
+  5659: 'طائر ورقي', 5660: 'قلوب اليد', 6267: 'كورجي', 6093: 'المجرة',
+  6369: 'الأسد', 7121: 'كون تيك توك'
+};
+const GIFT_EN_AR = {
+  'rose': 'وردة', 'tiktok': 'تيك توك', 'ice cream cone': 'آيس كريم', 'gg': 'GG',
+  'heart me': 'أحبني', 'glow stick': 'عصا مضيئة', 'finger heart': 'قلب أصابع',
+  'rosa': 'روزا', 'perfume': 'عطر', 'doughnut': 'دونات', 'paper crane': 'طائر ورقي',
+  'hand hearts': 'قلوب اليد', 'corgi': 'كورجي', 'galaxy': 'المجرة', 'lion': 'الأسد',
+  'love you': 'أحبك', 'cake slice': 'كعكة', 'football': 'كرة قدم', 'tennis': 'تنس',
+  'weights': 'أثقال', 'friendship necklace': 'قلادة', 'team bracelet': 'سوار',
+  'popular vote': 'تصويت', 'cheer you up': 'تشجيع', 'club power': 'قوة النادي'
+};
+function localizeGiftName(id, enName) {
+  if (GIFT_AR_NAMES[id]) return GIFT_AR_NAMES[id];
+  const low = String(enName || '').toLowerCase().trim();
+  if (GIFT_EN_AR[low]) return GIFT_EN_AR[low];
+  return (enName || 'هدية').slice(0, 12);
+}
+
+// ALL 8 starting gifts are STRICTLY 1 COIN — 100% FAIR for every single country!
 const CHEAP_JOIN_GIFTS = [
   { id: 5655, name: 'وردة', en: 'Rose', coins: 1, img: CDN + 'eba3a9bb85c33e017f3648eaf88d7189~tplv-obj.webp', fallback: '🌹' },
   { id: 5269, name: 'تيك توك', en: 'TikTok', coins: 1, img: CDN + '802a21ae29f9fae5abe3693de9f874bd~tplv-obj.webp', fallback: '🎵' },
   { id: 5827, name: 'آيس كريم', en: 'Ice Cream Cone', coins: 1, img: CDN + '968820bc85e274713c795a6aef3f7c67~tplv-obj.webp', fallback: '🍦' },
   { id: 6064, name: 'GG', en: 'GG', coins: 1, img: CDN + '3f02fa9594bd1495ff4e8aa5ae265eef~tplv-obj.webp', fallback: '🎮' },
-  { id: 7934, name: 'قلب أحبني', en: 'Heart Me', coins: 1, img: CDN + 'd56945782445b0b8c8652ed44019dee8~tplv-obj.webp', fallback: '💖' },
-  { id: 5487, name: 'قلب أصابع', en: 'Finger Heart', coins: 1, img: CDN + 'a4c4dc437fd3a6632aba149769491f49~tplv-obj.webp', fallback: '🫰' },
-  { id: 8913, name: 'روزا', en: 'Rosa', coins: 1, img: CDN + 'eb77ead5c3abb6da6034d3cf6cfeb438~tplv-obj.webp', fallback: '🌷' },
-  { id: 5879, name: 'دونات', en: 'Doughnut', coins: 1, img: CDN + '4e7ad6bdf0a1d860c538f38026d4e812~tplv-obj.webp', fallback: '🍩' }
+  { id: 7934, name: 'أحبني', en: 'Heart Me', coins: 1, img: CDN + 'd56945782445b0b8c8652ed44019dee8~tplv-obj.webp', fallback: '💖' },
+  { id: 5585, name: 'عصا مضيئة', en: 'Glow Stick', coins: 1, img: CDN + '0e3769575f5b7b27b67c6330376961a4~tplv-obj.webp', fallback: '✨' },
+  { id: 5657, name: 'كرة قدم', en: 'Football', coins: 1, img: CDN + 'c0a557489669f06331572c3c09582086~tplv-obj.webp', fallback: '⚽' },
+  { id: 5486, name: 'تنس', en: 'Tennis', coins: 1, img: CDN + 'c76402384511a3454f516c4936818636~tplv-obj.webp', fallback: '🎾' }
 ];
 
 const GIFT_TIERS = [
-  { name: 'وضع العملة الواحدة', minCoins: 1, gifts: [...CHEAP_JOIN_GIFTS] },
+  { name: 'وضع العملة الواحدة', minCoins: 1, gifts: CHEAP_JOIN_GIFTS.map(g => ({ ...g, coins: 1 })) },
   {
     name: 'وضع 5 عملات 🔥', minCoins: 5,
     gifts: [
       { id: 5487, name: 'قلب أصابع', en: 'Finger Heart', coins: 5, img: CDN + 'a4c4dc437fd3a6632aba149769491f49~tplv-obj.webp', fallback: '🫰' },
       { id: 8913, name: 'روزا', en: 'Rosa', coins: 10, img: CDN + 'eb77ead5c3abb6da6034d3cf6cfeb438~tplv-obj.webp', fallback: '🌷' },
-      { id: 5658, name: 'عطر فاخر', en: 'Perfume', coins: 20, img: CDN + '20b8f61246c7b6032777bb81bf4ee055~tplv-obj.webp', fallback: '🧴' },
-      { id: 5879, name: 'دونات', en: 'Doughnut', coins: 30, img: CDN + '4e7ad6bdf0a1d860c538f38026d4e812~tplv-obj.webp', fallback: '🍩' },
-      { id: 5655, name: 'وردة', en: 'Rose', coins: 1, img: CDN + 'eba3a9bb85c33e017f3648eaf88d7189~tplv-obj.webp', fallback: '🌹' },
-      { id: 5269, name: 'تيك توك', en: 'TikTok', coins: 1, img: CDN + '802a21ae29f9fae5abe3693de9f874bd~tplv-obj.webp', fallback: '🎵' },
-      { id: 5827, name: 'آيس كريم', en: 'Ice Cream Cone', coins: 1, img: CDN + '968820bc85e274713c795a6aef3f7c67~tplv-obj.webp', fallback: '🍦' },
-      { id: 6064, name: 'GG', en: 'GG', coins: 1, img: CDN + '3f02fa9594bd1495ff4e8aa5ae265eef~tplv-obj.webp', fallback: '🎮' }
+      { id: 5487, name: 'قلب أصابع', en: 'Finger Heart', coins: 5, img: CDN + 'a4c4dc437fd3a6632aba149769491f49~tplv-obj.webp', fallback: '🫰' },
+      { id: 8913, name: 'روزا', en: 'Rosa', coins: 10, img: CDN + 'eb77ead5c3abb6da6034d3cf6cfeb438~tplv-obj.webp', fallback: '🌷' },
+      { id: 5487, name: 'قلب أصابع', en: 'Finger Heart', coins: 5, img: CDN + 'a4c4dc437fd3a6632aba149769491f49~tplv-obj.webp', fallback: '🫰' },
+      { id: 8913, name: 'روزا', en: 'Rosa', coins: 10, img: CDN + 'eb77ead5c3abb6da6034d3cf6cfeb438~tplv-obj.webp', fallback: '🌷' },
+      { id: 5487, name: 'قلب أصابع', en: 'Finger Heart', coins: 5, img: CDN + 'a4c4dc437fd3a6632aba149769491f49~tplv-obj.webp', fallback: '🫰' },
+      { id: 8913, name: 'روزا', en: 'Rosa', coins: 10, img: CDN + 'eb77ead5c3abb6da6034d3cf6cfeb438~tplv-obj.webp', fallback: '🌷' }
     ]
   },
   {
-    name: 'وضع التحدي 10-99 💎', minCoins: 10,
+    name: 'وضع التحدي 10-30 💎', minCoins: 10,
     gifts: [
       { id: 8913, name: 'روزا', en: 'Rosa', coins: 10, img: CDN + 'eb77ead5c3abb6da6034d3cf6cfeb438~tplv-obj.webp', fallback: '🌷' },
       { id: 5658, name: 'عطر فاخر', en: 'Perfume', coins: 20, img: CDN + '20b8f61246c7b6032777bb81bf4ee055~tplv-obj.webp', fallback: '🧴' },
       { id: 5879, name: 'دونات', en: 'Doughnut', coins: 30, img: CDN + '4e7ad6bdf0a1d860c538f38026d4e812~tplv-obj.webp', fallback: '🍩' },
-      { id: 5659, name: 'طائر ورقي', en: 'Paper Crane', coins: 99, img: CDN + '0f158a08f7886189cdabf496e8a0747e~tplv-obj.webp', fallback: '🕊️' },
-      { id: 5660, name: 'قلوب اليد', en: 'Hand Hearts', coins: 100, img: CDN + '6cd022271dc4669d182cad856384870f~tplv-obj.webp', fallback: '🫶' },
-      { id: 6267, name: 'كورجي', en: 'Corgi', coins: 299, img: CDN + '148eef112f84f8c4746f50d998d1a000~tplv-obj.webp', fallback: '🐶' },
-      { id: 5487, name: 'قلب أصابع', en: 'Finger Heart', coins: 5, img: CDN + 'a4c4dc437fd3a6632aba149769491f49~tplv-obj.webp', fallback: '🫰' },
-      { id: 7934, name: 'قلب أحبني', en: 'Heart Me', coins: 1, img: CDN + 'd56945782445b0b8c8652ed44019dee8~tplv-obj.webp', fallback: '💖' }
+      { id: 8913, name: 'روزا', en: 'Rosa', coins: 10, img: CDN + 'eb77ead5c3abb6da6034d3cf6cfeb438~tplv-obj.webp', fallback: '🌷' },
+      { id: 5658, name: 'عطر فاخر', en: 'Perfume', coins: 20, img: CDN + '20b8f61246c7b6032777bb81bf4ee055~tplv-obj.webp', fallback: '🧴' },
+      { id: 5879, name: 'دونات', en: 'Doughnut', coins: 30, img: CDN + '4e7ad6bdf0a1d860c538f38026d4e812~tplv-obj.webp', fallback: '🍩' },
+      { id: 8913, name: 'روزا', en: 'Rosa', coins: 10, img: CDN + 'eb77ead5c3abb6da6034d3cf6cfeb438~tplv-obj.webp', fallback: '🌷' },
+      { id: 5658, name: 'عطر فاخر', en: 'Perfume', coins: 20, img: CDN + '20b8f61246c7b6032777bb81bf4ee055~tplv-obj.webp', fallback: '🧴' }
     ]
   },
   {
-    name: 'وضع الملوك والأساطير 👑', minCoins: 99,
+    name: 'وضع الملوك 99+ 👑', minCoins: 99,
     gifts: [
       { id: 5659, name: 'طائر ورقي', en: 'Paper Crane', coins: 99, img: CDN + '0f158a08f7886189cdabf496e8a0747e~tplv-obj.webp', fallback: '🕊️' },
       { id: 5660, name: 'قلوب اليد', en: 'Hand Hearts', coins: 100, img: CDN + '6cd022271dc4669d182cad856384870f~tplv-obj.webp', fallback: '🫶' },
       { id: 6267, name: 'كورجي', en: 'Corgi', coins: 299, img: CDN + '148eef112f84f8c4746f50d998d1a000~tplv-obj.webp', fallback: '🐶' },
       { id: 6093, name: 'المجرة', en: 'Galaxy', coins: 1000, img: CDN + '265e25537c2c40203a0a55264f78d88a~tplv-obj.webp', fallback: '🌌' },
-      { id: 6369, name: 'الأسد', en: 'Lion', coins: 29999, img: CDN + '4fb89af2082a290b37d704e20f4be729~tplv-obj.webp', fallback: '🦁' },
-      { id: 7121, name: 'كون تيك توك', en: 'TikTok Universe', coins: 44999, img: CDN + '8f471afbcebfda3841a6cc513e38a409~tplv-obj.webp', fallback: '🪐' },
-      { id: 5879, name: 'دونات', en: 'Doughnut', coins: 30, img: CDN + '4e7ad6bdf0a1d860c538f38026d4e812~tplv-obj.webp', fallback: '🍩' },
-      { id: 5658, name: 'عطر فاخر', en: 'Perfume', coins: 20, img: CDN + '20b8f61246c7b6032777bb81bf4ee055~tplv-obj.webp', fallback: '🧴' }
+      { id: 5659, name: 'طائر ورقي', en: 'Paper Crane', coins: 99, img: CDN + '0f158a08f7886189cdabf496e8a0747e~tplv-obj.webp', fallback: '🕊️' },
+      { id: 5660, name: 'قلوب اليد', en: 'Hand Hearts', coins: 100, img: CDN + '6cd022271dc4669d182cad856384870f~tplv-obj.webp', fallback: '🫶' },
+      { id: 6267, name: 'كورجي', en: 'Corgi', coins: 299, img: CDN + '148eef112f84f8c4746f50d998d1a000~tplv-obj.webp', fallback: '🐶' },
+      { id: 6093, name: 'المجرة', en: 'Galaxy', coins: 1000, img: CDN + '265e25537c2c40203a0a55264f78d88a~tplv-obj.webp', fallback: '🌌' }
     ]
   }
 ];
@@ -1189,10 +1245,12 @@ function emojiToSvgUri(em) {
 }
 
 function makeAvatarPlaceholder(name) {
-  const ch = (name || 'م').trim().charAt(0);
+  const raw = String(name || 'م').trim();
+  const letterMatch = raw.match(/[\u0621-\u064AA-Za-z0-9]/);
+  const ch = letterMatch ? letterMatch[0] : (Array.from(raw)[0] || 'م');
   const colors = ['#b45309','#be123c','#15803d','#1d4ed8','#7e22ce','#0f766e'];
   let hash = 0;
-  for (let i = 0; i < (name || '').length; i++) hash = (hash * 31 + name.charCodeAt(i)) % colors.length;
+  for (let i = 0; i < raw.length; i++) hash = (hash * 31 + raw.charCodeAt(i)) % colors.length;
   const bg = colors[Math.abs(hash) % colors.length];
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="32" fill="${bg}"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#fff" font-family="Cairo,sans-serif" font-weight="900" font-size="28">${ch}</text></svg>`;
   return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
@@ -1617,7 +1675,7 @@ function renderAllLanes() {
     el.className = 'lane';
     el.id = 'lane-' + lane.code;
     el.style.background = `linear-gradient(270deg, rgba(8,11,18,0.95) 0%, ${hexToRgba(c.c1, 0.34)} 48%, ${hexToRgba(c.c2, 0.36)} 100%)`;
-    el.onclick = () => boostCountry(lane.code, 10, 'تجربة', '', lane.gift.coins, lane.gift.name);
+    el.onclick = () => { if (state.tiktokLive) { boostCountry(lane.code, 5, 'المذيع', '', 0, '', true); } else { boostCountry(lane.code, 10, 'تجربة', '', lane.gift.coins, lane.gift.name); } };
 
     const flagUri = getFlagUrl(lane.code);
     // Runway on LEFT (next to finish-line), Gift column stays on RIGHT!
@@ -1733,8 +1791,18 @@ function renderTop3Podium() {
 }
 
 // Royal Throne: Monster image as BACKGROUND + Real TikTok Profile Avatar + Name + Country Flag!
+function getAnimalTierForImpact(impact) {
+  if (impact >= 120) return { key: 'lion', icon: '🦁', label: 'أسد اللايف' };
+  if (impact >= 40) return { key: 'wolf', icon: '🐺', label: 'ذئب اللايف' };
+  return { key: 'fox', icon: '🦊', label: 'ثعلب التفاعل' };
+}
+
+function getSortedContributors() {
+  return Object.values(state.supporters).sort((a, b) => (b.impact - a.impact) || (b.coins - a.coins));
+}
+
 function renderThrone() {
-  const list = Object.values(state.supporters).sort((a, b) => b.coins - a.coins);
+  const list = getSortedContributors();
   const king = list[0];
   const bgEl = document.getElementById('throne-monster-bg');
   const avEl = document.getElementById('throne-avatar');
@@ -1748,32 +1816,32 @@ function renderThrone() {
   if (!king) {
     bgEl.style.backgroundImage = `url("${state.monsters.lion}")`;
     avEl.innerHTML = `<img src="${state.monsters.lion}" alt="الأسد">`;
-    nameEl.textContent = 'في انتظار ملك اللايف...';
+    nameEl.textContent = 'في انتظار بطل اللايف...';
     flagEl.src = getFlagUrl(state.lanes[0] ? state.lanes[0].code : 'sy');
-    coinsEl.textContent = '🪙 0';
-    usdEl.textContent = '$0.00';
-    titleEl.textContent = '✨ العرش الملكي';
+    coinsEl.textContent = '⚡ 0 نقطة';
+    usdEl.textContent = 'كبّس أو علّق لتتصدر!';
+    titleEl.textContent = '✨ أكثر من يفيد اللايف';
     badgeEl.textContent = '🦁';
     return;
   }
 
-  let monsterTier = 'fox', monsterIcon = '🦊', monsterLabel = 'ثعلب المضمار';
-  if (king.coins >= 100) { monsterTier = 'lion'; monsterIcon = '🦁'; monsterLabel = 'أسد العرش الملكي'; }
-  else if (king.coins >= 25) { monsterTier = 'wolf'; monsterIcon = '🐺'; monsterLabel = 'ذئب الصدارة'; }
+  const animal = getAnimalTierForImpact(king.impact || 0);
+  bgEl.style.backgroundImage = `url("${state.monsters[animal.key]}")`;
 
-  // Monster image ALWAYS displayed as epic background behind the supporter!
-  bgEl.style.backgroundImage = `url("${state.monsters[monsterTier]}")`;
+  const ph = makeAvatarPlaceholder(king.name);
+  const avSrc = king.avatar || ph;
+  avEl.innerHTML = `<img src="${avSrc}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${ph}'" alt="">`;
 
-  // Real TikTok Profile Picture inside the golden ring!
-  const avSrc = king.avatar || makeAvatarPlaceholder(king.name);
-  avEl.innerHTML = `<img src="${avSrc}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${makeAvatarPlaceholder(king.name)}'" alt="${king.name}">`;
-
-  badgeEl.textContent = monsterIcon;
+  badgeEl.textContent = animal.icon;
   nameEl.textContent = king.name;
-  flagEl.src = getFlagUrl(king.country || 'sy');
-  coinsEl.textContent = `🪙 ${king.coins.toLocaleString()}`;
-  usdEl.textContent = `$${(king.coins * 0.005).toFixed(2)}`;
-  titleEl.textContent = `✨ ${monsterLabel}`;
+  flagEl.src = getFlagUrl(king.country || (state.lanes[0] ? state.lanes[0].code : 'sy'));
+  coinsEl.textContent = king.coins > 0 ? `🪙 ${king.coins.toLocaleString()} • ⚡${Math.round(king.impact)}` : `⚡ ${Math.round(king.impact)} نقطة`;
+  const parts = [];
+  if (king.likes > 0) parts.push(`❤️${king.likes}`);
+  if (king.comments > 0) parts.push(`💬${king.comments}`);
+  if (king.shares > 0) parts.push(`🔥${king.shares}`);
+  usdEl.textContent = parts.length ? parts.join(' ') : (king.coins > 0 ? `$${(king.coins * 0.005).toFixed(2)}` : '⭐ متفاعل');
+  titleEl.textContent = `✨ ${animal.label}`;
 }
 
 function renderEngagement() {
@@ -1806,25 +1874,81 @@ function showToast(msg) {
 }
 
 // =========================================================================
-// 8. GAMEPLAY ACTIONS
+// 8. GAMEPLAY ACTIONS (BULLETPROOF COUNTRY DETECTION + LIVE IMPACT SYSTEM)
 // =========================================================================
-function findCountryInText(text) {
-  if (!text) return null;
-  const clean = text.toLowerCase().trim();
-  if (clean.includes('إسرائيل') || clean.includes('اسرائيل') || clean.includes('israel') || clean.includes('🇮🇱')) return null;
-  for (const c of COUNTRIES) {
-    for (const kw of c.kw) {
-      if (clean.includes(kw.toLowerCase())) return c.code;
+function normalizeArabic(str) {
+  return String(str || '')
+    .normalize('NFKC')
+    .replace(/[\u064B-\u065F\u0670\u0640\u200B-\u200F\uFE0E\uFE0F]/g, '')
+    .replace(/[أإآٱ]/g, 'ا')
+    .replace(/ة/g, 'ه')
+    .replace(/ى/g, 'ي')
+    .replace(/ؤ/g, 'و')
+    .replace(/ئ/g, 'ي')
+    .toLowerCase()
+    .trim();
+}
+
+function collapseRepeats(str) {
+  return str.replace(/(.)\1{1,}/gu, '$1');
+}
+
+function extractFlagIsoFromEmojis(text) {
+  const chars = Array.from(String(text || ''));
+  for (let i = 0; i < chars.length; i++) {
+    const cp1 = chars[i].codePointAt(0);
+    if (cp1 >= 0x1F1E6 && cp1 <= 0x1F1FF) {
+      // Find next regional indicator (allow optional space/variation selector between if any)
+      for (let j = i + 1; j < Math.min(chars.length, i + 3); j++) {
+        const cp2 = chars[j].codePointAt(0);
+        if (cp2 >= 0x1F1E6 && cp2 <= 0x1F1FF) {
+          const iso = String.fromCharCode(cp1 - 0x1F1E6 + 97, cp2 - 0x1F1E6 + 97);
+          if (iso === 'il') return null;
+          if (COUNTRY_MAP[iso]) return iso;
+          i = j;
+          break;
+        }
+      }
     }
   }
   return null;
 }
 
-function bringCountryIntoRace(code, userName = 'مشاهد', avatar = '', coins = 0) {
+function findCountryInText(text) {
+  if (!text) return null;
+  const raw = String(text);
+  const norm = normalizeArabic(raw);
+  if (norm.includes('اسرائيل') || norm.includes('اسراييل') || norm.includes('israel') || raw.includes('🇮🇱')) return null;
+
+  // 1. Direct Algorithmic Regional Indicator Flag Emoji Match (100% catches 🇱🇧, 🇸🇾, 🇸🇦, 🇵🇸, etc.!)
+  const flagIso = extractFlagIsoFromEmojis(raw);
+  if (flagIso) return flagIso;
+
+  // 2. Normalized Arabic & English Keyword Match (with whole-word protection for 2-letter ASCII codes)
+  const collapsed = collapseRepeats(norm);
+  for (const c of COUNTRIES) {
+    for (const kw of c.kw) {
+      // Skip emoji already handled above
+      if (/^[\uD83C][\uDDE6-\uDDFF]/.test(kw)) continue;
+      const nkw = normalizeArabic(kw);
+      if (!nkw) continue;
+      if (/^[a-z]{2,3}$/.test(nkw)) {
+        // Short Latin code: only match as standalone word
+        const re = new RegExp(`(^|[^a-z])${nkw}([^a-z]|$)`, 'i');
+        if (re.test(norm)) return c.code;
+      } else {
+        if (norm.includes(nkw) || collapsed.includes(collapseRepeats(nkw))) return c.code;
+      }
+    }
+  }
+  return null;
+}
+
+function bringCountryIntoRace(code, userName = 'مشاهد', avatar = '', coins = 0, skipRecord = false) {
   if (!code || code === 'il' || !COUNTRY_MAP[code]) return;
   const existing = state.lanes.find(l => l.code === code);
   if (existing) {
-    boostCountry(code, coins > 0 ? Math.min(34, 8 + coins * 1.8) : 6.5, userName, avatar, coins);
+    boostCountry(code, coins > 0 ? Math.min(34, 8 + coins * 1.8) : 6.5, userName, avatar, coins, '', skipRecord);
     return;
   }
   let lowestIdx = 0;
@@ -1833,8 +1957,8 @@ function bringCountryIntoRace(code, userName = 'مشاهد', avatar = '', coins 
   }
   const tierGifts = getCurrentTierGifts();
   state.lanes[lowestIdx] = {
-    code, score: coins > 0 ? coins * 10 : 5,
-    progress: coins > 0 ? Math.min(35, 10 + coins * 1.8) : 9,
+    code, score: coins > 0 ? coins * 10 : 6,
+    progress: coins > 0 ? Math.min(35, 11 + coins * 1.8) : 10,
     gift: tierGifts[lowestIdx % tierGifts.length],
     horseIdx: lowestIdx, boostTimer: null
   };
@@ -1843,15 +1967,15 @@ function bringCountryIntoRace(code, userName = 'مشاهد', avatar = '', coins 
   const c = COUNTRY_MAP[code];
   setTicker(`🚀 ${userName} أدخل دولة ${c.ar} للمضمار فوراً!`);
   sfxBoost();
-  if (coins > 0) recordSupporter(userName, avatar, coins, code);
+  if (!skipRecord && coins > 0) recordContribution(userName, { avatar, country: code, coins });
 }
 
-function boostCountry(code, deltaProgress, userName = 'مشاهد', avatar = '', coins = 0, giftLabel = '') {
+function boostCountry(code, deltaProgress, userName = 'مشاهد', avatar = '', coins = 0, giftLabel = '', skipRecord = false, popText = '') {
   if (!state.roundActive) return;
   let lane = state.lanes.find(l => l.code === code);
-  if (!lane) { bringCountryIntoRace(code, userName, avatar, coins); return; }
+  if (!lane) { bringCountryIntoRace(code, userName, avatar, coins, skipRecord); return; }
 
-  lane.score += coins > 0 ? coins * 10 : Math.round(deltaProgress);
+  lane.score += coins > 0 ? coins * 10 : Math.max(1, Math.round(deltaProgress));
   lane.progress = Math.min(86, lane.progress + deltaProgress);
 
   const el = document.getElementById('lane-' + code);
@@ -1864,14 +1988,14 @@ function boostCountry(code, deltaProgress, userName = 'مشاهد', avatar = '',
       const pop = document.createElement('div');
       pop.className = 'boost-pop';
       pop.style.right = Math.min(80, lane.progress + 6) + '%';
-      pop.textContent = coins > 0 ? `🎁 +${coins} 🚀` : `⚡ +${Math.round(deltaProgress)}`;
+      pop.textContent = popText || (coins > 0 ? `🎁 +${coins} 🚀` : `⚡ +${Math.max(1, Math.round(deltaProgress))}`);
       runway.appendChild(pop);
       setTimeout(() => pop.remove(), 900);
     }
   }
 
   if (coins > 0) {
-    recordSupporter(userName, avatar, coins, code);
+    if (!skipRecord) recordContribution(userName, { avatar, country: code, coins });
     sfxGift(coins);
     setTicker(`🎁 ${userName} أرسل ${giftLabel || 'هدية'} (🪙${coins}) لدولة ${COUNTRY_MAP[code].ar}!`);
   } else {
@@ -1882,20 +2006,43 @@ function boostCountry(code, deltaProgress, userName = 'مشاهد', avatar = '',
   if (lane.progress >= 84) finishRound(lane.code);
 }
 
-function recordSupporter(name, avatar, coins, country) {
-  const key = (name || 'داعم').trim();
-  if (!state.supporters[key]) state.supporters[key] = { name: key, avatar: avatar || '', coins: 0, country: country || 'sy' };
-  state.supporters[key].coins += coins;
-  if (avatar) state.supporters[key].avatar = avatar;
-  if (country) state.supporters[key].country = country;
-  state.sessionCoins += coins;
+// Unified Live Impact Recorder: Rewards Likes, Comments, Shares, Follows AND Gifts!
+function recordContribution(name, opts = {}) {
+  const key = String(name || 'مشاهد').trim();
+  if (!key || key === 'المذيع') return;
+  if (!state.supporters[key]) {
+    state.supporters[key] = {
+      name: key, avatar: '', country: opts.country || (state.lanes[0] ? state.lanes[0].code : 'sy'),
+      coins: 0, likes: 0, comments: 0, shares: 0, follows: 0, impact: 0
+    };
+  }
+  const s = state.supporters[key];
+  if (opts.avatar) s.avatar = opts.avatar;
+  if (opts.country && COUNTRY_MAP[opts.country]) s.country = opts.country;
 
-  if (state.autoEscalate) {
-    let targetTier = 0;
-    if (state.sessionCoins >= 300) targetTier = 3;
-    else if (state.sessionCoins >= 90) targetTier = 2;
-    else if (state.sessionCoins >= 25) targetTier = 1;
-    if (targetTier > state.tierIndex) setGiftTier(targetTier, true);
+  const coins = Number(opts.coins || 0);
+  const likes = Number(opts.likes || 0);
+  const comments = Number(opts.comments || 0);
+  const shares = Number(opts.shares || 0);
+  const follows = Number(opts.follows || 0);
+
+  s.coins += coins;
+  s.likes += likes;
+  s.comments += comments;
+  s.shares += shares;
+  s.follows += follows;
+  s.impact += (coins * 25) + (shares * 18) + (follows * 15) + (comments * 5) + (likes * 1);
+
+  if (coins > 0) {
+    state.sessionCoins += coins;
+    // Auto-escalate ONLY on real high gift flow (keeps start fair at 1 coin much longer!)
+    if (state.autoEscalate) {
+      let targetTier = 0;
+      if (state.sessionCoins >= 600) targetTier = 3;
+      else if (state.sessionCoins >= 220) targetTier = 2;
+      else if (state.sessionCoins >= 80) targetTier = 1;
+      if (targetTier > state.tierIndex) setGiftTier(targetTier, true);
+    }
   }
   renderThrone();
 }
@@ -1904,7 +2051,7 @@ function setGiftTier(idx, silent = false) {
   state.tierIndex = Math.max(0, Math.min(GIFT_TIERS.length - 1, idx));
   const tierGifts = getCurrentTierGifts();
   state.lanes.forEach((l, i) => { l.gift = tierGifts[i % tierGifts.length]; });
-  // NOTE: Quick Join strip deliberately STAYS at 1-coin cheap gifts!
+  // NOTE: Quick Join strip ALWAYS stays at 1-coin cheap gifts!
   renderAllLanes();
   renderModeBar();
   renderGiftPreviewGrid();
@@ -1936,9 +2083,58 @@ function finishRound(winnerCode) {
 
   document.getElementById('vic-flag').src = getFlagUrl(winCode);
   document.getElementById('vic-title').textContent = `🏆 بطل الجولة: ${wc.ar}!`;
-  const king = Object.values(state.supporters).sort((a, b) => b.coins - a.coins)[0];
-  document.getElementById('vic-mvp-name').textContent = king ? `${king.name} (🪙 ${king.coins})` : `جمهور ${wc.ar} البطل!`;
-  document.getElementById('vic-mvp-img').src = (king && king.avatar) ? king.avatar : state.monsters.lion;
+
+  const heroes = getSortedContributors();
+  const king = heroes[0];
+  const mvpImg = document.getElementById('vic-mvp-img');
+  const mvpBg = document.getElementById('vic-mvp-bg');
+  const mvpFlag = document.getElementById('vic-mvp-flag');
+  const mvpBadge = document.getElementById('vic-mvp-badge');
+  const mvpName = document.getElementById('vic-mvp-name');
+  const mvpStats = document.getElementById('vic-mvp-stats');
+
+  if (king) {
+    const animal = getAnimalTierForImpact(king.impact || 0);
+    const ph = makeAvatarPlaceholder(king.name);
+    mvpBg.style.backgroundImage = `url("${state.monsters[animal.key]}")`;
+    mvpImg.src = king.avatar || ph;
+    mvpImg.onerror = () => { mvpImg.onerror = null; mvpImg.src = ph; };
+    mvpFlag.src = getFlagUrl(king.country || winCode);
+    mvpBadge.textContent = `${animal.icon} ${animal.label} — بطل التفاعل والدعم`;
+    mvpName.textContent = king.name;
+    const st = [`⚡ ${Math.round(king.impact)} نقطة`];
+    if (king.coins > 0) st.push(`🪙 ${king.coins}`);
+    if (king.likes > 0) st.push(`❤️ ${king.likes}`);
+    if (king.shares > 0) st.push(`🔥 ${king.shares}`);
+    if (king.comments > 0) st.push(`💬 ${king.comments}`);
+    mvpStats.textContent = st.join(' • ');
+  } else {
+    mvpBg.style.backgroundImage = `url("${state.monsters.lion}")`;
+    mvpImg.src = state.monsters.lion;
+    mvpFlag.src = getFlagUrl(winCode);
+    mvpBadge.textContent = '🦁 أسد الجولة';
+    mvpName.textContent = `جمهور ${wc.ar} البطل!`;
+    mvpStats.textContent = 'علّق وكبّس لتظهر صورتك هنا!';
+  }
+
+  // Top 3 Contributors Avatar Frames (Real TikTok Avatars + Names + Flags!)
+  const heroesBox = document.getElementById('vic-heroes');
+  const rankEmojis = ['🥇', '🥈', '🥉'];
+  heroesBox.innerHTML = heroes.slice(0, 3).map((h, i) => {
+    const ph = makeAvatarPlaceholder(h.name);
+    const av = h.avatar || ph;
+    return `<div class="vic-hero-frame h${i+1}">
+      <div class="vic-hero-avbox">
+        <img class="vic-hero-av" referrerpolicy="no-referrer" src="${av}" onerror="this.onerror=null;this.src='${ph}'" alt="">
+        <img class="vic-hero-fl" src="${getFlagUrl(h.country || winCode)}" alt="">
+      </div>
+      <div class="vic-hero-txt">
+        <div class="vic-hero-nm">${rankEmojis[i]} ${h.name}</div>
+        <div class="vic-hero-pt">⚡ ${Math.round(h.impact)} ${h.coins > 0 ? '• 🪙' + h.coins : ''}</div>
+      </div>
+    </div>`;
+  }).join('');
+
   const medals = ['🥇', '🥈', '🥉'];
   document.getElementById('vic-top3').innerHTML = sorted.slice(0, 3).map((l, i) => {
     const c = COUNTRY_MAP[l.code] || COUNTRIES[0];
@@ -2011,16 +2207,8 @@ function handleTikTokEvent(d) {
   const user = d.user || d.nickname || d.uniqueId || 'مشاهد';
   const avatar = d.avatar || d.profilePictureUrl || '';
 
-  // Remote commands coming from admin.html via Termux Bridge!
-  if (type === 'adminCommand') {
-    executeAdminCommand(d);
-    return;
-  }
-
-  if (type === 'aiConfig' && d.config) {
-    state.aiConfig = d.config;
-    return;
-  }
+  if (type === 'adminCommand') { executeAdminCommand(d); return; }
+  if (type === 'aiConfig' && d.config) { state.aiConfig = d.config; return; }
 
   if (type === 'connected') {
     state.tiktokLive = true;
@@ -2029,6 +2217,7 @@ function handleTikTokEvent(d) {
     if (state.autoStopDemo && state.demoMode) {
       state.demoMode = false;
       document.getElementById('chk-demo').checked = false;
+      state.tierIndex = 0; // Start FAIR at 1-coin tier!
       initRound(true);
     }
     applyLayoutAndOrientation();
@@ -2052,89 +2241,114 @@ function handleTikTokEvent(d) {
   }
 
   if (type === 'viewers') {
-    state.viewers = d.count || 0;
+    state.viewers = Number(d.count || d.viewerCount || 0);
     document.getElementById('viewer-pill').textContent = `👁 ${state.viewers}`;
     return;
   }
 
   if (type === 'giftCatalog' && Array.isArray(d.gifts) && d.gifts.length > 0) {
     applySyncedGiftCatalog(d.gifts);
-    dbSet('synced_gifts', d.gifts);
+    dbSet('synced_gifts_v5', d.gifts);
     return;
   }
 
   if (type === 'comment' || type === 'chat') {
-    const text = d.text || d.comment || '';
+    const text = d.text || d.comment || d.content || '';
     const code = findCountryInText(text);
-    const chosen = code || state.userCountry[user] || state.lanes[0].code;
+    const chosen = code || state.userCountry[user] || (state.lanes[0] ? state.lanes[0].code : 'sy');
     if (code) state.userCountry[user] = code;
+
+    recordContribution(user, { avatar, country: chosen, comments: 1 });
     state.topCommenter.count++;
     state.topCommenter.name = user;
     state.topCommenter.country = chosen;
     if (avatar) state.topCommenter.avatar = avatar;
     renderEngagement();
+
     if (code) {
-      setTicker(`💬 ${user} علّق باسم ${COUNTRY_MAP[code].ar}!`);
-      boostCountry(code, 5.5, user, avatar, 0);
+      setTicker(`💬 ${user} علّق بعلم ${COUNTRY_MAP[code].ar}!`);
+      boostCountry(code, 6.0, user, avatar, 0, '', true, `💬 +6`);
+    } else if (text.trim()) {
+      setTicker(`💬 ${user}: ${text.trim().slice(0, 42)}`);
     }
     return;
   }
 
   if (type === 'gift') {
     const coins = Math.max(1, Number(d.coins || (d.diamondCount || 1) * (d.repeatCount || 1)));
-    const giftName = d.giftName || 'هدية';
-    const giftId = d.giftId;
+    const giftId = Number(d.giftId || 0);
+    const rawName = d.giftName || 'هدية';
+    const giftName = localizeGiftName(giftId, rawName);
 
-    let targetLane = state.lanes.find(l => l.gift.id === giftId || (l.gift.en && l.gift.en.toLowerCase() === String(giftName).toLowerCase()));
-    if (!targetLane && state.userCountry[user]) targetLane = state.lanes.find(l => l.code === state.userCountry[user]);
-    if (!targetLane) {
-      // If viewer sent a 1-coin cheap gift matching a waiting country or general boost
-      if (state.userCountry[user] && !state.lanes.some(l => l.code === state.userCountry[user])) {
-        bringCountryIntoRace(state.userCountry[user], user, avatar, coins);
+    // 1) Exact gift match on active track lanes
+    let targetLane = state.lanes.find(l => (giftId && l.gift.id === giftId) || (l.gift.en && l.gift.en.toLowerCase() === String(rawName).toLowerCase()));
+    // 2) Viewer's previously commented country (even if off-track -> bring into track!)
+    if (!targetLane && state.userCountry[user]) {
+      const userCode = state.userCountry[user];
+      targetLane = state.lanes.find(l => l.code === userCode);
+      if (!targetLane) {
+        bringCountryIntoRace(userCode, user, avatar, coins);
         return;
       }
+    }
+    // 3) Fallback to an active lane so NO gift is ever ignored!
+    if (!targetLane) {
       targetLane = state.lanes[Math.floor(Math.random() * state.lanes.length)];
     }
     state.userCountry[user] = targetLane.code;
-    const delta = Math.min(45, 7 + Math.sqrt(coins) * 5.2);
-    boostCountry(targetLane.code, delta, user, avatar, coins, giftName);
+    const delta = Math.min(45, 8 + Math.sqrt(coins) * 5.5);
+    boostCountry(targetLane.code, delta, user, avatar, coins, giftName, false);
     if (coins >= 20) speakArabicAI(`شكراً ${user} على دعم ${COUNTRY_MAP[targetLane.code].ar}`);
     return;
   }
 
   if (type === 'like') {
-    const cnt = Number(d.count || d.likeCount || 1);
+    const cnt = Math.max(1, Number(d.count || d.likeCount || 1));
     const code = state.userCountry[user] || state.lanes[Math.floor(Math.random() * state.lanes.length)].code;
+    state.userCountry[user] = code;
+
+    recordContribution(user, { avatar, country: code, likes: cnt });
     state.topLiker.count += cnt;
     state.topLiker.name = user;
     state.topLiker.country = code;
     if (avatar) state.topLiker.avatar = avatar;
     renderEngagement();
-    boostCountry(code, Math.min(6, 1.4 + cnt * 0.14), user, avatar, 0);
+
+    const delta = Math.min(7.5, 2.0 + cnt * 0.22);
+    setTicker(`❤️ ${user} كبّس (+${cnt}) وسرّع حصان ${COUNTRY_MAP[code].ar}!`);
+    boostCountry(code, delta, user, avatar, 0, '', true, `❤️ +${cnt}`);
     return;
   }
 
   if (type === 'share') {
     const code = state.userCountry[user] || state.lanes[Math.floor(Math.random() * state.lanes.length)].code;
+    state.userCountry[user] = code;
+
+    recordContribution(user, { avatar, country: code, shares: 1 });
     state.topSharer.count++;
     state.topSharer.name = user;
     state.topSharer.country = code;
     if (avatar) state.topSharer.avatar = avatar;
     renderEngagement();
+
     setTicker(`🔥 ${user} شارك البث وسرّع حصان ${COUNTRY_MAP[code].ar}!`);
-    boostCountry(code, 7.5, user, avatar, 0);
+    boostCountry(code, 8.0, user, avatar, 0, '', true, `🔥 مشاركة +8`);
     return;
   }
 
   if (type === 'follow') {
     const code = state.userCountry[user] || state.lanes[Math.floor(Math.random() * state.lanes.length)].code;
+    state.userCountry[user] = code;
+
+    recordContribution(user, { avatar, country: code, follows: 1 });
     state.topFollower.count++;
     state.topFollower.name = user;
     state.topFollower.country = code;
     if (avatar) state.topFollower.avatar = avatar;
     renderEngagement();
+
     setTicker(`⭐ ${user} تابع الحساب وسرّع حصان ${COUNTRY_MAP[code].ar}!`);
-    boostCountry(code, 6.5, user, avatar, 0);
+    boostCountry(code, 7.0, user, avatar, 0, '', true, `⭐ متابعة +7`);
   }
 }
 
@@ -2174,15 +2388,54 @@ function executeAdminCommand(cmd) {
   pushTelemetryToAdmin();
 }
 
+// FAIR Gift Sync: Strictly keeps Tier 0 at 1 COIN ONLY, keeps Arabic names, refreshes live TikTok icons!
 function applySyncedGiftCatalog(rawGifts) {
-  const valid = rawGifts.filter(g => g && g.img && g.coins > 0);
+  const valid = rawGifts.filter(g => g && g.img && Number(g.coins) > 0).map(g => ({
+    id: Number(g.id),
+    name: localizeGiftName(Number(g.id), g.name || g.en),
+    en: g.en || g.name || 'Gift',
+    coins: Number(g.coins),
+    img: g.img,
+    fallback: g.fallback || '🎁'
+  }));
   if (valid.length < 4) return;
-  const pick = (minC, maxC, count) => valid.filter(g => g.coins >= minC && g.coins <= maxC).slice(0, count);
-  const t0 = pick(1, 1, 8), t1 = pick(1, 30, 8), t2 = pick(10, 299, 8), t3 = pick(99, 50000, 8);
-  if (t0.length >= 4) { GIFT_TIERS[0].gifts = t0; }
-  if (t1.length >= 4) GIFT_TIERS[1].gifts = t1;
-  if (t2.length >= 4) GIFT_TIERS[2].gifts = t2;
-  if (t3.length >= 4) GIFT_TIERS[3].gifts = t3;
+
+  // 1) Update live image URLs for our curated gifts if ID matches
+  const byId = {};
+  valid.forEach(g => { byId[g.id] = g; });
+  GIFT_TIERS.forEach(tier => {
+    tier.gifts.forEach(g => {
+      if (byId[g.id] && byId[g.id].img) g.img = byId[g.id].img;
+    });
+  });
+
+  // 2) Tier 0 MUST ONLY contain 1-coin gifts (100% FAIR!)
+  const oneCoinOnly = valid.filter(g => g.coins === 1);
+  if (oneCoinOnly.length >= 6) {
+    GIFT_TIERS[0].gifts = oneCoinOnly.slice(0, 8);
+  }
+  // 3) Tier 1: Fair 5-10 coin gifts ONLY
+  const t1Fair = valid.filter(g => g.coins >= 5 && g.coins <= 10);
+  if (t1Fair.length >= 4) {
+    const filled = [];
+    for (let i = 0; i < 8; i++) filled.push(t1Fair[i % t1Fair.length]);
+    GIFT_TIERS[1].gifts = filled;
+  }
+  // 4) Tier 2: Fair 15-30 coin gifts ONLY
+  const t2Fair = valid.filter(g => g.coins >= 15 && g.coins <= 30);
+  if (t2Fair.length >= 4) {
+    const filled = [];
+    for (let i = 0; i < 8; i++) filled.push(t2Fair[i % t2Fair.length]);
+    GIFT_TIERS[2].gifts = filled;
+  }
+  // 5) Tier 3: Royal 99-500 coin gifts
+  const t3Fair = valid.filter(g => g.coins >= 99 && g.coins <= 500);
+  if (t3Fair.length >= 4) {
+    const filled = [];
+    for (let i = 0; i < 8; i++) filled.push(t3Fair[i % t3Fair.length]);
+    GIFT_TIERS[3].gifts = filled;
+  }
+
   setGiftTier(state.tierIndex, true);
 }
 
@@ -2574,7 +2827,7 @@ async function boot() {
   }
 
   // Restore synced gifts
-  const savedGifts = await dbGet('synced_gifts');
+  const savedGifts = await dbGet('synced_gifts_v5');
   if (Array.isArray(savedGifts) && savedGifts.length > 0) applySyncedGiftCatalog(savedGifts);
 
   // Restore PERMANENTLY saved BGM Blob (never lost after refresh!)
