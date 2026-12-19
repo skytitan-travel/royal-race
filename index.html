@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#070910">
 <meta name="referrer" content="no-referrer">
-<title>مضمار الملوك الدولي — Royal Countries Race Pro v5 Master</title>
+<title>مضمار الملوك الدولي — Royal Countries Race Pro v6 Master</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
 <script>
@@ -95,9 +95,44 @@ body.safe-zone-on:not(.is-landscape) #safe-bottom-bed{
   font-size:11px;font-weight:700;color:rgba(245,200,76,0.46);
 }
 
+/* ===== LUXURY ROYAL GOLD & PRECIOUS GEMSTONES MASTER FRAME ===== */
 #studio-grid{
   flex:1;min-height:0;min-width:0;
   display:flex;flex-direction:column;gap:5px;position:relative;z-index:5;
+  padding:6px;
+  border-radius:16px;
+  background:linear-gradient(180deg, rgba(11,14,24,0.94), rgba(6,8,15,0.97));
+  border:2px solid transparent;
+  background-clip:padding-box;
+  box-shadow:
+    0 0 0 1.6px rgba(245,200,76,0.88),
+    0 0 0 3.2px rgba(92,58,10,0.85),
+    0 0 26px rgba(245,200,76,0.22),
+    inset 0 0 22px rgba(245,200,76,0.09);
+}
+#studio-grid::before{
+  content:'';position:absolute;inset:-2px;border-radius:17px;pointer-events:none;z-index:22;
+  padding:2px;
+  background:linear-gradient(135deg,
+    #fff7cc 0%, #f5c84c 16%, #7c4a08 32%, #fde047 50%, #fffbeb 64%, #b45309 80%, #f5c84c 100%);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+}
+.royal-corner-gem{
+  position:absolute;width:24px;height:24px;z-index:26;pointer-events:none;
+  filter:drop-shadow(0 0 6px rgba(250,204,21,0.85));
+}
+.royal-corner-gem.tl{top:-3px;left:-3px;}
+.royal-corner-gem.tr{top:-3px;right:-3px;transform:scaleX(-1);}
+.royal-corner-gem.bl{bottom:-3px;left:-3px;transform:scaleY(-1);}
+.royal-corner-gem.br{bottom:-3px;right:-3px;transform:scale(-1,-1);}
+body.beast-horror #studio-grid{
+  box-shadow:
+    0 0 0 1.8px rgba(239,68,68,0.9),
+    0 0 0 3.5px rgba(127,29,29,0.85),
+    0 0 32px rgba(220,38,38,0.42),
+    inset 0 0 28px rgba(153,27,27,0.25);
 }
 #hud-col{display:flex;flex-direction:column;gap:4px;flex-shrink:0;min-width:0;}
 #track-col{flex:1;min-height:0;min-width:0;display:flex;flex-direction:column;}
@@ -128,11 +163,28 @@ body.safe-zone-on:not(.is-landscape) #safe-bottom-bed{
 }
 .mode-pill img{width:18px;height:18px;object-fit:contain;}
 .auto-esc-btn{
-  background:rgba(245,200,76,0.14);border:1px solid rgba(245,200,76,0.45);
-  color:var(--gold2);font-family:inherit;font-size:9.5px;font-weight:800;
+  background:rgba(245,200,76,0.16);border:1px solid rgba(245,200,76,0.55);
+  color:var(--gold2);font-family:inherit;font-size:9.5px;font-weight:900;
   padding:2px 6px;border-radius:7px;cursor:pointer;white-space:nowrap;
 }
-.auto-esc-btn.off{opacity:0.45;filter:grayscale(1);}
+.auto-esc-btn.off{
+  background:rgba(148,163,184,0.14);border-color:rgba(148,163,184,0.45);
+  color:#cbd5e1;opacity:0.95;filter:none;
+}
+.manual-mode-btn{
+  display:none;align-items:center;gap:3px;
+  background:linear-gradient(135deg, #f5c84c, #d97706);
+  border:1.2px solid #fef08a;color:#0b0e17;
+  font-family:inherit;font-size:9.5px;font-weight:900;
+  padding:2px 7px;border-radius:7px;cursor:pointer;white-space:nowrap;
+  box-shadow:0 0 12px rgba(245,200,76,0.45);
+}
+.manual-mode-btn.visible{display:inline-flex;}
+.manual-mode-btn.is-beast{
+  background:linear-gradient(135deg, #dc2626, #7f1d1d);
+  border-color:#fca5a5;color:#fff;
+  box-shadow:0 0 14px rgba(239,68,68,0.75);
+}
 .ctrl-center{display:flex;align-items:center;gap:4px;}
 .go-live-btn{
   display:flex;align-items:center;gap:5px;
@@ -250,70 +302,117 @@ body.final-10 #blood-drips-top{display:block;}
 #blood-drips-top svg{width:100%;height:100%;filter:drop-shadow(0 4px 10px rgba(220,38,38,0.85));animation:bloodCurtain 0.8s ease-out;}
 @keyframes bloodCurtain{from{transform:translateY(-28px);}to{transform:translateY(0);}}
 
-/* 3D HOLOGRAM PROJECTION STAGE (LION / WOLF / FOX + FINAL 10 COUNTDOWN) */
+/* ===== TRUE 8D VOLUMETRIC MIST HOLOGRAM STAGE (ZERO CIRCULAR BUBBLE!) ===== */
 #holo-stage{
   position:absolute;inset:0;z-index:45;pointer-events:none;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
-  perspective:950px;overflow:hidden;
+  overflow:hidden;
 }
-.holo-card{
-  position:relative;width:190px;height:190px;border-radius:50%;
-  display:none;align-items:center;justify-content:center;
-  transform-style:preserve-3d;
-  animation:holoFloat3D 2.2s ease-in-out infinite;
+.holo-8d-veil{
+  position:relative;width:min(82vw, 310px);height:215px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  opacity:0;transform:scale(0.84) translateY(16px);
+  transition:opacity 0.65s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events:none;
 }
-.holo-card.show{display:flex;}
-.holo-card::before{
-  content:'';position:absolute;inset:-14px;border-radius:50%;
-  border:2.5px dashed rgba(56,189,248,0.85);
-  box-shadow:0 0 36px rgba(56,189,248,0.65), inset 0 0 26px rgba(239,68,68,0.55);
-  animation:holoSpin 4s linear infinite;
+.holo-8d-veil.show{
+  opacity:1;transform:scale(1) translateY(0);
 }
-.holo-card::after{
-  content:'';position:absolute;inset:0;border-radius:50%;
-  background:repeating-linear-gradient(0deg, rgba(56,189,248,0.18) 0 2px, transparent 2px 6px);
-  mix-blend-mode:screen;pointer-events:none;
-  animation:holoFlicker 0.25s steps(2) infinite;
+/* Ethereal drifting volumetric mist clouds (no borders, no circles!) */
+.holo-mist-cloud{
+  position:absolute;inset:-28px;pointer-events:none;
+  background:
+    radial-gradient(ellipse 68% 52% at 50% 52%, rgba(56,189,248,0.28), transparent 68%),
+    radial-gradient(ellipse 56% 42% at 32% 45%, rgba(250,204,21,0.22), transparent 64%),
+    radial-gradient(ellipse 58% 46% at 68% 58%, rgba(239,68,68,0.22), transparent 66%);
+  filter:blur(18px);
+  mix-blend-mode:screen;
+  animation:mistDriftA 4.2s ease-in-out infinite alternate;
 }
-.holo-img{
-  width:100%;height:100%;border-radius:50%;object-fit:cover;
-  opacity:0.82;
-  filter:drop-shadow(0 0 24px rgba(56,189,248,0.95)) drop-shadow(0 0 42px rgba(239,68,68,0.85)) contrast(1.22) saturate(1.4);
-  border:2px solid rgba(248,113,113,0.9);
+.holo-mist-cloud.layer2{
+  inset:-18px;
+  background:
+    radial-gradient(ellipse 50% 45% at 60% 42%, rgba(168,85,247,0.20), transparent 62%),
+    radial-gradient(ellipse 64% 40% at 44% 62%, rgba(251,146,60,0.24), transparent 65%);
+  animation:mistDriftB 3.6s ease-in-out infinite alternate;
 }
-.holo-beam{
-  position:absolute;bottom:-62px;left:50%;transform:translateX(-50%);
-  width:160px;height:75px;
-  background:conic-gradient(from 180deg at 50% 100%, transparent 140deg, rgba(56,189,248,0.34) 170deg, rgba(239,68,68,0.42) 190deg, transparent 220deg);
-  filter:blur(5px);pointer-events:none;
+@keyframes mistDriftA{
+  0%{transform:translateX(-12px) translateY(6px) scale(0.95);opacity:.72;}
+  100%{transform:translateX(14px) translateY(-8px) scale(1.1);opacity:1;}
 }
-.holo-label{
-  position:absolute;bottom:-26px;left:50%;transform:translateX(-50%);
-  white-space:nowrap;
-  background:linear-gradient(90deg,rgba(127,29,29,0.92),rgba(15,23,42,0.92));
-  border:1.3px solid #38bdf8;color:#fef08a;
-  font-size:12px;font-weight:900;padding:3px 12px;border-radius:999px;
-  box-shadow:0 0 18px rgba(56,189,248,0.65);
+@keyframes mistDriftB{
+  0%{transform:translateX(12px) translateY(-6px) scale(1.06);opacity:.65;}
+  100%{transform:translateX(-10px) translateY(8px) scale(0.94);opacity:.95;}
 }
-@keyframes holoFloat3D{
-  0%{transform:rotateY(-18deg) rotateX(8deg) scale(0.92);}
-  50%{transform:rotateY(18deg) rotateX(-6deg) scale(1.06);}
-  100%{transform:rotateY(-18deg) rotateX(8deg) scale(0.92);}
+/* Borderless feather-masked 8D holographic apparition */
+.holo-8d-figure{
+  position:relative;width:195px;height:165px;
+  display:flex;align-items:center;justify-content:center;
+  animation:holo8DFloat 3.2s ease-in-out infinite;
 }
-@keyframes holoSpin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
-@keyframes holoFlicker{0%{opacity:.65;}100%{opacity:.95;}}
+.holo-8d-img, .holo-8d-ghost{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
+  -webkit-mask-image:radial-gradient(ellipse 66% 66% at 50% 48%, rgba(0,0,0,0.96) 18%, rgba(0,0,0,0.58) 46%, rgba(0,0,0,0.0) 75%);
+  mask-image:radial-gradient(ellipse 66% 66% at 50% 48%, rgba(0,0,0,0.96) 18%, rgba(0,0,0,0.58) 46%, rgba(0,0,0,0.0) 75%);
+  mix-blend-mode:screen;
+}
+.holo-8d-img{
+  opacity:0.86;
+  filter:contrast(1.22) saturate(1.35) drop-shadow(0 0 22px rgba(250,204,21,0.55));
+}
+.holo-8d-ghost{
+  opacity:0.42;
+  filter:hue-rotate(170deg) saturate(1.8) blur(2.4px);
+  animation:holo8DShift 2.2s ease-in-out infinite alternate;
+}
+.holo-scan-veil{
+  position:absolute;inset:8px;pointer-events:none;
+  background:repeating-linear-gradient(0deg, rgba(186,230,253,0.12) 0 1.5px, transparent 1.5px 5px);
+  -webkit-mask-image:radial-gradient(ellipse 64% 64% at 50% 50%, #000 20%, transparent 74%);
+  mask-image:radial-gradient(ellipse 64% 64% at 50% 50%, #000 20%, transparent 74%);
+  mix-blend-mode:screen;opacity:.55;
+}
+@keyframes holo8DFloat{
+  0%,100%{transform:translateY(4px) scale(0.97);}
+  50%{transform:translateY(-7px) scale(1.04);}
+}
+@keyframes holo8DShift{
+  0%{transform:translateX(-5px) scale(1.03);opacity:.32;}
+  100%{transform:translateX(5px) scale(1.06);opacity:.54;}
+}
+/* Borderless radiant holographic text caption (zero solid bubble!) */
+.holo-8d-caption{
+  position:relative;z-index:4;margin-top:-6px;
+  font-size:13.5px;font-weight:900;text-align:center;
+  color:#fffbeb;letter-spacing:0.3px;
+  text-shadow:
+    0 0 14px rgba(56,189,248,0.95),
+    0 0 26px rgba(245,200,76,0.85),
+    0 2px 8px rgba(0,0,0,0.98);
+  padding:2px 14px;
+  background:linear-gradient(90deg, transparent, rgba(7,12,24,0.58) 22%, rgba(7,12,24,0.58) 78%, transparent);
+}
+.holo-8d-caption::after{
+  content:'';display:block;height:1.5px;margin-top:3px;
+  background:linear-gradient(90deg, transparent, #38bdf8, #fde047, #38bdf8, transparent);
+}
 
-/* Final 10-Second Giant Blood Countdown Number */
+/* Final 10-Second Sleek Ethereal Mist Countdown (never blocks horses!) */
 #final10-num{
-  display:none;position:relative;z-index:48;margin-top:8px;
-  font-size:clamp(74px, 22vw, 118px);font-weight:900;line-height:0.95;
-  background:linear-gradient(180deg, #fff5f5 0%, #ff2a44 45%, #7f1d1d 100%);
+  display:none;position:absolute;top:46%;left:50%;transform:translate(-50%,-50%);
+  z-index:48;pointer-events:none;
+  font-size:clamp(68px, 20vw, 108px);font-weight:900;line-height:0.95;
+  background:linear-gradient(180deg, rgba(255,250,240,0.92) 0%, rgba(251,146,60,0.82) 48%, rgba(220,38,38,0.72) 100%);
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-  filter:drop-shadow(0 0 24px rgba(255,0,34,0.95)) drop-shadow(0 8px 14px rgba(0,0,0,0.95));
-  animation:boomPop 0.95s ease-out infinite;
+  filter:drop-shadow(0 0 28px rgba(239,68,68,0.72)) blur(0.2px);
+  animation:mistCountdownPop 0.98s ease-out infinite;
 }
 body.final-10 #final10-num{display:block;}
-@keyframes boomPop{0%{transform:scale(1.38);opacity:1;}45%{transform:scale(0.96);opacity:1;}100%{transform:scale(1.05);opacity:.82;}}
+@keyframes mistCountdownPop{
+  0%{transform:translate(-50%,-50%) scale(1.26);opacity:0.92;}
+  45%{transform:translate(-50%,-50%) scale(0.98);opacity:0.78;}
+  100%{transform:translate(-50%,-50%) scale(1.06);opacity:0.18;}
+}
 
 /* ===== SUITCASE COMBINATION LOCK TIMER WHEEL (بكرة كلمة السر للحقيبة) ===== */
 #dial-modal{
@@ -381,8 +480,8 @@ body.final-10 #final10-num{display:block;}
 }
 .throne-card{
   background:#101422;
-  border:1.6px solid rgba(245,200,76,0.82);
-  border-radius:13px;padding:8px 9px;
+  border:1.8px solid rgba(245,200,76,0.92);
+  border-radius:13px;padding:9px 10px;
   display:flex;align-items:center;gap:10px;
   position:relative;overflow:hidden;min-width:0;
   box-shadow:0 4px 20px rgba(0,0,0,0.68), 0 0 18px rgba(245,200,76,0.22), inset 0 0 22px rgba(245,200,76,0.14);
@@ -620,36 +719,28 @@ body.final-10 #final10-num{display:block;}
 }
 .qj-card{
   width:62px;flex-shrink:0;
-  background:linear-gradient(180deg, rgba(24,31,48,0.94), rgba(12,16,27,0.98));
-  border:1px solid rgba(245,200,76,0.28);
+  background:linear-gradient(180deg, rgba(22,28,44,0.88), rgba(10,13,22,0.94));
+  border:1px solid rgba(245,200,76,0.34);
   border-radius:10px;
-  padding:4px 3px 3px 3px;
-  display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:2px;
+  padding:4px 3px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
   cursor:pointer;direction:rtl;
   transition:transform .14s, border-color .14s;
 }
 .qj-card:active{transform:scale(0.93);border-color:var(--gold);}
-.qj-gift-img{
-  width:30px;height:30px;object-fit:contain;display:block;
-  filter:drop-shadow(0 2px 5px rgba(0,0,0,0.85));
-}
-/* Coin price cleanly BELOW the gift icon — zero overlap on icon or flag! */
-.qj-price-pill{
-  display:inline-flex;align-items:center;justify-content:center;gap:2px;
-  background:rgba(0,0,0,0.78);
-  border:1px solid rgba(245,200,76,0.6);
-  color:var(--gold2);font-size:8.5px;font-weight:900;
-  padding:0 5px;border-radius:999px;line-height:1.35;
-  white-space:nowrap;
-}
 .qj-flag{
-  width:28px;height:21px;border-radius:3px;object-fit:cover;display:block;
-  border:1px solid rgba(255,255,255,0.26);
-  box-shadow:0 1px 4px rgba(0,0,0,0.6);
+  width:36px;height:26px;border-radius:4px;object-fit:cover;display:block;
+  border:1.2px solid rgba(255,255,255,0.38);
+  box-shadow:0 2px 8px rgba(0,0,0,0.75);
 }
 .qj-name{
-  font-size:9px;font-weight:800;color:#f1f5f9;
+  font-size:9.5px;font-weight:900;color:#fff;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;
+}
+.qj-entry-tag{
+  font-size:7.8px;font-weight:900;color:#fde047;
+  background:rgba(245,200,76,0.14);border:1px solid rgba(245,200,76,0.35);
+  padding:0 5px;border-radius:999px;line-height:1.35;white-space:nowrap;
 }
 .qjoin-cta{
   width:60px;flex-shrink:0;
@@ -843,14 +934,18 @@ body.final-10 #final10-num{display:block;}
   100%{background-position:180px 0;}
 }
 
-/* Dynamic Glowing Rank Badge directly ON the Top-3 Track Lanes (1 / 2 / 3) */
+/* Clean Horizontal Cluster on Left Edge — ZERO Overlap between Country Name & Rank 1/2/3! */
+.lane-left-cluster{
+  position:absolute;left:5px;top:50%;transform:translateY(-50%);z-index:13;
+  display:flex;align-items:center;gap:4px;direction:ltr;
+  pointer-events:none;
+}
 .lane-top-badge{
-  position:absolute;left:5px;bottom:3px;z-index:13;
-  display:none;align-items:center;gap:3px;
-  font-size:10.5px;font-weight:900;line-height:1;
-  padding:2px 7px;border-radius:999px;
-  direction:ltr;letter-spacing:0.4px;
-  box-shadow:0 2px 10px rgba(0,0,0,0.85);
+  display:none;align-items:center;gap:2px;flex-shrink:0;
+  font-size:10px;font-weight:900;line-height:1;
+  padding:2.5px 6px;border-radius:999px;
+  direction:ltr;letter-spacing:0.3px;
+  box-shadow:0 2px 10px rgba(0,0,0,0.88);
 }
 .lane.rank-1 .lane-top-badge{
   display:inline-flex;
@@ -884,14 +979,14 @@ body.final-10 #final10-num{display:block;}
   pointer-events:none;z-index:3;transition:width 0.35s ease-out;
 }
 
-/* Country Badge positioned cleanly at top-left near the finish line */
+/* Country Badge sits neatly beside the Top-3 badge — ZERO overlap on 6 or 8 lanes! */
 .lane-country-pill{
-  position:absolute;left:5px;top:3px;z-index:12;
+  position:relative;z-index:12;
   direction:rtl;
-  display:flex;align-items:center;gap:5px;
+  display:flex;align-items:center;gap:4px;
   background:rgba(7,9,16,0.84);
-  border:1px solid rgba(255,255,255,0.24);
-  border-radius:7px;padding:1px 6px;
+  border:1px solid rgba(255,255,255,0.26);
+  border-radius:7px;padding:1.5px 6px;
   backdrop-filter:blur(3px);
   box-shadow:0 2px 6px rgba(0,0,0,0.65);
 }
@@ -963,41 +1058,45 @@ body.final-10 #final10-num{display:block;}
   100%{opacity:0;transform:translate(50%,-165%) scale(0.95);}
 }
 
-/* Right Gift Column (Stays in its exact right position, clean official TikTok gift icons!) */
+/* Right Gift Column — Ultra-Luxury Bubble-Free Official Gift Display! */
 .lane-gift-col{
-  width:104px;flex-shrink:0;
-  background:linear-gradient(270deg, rgba(8,11,18,0.97), rgba(14,18,30,0.90));
-  border-left:1.5px solid rgba(245,200,76,0.38);
+  width:118px;flex-shrink:0;
+  background:linear-gradient(270deg, rgba(7,10,18,0.96), rgba(16,20,34,0.88));
+  border-left:1.5px solid rgba(245,200,76,0.45);
   display:flex;flex-direction:row;align-items:center;justify-content:space-between;
-  padding:2px 5px;gap:4px;position:relative;z-index:8;
+  padding:2px 6px;gap:5px;position:relative;z-index:8;
 }
 .rank-num{
-  width:21px;height:21px;border-radius:50%;flex-shrink:0;
+  width:20px;height:20px;border-radius:50%;flex-shrink:0;
   display:flex;align-items:center;justify-content:center;
-  font-size:11px;font-weight:900;
-  background:#1e293b;color:#cbd5e1;border:1px solid rgba(255,255,255,0.18);
+  font-size:10.5px;font-weight:900;
+  background:#1e293b;color:#cbd5e1;border:1px solid rgba(255,255,255,0.2);
 }
-.rank-1 .rank-num{background:linear-gradient(135deg,#fde047,#ca8a04);color:#000;border-color:#fff;box-shadow:0 0 10px rgba(250,204,21,0.7);}
-.rank-2 .rank-num{background:linear-gradient(135deg,#e2e8f0,#94a3b8);color:#000;border-color:#fff;}
-.rank-3 .rank-num{background:linear-gradient(135deg,#fdba74,#c2410c);color:#000;border-color:#fed7aa;}
+.rank-1 .rank-num{background:linear-gradient(135deg,#fff7cc,#facc15,#ca8a04);color:#000;border-color:#fff;box-shadow:0 0 10px rgba(250,204,21,0.85);}
+.rank-2 .rank-num{background:linear-gradient(135deg,#f8fafc,#cbd5e1,#64748b);color:#000;border-color:#fff;}
+.rank-3 .rank-num{background:linear-gradient(135deg,#fed7aa,#fb923c,#c2410c);color:#000;border-color:#ffedd5;}
 .lane-gift-icon{
-  width:40px;height:40px;max-height:86%;object-fit:contain;flex-shrink:0;
-  filter:drop-shadow(0 2px 6px rgba(0,0,0,0.9));transition:transform .18s;
+  width:38px;height:38px;max-height:88%;object-fit:contain;flex-shrink:0;
+  background:transparent;border:none;border-radius:0;
+  filter:drop-shadow(0 2px 8px rgba(245,200,76,0.38)) drop-shadow(0 2px 4px rgba(0,0,0,0.95));
+  transition:transform .18s;
 }
-.lane.boosting .lane-gift-icon{transform:scale(1.22) rotate(6deg);}
+.lane.boosting .lane-gift-icon{transform:scale(1.24) rotate(6deg);filter:drop-shadow(0 0 12px rgba(250,204,21,0.95));}
 .lane-gift-meta{
   flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
   direction:rtl;
 }
 .lane-gift-name{
-  font-size:9px;font-weight:800;color:#e2e8f0;
+  font-size:9.2px;font-weight:900;color:#fffbeb;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;
+  text-shadow:0 1px 4px #000;
 }
 .lane-gift-coin{
   display:inline-flex;align-items:center;gap:2px;
-  background:rgba(0,0,0,0.76);border:1px solid rgba(245,200,76,0.58);
-  color:var(--gold2);font-size:8.5px;font-weight:900;
-  padding:0 5px;border-radius:99px;line-height:1.35;white-space:nowrap;
+  background:linear-gradient(180deg, rgba(245,200,76,0.18), rgba(0,0,0,0.75));
+  border:1px solid rgba(245,200,76,0.65);
+  color:#fef08a;font-size:8.5px;font-weight:900;
+  padding:0 6px;border-radius:99px;line-height:1.35;white-space:nowrap;
 }
 
 /* ===== LANDSCAPE BROADCAST STUDIO MODE (16:9 — ZERO OVERLAP!) ===== */
@@ -1241,6 +1340,34 @@ button:active, label.btn-dark:active, .monster-slot:active{
 
   <div id="app">
     <div id="studio-grid">
+      <div class="royal-corner-gem tl"><svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
+  <path d="M2,28 L2,8 Q2,2 8,2 L28,2" fill="none" stroke="#f5c84c" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M5,22 L5,9 Q5,5 9,5 L22,5" fill="none" stroke="#fff7cc" stroke-width="1.1" stroke-linecap="round"/>
+  <polygon points="10,3 14,9 10,15 6,9" fill="#38bdf8" stroke="#fff" stroke-width="0.9"/>
+  <circle cx="20" cy="4.5" r="2.2" fill="#ef4444" stroke="#fef08a" stroke-width="0.7"/>
+  <circle cx="4.5" cy="20" r="2.2" fill="#10b981" stroke="#fef08a" stroke-width="0.7"/>
+</svg></div>
+      <div class="royal-corner-gem tr"><svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
+  <path d="M2,28 L2,8 Q2,2 8,2 L28,2" fill="none" stroke="#f5c84c" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M5,22 L5,9 Q5,5 9,5 L22,5" fill="none" stroke="#fff7cc" stroke-width="1.1" stroke-linecap="round"/>
+  <polygon points="10,3 14,9 10,15 6,9" fill="#38bdf8" stroke="#fff" stroke-width="0.9"/>
+  <circle cx="20" cy="4.5" r="2.2" fill="#ef4444" stroke="#fef08a" stroke-width="0.7"/>
+  <circle cx="4.5" cy="20" r="2.2" fill="#10b981" stroke="#fef08a" stroke-width="0.7"/>
+</svg></div>
+      <div class="royal-corner-gem bl"><svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
+  <path d="M2,28 L2,8 Q2,2 8,2 L28,2" fill="none" stroke="#f5c84c" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M5,22 L5,9 Q5,5 9,5 L22,5" fill="none" stroke="#fff7cc" stroke-width="1.1" stroke-linecap="round"/>
+  <polygon points="10,3 14,9 10,15 6,9" fill="#38bdf8" stroke="#fff" stroke-width="0.9"/>
+  <circle cx="20" cy="4.5" r="2.2" fill="#ef4444" stroke="#fef08a" stroke-width="0.7"/>
+  <circle cx="4.5" cy="20" r="2.2" fill="#10b981" stroke="#fef08a" stroke-width="0.7"/>
+</svg></div>
+      <div class="royal-corner-gem br"><svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
+  <path d="M2,28 L2,8 Q2,2 8,2 L28,2" fill="none" stroke="#f5c84c" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M5,22 L5,9 Q5,5 9,5 L22,5" fill="none" stroke="#fff7cc" stroke-width="1.1" stroke-linecap="round"/>
+  <polygon points="10,3 14,9 10,15 6,9" fill="#38bdf8" stroke="#fff" stroke-width="0.9"/>
+  <circle cx="20" cy="4.5" r="2.2" fill="#ef4444" stroke="#fef08a" stroke-width="0.7"/>
+  <circle cx="4.5" cy="20" r="2.2" fill="#10b981" stroke="#fef08a" stroke-width="0.7"/>
+</svg></div>
       <!-- ===== HUD COLUMN ===== -->
       <div id="hud-col">
         <!-- 1. Hook Banner -->
@@ -1253,9 +1380,10 @@ button:active, label.btn-dark:active, .monster-slot:active{
           <div class="ctrl-right">
             <div class="mode-pill" id="mode-pill">
               <img id="mode-icon" referrerpolicy="no-referrer" alt="">
-              <span id="mode-label">وضع العملة الواحدة</span>
+              <span id="mode-label">1 عملة</span>
             </div>
             <button class="auto-esc-btn" id="btn-auto-esc">تصعيد تلقائي ✓</button>
+            <button class="manual-mode-btn" id="btn-manual-mode" title="تغيير وضعية البث من الأول حتى مود الوحش">🌹 1 عملة ▸</button>
           </div>
 
           <div class="ctrl-center">
@@ -1372,7 +1500,7 @@ button:active, label.btn-dark:active, .monster-slot:active{
           </div>
           <div class="qjoin-cta">
             دخول فوري
-            <span>🪙 1 فقط</span>
+            <span>💬 علّق بعلمك</span>
           </div>
         </div>
 
@@ -1405,10 +1533,15 @@ button:active, label.btn-dark:active, .monster-slot:active{
     </svg>
   </div>
   <div id="holo-stage">
-    <div class="holo-card" id="holo-card">
-      <div class="holo-beam"></div>
-      <img class="holo-img" id="holo-img" alt="">
-      <div class="holo-label" id="holo-label">🦁 مود الوحش — هولوغرام 3D</div>
+    <div class="holo-8d-veil" id="holo-card">
+      <div class="holo-mist-cloud"></div>
+      <div class="holo-mist-cloud layer2"></div>
+      <div class="holo-8d-figure">
+        <img class="holo-8d-ghost" id="holo-ghost" alt="">
+        <img class="holo-8d-img" id="holo-img" alt="">
+        <div class="holo-scan-veil"></div>
+      </div>
+      <div class="holo-8d-caption" id="holo-label">🦁 هولوغرام 8D ملكي</div>
     </div>
     <div id="final10-num">10</div>
   </div>
@@ -1601,20 +1734,21 @@ button:active, label.btn-dark:active, .monster-slot:active{
           </div>
           <div class="btn-row" style="margin-top:4px">
             <button class="btn-dark" id="btn-toggle-beast">👹 تفعيل/إيقاف مود الوحش</button>
-            <button class="btn-dark" id="btn-test-holo">✨ تجربة هولوغرام + زئير</button>
+            <button class="btn-dark" id="btn-test-holo">🌫️ تجربة هولوغرام 8D ضبابي</button>
           </div>
         </div>
 
         <div class="card-sec">
           <h3>
-            <span>مستويات هدايا المضمار (الدخول الفوري 🪙1 دائماً)</span>
+            <span>وضعيات هدايا المضمار (8 هدايا فريدة بدون تكرار)</span>
             <button class="auto-esc-btn" id="btn-sync-gifts">🔄 مزامنة</button>
           </h3>
-          <div class="btn-row">
+          <div class="btn-row" style="flex-wrap:wrap">
             <button class="btn-dark" data-tier="0">🌹 1 عملة</button>
-            <button class="btn-dark" data-tier="1">🫰 5 عملات</button>
-            <button class="btn-dark" data-tier="2">💎 10-99</button>
+            <button class="btn-dark" data-tier="1">🫰 5-15</button>
+            <button class="btn-dark" data-tier="2">💎 20-99</button>
             <button class="btn-dark" data-tier="3">👑 الملوك</button>
+            <button class="btn-dark" data-tier="4">👹 الوحش</button>
           </div>
           <div class="gift-preview-grid" id="gift-preview-grid"></div>
         </div>
@@ -1737,7 +1871,7 @@ function localizeGiftName(id, enName) {
   return (enName || 'هدية').slice(0, 12);
 }
 
-// ALL 8 starting gifts are STRICTLY 1 COIN — 100% FAIR for every single country!
+// ALL 8 starting gifts are STRICTLY 1 COIN & 100% UNIQUE (ZERO DUPLICATES!)
 const CHEAP_JOIN_GIFTS = [
   { id: 5655, name: 'وردة', en: 'Rose', coins: 1, img: CDN + 'eba3a9bb85c33e017f3648eaf88d7189~tplv-obj.webp', fallback: '🌹' },
   { id: 5269, name: 'تيك توك', en: 'TikTok', coins: 1, img: CDN + '802a21ae29f9fae5abe3693de9f874bd~tplv-obj.webp', fallback: '🎵' },
@@ -1747,6 +1881,66 @@ const CHEAP_JOIN_GIFTS = [
   { id: 5585, name: 'عصا مضيئة', en: 'Glow Stick', coins: 1, img: CDN + '0e3769575f5b7b27b67c6330376961a4~tplv-obj.webp', fallback: '✨' },
   { id: 5657, name: 'كرة قدم', en: 'Football', coins: 1, img: CDN + 'c0a557489669f06331572c3c09582086~tplv-obj.webp', fallback: '⚽' },
   { id: 5486, name: 'تنس', en: 'Tennis', coins: 1, img: CDN + 'c76402384511a3454f516c4936818636~tplv-obj.webp', fallback: '🎾' }
+];
+
+// 5 COMPLETE MODES — 8 STRICTLY UNIQUE GIFTS PER MODE (ZERO DUPLICATION ANYWHERE!)
+const GIFT_TIERS = [
+  {
+    name: 'وضع 1 عملة', short: '🌹 1 عملة', minCoins: 1, beast: false,
+    gifts: CHEAP_JOIN_GIFTS.map(g => ({ ...g }))
+  },
+  {
+    name: 'وضع 5-15 عملة 🔥', short: '🫰 5 عملات', minCoins: 5, beast: false,
+    gifts: [
+      { id: 5487, name: 'قلب أصابع', en: 'Finger Heart', coins: 5, img: CDN + 'a4c4dc437fd3a6632aba149769491f49~tplv-obj.webp', fallback: '🫰' },
+      { id: 8913, name: 'روزا', en: 'Rosa', coins: 10, img: CDN + 'eb77ead5c3abb6da6034d3cf6cfeb438~tplv-obj.webp', fallback: '🌷' },
+      { id: 5656, name: 'مصاصة', en: 'Lollipop', coins: 10, img: emojiToSvgUri('🍭'), fallback: '🍭' },
+      { id: 5760, name: 'أثقال', en: 'Weights', coins: 10, img: emojiToSvgUri('🏋️'), fallback: '🏋️' },
+      { id: 6592, name: 'كب كيك', en: 'Cupcake', coins: 10, img: emojiToSvgUri('🧁'), fallback: '🧁' },
+      { id: 6781, name: 'شريط هدية', en: 'Ribbon', coins: 15, img: emojiToSvgUri('🎀'), fallback: '🎀' },
+      { id: 6782, name: 'دبدوب', en: 'Tiny Bear', coins: 15, img: emojiToSvgUri('🧸'), fallback: '🧸' },
+      { id: 6783, name: 'شعلة نار', en: 'Flame', coins: 15, img: emojiToSvgUri('🔥'), fallback: '🔥' }
+    ]
+  },
+  {
+    name: 'وضع النخبة 20-99 💎', short: '💎 ناري', minCoins: 20, beast: false,
+    gifts: [
+      { id: 5658, name: 'عطر فاخر', en: 'Perfume', coins: 20, img: CDN + '20b8f61246c7b6032777bb81bf4ee055~tplv-obj.webp', fallback: '🧴' },
+      { id: 5879, name: 'دونات', en: 'Doughnut', coins: 30, img: CDN + '4e7ad6bdf0a1d860c538f38026d4e812~tplv-obj.webp', fallback: '🍩' },
+      { id: 6784, name: 'فراشة ذهبية', en: 'Butterfly', coins: 49, img: emojiToSvgUri('🦋'), fallback: '🦋' },
+      { id: 5659, name: 'طائر ورقي', en: 'Paper Crane', coins: 99, img: CDN + '0f158a08f7886189cdabf496e8a0747e~tplv-obj.webp', fallback: '🕊️' },
+      { id: 5660, name: 'قلوب اليد', en: 'Hand Hearts', coins: 100, img: CDN + '6cd022271dc4669d182cad856384870f~tplv-obj.webp', fallback: '🫶' },
+      { id: 6785, name: 'قبعة ملكية', en: 'Royal Hat', coins: 99, img: emojiToSvgUri('🎩'), fallback: '🎩' },
+      { id: 6786, name: 'تاج فضي', en: 'Silver Crown', coins: 99, img: emojiToSvgUri('👑'), fallback: '👑' },
+      { id: 6787, name: 'شهاب لامع', en: 'Shooting Star', coins: 99, img: emojiToSvgUri('🌠'), fallback: '🌠' }
+    ]
+  },
+  {
+    name: 'وضع الملوك 299+ 👑', short: '👑 الملوك', minCoins: 299, beast: false,
+    gifts: [
+      { id: 6267, name: 'كورجي', en: 'Corgi', coins: 299, img: CDN + '148eef112f84f8c4746f50d998d1a000~tplv-obj.webp', fallback: '🐶' },
+      { id: 6268, name: 'قفاز ملاكمة', en: 'Boxing Gloves', coins: 299, img: emojiToSvgUri('🥊'), fallback: '🥊' },
+      { id: 6104, name: 'مدفع المال', en: 'Money Gun', coins: 500, img: emojiToSvgUri('💸'), fallback: '💸' },
+      { id: 6105, name: 'بجعة ملكية', en: 'Swan', coins: 699, img: emojiToSvgUri('🦢'), fallback: '🦢' },
+      { id: 6093, name: 'المجرة', en: 'Galaxy', coins: 1000, img: CDN + '265e25537c2c40203a0a55264f78d88a~tplv-obj.webp', fallback: '🌌' },
+      { id: 6106, name: 'سيارة فاخرة', en: 'Sports Car', coins: 1000, img: emojiToSvgUri('🏎️'), fallback: '🏎️' },
+      { id: 6107, name: 'ألعاب نارية', en: 'Fireworks', coins: 1088, img: emojiToSvgUri('🎇'), fallback: '🎇' },
+      { id: 6108, name: 'جوهرة العرش', en: 'Diamond Ring', coins: 1500, img: emojiToSvgUri('💎'), fallback: '💎' }
+    ]
+  },
+  {
+    name: 'وضع الوحش الأسطوري 👹', short: '👹 الوحش', minCoins: 1000, beast: true,
+    gifts: [
+      { id: 6093, name: 'المجرة', en: 'Galaxy', coins: 1000, img: CDN + '265e25537c2c40203a0a55264f78d88a~tplv-obj.webp', fallback: '🌌' },
+      { id: 6109, name: 'الحوت الأسطوري', en: 'Whale Diving', coins: 2150, img: emojiToSvgUri('🐋'), fallback: '🐋' },
+      { id: 6110, name: 'دراجة نارية', en: 'Motorcycle', coins: 2988, img: emojiToSvgUri('🏍️'), fallback: '🏍️' },
+      { id: 6111, name: 'الصقر الذهبي', en: 'Golden Falcon', coins: 5000, img: emojiToSvgUri('🦅'), fallback: '🦅' },
+      { id: 6112, name: 'تنين اللهب', en: 'Fire Dragon', coins: 10000, img: emojiToSvgUri('🐉'), fallback: '🐉' },
+      { id: 6113, name: 'قلعة الملوك', en: 'Castle Fantasy', coins: 20000, img: emojiToSvgUri('🏰'), fallback: '🏰' },
+      { id: 6369, name: 'الأسد الملكي', en: 'Lion', coins: 29999, img: emojiToSvgUri('🦁'), fallback: '🦁' },
+      { id: 7121, name: 'كون تيك توك', en: 'TikTok Universe', coins: 44999, img: emojiToSvgUri('🪐'), fallback: '🪐' }
+    ]
+  }
 ];
 
 const GIFT_TIERS = [
@@ -1890,6 +2084,21 @@ let bgmPlaying = false;
 let micStream = null, micGainNode = null, micEchoGain = null, micAnalyser = null, micAnimId = null, micMonitorGain = null;
 
 let sfxBus = null;
+let reverbNode = null;
+let reverbGain = null;
+
+function createReverbImpulse(ctx, seconds = 1.9, decay = 2.6) {
+  const len = Math.floor(ctx.sampleRate * seconds);
+  const impulse = ctx.createBuffer(2, len, ctx.sampleRate);
+  for (let ch = 0; ch < 2; ch++) {
+    const data = impulse.getChannelData(ch);
+    for (let i = 0; i < len; i++) {
+      data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay);
+    }
+  }
+  return impulse;
+}
+
 function ensureAudio() {
   if (!audioCtx) {
     const AC = window.AudioContext || window.webkitAudioContext;
@@ -1898,12 +2107,20 @@ function ensureAudio() {
       try {
         const comp = audioCtx.createDynamicsCompressor();
         comp.threshold.value = -14;
-        comp.knee.value = 18;
-        comp.ratio.value = 6;
-        comp.attack.value = 0.004;
-        comp.release.value = 0.18;
+        comp.knee.value = 20;
+        comp.ratio.value = 5.5;
+        comp.attack.value = 0.005;
+        comp.release.value = 0.22;
         comp.connect(audioCtx.destination);
         sfxBus = comp;
+
+        // Lush Studio Hall Reverb for 8D Spatial Depth
+        reverbNode = audioCtx.createConvolver();
+        reverbNode.buffer = createReverbImpulse(audioCtx, 1.85, 2.7);
+        reverbGain = audioCtx.createGain();
+        reverbGain.gain.value = 0.28;
+        reverbNode.connect(reverbGain);
+        reverbGain.connect(sfxBus);
       } catch (e) { sfxBus = audioCtx.destination; }
     }
   }
@@ -1911,62 +2128,7 @@ function ensureAudio() {
 }
 function getSfxOut() { return sfxBus || (audioCtx ? audioCtx.destination : null); }
 
-function registerMediaSession(trackName) {
-  if (!('mediaSession' in navigator)) return;
-  try {
-    navigator.mediaSession.metadata = new MediaMetadata({
-      title: trackName || 'موسيقى مضمار الملوك الدولي',
-      artist: 'Royal Countries Race Pro',
-      album: 'TikTok Live Studio'
-    });
-    navigator.mediaSession.setActionHandler('play', () => playBgm());
-    navigator.mediaSession.setActionHandler('pause', () => pauseBgm());
-  } catch (e) {}
-}
-
-function applyBgmVolume(duckFactor = 1.0) {
-  const bgm = document.getElementById('bgm-player');
-  if (!bgm) return;
-  const target = state.muted ? 0 : Math.min(1, Math.max(0, (state.volume / 100) * duckFactor));
-  bgm.volume = target;
-}
-
-function playBgm() {
-  const bgm = document.getElementById('bgm-player');
-  if (!bgm || !bgm.src) return;
-  ensureAudio();
-  applyBgmVolume(1.0);
-  bgm.play().then(() => {
-    bgmPlaying = true;
-    registerMediaSession(state.bgmName);
-    updateMuteQuickUI();
-  }).catch(() => {});
-}
-
-function pauseBgm() {
-  const bgm = document.getElementById('bgm-player');
-  if (bgm) bgm.pause();
-  bgmPlaying = false;
-  updateMuteQuickUI();
-}
-
-function updateMuteQuickUI() {
-  const b = document.getElementById('btn-mute-quick');
-  b.classList.toggle('muted', state.muted);
-  b.textContent = state.muted ? '🔇' : '🔊';
-}
-
-// Auto-resume saved music on first user gesture (browser policy requirement)
-function unlockAudioOnce() {
-  ensureAudio();
-  const bgm = document.getElementById('bgm-player');
-  if (bgm && bgm.src && !bgmPlaying && !state.muted) {
-    playBgm();
-  }
-}
-document.addEventListener('pointerdown', unlockAudioOnce, { once: true });
-
-function playTone(freq, dur, type='sine', vol=0.14, slide=null, delaySec=0) {
+function playTone(freq, dur, type='sine', vol=0.14, slide=null, delaySec=0, useReverb=false, panVal=0) {
   if (!state.sfx || state.muted) return;
   ensureAudio();
   const out = getSfxOut();
@@ -1977,51 +2139,110 @@ function playTone(freq, dur, type='sine', vol=0.14, slide=null, delaySec=0) {
     const g = audioCtx.createGain();
     o.type = type;
     o.frequency.setValueAtTime(freq, t0);
-    if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(20, slide), t0 + dur);
-    const v = Math.min(0.55, vol * (state.volume / 100));
+    if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(24, slide), t0 + dur);
+    const v = Math.min(0.52, vol * (state.volume / 100));
     g.gain.setValueAtTime(0.0001, t0);
-    g.gain.linearRampToValueAtTime(Math.max(0.001, v), t0 + Math.min(0.015, dur * 0.2));
+    g.gain.linearRampToValueAtTime(Math.max(0.001, v), t0 + Math.min(0.018, dur * 0.22));
     g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-    o.connect(g); g.connect(out);
-    o.start(t0); o.stop(t0 + dur + 0.02);
+
+    let dest = out;
+    if (panVal !== 0 && audioCtx.createStereoPanner) {
+      const p = audioCtx.createStereoPanner();
+      p.pan.setValueAtTime(Math.max(-1, Math.min(1, panVal)), t0);
+      p.connect(out);
+      if (useReverb && reverbNode) p.connect(reverbNode);
+      dest = p;
+    } else if (useReverb && reverbNode) {
+      g.connect(reverbNode);
+    }
+    o.connect(g); g.connect(dest);
+    o.start(t0); o.stop(t0 + dur + 0.03);
   } catch (e) {}
 }
 
-function createNoiseBuffer(durSec = 1.2) {
+function createNoiseBuffer(durSec = 1.4) {
   if (!audioCtx) return null;
   const len = Math.floor(audioCtx.sampleRate * durSec);
   const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
   const data = buf.getChannelData(0);
-  for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+  // Warm pink-tinted noise (never harsh white hiss!)
+  let b0 = 0, b1 = 0, b2 = 0;
+  for (let i = 0; i < len; i++) {
+    const white = Math.random() * 2 - 1;
+    b0 = 0.997 * b0 + white * 0.029;
+    b1 = 0.985 * b1 + white * 0.032;
+    b2 = 0.950 * b2 + white * 0.048;
+    data[i] = Math.max(-1, Math.min(1, (b0 + b1 + b2 + white * 0.18) * 1.4));
+  }
   return buf;
 }
 
-// Dopamine Crystal Spark + Snappy Sub-Thump (Likes / Comments)
+// Dopamine Crystal Spark + Warm Sub-Tap (Likes / Comments)
 function sfxBoost() {
-  playTone(135, 0.08, 'sine', 0.16, 52, 0);
-  playTone(587, 0.11, 'triangle', 0.14, 987, 0);
-  playTone(1174, 0.12, 'sine', 0.09, 1568, 0.04);
+  playTone(120, 0.08, 'sine', 0.14, 48, 0, false, 0);
+  playTone(587.3, 0.12, 'triangle', 0.13, 880, 0, true, -0.2);
+  playTone(1174.6, 0.15, 'sine', 0.09, 1568, 0.04, true, 0.2);
 }
 
-// Multi-Tier Jackpot Symphony (Scales wildly with coin power to spark dopamine & gifting!)
+// Multi-Tier Luxury Gift Symphony (Scales smoothly with coin power)
 function sfxGift(coins = 1) {
-  playTone(150, 0.18, 'sine', 0.24, 42, 0); // Punchy bass hit
-  playTone(523.25, 0.16, 'triangle', 0.2, 784, 0);
-  playTone(783.99, 0.20, 'sine', 0.22, 1046.5, 0.06);
-  playTone(1046.5, 0.26, 'triangle', 0.2, 1567.98, 0.12);
-  if (coins >= 5) {
-    // Sparkling diamond arpeggio + warm brass chord
-    [1318.5, 1568, 2093].forEach((f, i) => playTone(f, 0.24, 'sine', 0.18, f * 1.03, 0.15 + i * 0.055));
-    playTone(261.6, 0.42, 'sawtooth', 0.12, 261.6, 0.05);
+  playTone(125, 0.18, 'sine', 0.22, 42, 0, false, 0);
+  playTone(523.25, 0.18, 'triangle', 0.18, 783.99, 0, true, -0.3);
+  playTone(783.99, 0.24, 'sine', 0.20, 1046.5, 0.06, true, 0.3);
+  playTone(1046.5, 0.30, 'triangle', 0.18, 1567.98, 0.12, true, 0);
+  if (coins >= 10) {
+    [1318.5, 1568, 2093].forEach((f, i) => playTone(f, 0.32, 'sine', 0.15, f * 1.02, 0.14 + i * 0.06, true, (i - 1) * 0.45));
   }
-  if (coins >= 20) {
-    // Epic Arena Impact: Sub Drop + Royal Brass Swell
-    sfxBombImpact();
-    [196, 293.6, 392, 587.3].forEach((f, i) => playTone(f, 0.72, 'sawtooth', 0.14, f * 1.01, 0.08 + i * 0.04));
+  if (coins >= 30) {
+    sfx8DHologramSwell(coins >= 100);
   }
 }
 
-// Dramatic #1 Leader Overtake: Jet Whoosh + Royal Battle-Horn Chord!
+// True 8D Spatial Cinematic Mist & Royal Brass Swell (for Level 3 & Level 4 Strong Support!)
+function sfx8DHologramSwell(isMega = false) {
+  if (!state.sfx || state.muted) return;
+  ensureAudio();
+  const out = getSfxOut();
+  if (!audioCtx || !out) return;
+  try {
+    const now = audioCtx.currentTime;
+    const master = Math.min(0.42, 0.34 * (state.volume / 100));
+    // 1) Ethereal 8D sweeping mist whoosh (Left -> Right -> Center)
+    const nb = createNoiseBuffer(1.4);
+    if (nb) {
+      const src = audioCtx.createBufferSource(); src.buffer = nb;
+      const bp = audioCtx.createBiquadFilter(); bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(220, now);
+      bp.frequency.exponentialRampToValueAtTime(1600, now + 0.65);
+      bp.frequency.exponentialRampToValueAtTime(340, now + 1.35);
+      bp.Q.value = 1.8;
+      const g = audioCtx.createGain();
+      g.gain.setValueAtTime(0.001, now);
+      g.gain.linearRampToValueAtTime(master * 0.55, now + 0.42);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 1.38);
+      if (audioCtx.createStereoPanner) {
+        const pan = audioCtx.createStereoPanner();
+        pan.pan.setValueAtTime(-0.85, now);
+        pan.pan.linearRampToValueAtTime(0.85, now + 0.75);
+        pan.pan.linearRampToValueAtTime(0, now + 1.35);
+        src.connect(bp); bp.connect(g); g.connect(pan); pan.connect(out);
+        if (reverbNode) pan.connect(reverbNode);
+      } else {
+        src.connect(bp); bp.connect(g); g.connect(out);
+      }
+      src.start(now); src.stop(now + 1.4);
+    }
+    // 2) Deep warm cinema sub-drop + golden harmonic choir chord
+    playTone(98, 0.85, 'sine', 0.34, 34, 0.05, true, 0);
+    const chord = isMega ? [196, 293.66, 392, 493.88, 587.33, 783.99] : [220, 329.63, 440, 554.37, 659.25];
+    chord.forEach((f, idx) => {
+      const pan = ((idx % 2 === 0) ? -0.55 : 0.55);
+      playTone(f, 0.95, 'triangle', 0.11, f * 1.008, 0.10 + idx * 0.055, true, pan);
+    });
+  } catch (e) {}
+}
+
+// Dramatic #1 Leader Overtake: Silky Jet Whoosh + Warm Royal Chime Chord
 function sfxOvertake() {
   if (!state.sfx || state.muted) return;
   ensureAudio();
@@ -2029,188 +2250,102 @@ function sfxOvertake() {
   if (!audioCtx || !out) return;
   try {
     const now = audioCtx.currentTime;
-    const master = Math.min(0.38, 0.3 * (state.volume / 100));
+    const master = Math.min(0.36, 0.28 * (state.volume / 100));
     const nb = createNoiseBuffer(0.45);
     if (nb) {
       const src = audioCtx.createBufferSource(); src.buffer = nb;
       const bp = audioCtx.createBiquadFilter(); bp.type = 'bandpass';
-      bp.frequency.setValueAtTime(280, now); bp.frequency.exponentialRampToValueAtTime(2400, now + 0.36);
+      bp.frequency.setValueAtTime(300, now); bp.frequency.exponentialRampToValueAtTime(1900, now + 0.36);
       bp.Q.value = 2.0;
       const g = audioCtx.createGain();
-      g.gain.setValueAtTime(0.001, now); g.gain.linearRampToValueAtTime(master * 0.65, now + 0.14);
+      g.gain.setValueAtTime(0.001, now); g.gain.linearRampToValueAtTime(master * 0.52, now + 0.14);
       g.gain.exponentialRampToValueAtTime(0.0001, now + 0.44);
       src.connect(bp); bp.connect(g); g.connect(out);
       src.start(now); src.stop(now + 0.45);
     }
-    // Royal horn chord
-    [130.8, 196.0, 261.6, 329.6].forEach((f, i) => playTone(f, 0.52, 'sawtooth', 0.13, f * 1.015, 0.06 + i * 0.03));
-    playTone(1046.5, 0.35, 'triangle', 0.16, 1318.5, 0.14);
+    [261.6, 329.6, 392.0, 523.25].forEach((f, i) => playTone(f, 0.46, 'triangle', 0.13, f * 1.01, 0.05 + i * 0.035, true, (i - 1.5) * 0.3));
   } catch (e) {}
 }
 
-function sfxTick() { playTone(980, 0.07, 'square', 0.10, 740); }
-function sfxLockClick() { playTone(1450, 0.028, 'triangle', 0.14, 620); }
+function sfxTick() { playTone(880, 0.06, 'sine', 0.09, 660, 0, true); }
+function sfxLockClick() { playTone(1380, 0.025, 'triangle', 0.12, 620); }
 
-// Grand Stadium Victory Fanfare + Diamond Chimes + Crowd Swell
+// Grand Stadium Victory Fanfare + Reverb Harmonic Sparkles
 function sfxWin() {
   const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98];
   notes.forEach((f, i) => {
-    playTone(f, 0.42, 'triangle', 0.22, f * 1.01, i * 0.095);
-    playTone(f * 0.5, 0.48, 'sawtooth', 0.10, f * 0.5, i * 0.095);
+    playTone(f, 0.55, 'triangle', 0.20, f * 1.005, i * 0.09, true, (i % 2 === 0 ? -0.35 : 0.35));
+    playTone(f * 0.5, 0.62, 'sine', 0.12, f * 0.5, i * 0.09, true, 0);
   });
   sfxBombImpact();
 }
 
-// Cinematic Inception BWAAAM + Thunder Crack for Beast Horror Mode!
-function sfxBeastHorns() {
-  if (!state.sfx || state.muted) return;
-  ensureAudio();
-  const out = getSfxOut();
-  if (!audioCtx || !out) return;
-  try {
-    const now = audioCtx.currentTime;
-    const master = Math.min(0.46, 0.38 * (state.volume / 100));
-    [55, 82.4, 110.2].forEach((f, idx) => {
-      const o = audioCtx.createOscillator();
-      const lp = audioCtx.createBiquadFilter();
-      const g = audioCtx.createGain();
-      o.type = 'sawtooth';
-      o.frequency.setValueAtTime(f * 1.04, now);
-      o.frequency.exponentialRampToValueAtTime(f * 0.94, now + 1.5);
-      lp.type = 'lowpass';
-      lp.frequency.setValueAtTime(950, now);
-      lp.frequency.exponentialRampToValueAtTime(180, now + 1.5);
-      g.gain.setValueAtTime(0.001, now);
-      g.gain.linearRampToValueAtTime(master * (idx === 0 ? 0.55 : 0.3), now + 0.09);
-      g.gain.exponentialRampToValueAtTime(0.0001, now + 1.55);
-      o.connect(lp); lp.connect(g); g.connect(out);
-      o.start(now); o.stop(now + 1.6);
-    });
-  } catch (e) {}
-}
-
-// Accelerating Adrenaline Heartbeat + War Drum + Rising Tension Riser (Final 10 Seconds!)
-function sfxFinal10Pulse(secLeft) {
-  const urgency = Math.max(0, Math.min(1, (11 - secLeft) / 10));
-  // Double heartbeat thump (Lub-Dub)
-  playTone(95 + urgency * 30, 0.14, 'sine', 0.34, 34, 0);
-  playTone(82 + urgency * 24, 0.16, 'sine', 0.28, 30, 0.19);
-  // Rising high-adrenaline tension ping
-  playTone(620 + urgency * 680, 0.16, 'sawtooth', 0.14, 780 + urgency * 820, 0.02);
-  sfxBombImpact();
-}
-
-function sfxLionRoar() {
-  if (!state.sfx || state.muted) return;
-  ensureAudio(); const out = getSfxOut(); if (!audioCtx || !out) return;
-  try {
-    const now = audioCtx.currentTime;
-    const master = Math.min(0.46, 0.38 * (state.volume / 100));
-    [76, 114, 152].forEach((baseF, idx) => {
-      const o = audioCtx.createOscillator();
-      const g = audioCtx.createGain();
-      const lfo = audioCtx.createOscillator();
-      const lfoG = audioCtx.createGain();
-      o.type = idx === 0 ? 'sawtooth' : 'square';
-      o.frequency.setValueAtTime(baseF * 1.28, now);
-      o.frequency.exponentialRampToValueAtTime(baseF * 0.54, now + 1.45);
-      lfo.frequency.setValueAtTime(26, now);
-      lfoG.gain.setValueAtTime(16, now);
-      lfo.connect(lfoG); lfoG.connect(o.frequency);
-      g.gain.setValueAtTime(0.001, now);
-      g.gain.linearRampToValueAtTime(master * (idx === 0 ? 0.55 : 0.24), now + 0.14);
-      g.gain.exponentialRampToValueAtTime(0.0001, now + 1.52);
-      const flt = audioCtx.createBiquadFilter();
-      flt.type = 'lowpass'; flt.frequency.setValueAtTime(480, now);
-      o.connect(flt); flt.connect(g); g.connect(out);
-      o.start(now); lfo.start(now); o.stop(now + 1.55); lfo.stop(now + 1.55);
-    });
-    const nb = createNoiseBuffer(1.5);
-    if (nb) {
-      const src = audioCtx.createBufferSource(); src.buffer = nb;
-      const bp = audioCtx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.setValueAtTime(360, now); bp.Q.value = 1.3;
-      const ng = audioCtx.createGain();
-      ng.gain.setValueAtTime(0.001, now);
-      ng.gain.linearRampToValueAtTime(master * 0.85, now + 0.18);
-      ng.gain.exponentialRampToValueAtTime(0.0001, now + 1.48);
-      src.connect(bp); bp.connect(ng); ng.connect(out);
-      src.start(now); src.stop(now + 1.5);
-    }
-  } catch (e) {}
-}
-
-function sfxWolfHowl() {
-  if (!state.sfx || state.muted) return;
-  ensureAudio(); const out = getSfxOut(); if (!audioCtx || !out) return;
-  try {
-    const now = audioCtx.currentTime;
-    const master = Math.min(0.40, 0.32 * (state.volume / 100));
-    const o = audioCtx.createOscillator();
-    const o2 = audioCtx.createOscillator();
-    const vib = audioCtx.createOscillator();
-    const vibG = audioCtx.createGain();
-    const g = audioCtx.createGain();
-    o.type = 'triangle'; o2.type = 'sine';
-    o.frequency.setValueAtTime(250, now);
-    o.frequency.exponentialRampToValueAtTime(680, now + 0.45);
-    o.frequency.exponentialRampToValueAtTime(530, now + 1.05);
-    o.frequency.exponentialRampToValueAtTime(290, now + 1.72);
-    o2.frequency.setValueAtTime(500, now);
-    o2.frequency.exponentialRampToValueAtTime(1360, now + 0.45);
-    o2.frequency.exponentialRampToValueAtTime(580, now + 1.72);
-    vib.frequency.setValueAtTime(6.8, now); vibG.gain.setValueAtTime(14, now);
-    vib.connect(vibG); vibG.connect(o.frequency);
-    g.gain.setValueAtTime(0.001, now);
-    g.gain.linearRampToValueAtTime(master, now + 0.25);
-    g.gain.setValueAtTime(master * 0.88, now + 1.05);
-    g.gain.exponentialRampToValueAtTime(0.0001, now + 1.78);
-    const lp = audioCtx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1550;
-    o.connect(lp); o2.connect(lp); lp.connect(g); g.connect(out);
-    o.start(now); o2.start(now); vib.start(now);
-    o.stop(now + 1.82); o2.stop(now + 1.82); vib.stop(now + 1.82);
-  } catch (e) {}
-}
-
-function sfxFoxCry() {
-  if (!state.sfx || state.muted) return;
-  playTone(700, 0.16, 'sawtooth', 0.24, 1420, 0);
-  playTone(1340, 0.24, 'triangle', 0.22, 440, 0.14);
-}
-
+// Cinematic Deep Warm Sub-Drop (Hollywood Trailer Bass Boom — zero harsh buzz!)
 function sfxBombImpact() {
   if (!state.sfx || state.muted) return;
   ensureAudio(); const out = getSfxOut(); if (!audioCtx || !out) return;
   try {
     const now = audioCtx.currentTime;
-    const master = Math.min(0.48, 0.40 * (state.volume / 100));
+    const master = Math.min(0.46, 0.38 * (state.volume / 100));
     const o = audioCtx.createOscillator();
     const g = audioCtx.createGain();
     o.type = 'sine';
-    o.frequency.setValueAtTime(155, now);
-    o.frequency.exponentialRampToValueAtTime(26, now + 0.56);
-    g.gain.setValueAtTime(master, now);
-    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.64);
+    o.frequency.setValueAtTime(118, now);
+    o.frequency.exponentialRampToValueAtTime(30, now + 0.58);
+    g.gain.setValueAtTime(0.001, now);
+    g.gain.linearRampToValueAtTime(master, now + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.68);
     o.connect(g); g.connect(out);
-    o.start(now); o.stop(now + 0.66);
-    const nb = createNoiseBuffer(0.68);
-    if (nb) {
-      const src = audioCtx.createBufferSource(); src.buffer = nb;
-      const lp = audioCtx.createBiquadFilter(); lp.type = 'lowpass';
-      lp.frequency.setValueAtTime(580, now); lp.frequency.exponentialRampToValueAtTime(85, now + 0.62);
-      const ng = audioCtx.createGain();
-      ng.gain.setValueAtTime(master * 0.8, now);
-      ng.gain.exponentialRampToValueAtTime(0.0001, now + 0.64);
-      src.connect(lp); lp.connect(ng); ng.connect(out);
-      src.start(now); src.stop(now + 0.66);
-    }
+    if (reverbNode) g.connect(reverbNode);
+    o.start(now); o.stop(now + 0.7);
   } catch (e) {}
 }
 
-function sfxAlarmSiren() {
+// Smooth Cinematic Beast-Mode Atmospheric Bass Horn (Filtered Warm Sub-Brass)
+function sfxBeastHorns() {
   if (!state.sfx || state.muted) return;
-  playTone(540, 0.34, 'sawtooth', 0.18, 1040, 0);
-  playTone(1040, 0.34, 'sawtooth', 0.17, 500, 0.34);
+  ensureAudio(); const out = getSfxOut(); if (!audioCtx || !out) return;
+  try {
+    const now = audioCtx.currentTime;
+    const master = Math.min(0.42, 0.34 * (state.volume / 100));
+    [65.4, 98.0, 130.8].forEach((f, idx) => {
+      const o = audioCtx.createOscillator();
+      const lp = audioCtx.createBiquadFilter();
+      const g = audioCtx.createGain();
+      o.type = 'triangle';
+      o.frequency.setValueAtTime(f * 1.02, now);
+      o.frequency.exponentialRampToValueAtTime(f * 0.96, now + 1.35);
+      lp.type = 'lowpass'; lp.frequency.setValueAtTime(420, now);
+      g.gain.setValueAtTime(0.001, now);
+      g.gain.linearRampToValueAtTime(master * (idx === 0 ? 0.58 : 0.28), now + 0.14);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 1.4);
+      o.connect(lp); lp.connect(g); g.connect(out);
+      if (reverbNode) g.connect(reverbNode);
+      o.start(now); o.stop(now + 1.45);
+    });
+  } catch (e) {}
 }
+
+// STUDIO-GRADE HOLLYWOOD FINAL 10-SECOND ADRENALINE ENGINE (ZERO UGLY SYNTH ANIMALS!)
+function sfxFinal10Pulse(secLeft) {
+  const urgency = Math.max(0, Math.min(1, (11 - secLeft) / 10));
+  // 1) Deep cinema heartbeat (Warm Lub-Dub)
+  playTone(78 + urgency * 18, 0.14, 'sine', 0.34, 34, 0, false, 0);
+  playTone(68 + urgency * 14, 0.17, 'sine', 0.26, 30, 0.20, false, 0);
+  // 2) Resonant crystal tension chime pitching smoothly upward toward climax
+  const pitch = 523.25 * Math.pow(1.06, 10 - secLeft);
+  playTone(pitch, 0.24, 'sine', 0.14 + urgency * 0.08, pitch * 1.015, 0.01, true, (secLeft % 2 === 0 ? -0.3 : 0.3));
+  // 3) Warm cinema riser shimmer on the final 3 seconds!
+  if (secLeft <= 3) {
+    playTone(pitch * 1.5, 0.38, 'triangle', 0.14, pitch * 2.0, 0.05, true, 0);
+  }
+}
+
+// Legacy aliases mapped cleanly to our studio 8D swell (zero harsh robotic sounds!)
+function sfxLionRoar() { sfx8DHologramSwell(true); }
+function sfxWolfHowl() { sfx8DHologramSwell(false); }
+function sfxFoxCry() { sfxOvertake(); }
+function sfxAlarmSiren() { sfxBeastHorns(); }
 
 // Pro USB Sound Card / External Microphone Studio Engine
 async function scanAndStartAudioInterface(deviceId = '') {
@@ -2453,15 +2588,48 @@ function initRound(resetWins = false) {
 }
 
 function renderModeBar() {
-  const tier = GIFT_TIERS[state.tierIndex];
+  const tier = GIFT_TIERS[state.tierIndex] || GIFT_TIERS[0];
   const g0 = tier.gifts[0];
   const img = document.getElementById('mode-icon');
-  img.src = g0.img;
-  img.onerror = () => { img.onerror = null; img.src = emojiToSvgUri(g0.fallback); };
-  document.getElementById('mode-label').textContent = tier.name;
+  if (img && g0) {
+    img.src = g0.img;
+    img.onerror = () => { img.onerror = null; img.src = emojiToSvgUri(g0.fallback); };
+  }
+  const lbl = document.getElementById('mode-label');
+  if (lbl) lbl.textContent = state.autoEscalate ? tier.short : 'يدوي';
+
   const escBtn = document.getElementById('btn-auto-esc');
-  escBtn.classList.toggle('off', !state.autoEscalate);
-  escBtn.textContent = state.autoEscalate ? 'تصعيد تلقائي ✓' : 'تصعيد يدوي';
+  if (escBtn) {
+    escBtn.classList.toggle('off', !state.autoEscalate);
+    escBtn.textContent = state.autoEscalate ? 'تصعيد تلقائي ✓' : 'تصعيد يدوي';
+  }
+  const manBtn = document.getElementById('btn-manual-mode');
+  if (manBtn) {
+    manBtn.classList.toggle('visible', !state.autoEscalate);
+    manBtn.classList.toggle('is-beast', !!tier.beast || state.beastMode);
+    manBtn.textContent = `${tier.short} ▸`;
+  }
+}
+
+function evaluateAutoEscalation() {
+  if (!state.autoEscalate) return;
+  const v = Number(state.viewers || 0);
+  const c = Number(state.sessionCoins || 0);
+  let target = 0;
+  if (v >= 350 || c >= 800) target = 4;       // 👹 وضع الوحش
+  else if (v >= 180 || c >= 400) target = 3;  // 👑 وضع الملوك
+  else if (v >= 75 || c >= 150) target = 2;   // 💎 وضع النخبة 20-99
+  else if (v >= 25 || c >= 40) target = 1;    // 🫰 وضع 5-15 عملة
+
+  if (target !== state.tierIndex) {
+    setGiftTier(target, true);
+    setTicker(`⚡ التصعيد التلقائي انتقل إلى: ${GIFT_TIERS[target].name}!`);
+  }
+}
+
+function cycleManualMode() {
+  const next = (state.tierIndex + 1) % GIFT_TIERS.length;
+  setGiftTier(next, false);
 }
 
 function renderAllLanes() {
@@ -2491,11 +2659,13 @@ function renderAllLanes() {
           <div class="leader-crown">👑</div>
           ${buildHorseSVG(lane.horseIdx)}
         </div>
-        <div class="lane-country-pill">
-          <img src="${flagUri}" alt="${c.ar}">
-          <span>${c.ar}</span>
+        <div class="lane-left-cluster">
+          <div class="lane-top-badge" id="tbadge-${lane.code}">👑 #1</div>
+          <div class="lane-country-pill">
+            <img src="${flagUri}" alt="${c.ar}">
+            <span>${c.ar}</span>
+          </div>
         </div>
-        <div class="lane-top-badge" id="tbadge-${lane.code}">#1 👑</div>
       </div>
       <div class="lane-gift-col">
         <div class="rank-num" id="rnum-${lane.code}">${idx + 1}</div>
@@ -2575,24 +2745,22 @@ function renderScrollingQuickJoin() {
   const activeSet = new Set(state.lanes.map(l => l.code));
   const waiting = COUNTRIES.filter(c => !activeSet.has(c.code));
 
-  const buildCards = () => waiting.map((c, i) => {
-    const g = CHEAP_JOIN_GIFTS[i % CHEAP_JOIN_GIFTS.length];
-    return `<div class="qj-card" data-code="${c.code}" data-gid="${g.id}">
-      <img class="qj-gift-img" referrerpolicy="no-referrer" src="${g.img}" onerror="this.onerror=null;this.src='${emojiToSvgUri(g.fallback)}'" alt="${g.name}">
-      <div class="qj-price-pill">🪙 1</div>
+  // ZERO duplicate gifts colliding with active track lanes!
+  // Clean luxury flags — viewers enter any waiting country instantly by commenting its flag!
+  const buildCards = () => waiting.map(c => `
+    <div class="qj-card" data-code="${c.code}">
       <img class="qj-flag" src="${getFlagUrl(c.code)}" alt="${c.ar}">
       <div class="qj-name">${c.ar}</div>
-    </div>`;
-  }).join('');
+      <div class="qj-entry-tag">💬 علّق بالعلم</div>
+    </div>`).join('');
 
-  // Duplicate list once for seamless 0% -> -50% infinite marquee loop!
   const chunk = buildCards();
   track.innerHTML = chunk + chunk;
   const durSec = Math.max(36, Math.round(waiting.length * 1.9));
   track.style.setProperty('--qj-dur', durSec + 's');
 
   track.querySelectorAll('.qj-card').forEach(card => {
-    card.onclick = () => bringCountryIntoRace(card.dataset.code, 'دخول فوري', '', 1);
+    card.onclick = () => bringCountryIntoRace(card.dataset.code, 'دخول فوري', '', 0, true);
   });
 }
 
@@ -2844,23 +3012,25 @@ function switchUserCountryAndTransfer(userName, newCode, avatar = '') {
 }
 
 let holoHideTimer = null;
-function triggerHologram(animalKey = 'lion', customLabel = '', durationMs = 2600, playSound = true) {
+function triggerHologram(animalKey = 'lion', customLabel = '', durationMs = 3000, playSound = true) {
   const card = document.getElementById('holo-card');
   const img = document.getElementById('holo-img');
+  const ghost = document.getElementById('holo-ghost');
   const lbl = document.getElementById('holo-label');
   if (!card || !img) return;
   const meta = {
-    lion: { src: state.monsters.lion, label: '🦁 زئير الأسد الملكي — مود الوحش', sfx: sfxLionRoar },
-    wolf: { src: state.monsters.wolf, label: '🐺 عواء الذئب — تصعيد المعركة', sfx: sfxWolfHowl },
-    fox:  { src: state.monsters.fox,  label: '🦊 ومضة الثعلب — هجوم سريع', sfx: sfxFoxCry }
-  }[animalKey] || { src: state.monsters.lion, label: '🦁 مود الوحش 3D', sfx: sfxLionRoar };
+    lion: { src: state.monsters.lion, label: '🦁 حضور الأسد الملكي — دعم أسطوري', mega: true },
+    wolf: { src: state.monsters.wolf, label: '🐺 طيف الذئب 8D — دعم قوي جداً', mega: false },
+    fox:  { src: state.monsters.fox,  label: '🦊 طيف الثعلب 8D — تصعيد', mega: false }
+  }[animalKey] || { src: state.monsters.lion, label: '🦁 هولوغرام 8D ملكي', mega: true };
 
   img.src = meta.src;
+  if (ghost) ghost.src = meta.src;
   lbl.textContent = customLabel || meta.label;
   card.classList.remove('show');
   void card.offsetWidth;
   card.classList.add('show');
-  if (playSound && meta.sfx) meta.sfx();
+  if (playSound) sfx8DHologramSwell(meta.mega);
   clearTimeout(holoHideTimer);
   holoHideTimer = setTimeout(() => card.classList.remove('show'), durationMs);
 }
@@ -2878,7 +3048,7 @@ function setBeastHorrorMode(on, announce = true) {
   if (state.beastMode && changed && announce) {
     sfxBombImpact();
     sfxBeastHorns();
-    setTimeout(() => triggerHologram('lion', '👹 تم تفعيل مود الوحش المرعب! ادعم الآن 🔥', 3400, true), 250);
+    setTimeout(() => triggerHologram('lion', '👹 تم فتح بوابة وضع الوحش 8D الأسطوري 🔥', 3200, true), 220);
     setTicker('👹 مود الوحش اشتعل! الهولوغرام والزئير يطالبان ببطل اللايف الآن 🔥');
   }
 }
@@ -2957,34 +3127,28 @@ function recordContribution(name, opts = {}) {
 
   if (coins > 0) {
     state.sessionCoins += coins;
-    if (coins >= 20) triggerHologram('lion', `🦁 ${key} أشعل المضمار بـ 🪙${coins}!`, 2800, true);
-    else if (coins >= 5) triggerHologram('wolf', `🐺 ${key} يدعم بقوة 🪙${coins}!`, 2100, true);
-    else if (state.beastMode) triggerHologram('fox', `🦊 ${key} أرسل هدية في مود الوحش!`, 1600, true);
-
-    if (state.autoEscalate) {
-      let targetTier = 0;
-      if (state.sessionCoins >= 600) targetTier = 3;
-      else if (state.sessionCoins >= 220) targetTier = 2;
-      else if (state.sessionCoins >= 80) targetTier = 1;
-      if (targetTier > state.tierIndex) setGiftTier(targetTier, true);
+    // STRICT RULE: ZERO animal popup on small gifts! ONLY Level 3 (>=30 coins) & Level 4 (>=100 coins)!
+    if (coins >= 100) {
+      triggerHologram('lion', `👑 ${key} أشعل العرش بدعم ملكي 🪙${coins}!`, 3200, true);
+    } else if (coins >= 30) {
+      triggerHologram('wolf', `🐺 ${key} أطلق دعم المستوى الثالث 🪙${coins}!`, 2700, true);
     }
-  }
-  if (!state.beastMode && (state.tierIndex >= 3 || state.sessionCoins >= 180 || s.impact >= 500)) {
-    setBeastHorrorMode(true, true);
+    evaluateAutoEscalation();
   }
   renderThrone();
 }
 
 function setGiftTier(idx, silent = false) {
   state.tierIndex = Math.max(0, Math.min(GIFT_TIERS.length - 1, idx));
+  const tier = GIFT_TIERS[state.tierIndex];
   const tierGifts = getCurrentTierGifts();
   state.lanes.forEach((l, i) => { l.gift = tierGifts[i % tierGifts.length]; });
-  // NOTE: Quick Join strip ALWAYS stays at 1-coin cheap gifts!
+  setBeastHorrorMode(!!tier.beast, !silent);
   renderAllLanes();
   renderModeBar();
   renderGiftPreviewGrid();
   if (typeof syncButtonStates === 'function') syncButtonStates();
-  if (!silent) showToast(`🎁 تم تفعيل: ${GIFT_TIERS[state.tierIndex].name} (الدخول الفوري 🪙1)`);
+  if (!silent) showToast(`⚡ تم التحويل إلى: ${tier.name}`);
 }
 
 function speakArabicAI(text) {
@@ -3134,18 +3298,9 @@ setInterval(() => {
     updateTimerUI();
     sfxFinal10Pulse(state.timeLeft);
     if (state.timeLeft === 10) {
-      sfxAlarmSiren();
-      triggerHologram('lion', '⚠️ آخر 10 ثوانٍ! زئير الأسد يحسم المعركة 🦁🔥', 2400, true);
-      setTicker('🚨 خطر! آخر 10 ثوانٍ حاسمة — كبّس وادعم الآن قبل الصافرة! 🔥');
-    } else if (state.timeLeft === 7) {
-      triggerHologram('wolf', '🐺 7 ثوانٍ متبقية! عواء الذئب للحسم!', 2200, true);
+      setTicker('🔥 اللحظات الحاسمة! آخر 10 ثوانٍ — كبّس وادعم لخطف الصدارة الآن! 👑');
     } else if (state.timeLeft === 5) {
-      sfxAlarmSiren();
-      triggerHologram('fox', '🦊 5 ثوانٍ أخيرة! الهجوم الأخير!', 1800, true);
-    } else if (state.timeLeft === 3) {
-      triggerHologram('lion', '🦁 3.. 2.. 1.. الحسم الناري الآن!!', 2600, true);
-    } else {
-      sfxTick();
+      setTicker('⚡ 5 ثوانٍ فقط قبل خط النهاية! من سيحسم الجولة؟ 🔥');
     }
     return;
   }
@@ -3203,12 +3358,13 @@ function handleTikTokEvent(d) {
   if (type === 'viewers') {
     state.viewers = Number(d.count || d.viewerCount || 0);
     document.getElementById('viewer-pill').textContent = `👁 ${state.viewers}`;
+    evaluateAutoEscalation();
     return;
   }
 
   if (type === 'giftCatalog' && Array.isArray(d.gifts) && d.gifts.length > 0) {
     applySyncedGiftCatalog(d.gifts);
-    dbSet('synced_gifts_v5', d.gifts);
+    dbSet('synced_gifts_v6', d.gifts);
     return;
   }
 
@@ -3244,25 +3400,35 @@ function handleTikTokEvent(d) {
     const rawName = d.giftName || 'هدية';
     const giftName = localizeGiftName(giftId, rawName);
 
-    // 1) Exact gift match on active track lanes
-    let targetLane = state.lanes.find(l => (giftId && l.gift.id === giftId) || (l.gift.en && l.gift.en.toLowerCase() === String(rawName).toLowerCase()));
-    // 2) Viewer's previously commented country (even if off-track -> bring into track!)
-    if (!targetLane && state.userCountry[user]) {
-      const userCode = state.userCountry[user];
-      targetLane = state.lanes.find(l => l.code === userCode);
-      if (!targetLane) {
-        bringCountryIntoRace(userCode, user, avatar, coins);
+    // PRIORITY 1: Supporter's country is ALREADY recognized -> ANY gift (even random!) goes 100% directly to their country!
+    const knownCode = state.userCountry[user];
+    if (knownCode && COUNTRY_MAP[knownCode]) {
+      let userLane = state.lanes.find(l => l.code === knownCode);
+      if (!userLane) {
+        bringCountryIntoRace(knownCode, user, avatar, coins, false);
+        setTicker(`🎁 ${user} أرسل ${giftName} (🪙${coins}) وأدخل ${COUNTRY_MAP[knownCode].ar} للمضمار فوراً!`);
         return;
       }
+      const delta = Math.min(48, 8 + Math.sqrt(coins) * 5.8);
+      boostCountry(knownCode, delta, user, avatar, coins, giftName, false);
+      if (coins >= 30) speakArabicAI(`شكراً ${user} على دعم ${COUNTRY_MAP[knownCode].ar}`);
+      return;
     }
-    // 3) Fallback to an active lane so NO gift is ever ignored!
+
+    // PRIORITY 2: New supporter -> check exact unique match on active track lanes
+    let targetLane = state.lanes.find(l => (giftId && l.gift.id === giftId) || (l.gift.en && l.gift.en.toLowerCase() === String(rawName).toLowerCase()));
+    const matchedExact = !!targetLane;
+    // PRIORITY 3: New supporter + random gift -> still counts 100% of points & prompts them to comment their flag!
     if (!targetLane) {
-      targetLane = state.lanes[Math.floor(Math.random() * state.lanes.length)];
+      targetLane = state.lanes[0] || state.lanes[Math.floor(Math.random() * state.lanes.length)];
     }
     state.userCountry[user] = targetLane.code;
-    const delta = Math.min(45, 8 + Math.sqrt(coins) * 5.5);
+    const delta = Math.min(48, 8 + Math.sqrt(coins) * 5.8);
     boostCountry(targetLane.code, delta, user, avatar, coins, giftName, false);
-    if (coins >= 20) speakArabicAI(`شكراً ${user} على دعم ${COUNTRY_MAP[targetLane.code].ar}`);
+    if (!matchedExact) {
+      setTicker(`🎁 ${user} أرسل ${giftName} (🪙${coins})! علّق بعلم بلدك لنقل نقاطك لبلدك فوراً 🔥`);
+    }
+    if (coins >= 30) speakArabicAI(`شكراً ${user} على دعم ${COUNTRY_MAP[targetLane.code].ar}`);
     return;
   }
 
@@ -3354,51 +3520,56 @@ function executeAdminCommand(cmd) {
 
 // FAIR Gift Sync: Strictly keeps Tier 0 at 1 COIN ONLY, keeps Arabic names, refreshes live TikTok icons!
 function applySyncedGiftCatalog(rawGifts) {
-  const valid = rawGifts.filter(g => g && g.img && Number(g.coins) > 0).map(g => ({
-    id: Number(g.id),
-    name: localizeGiftName(Number(g.id), g.name || g.en),
-    en: g.en || g.name || 'Gift',
-    coins: Number(g.coins),
-    img: g.img,
-    fallback: g.fallback || '🎁'
-  }));
+  // Strictly deduplicate live TikTok gifts by ID, normalized name, AND image URL!
+  const seenIds = new Set(), seenNames = new Set(), seenImgs = new Set();
+  const valid = [];
+  for (const g of rawGifts) {
+    if (!g || !g.img || Number(g.coins) <= 0) continue;
+    const id = Number(g.id);
+    const arName = localizeGiftName(id, g.name || g.en);
+    const normName = arName.toLowerCase().trim();
+    if (seenIds.has(id) || seenNames.has(normName) || seenImgs.has(g.img)) continue;
+    seenIds.add(id); seenNames.add(normName); seenImgs.add(g.img);
+    valid.push({
+      id, name: arName, en: g.en || g.name || 'Gift',
+      coins: Number(g.coins), img: g.img, fallback: g.fallback || '🎁'
+    });
+  }
   if (valid.length < 4) return;
 
-  // 1) Update live image URLs for our curated gifts if ID matches
-  const byId = {};
-  valid.forEach(g => { byId[g.id] = g; });
+  // 1) Refresh official live TikTok CDN images for our curated 100% unique gifts (by ID or English name)
+  const byId = {}, byEn = {};
+  valid.forEach(g => {
+    byId[g.id] = g;
+    byEn[String(g.en || '').toLowerCase().trim()] = g;
+  });
   GIFT_TIERS.forEach(tier => {
     tier.gifts.forEach(g => {
-      if (byId[g.id] && byId[g.id].img) g.img = byId[g.id].img;
+      const m = byId[g.id] || byEn[String(g.en || '').toLowerCase().trim()];
+      if (m && m.img) { g.img = m.img; if (m.id) g.id = m.id; }
     });
   });
 
-  // 2) Tier 0 MUST ONLY contain 1-coin gifts (100% FAIR!)
-  const oneCoinOnly = valid.filter(g => g.coins === 1);
-  if (oneCoinOnly.length >= 6) {
-    GIFT_TIERS[0].gifts = oneCoinOnly.slice(0, 8);
-  }
-  // 3) Tier 1: Fair 5-10 coin gifts ONLY
-  const t1Fair = valid.filter(g => g.coins >= 5 && g.coins <= 10);
-  if (t1Fair.length >= 4) {
-    const filled = [];
-    for (let i = 0; i < 8; i++) filled.push(t1Fair[i % t1Fair.length]);
-    GIFT_TIERS[1].gifts = filled;
-  }
-  // 4) Tier 2: Fair 15-30 coin gifts ONLY
-  const t2Fair = valid.filter(g => g.coins >= 15 && g.coins <= 30);
-  if (t2Fair.length >= 4) {
-    const filled = [];
-    for (let i = 0; i < 8; i++) filled.push(t2Fair[i % t2Fair.length]);
-    GIFT_TIERS[2].gifts = filled;
-  }
-  // 5) Tier 3: Royal 99-500 coin gifts
-  const t3Fair = valid.filter(g => g.coins >= 99 && g.coins <= 500);
-  if (t3Fair.length >= 4) {
-    const filled = [];
-    for (let i = 0; i < 8; i++) filled.push(t3Fair[i % t3Fair.length]);
-    GIFT_TIERS[3].gifts = filled;
-  }
+  // 2) Only substitute a tier if there are strictly 8 DISTINCT non-duplicate gifts in that range!
+  const fillStrictlyUnique = (pool, minC, maxC, fallbackTier) => {
+    const picked = [];
+    const usedN = new Set(), usedI = new Set(), usedId = new Set();
+    for (const g of pool) {
+      if (g.coins < minC || g.coins > maxC) continue;
+      const nKey = g.name.toLowerCase().trim();
+      if (usedId.has(g.id) || usedN.has(nKey) || usedI.has(g.img)) continue;
+      usedId.add(g.id); usedN.add(nKey); usedI.add(g.img);
+      picked.push(g);
+      if (picked.length === 8) break;
+    }
+    return picked.length === 8 ? picked : fallbackTier;
+  };
+
+  GIFT_TIERS[0].gifts = fillStrictlyUnique(valid, 1, 1, GIFT_TIERS[0].gifts);
+  GIFT_TIERS[1].gifts = fillStrictlyUnique(valid, 5, 19, GIFT_TIERS[1].gifts);
+  GIFT_TIERS[2].gifts = fillStrictlyUnique(valid, 20, 150, GIFT_TIERS[2].gifts);
+  GIFT_TIERS[3].gifts = fillStrictlyUnique(valid, 199, 1500, GIFT_TIERS[3].gifts);
+  GIFT_TIERS[4].gifts = fillStrictlyUnique(valid, 1000, 50000, GIFT_TIERS[4].gifts);
 
   setGiftTier(state.tierIndex, true);
 }
@@ -3732,9 +3903,8 @@ document.getElementById('btn-toggle-beast').onclick = () => {
 };
 document.getElementById('btn-test-holo').onclick = () => {
   closeSettings();
-  sfxBombImpact();
-  triggerHologram('lion', '🦁 زئير الأسد — هولوغرام ثلاثي الأبعاد 🔥', 3000, true);
-  setTimeout(() => triggerHologram('wolf', '🐺 عواء الذئب — تصعيد الأدرينالين!', 2600, true), 3100);
+  triggerHologram('lion', '👑 حضور الأسد الملكي — هولوغرام 8D ضبابي', 3200, true);
+  setTimeout(() => triggerHologram('wolf', '🐺 طيف الذئب 8D — دعم المستوى الثالث', 2800, true), 3500);
 };
 
 document.getElementById('btn-orient').onclick = async () => {
@@ -3753,7 +3923,8 @@ document.getElementById('btn-orient').onclick = async () => {
   showToast(state.orientMode === 'landscape' ? '🖥️ وضع البث الأفقي (16:9)' : '📱 وضع البث العمودي (9:16)');
 };
 
-document.getElementById('btn-auto-esc').onclick = () => { state.autoEscalate = !state.autoEscalate; savePrefs(); renderModeBar(); };
+document.getElementById('btn-auto-esc').onclick = () => { state.autoEscalate = !state.autoEscalate; savePrefs(); renderModeBar(); if (state.autoEscalate) { evaluateAutoEscalation(); showToast('⚡ تم تفعيل التصعيد التلقائي حسب المشاهدين والدعم'); } else { showToast('🎛️ الوضع اليدوي مفعّل — اضغط زر الوضعية بجانبه للتغيير'); } };
+document.getElementById('btn-manual-mode').onclick = () => { cycleManualMode(); };
 
 document.querySelectorAll('.tab-btn').forEach(btn => {
   btn.onclick = () => {
@@ -3940,7 +4111,7 @@ async function boot() {
   }
 
   // Restore synced gifts
-  const savedGifts = await dbGet('synced_gifts_v5');
+  const savedGifts = await dbGet('synced_gifts_v6');
   if (Array.isArray(savedGifts) && savedGifts.length > 0) applySyncedGiftCatalog(savedGifts);
 
   // Restore PERMANENTLY saved BGM Blob (never lost after refresh!)
