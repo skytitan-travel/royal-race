@@ -8,20 +8,24 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#070910">
 <meta name="referrer" content="no-referrer">
-<title>مضمار الملوك الدولي — Royal Countries Race Pro v4</title>
+<title>مضمار الملوك الدولي — Royal Countries Race Pro v5 Master</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
 <script>
 (function(){
   try{
+    const iconSvg = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#070910"/><text x="50%" y="56%" text-anchor="middle" dominant-baseline="middle" font-size="112">👑</text></svg>');
     const m = {
       name: "مضمار الملوك الدولي Pro",
       short_name: "مضمار الملوك",
       start_url: location.href,
+      scope: "./",
       display: "fullscreen",
+      display_override: ["fullscreen", "standalone"],
       background_color: "#070910",
       theme_color: "#070910",
-      orientation: "any"
+      orientation: "any",
+      icons: [{ src: iconSvg, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" }]
     };
     const b = new Blob([JSON.stringify(m)], {type: 'application/manifest+json'});
     const l = document.createElement('link');
@@ -152,12 +156,217 @@ body.safe-zone-on:not(.is-landscape) #safe-bottom-bed{
 @keyframes livePulse{0%,100%{transform:scale(1);}50%{transform:scale(1.03);}}
 .ctrl-left{display:flex;align-items:center;gap:3px;flex-shrink:0;}
 .timer-box{
-  background:#070a12;border:1.2px solid var(--gold-dim);border-radius:7px;
-  padding:1px 6px;font-size:13px;font-weight:900;font-variant-numeric:tabular-nums;
-  color:#fff;letter-spacing:0.6px;min-width:50px;text-align:center;
+  position:relative;cursor:pointer;
+  background:linear-gradient(180deg,#111827,#050810);
+  border:1.3px solid var(--gold-dim);border-radius:8px;
+  padding:1px 7px;font-size:13px;font-weight:900;font-variant-numeric:tabular-nums;
+  color:#fff;letter-spacing:0.6px;min-width:54px;text-align:center;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.12);
 }
-.timer-box.urgent{border-color:#ff3b5c;color:#ff6b81;animation:urgentBlink .6s infinite;}
-@keyframes urgentBlink{0%,100%{transform:scale(1);}50%{transform:scale(1.06);}}
+.timer-box::before{
+  content:'🔐';position:absolute;top:-6px;left:-4px;font-size:8px;opacity:.85;pointer-events:none;
+}
+.timer-box.urgent{
+  background:linear-gradient(180deg,#991b1b,#450a0a) !important;
+  border-color:#ff1e38 !important;color:#fff !important;
+  box-shadow:0 0 18px rgba(255,20,50,0.9), inset 0 0 10px rgba(255,0,0,0.6) !important;
+  animation:urgentBlink .45s infinite;
+  overflow:visible;
+}
+.timer-box.urgent::after{
+  content:'';position:absolute;left:4px;right:4px;bottom:-11px;height:12px;pointer-events:none;
+  background:
+    radial-gradient(circle at 18% 0%, #dc2626 0 4.5px, transparent 5px),
+    radial-gradient(circle at 52% 0%, #ef4444 0 5.5px, transparent 6px),
+    radial-gradient(circle at 84% 0%, #b91c1c 0 4px, transparent 4.5px);
+  animation:bloodDrip 0.9s ease-in-out infinite;
+}
+@keyframes bloodDrip{0%,100%{transform:translateY(0) scaleY(0.95);opacity:.95;}50%{transform:translateY(3px) scaleY(1.22);opacity:1;}}
+@keyframes urgentBlink{0%,100%{transform:scale(1);}50%{transform:scale(1.09);}}
+
+/* ===== MID-SCREEN PROMINENT INSTRUCTION BANNER ===== */
+.mid-cta-banner{
+  position:relative;overflow:hidden;
+  background:linear-gradient(90deg, rgba(180,83,9,0.22), rgba(245,200,76,0.30), rgba(225,29,72,0.22));
+  border:1.5px solid rgba(245,200,76,0.85);
+  border-radius:11px;
+  padding:4px 8px;
+  text-align:center;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  box-shadow:0 0 18px rgba(245,200,76,0.28), inset 0 1px 0 rgba(255,255,255,0.22);
+  animation:ctaGlow 2.4s ease-in-out infinite;
+}
+.mid-cta-banner::after{
+  content:'';position:absolute;top:0;bottom:0;left:-40%;width:35%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.22),transparent);
+  transform:skewX(-24deg);animation:ctaShine 3.6s ease-in-out infinite;pointer-events:none;
+}
+.mid-cta-txt{
+  font-size:clamp(10.5px, 2.85vw, 13px);font-weight:900;color:#fffbeb;
+  text-shadow:0 2px 8px rgba(0,0,0,0.95), 0 0 10px rgba(245,200,76,0.55);
+  line-height:1.25;letter-spacing:0.1px;
+}
+@keyframes ctaGlow{0%,100%{box-shadow:0 0 14px rgba(245,200,76,0.24);}50%{box-shadow:0 0 24px rgba(245,200,76,0.52);}}
+@keyframes ctaShine{0%{left:-40%;}60%,100%{left:125%;}}
+
+/* ===== BEAST HORROR MODE & FINAL 10 SECONDS ADRENALINE FX ===== */
+#horror-vignette{
+  position:absolute;inset:0;pointer-events:none;z-index:42;opacity:0;
+  background:
+    radial-gradient(circle at 50% 45%, transparent 34%, rgba(127,29,29,0.55) 76%, rgba(69,10,10,0.92) 100%);
+  transition:opacity .45s ease;
+}
+body.beast-horror #viewport-root{
+  background:radial-gradient(circle at 50% 15%, #2a090d 0%, #0d0407 58%, #040103 100%) !important;
+}
+body.beast-horror #horror-vignette{
+  opacity:0.85;
+  animation:horrorBreath 1.8s ease-in-out infinite;
+}
+body.beast-horror .track-shell{
+  border-color:#ef4444;
+  box-shadow:0 0 28px rgba(220,38,38,0.55), inset 0 0 28px rgba(127,29,29,0.55);
+}
+body.beast-horror .mid-cta-banner{
+  background:linear-gradient(90deg, rgba(153,27,27,0.55), rgba(220,38,38,0.45), rgba(153,27,27,0.55));
+  border-color:#f87171;
+}
+body.final-10 #horror-vignette{
+  opacity:1 !important;
+  background:
+    linear-gradient(180deg, rgba(185,28,28,0.52) 0%, transparent 22%, transparent 78%, rgba(185,28,28,0.62) 100%),
+    radial-gradient(circle at 50% 50%, transparent 28%, rgba(153,27,27,0.75) 75%, rgba(69,10,10,0.96) 100%);
+  animation:alarmStrobe 0.5s ease-in-out infinite;
+}
+@keyframes horrorBreath{0%,100%{opacity:.65;}50%{opacity:.95;}}
+@keyframes alarmStrobe{0%,100%{opacity:.72;}50%{opacity:1;}}
+
+/* Top blood-drip bar during final 10 seconds */
+#blood-drips-top{
+  position:absolute;top:0;left:0;right:0;height:44px;z-index:46;pointer-events:none;
+  display:none;overflow:hidden;
+}
+body.final-10 #blood-drips-top{display:block;}
+#blood-drips-top svg{width:100%;height:100%;filter:drop-shadow(0 4px 10px rgba(220,38,38,0.85));animation:bloodCurtain 0.8s ease-out;}
+@keyframes bloodCurtain{from{transform:translateY(-28px);}to{transform:translateY(0);}}
+
+/* 3D HOLOGRAM PROJECTION STAGE (LION / WOLF / FOX + FINAL 10 COUNTDOWN) */
+#holo-stage{
+  position:absolute;inset:0;z-index:45;pointer-events:none;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  perspective:950px;overflow:hidden;
+}
+.holo-card{
+  position:relative;width:190px;height:190px;border-radius:50%;
+  display:none;align-items:center;justify-content:center;
+  transform-style:preserve-3d;
+  animation:holoFloat3D 2.2s ease-in-out infinite;
+}
+.holo-card.show{display:flex;}
+.holo-card::before{
+  content:'';position:absolute;inset:-14px;border-radius:50%;
+  border:2.5px dashed rgba(56,189,248,0.85);
+  box-shadow:0 0 36px rgba(56,189,248,0.65), inset 0 0 26px rgba(239,68,68,0.55);
+  animation:holoSpin 4s linear infinite;
+}
+.holo-card::after{
+  content:'';position:absolute;inset:0;border-radius:50%;
+  background:repeating-linear-gradient(0deg, rgba(56,189,248,0.18) 0 2px, transparent 2px 6px);
+  mix-blend-mode:screen;pointer-events:none;
+  animation:holoFlicker 0.25s steps(2) infinite;
+}
+.holo-img{
+  width:100%;height:100%;border-radius:50%;object-fit:cover;
+  opacity:0.82;
+  filter:drop-shadow(0 0 24px rgba(56,189,248,0.95)) drop-shadow(0 0 42px rgba(239,68,68,0.85)) contrast(1.22) saturate(1.4);
+  border:2px solid rgba(248,113,113,0.9);
+}
+.holo-beam{
+  position:absolute;bottom:-62px;left:50%;transform:translateX(-50%);
+  width:160px;height:75px;
+  background:conic-gradient(from 180deg at 50% 100%, transparent 140deg, rgba(56,189,248,0.34) 170deg, rgba(239,68,68,0.42) 190deg, transparent 220deg);
+  filter:blur(5px);pointer-events:none;
+}
+.holo-label{
+  position:absolute;bottom:-26px;left:50%;transform:translateX(-50%);
+  white-space:nowrap;
+  background:linear-gradient(90deg,rgba(127,29,29,0.92),rgba(15,23,42,0.92));
+  border:1.3px solid #38bdf8;color:#fef08a;
+  font-size:12px;font-weight:900;padding:3px 12px;border-radius:999px;
+  box-shadow:0 0 18px rgba(56,189,248,0.65);
+}
+@keyframes holoFloat3D{
+  0%{transform:rotateY(-18deg) rotateX(8deg) scale(0.92);}
+  50%{transform:rotateY(18deg) rotateX(-6deg) scale(1.06);}
+  100%{transform:rotateY(-18deg) rotateX(8deg) scale(0.92);}
+}
+@keyframes holoSpin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+@keyframes holoFlicker{0%{opacity:.65;}100%{opacity:.95;}}
+
+/* Final 10-Second Giant Blood Countdown Number */
+#final10-num{
+  display:none;position:relative;z-index:48;margin-top:8px;
+  font-size:clamp(74px, 22vw, 118px);font-weight:900;line-height:0.95;
+  background:linear-gradient(180deg, #fff5f5 0%, #ff2a44 45%, #7f1d1d 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 24px rgba(255,0,34,0.95)) drop-shadow(0 8px 14px rgba(0,0,0,0.95));
+  animation:boomPop 0.95s ease-out infinite;
+}
+body.final-10 #final10-num{display:block;}
+@keyframes boomPop{0%{transform:scale(1.38);opacity:1;}45%{transform:scale(0.96);opacity:1;}100%{transform:scale(1.05);opacity:.82;}}
+
+/* ===== SUITCASE COMBINATION LOCK TIMER WHEEL (بكرة كلمة السر للحقيبة) ===== */
+#dial-modal{
+  position:fixed;inset:0;z-index:120;
+  background:rgba(4,6,11,0.82);backdrop-filter:blur(7px);
+  display:none;align-items:center;justify-content:center;padding:14px;
+}
+#dial-modal.open{display:flex;}
+.dial-box{
+  width:100%;max-width:340px;
+  background:linear-gradient(180deg,#181f30,#0a0e18);
+  border:2px solid var(--gold);border-radius:18px;padding:14px;
+  box-shadow:0 16px 48px rgba(0,0,0,0.92), 0 0 24px rgba(245,200,76,0.22);
+  display:flex;flex-direction:column;gap:12px;text-align:center;
+}
+.dial-title{font-size:14.5px;font-weight:900;color:var(--gold2);}
+.suitcase-lock-housing{
+  background:linear-gradient(180deg,#272e3f,#111622,#272e3f);
+  border:2px solid rgba(245,200,76,0.55);border-radius:14px;
+  padding:12px 10px;
+  display:flex;align-items:center;justify-content:center;gap:14px;direction:ltr;
+  box-shadow:inset 0 4px 14px rgba(0,0,0,0.85), 0 4px 12px rgba(0,0,0,0.6);
+}
+.tumbler-col{display:flex;flex-direction:column;align-items:center;gap:5px;}
+.tumbler-lbl{font-size:10.5px;font-weight:800;color:#cbd5e1;}
+.tumbler-step{
+  width:68px;height:28px;border-radius:8px;
+  background:linear-gradient(180deg,#334155,#1e293b);
+  border:1px solid rgba(245,200,76,0.45);color:var(--gold2);
+  font-size:13px;font-weight:900;cursor:pointer;
+}
+.tumbler-wheel{
+  width:72px;height:108px;border-radius:10px;position:relative;overflow:hidden;
+  background:linear-gradient(180deg, #06080e 0%, #242b3d 22%, #3b445b 50%, #242b3d 78%, #06080e 100%);
+  border:2px solid #94a3b8;
+  box-shadow:inset 0 12px 18px rgba(0,0,0,0.95), inset 0 -12px 18px rgba(0,0,0,0.95), 0 0 10px rgba(0,0,0,0.7);
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:6px 0;
+  cursor:ns-resize;touch-action:none;
+}
+.tumbler-wheel::before{
+  content:'';position:absolute;left:0;right:0;top:50%;height:34px;transform:translateY(-50%);
+  border-top:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);
+  background:rgba(245,200,76,0.12);pointer-events:none;
+}
+.tw-prev,.tw-next{font-size:14px;font-weight:800;color:rgba(203,213,225,0.42);font-variant-numeric:tabular-nums;}
+.tw-curr{font-size:26px;font-weight:900;color:#fef08a;text-shadow:0 2px 8px #000;font-variant-numeric:tabular-nums;}
+.tumbler-sep{font-size:32px;font-weight:900;color:var(--gold);margin-top:16px;}
+.dial-presets{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
+.perm-save-card{
+  background:linear-gradient(135deg, rgba(34,197,94,0.18), rgba(245,200,76,0.16));
+  border:1.5px solid #4ade80;border-radius:12px;padding:10px 12px;
+  display:flex;flex-direction:column;gap:6px;
+}
 .icon-btn{
   width:26px;height:26px;border-radius:7px;
   background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.15);
@@ -166,54 +375,110 @@ body.safe-zone-on:not(.is-landscape) #safe-bottom-bed{
 .icon-btn.muted{color:#f87171;border-color:rgba(248,113,113,0.45);background:rgba(248,113,113,0.12);}
 .icon-btn:active{transform:scale(0.92);}
 
-/* ===== 3. ROYAL THRONE (MONSTER BACKGROUND BEHIND REAL TIKTOK AVATAR + FLAG) + TOP 3 ===== */
+/* ===== 3. ROYAL DIAMOND-GOLD-FIRE THRONE + RADIANT LIVE INSTRUCTIONS OPPOSITE IT ===== */
 .arena-row{
-  display:grid;grid-template-columns:1.42fr 1fr;gap:5px;min-width:0;
+  display:grid;grid-template-columns:1.28fr 1fr;gap:5px;min-width:0;align-items:stretch;
 }
 .throne-card{
-  background:#111522;
-  border:1.4px solid rgba(245,200,76,0.6);
-  border-radius:12px;padding:6px 8px;
-  display:flex;align-items:center;gap:8px;
+  background:#101422;
+  border:1.6px solid rgba(245,200,76,0.82);
+  border-radius:13px;padding:8px 9px;
+  display:flex;align-items:center;gap:10px;
   position:relative;overflow:hidden;min-width:0;
-  box-shadow:0 4px 16px rgba(0,0,0,0.55), inset 0 0 18px rgba(245,200,76,0.12);
+  box-shadow:0 4px 20px rgba(0,0,0,0.68), 0 0 18px rgba(245,200,76,0.22), inset 0 0 22px rgba(245,200,76,0.14);
 }
-/* Monster image gloriously displayed as background behind the King's profile! */
 .throne-monster-bg{
   position:absolute;inset:0;z-index:0;
   background-size:cover;background-position:center;
-  opacity:0.42;filter:saturate(1.25) contrast(1.08);
+  opacity:0.44;filter:saturate(1.3) contrast(1.1);
   transition:background-image .4s ease;
 }
 .throne-monster-vignette{
   position:absolute;inset:0;z-index:1;
-  background:linear-gradient(270deg, rgba(11,14,23,0.45) 0%, rgba(11,14,23,0.78) 55%, rgba(11,14,23,0.92) 100%);
+  background:linear-gradient(270deg, rgba(11,14,23,0.42) 0%, rgba(11,14,23,0.78) 56%, rgba(11,14,23,0.94) 100%);
 }
+/* ROYAL ANIMATED GOLD + DIAMOND + JEWELS + HOLOGRAPHIC FIRE FRAME */
 .throne-avatar-wrap{
-  position:relative;width:52px;height:52px;flex-shrink:0;z-index:3;
+  position:relative;width:62px;height:62px;flex-shrink:0;z-index:3;
+  display:flex;align-items:center;justify-content:center;
 }
+/* Layer 1: Bursting Holographic Fire Aura */
+.throne-holo-fire{
+  position:absolute;inset:-11px;border-radius:50%;pointer-events:none;z-index:1;
+  background:conic-gradient(
+    from 0deg,
+    rgba(255,69,0,0.92) 0deg,
+    rgba(250,204,21,0.98) 45deg,
+    rgba(56,189,248,0.85) 95deg,
+    rgba(239,68,68,0.95) 145deg,
+    rgba(253,224,71,0.95) 205deg,
+    rgba(249,115,22,0.92) 265deg,
+    rgba(56,189,248,0.8) 315deg,
+    rgba(255,69,0,0.92) 360deg
+  );
+  filter:blur(5.5px) saturate(1.45);
+  animation:holoFireSpin 2.6s linear infinite, holoFirePulse 1.15s ease-in-out infinite;
+}
+.throne-holo-fire::after{
+  content:'';position:absolute;inset:-4px;border-radius:50%;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255,235,120,0.95), transparent 36%),
+    radial-gradient(circle at 86% 24%, rgba(255,90,20,0.9), transparent 32%),
+    radial-gradient(circle at 14% 24%, rgba(56,189,248,0.85), transparent 32%),
+    radial-gradient(circle at 50% 100%, rgba(239,68,68,0.85), transparent 34%);
+  animation:holoFireSpinRev 1.9s linear infinite;
+}
+/* Layer 2: Sculpted Rotating Metallic Gold Bezel */
+.throne-gold-bezel{
+  position:absolute;inset:-4px;border-radius:50%;pointer-events:none;z-index:2;
+  background:conic-gradient(
+    #fff7cc 0deg, #f5c84c 42deg, #92400e 90deg, #fde047 135deg,
+    #fffbeb 180deg, #d97706 230deg, #f5c84c 285deg, #78350f 325deg, #fff7cc 360deg
+  );
+  box-shadow:0 0 14px rgba(245,200,76,0.9), inset 0 0 5px rgba(255,255,255,0.85);
+  animation:goldBezelSpin 5s linear infinite;
+}
+/* Layer 3: Animated Diamonds & Precious Jewels SVG Ring */
+.throne-jewel-ring{
+  position:absolute;inset:-9px;width:calc(100% + 18px);height:calc(100% + 18px);
+  z-index:4;pointer-events:none;
+  filter:drop-shadow(0 0 5px rgba(255,255,255,0.85));
+  animation:jewelOrbit 14s linear infinite;
+}
+.gem-spark{animation:gemTwinkle 1.3s ease-in-out infinite alternate;}
+.gem-spark.d2{animation-delay:.35s;}
+.gem-spark.d3{animation-delay:.7s;}
+@keyframes holoFireSpin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+@keyframes holoFireSpinRev{from{transform:rotate(360deg);}to{transform:rotate(0deg);}}
+@keyframes holoFirePulse{0%,100%{transform:scale(0.97);opacity:.88;}50%{transform:scale(1.09);opacity:1;}}
+@keyframes goldBezelSpin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+@keyframes jewelOrbit{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+@keyframes gemTwinkle{0%{opacity:.65;filter:brightness(0.95);}100%{opacity:1;filter:brightness(1.65);}}
+
 .throne-avatar-ring{
+  position:relative;z-index:3;
   width:52px;height:52px;border-radius:50%;
-  border:2.4px solid var(--gold);
+  border:2px solid #fff7d6;
   background:radial-gradient(circle, #2a210d, #0b0e17);
   overflow:hidden;display:flex;align-items:center;justify-content:center;
   font-size:19px;font-weight:900;color:var(--gold2);
-  box-shadow:0 0 16px rgba(245,200,76,0.55);
+  box-shadow:inset 0 0 10px rgba(0,0,0,0.85);
 }
 .throne-avatar-ring img{width:100%;height:100%;object-fit:cover;}
 .throne-flag-mini{
-  position:absolute;bottom:-2px;left:-3px;
-  width:22px;height:16.5px;border-radius:3px;
-  border:1.2px solid #fff;object-fit:cover;
-  box-shadow:0 2px 5px rgba(0,0,0,0.85);z-index:4;
+  position:absolute;bottom:-3px;left:-4px;
+  width:23px;height:17px;border-radius:3px;
+  border:1.4px solid #fff;object-fit:cover;
+  box-shadow:0 2px 6px rgba(0,0,0,0.95);z-index:6;
 }
 .throne-tier-badge{
-  position:absolute;top:-5px;right:-4px;
-  background:linear-gradient(135deg,#f5c84c,#d97706);
+  position:absolute;top:-6px;right:-4px;
+  background:linear-gradient(135deg,#fef08a,#f59e0b,#b45309);
   color:#000;font-size:11px;font-weight:900;
-  width:20px;height:20px;border-radius:50%;
+  width:21px;height:21px;border-radius:50%;
+  border:1.3px solid #fff;
   display:flex;align-items:center;justify-content:center;
-  box-shadow:0 2px 6px rgba(0,0,0,0.8);z-index:4;
+  box-shadow:0 0 10px rgba(250,204,21,0.95);z-index:6;
 }
 .throne-info{
   flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;position:relative;z-index:3;
@@ -225,11 +490,11 @@ body.safe-zone-on:not(.is-landscape) #safe-bottom-bed{
 }
 .throne-tags{display:flex;align-items:center;gap:4px;flex-wrap:nowrap;}
 .tag-gold{
-  background:linear-gradient(90deg, #f5c84c, #eab308);
+  background:linear-gradient(90deg, #fef08a, #f5c84c, #eab308);
   color:#0b0e17;font-size:9px;font-weight:900;padding:1px 6px;border-radius:5px;white-space:nowrap;
 }
 .tag-dark{
-  background:rgba(7,10,18,0.75);border:1px solid rgba(245,200,76,0.45);
+  background:rgba(7,10,18,0.78);border:1px solid rgba(245,200,76,0.52);
   color:var(--gold2);font-size:9px;font-weight:800;padding:1px 6px;border-radius:5px;white-space:nowrap;
 }
 .throne-stats{
@@ -237,21 +502,63 @@ body.safe-zone-on:not(.is-landscape) #safe-bottom-bed{
   text-shadow:0 1px 4px #000;display:flex;align-items:center;gap:5px;
 }
 
+/* RADIANT GLOWING INSTRUCTIONS CARD DIRECTLY OPPOSITE THE SUPPORTER */
+.cta-hero-card{
+  position:relative;overflow:hidden;
+  background:radial-gradient(circle at 50% 18%, rgba(245,200,76,0.28), rgba(190,18,60,0.18) 58%, rgba(10,13,24,0.97) 100%);
+  border:1.7px solid #fde047;border-radius:13px;
+  padding:5px 7px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  text-align:center;min-width:0;
+  box-shadow:0 0 20px rgba(245,200,76,0.34), inset 0 0 18px rgba(250,204,21,0.18);
+  animation:ctaHeroPulse 2.1s ease-in-out infinite;
+}
+.cta-hero-card::before{
+  content:'';position:absolute;top:0;bottom:0;left:-45%;width:38%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.28),transparent);
+  transform:skewX(-22deg);animation:ctaShine 3.2s ease-in-out infinite;pointer-events:none;
+}
+.cta-hero-pill{
+  background:linear-gradient(90deg,#f59e0b,#ef4444);
+  color:#fff;font-size:8.5px;font-weight:900;
+  padding:1px 8px;border-radius:999px;
+  box-shadow:0 0 10px rgba(239,68,68,0.65);white-space:nowrap;
+}
+.cta-hero-main{
+  font-size:clamp(10px, 2.75vw, 12px);font-weight:900;line-height:1.25;
+  color:#fffbeb;
+  text-shadow:0 0 10px rgba(250,204,21,0.85), 0 2px 5px #000;
+}
+.cta-hero-steps{
+  display:flex;align-items:center;justify-content:center;gap:3px;flex-wrap:nowrap;
+}
+.cta-step-chip{
+  background:rgba(7,10,18,0.78);border:1px solid rgba(253,224,71,0.55);
+  color:#fef08a;font-size:8.5px;font-weight:900;
+  padding:1px 5px;border-radius:6px;white-space:nowrap;
+}
+@keyframes ctaHeroPulse{
+  0%,100%{box-shadow:0 0 14px rgba(245,200,76,0.3), inset 0 0 12px rgba(250,204,21,0.15);}
+  50%{box-shadow:0 0 26px rgba(250,204,21,0.62), inset 0 0 22px rgba(239,68,68,0.22);}
+}
+
+/* COMPACT HORIZONTAL TOP-3 ROUND WINS BAR */
 .podium-card{
-  background:linear-gradient(180deg, rgba(18,23,37,0.95), rgba(10,13,22,0.97));
-  border:1.2px solid var(--gold-dim);border-radius:12px;
-  padding:4px 6px;display:flex;flex-direction:column;justify-content:space-between;gap:3px;min-width:0;
+  background:linear-gradient(90deg, rgba(16,21,34,0.96), rgba(24,20,12,0.96), rgba(16,21,34,0.96));
+  border:1.1px solid var(--gold-dim);border-radius:10px;
+  padding:3px 5px;
+  display:grid;grid-template-columns:repeat(3, minmax(0,1fr));gap:4px;min-width:0;
 }
 .pod-row{
-  display:flex;align-items:center;justify-content:space-between;gap:5px;
-  background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.06);
-  border-radius:7px;padding:2px 6px;min-width:0;
+  display:flex;align-items:center;justify-content:space-between;gap:4px;
+  background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);
+  border-radius:7px;padding:1.5px 5px;min-width:0;
 }
-.pod-row.r1{background:rgba(245,200,76,0.12);border-color:rgba(245,200,76,0.38);}
-.pod-left{display:flex;align-items:center;gap:5px;min-width:0;}
-.pod-flag{width:20px;height:15px;border-radius:2px;object-fit:cover;flex-shrink:0;border:1px solid rgba(255,255,255,0.2);}
-.pod-name{font-size:10.5px;font-weight:800;color:#f1f5f9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.pod-score{font-size:10px;font-weight:900;color:var(--gold2);background:rgba(0,0,0,0.45);padding:0 5px;border-radius:5px;flex-shrink:0;}
+.pod-row.r1{background:rgba(245,200,76,0.16);border-color:rgba(245,200,76,0.5);}
+.pod-left{display:flex;align-items:center;gap:4px;min-width:0;}
+.pod-flag{width:18px;height:13.5px;border-radius:2px;object-fit:cover;flex-shrink:0;border:1px solid rgba(255,255,255,0.24);}
+.pod-name{font-size:9.5px;font-weight:800;color:#f1f5f9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.pod-score{font-size:9.5px;font-weight:900;color:var(--gold2);background:rgba(0,0,0,0.5);padding:0 5px;border-radius:5px;flex-shrink:0;}
 
 /* ===== 4. 4-ROLE ENGAGEMENT HEROES (SHARER / COMMENTER / LIKER / FOLLOWER WITH AVATAR + FLAG) ===== */
 .engage-row{
@@ -407,7 +714,24 @@ body.safe-zone-on:not(.is-landscape) #safe-bottom-bed{
   transition:top 0.42s cubic-bezier(0.22, 1, 0.36, 1);
   overflow:hidden;cursor:pointer;
 }
-.lane.rank-1{box-shadow:inset 0 0 22px rgba(245,200,76,0.22);}
+/* ===== TOP 3 BLAZING WAVING-FLAG LANES & DYNAMIC RANK 1/2/3 EMBLEMS ===== */
+.lane.rank-1{
+  box-shadow:inset 0 0 32px rgba(255,160,0,0.55), inset 0 2px 0 #fde047, inset 0 -2px 0 #f97316;
+  z-index:6;
+}
+.lane.rank-2{
+  box-shadow:inset 0 0 26px rgba(249,115,22,0.42), inset 0 1.5px 0 #e2e8f0, inset 0 -1.5px 0 #fb923c;
+  z-index:5;
+}
+.lane.rank-3{
+  box-shadow:inset 0 0 22px rgba(239,68,68,0.40), inset 0 1.5px 0 #fdba74, inset 0 -1.5px 0 #dc2626;
+  z-index:4;
+}
+.lane.overtake-flash{animation:overtakeShock 0.7s ease-out;}
+@keyframes overtakeShock{
+  0%{filter:brightness(2.1) saturate(1.8);}
+  100%{filter:brightness(1) saturate(1);}
+}
 
 /* Racing Runway on LEFT — horses start on RIGHT and gallop LEFT to the finish line! */
 .lane-runway{
@@ -417,8 +741,138 @@ body.safe-zone-on:not(.is-landscape) #safe-bottom-bed{
 .lane-flag-bg{
   position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
   height:82%;aspect-ratio:4 / 3;object-fit:cover;border-radius:4px;
-  opacity:0.25;filter:saturate(1.15);pointer-events:none;z-index:1;
+  opacity:0.24;filter:saturate(1.15);pointer-events:none;z-index:1;
+  transition:opacity .35s ease, width .35s ease, height .35s ease, filter .35s ease;
 }
+/* TOP 3: Flag expands across the ENTIRE runway and waves fiercely in the wind like a burning banner! */
+.lane.rank-1 .lane-flag-bg,
+.lane.rank-2 .lane-flag-bg,
+.lane.rank-3 .lane-flag-bg{
+  left:-6%;top:-8%;transform:none;
+  width:112%;height:116%;aspect-ratio:auto;border-radius:0;
+  animation:flagWave3D 1.65s ease-in-out infinite;
+}
+.lane.rank-1 .lane-flag-bg{
+  opacity:0.62;
+  filter:saturate(1.55) contrast(1.18) brightness(1.08) drop-shadow(0 0 14px rgba(255,140,0,0.85));
+}
+.lane.rank-2 .lane-flag-bg{
+  opacity:0.48;
+  filter:saturate(1.38) contrast(1.12) drop-shadow(0 0 10px rgba(249,115,22,0.7));
+  animation-duration:1.95s;
+}
+.lane.rank-3 .lane-flag-bg{
+  opacity:0.40;
+  filter:saturate(1.28) contrast(1.08) drop-shadow(0 0 8px rgba(239,68,68,0.65));
+  animation-duration:2.2s;
+}
+@keyframes flagWave3D{
+  0%{transform:skewY(-1.4deg) scaleX(1.02) translateX(0%);}
+  25%{transform:skewY(1.6deg) scaleX(1.05) translateX(-1.6%);}
+  50%{transform:skewY(-1.2deg) scaleX(1.03) translateX(1.2%);}
+  75%{transform:skewY(1.4deg) scaleX(1.04) translateX(-1.0%);}
+  100%{transform:skewY(-1.4deg) scaleX(1.02) translateX(0%);}
+}
+
+/* Traveling cloth light/shadow ripple overlay for realistic waving flag */
+.flag-wave-sheen{
+  position:absolute;inset:0;pointer-events:none;z-index:2;opacity:0;
+  background:repeating-linear-gradient(
+    102deg,
+    rgba(255,255,255,0.0) 0%,
+    rgba(255,245,200,0.22) 10%,
+    rgba(0,0,0,0.34) 22%,
+    rgba(255,140,0,0.16) 34%,
+    rgba(255,255,255,0.0) 46%
+  );
+  background-size:220% 100%;
+}
+.lane.rank-1 .flag-wave-sheen{opacity:0.95;animation:waveRippleMove 1.45s linear infinite;}
+.lane.rank-2 .flag-wave-sheen{opacity:0.78;animation:waveRippleMove 1.75s linear infinite;}
+.lane.rank-3 .flag-wave-sheen{opacity:0.65;animation:waveRippleMove 2.05s linear infinite;}
+@keyframes waveRippleMove{
+  0%{background-position:0% 0%;}
+  100%{background-position:-220% 0%;}
+}
+
+/* Blazing Fire, Heat Glow & Streaming Sparks Layer for Top 3 Lanes */
+.lane-fire-fx{
+  position:absolute;inset:0;pointer-events:none;z-index:3;opacity:0;
+  transition:opacity .3s ease;
+}
+.lane.rank-1 .lane-fire-fx,
+.lane.rank-2 .lane-fire-fx,
+.lane.rank-3 .lane-fire-fx{opacity:1;}
+.lane-fire-fx::before{
+  content:'';position:absolute;inset:0;
+  background:
+    linear-gradient(0deg, rgba(255,69,0,0.58) 0%, rgba(250,204,21,0.24) 26%, transparent 56%),
+    linear-gradient(180deg, rgba(239,68,68,0.44) 0%, transparent 40%);
+  mix-blend-mode:screen;
+  animation:fireLick 0.65s ease-in-out infinite alternate;
+}
+.lane-fire-fx::after{
+  content:'';position:absolute;inset:0;
+  background-image:
+    radial-gradient(2.6px 1.6px at 14% 72%, #fef08a 60%, transparent),
+    radial-gradient(2.2px 1.4px at 32% 28%, #fb923c 60%, transparent),
+    radial-gradient(3px 1.8px at 51% 66%, #fff7cc 60%, transparent),
+    radial-gradient(2.4px 1.5px at 70% 34%, #facc15 60%, transparent),
+    radial-gradient(2.6px 1.6px at 88% 76%, #ff4500 60%, transparent),
+    radial-gradient(2px 1.2px at 42% 84%, #fef08a 60%, transparent),
+    radial-gradient(2.4px 1.4px at 78% 18%, #fb923c 60%, transparent);
+  background-size:180px 100%;
+  animation:emberRush 0.9s linear infinite;
+}
+.lane.rank-2 .lane-fire-fx::before{
+  background:
+    linear-gradient(0deg, rgba(249,115,22,0.48) 0%, rgba(56,189,248,0.18) 28%, transparent 56%),
+    linear-gradient(180deg, rgba(251,146,60,0.34) 0%, transparent 40%);
+}
+.lane.rank-3 .lane-fire-fx::before{
+  background:
+    linear-gradient(0deg, rgba(220,38,38,0.46) 0%, rgba(249,115,22,0.18) 26%, transparent 56%),
+    linear-gradient(180deg, rgba(185,28,28,0.32) 0%, transparent 40%);
+}
+@keyframes fireLick{
+  0%{opacity:.72;transform:scaleY(0.95);}
+  100%{opacity:1;transform:scaleY(1.08);}
+}
+@keyframes emberRush{
+  0%{background-position:0 0;}
+  100%{background-position:180px 0;}
+}
+
+/* Dynamic Glowing Rank Badge directly ON the Top-3 Track Lanes (1 / 2 / 3) */
+.lane-top-badge{
+  position:absolute;left:5px;bottom:3px;z-index:13;
+  display:none;align-items:center;gap:3px;
+  font-size:10.5px;font-weight:900;line-height:1;
+  padding:2px 7px;border-radius:999px;
+  direction:ltr;letter-spacing:0.4px;
+  box-shadow:0 2px 10px rgba(0,0,0,0.85);
+}
+.lane.rank-1 .lane-top-badge{
+  display:inline-flex;
+  background:linear-gradient(135deg,#fff7cc,#facc15,#d97706);
+  color:#111;border:1.3px solid #fff;
+  box-shadow:0 0 14px rgba(250,204,21,0.95);
+  animation:rankBadgePulse 1.1s ease-in-out infinite;
+}
+.lane.rank-2 .lane-top-badge{
+  display:inline-flex;
+  background:linear-gradient(135deg,#f8fafc,#cbd5e1,#64748b);
+  color:#0f172a;border:1.2px solid #fff;
+  box-shadow:0 0 10px rgba(226,232,240,0.75);
+}
+.lane.rank-3 .lane-top-badge{
+  display:inline-flex;
+  background:linear-gradient(135deg,#fed7aa,#fb923c,#c2410c);
+  color:#1c0a00;border:1.2px solid #ffedd5;
+  box-shadow:0 0 10px rgba(251,146,60,0.75);
+}
+@keyframes rankBadgePulse{0%,100%{transform:scale(1);}50%{transform:scale(1.08);}}
+
 .lane-speedlines{
   position:absolute;inset:0;pointer-events:none;z-index:2;
   background:repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0 18px, transparent 18px 44px);
@@ -426,8 +880,8 @@ body.safe-zone-on:not(.is-landscape) #safe-bottom-bed{
 }
 .lane-progress-glow{
   position:absolute;top:0;bottom:0;right:0;width:0%;
-  background:linear-gradient(270deg, transparent, rgba(245,200,76,0.20));
-  pointer-events:none;z-index:2;transition:width 0.35s ease-out;
+  background:linear-gradient(270deg, transparent, rgba(245,200,76,0.22));
+  pointer-events:none;z-index:3;transition:width 0.35s ease-out;
 }
 
 /* Country Badge positioned cleanly at top-left near the finish line */
@@ -563,9 +1017,13 @@ body.is-landscape .go-live-btn{font-size:9px;padding:2px 7px;}
 body.is-landscape .timer-box{font-size:11.5px;min-width:44px;}
 body.is-landscape .icon-btn{width:23px;height:23px;font-size:11px;}
 body.is-landscape .arena-row{grid-template-columns:1fr;gap:4px;}
-body.is-landscape .throne-card{padding:4px 6px;}
-body.is-landscape .throne-avatar-wrap,body.is-landscape .throne-avatar-ring{width:38px;height:38px;}
+body.is-landscape .throne-card{padding:5px 7px;}
+body.is-landscape .throne-avatar-wrap{width:44px;height:44px;}
+body.is-landscape .throne-avatar-ring{width:38px;height:38px;}
 body.is-landscape .throne-name{font-size:11.5px;}
+body.is-landscape .cta-hero-card{padding:3px 5px;}
+body.is-landscape .cta-hero-main{font-size:9.5px;}
+body.is-landscape .cta-hero-steps{display:none;}
 body.is-landscape .podium-card{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:3px 4px;}
 body.is-landscape .pod-row{padding:2px 4px;flex-direction:column;align-items:center;gap:1px;}
 body.is-landscape .pod-name{font-size:8.5px;}
@@ -816,12 +1274,24 @@ button:active, label.btn-dark:active, .monster-slot:active{
           </div>
         </div>
 
-        <!-- 3. Royal Arena Row (King with Monster Background + Top 3 Podium) -->
+        <!-- 3. Royal Arena Row (King Diamond-Fire Frame + Radiant Live Instructions Opposite It) -->
         <div class="arena-row">
           <div class="throne-card">
             <div class="throne-monster-bg" id="throne-monster-bg"></div>
             <div class="throne-monster-vignette"></div>
             <div class="throne-avatar-wrap">
+              <div class="throne-holo-fire"></div>
+              <div class="throne-gold-bezel"></div>
+              <svg class="throne-jewel-ring" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <polygon class="gem-spark" points="50,1 55,8 50,14 45,8" fill="#e0f2fe" stroke="#fff" stroke-width="1"/>
+                <polygon class="gem-spark d2" points="85,15 88,23 81,25 78,18" fill="#ef4444" stroke="#fef08a" stroke-width="0.9"/>
+                <polygon class="gem-spark d3" points="99,50 92,55 86,50 92,45" fill="#e0f2fe" stroke="#fff" stroke-width="1"/>
+                <polygon class="gem-spark" points="85,85 78,82 81,75 88,77" fill="#10b981" stroke="#fef08a" stroke-width="0.9"/>
+                <polygon class="gem-spark d2" points="50,99 45,92 50,86 55,92" fill="#e0f2fe" stroke="#fff" stroke-width="1"/>
+                <polygon class="gem-spark d3" points="15,85 12,77 19,75 22,82" fill="#38bdf8" stroke="#fef08a" stroke-width="0.9"/>
+                <polygon class="gem-spark" points="1,50 8,45 14,50 8,55" fill="#e0f2fe" stroke="#fff" stroke-width="1"/>
+                <polygon class="gem-spark d2" points="15,15 22,18 19,25 12,23" fill="#f43f5e" stroke="#fef08a" stroke-width="0.9"/>
+              </svg>
               <div class="throne-avatar-ring" id="throne-avatar">👑</div>
               <div class="throne-tier-badge" id="throne-monster-badge">🦁</div>
               <img class="throne-flag-mini" id="throne-flag" alt="">
@@ -840,7 +1310,15 @@ button:active, label.btn-dark:active, .monster-slot:active{
             </div>
           </div>
 
-          <div class="podium-card" id="top3-podium"></div>
+          <div class="cta-hero-card" id="cta-hero-card">
+            <span class="cta-hero-pill">⚡ العب معنا الآن فوراً</span>
+            <div class="cta-hero-main">🏁 ضع علم بلدك في تعليق ليظهر حصانك بالمضمار!</div>
+            <div class="cta-hero-steps">
+              <span class="cta-step-chip">❤️ كبّس</span>
+              <span class="cta-step-chip">🔥 شارك</span>
+              <span class="cta-step-chip">🎁 ادعم</span>
+            </div>
+          </div>
         </div>
 
         <!-- 4. 4-Role Engagement Bar (Real TikTok Avatar + Flag + Name) -->
@@ -898,10 +1376,13 @@ button:active, label.btn-dark:active, .monster-slot:active{
           </div>
         </div>
 
-        <!-- 6. Live Event Ticker -->
+        <!-- 6. Compact Top-3 Round Champions Bar -->
+        <div class="podium-card" id="top3-podium"></div>
+
+        <!-- 7. Live Event Ticker -->
         <div class="live-ticker">
           <span class="live-pill" id="ticker-badge">محاكاة</span>
-          <div class="ticker-msg" id="ticker-msg">🏆 علّق بعلم بلدك أو أرسل هدية بعملة واحدة لتدخل المضمار فوراً!</div>
+          <div class="ticker-msg" id="ticker-msg">🏆 ضع علم بلدك في تعليق الآن ليظهر حصانك في المضمار فوراً!</div>
           <span class="ticker-viewers" id="viewer-pill">👁 0</span>
         </div>
       </div>
@@ -914,6 +1395,22 @@ button:active, label.btn-dark:active, .monster-slot:active{
         </div>
       </div>
     </div>
+  </div>
+
+  <!-- ===== BEAST HORROR VIGNETTE, BLOOD DRIPS & 3D HOLOGRAM STAGE ===== -->
+  <div id="horror-vignette"></div>
+  <div id="blood-drips-top">
+    <svg viewBox="0 0 400 48" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,0 L400,0 L400,14 C385,14 384,36 376,36 C368,36 368,12 352,12 C336,12 335,44 326,44 C317,44 318,14 300,14 C282,14 282,30 274,30 C266,30 266,10 248,10 C230,10 228,46 218,46 C208,46 208,14 190,14 C172,14 170,34 162,34 C154,34 154,12 134,12 C116,12 116,42 106,42 C96,42 96,14 78,14 C60,14 60,32 52,32 C44,32 44,12 24,12 C12,12 10,28 0,24 Z" fill="#b91c1c"/>
+    </svg>
+  </div>
+  <div id="holo-stage">
+    <div class="holo-card" id="holo-card">
+      <div class="holo-beam"></div>
+      <img class="holo-img" id="holo-img" alt="">
+      <div class="holo-label" id="holo-label">🦁 مود الوحش — هولوغرام 3D</div>
+    </div>
+    <div id="final10-num">10</div>
   </div>
 
   <!-- ===== VICTORY PODIUM OVERLAY ===== -->
@@ -942,6 +1439,47 @@ button:active, label.btn-dark:active, .monster-slot:active{
   </div>
 
   <div id="toast"></div>
+</div>
+
+<!-- ===== SUITCASE COMBINATION LOCK TIMER DIAL ===== -->
+<div id="dial-modal">
+  <div class="dial-box">
+    <div class="dial-title">🔐 بكرة ضبط وقت النزال (حتى 5 دقائق)</div>
+    <div style="font-size:11px;color:#94a3b8">اسحب البكرة للأعلى/الأسفل أو اضغط الأسهم مثل قفل الحقيبة</div>
+    <div class="suitcase-lock-housing">
+      <div class="tumbler-col">
+        <span class="tumbler-lbl">الدقائق (0-5)</span>
+        <button class="tumbler-step" id="dial-min-up">▲</button>
+        <div class="tumbler-wheel" id="wheel-min">
+          <span class="tw-prev" id="tw-min-prev">00</span>
+          <span class="tw-curr" id="tw-min-curr">01</span>
+          <span class="tw-next" id="tw-min-next">02</span>
+        </div>
+        <button class="tumbler-step" id="dial-min-dn">▼</button>
+      </div>
+      <div class="tumbler-sep">:</div>
+      <div class="tumbler-col">
+        <span class="tumbler-lbl">الثواني (00-55)</span>
+        <button class="tumbler-step" id="dial-sec-up">▲</button>
+        <div class="tumbler-wheel" id="wheel-sec">
+          <span class="tw-prev" id="tw-sec-prev">55</span>
+          <span class="tw-curr" id="tw-sec-curr">00</span>
+          <span class="tw-next" id="tw-sec-next">05</span>
+        </div>
+        <button class="tumbler-step" id="dial-sec-dn">▼</button>
+      </div>
+    </div>
+    <div class="dial-presets">
+      <button class="btn-dark" data-preset="45">45 ث</button>
+      <button class="btn-dark" data-preset="90">1:30</button>
+      <button class="btn-dark" data-preset="180">3:00</button>
+      <button class="btn-dark" data-preset="300">5:00</button>
+    </div>
+    <div class="btn-row">
+      <button class="btn-gold" id="btn-dial-apply">✅ اعتماد الوقت دائماً</button>
+      <button class="btn-red" id="btn-dial-close">إغلاق</button>
+    </div>
+  </div>
 </div>
 
 <!-- ===== SETTINGS MODAL (PRIVACY PROTECTED) ===== -->
@@ -999,6 +1537,17 @@ button:active, label.btn-dark:active, .monster-slot:active{
 
       <!-- TAB 2: LAYOUT & SAFE ZONE -->
       <div class="tab-pane" id="t-layout">
+        <div class="perm-save-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px">
+            <strong style="font-size:12px;color:#fef08a">📌 اعتماد هذه الإعدادات دائمة</strong>
+            <span class="status-pill ok" id="perm-save-badge">محفوظ تلقائياً ✓</span>
+          </div>
+          <div style="font-size:10.5px;color:#cbd5e1">يحفظ الأبعاد والوقت ووضع الشاشة وعدد المسارات بشكل دائم لا يتغير بالتحديث.</div>
+          <div class="btn-row">
+            <button class="btn-gold" id="btn-save-permanent">💾 اعتماد وحفظ الإعدادات دائماً</button>
+            <button class="btn-dark" id="btn-open-dial-from-set">🔐 بكرة الوقت</button>
+          </div>
+        </div>
         <div class="card-sec">
           <h3>وضع البث (عمودي / أفقي) وعدد المسارات</h3>
           <div class="btn-row">
@@ -1023,8 +1572,8 @@ button:active, label.btn-dark:active, .monster-slot:active{
             <input type="range" id="rng-safebot" min="0" max="36" value="24">
           </div>
           <div class="slider-row">
-            <span>مدة الجولة (بالثواني): <b id="lbl-roundsec">45</b> ثانية</span>
-            <input type="range" id="rng-roundsec" min="25" max="120" step="5" value="45">
+            <span>مدة النزال (حتى 5 دقائق): <b id="lbl-roundsec">00:45</b></span>
+            <input type="range" id="rng-roundsec" min="20" max="300" step="5" value="45">
           </div>
         </div>
       </div>
@@ -1049,6 +1598,10 @@ button:active, label.btn-dark:active, .monster-slot:active{
               <span>🦊 الثعلب (#3)</span>
               <input type="file" accept="image/*" hidden id="up-fox">
             </label>
+          </div>
+          <div class="btn-row" style="margin-top:4px">
+            <button class="btn-dark" id="btn-toggle-beast">👹 تفعيل/إيقاف مود الوحش</button>
+            <button class="btn-dark" id="btn-test-holo">✨ تجربة هولوغرام + زئير</button>
           </div>
         </div>
 
@@ -1336,13 +1889,27 @@ let bgmObjectUrl = null;
 let bgmPlaying = false;
 let micStream = null, micGainNode = null, micEchoGain = null, micAnalyser = null, micAnimId = null, micMonitorGain = null;
 
+let sfxBus = null;
 function ensureAudio() {
   if (!audioCtx) {
     const AC = window.AudioContext || window.webkitAudioContext;
-    if (AC) audioCtx = new AC();
+    if (AC) {
+      audioCtx = new AC();
+      try {
+        const comp = audioCtx.createDynamicsCompressor();
+        comp.threshold.value = -14;
+        comp.knee.value = 18;
+        comp.ratio.value = 6;
+        comp.attack.value = 0.004;
+        comp.release.value = 0.18;
+        comp.connect(audioCtx.destination);
+        sfxBus = comp;
+      } catch (e) { sfxBus = audioCtx.destination; }
+    }
   }
   if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(()=>{});
 }
+function getSfxOut() { return sfxBus || (audioCtx ? audioCtx.destination : null); }
 
 function registerMediaSession(trackName) {
   if (!('mediaSession' in navigator)) return;
@@ -1399,31 +1966,251 @@ function unlockAudioOnce() {
 }
 document.addEventListener('pointerdown', unlockAudioOnce, { once: true });
 
-function playTone(freq, dur, type='sine', vol=0.14, slide=null) {
+function playTone(freq, dur, type='sine', vol=0.14, slide=null, delaySec=0) {
   if (!state.sfx || state.muted) return;
   ensureAudio();
-  if (!audioCtx) return;
+  const out = getSfxOut();
+  if (!audioCtx || !out) return;
   try {
+    const t0 = audioCtx.currentTime + delaySec;
     const o = audioCtx.createOscillator();
     const g = audioCtx.createGain();
     o.type = type;
-    o.frequency.setValueAtTime(freq, audioCtx.currentTime);
-    if (slide) o.frequency.exponentialRampToValueAtTime(slide, audioCtx.currentTime + dur);
-    const v = vol * (state.volume / 100);
-    g.gain.setValueAtTime(Math.max(0.001, v), audioCtx.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
-    o.connect(g); g.connect(audioCtx.destination);
-    o.start(); o.stop(audioCtx.currentTime + dur);
+    o.frequency.setValueAtTime(freq, t0);
+    if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(20, slide), t0 + dur);
+    const v = Math.min(0.55, vol * (state.volume / 100));
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(Math.max(0.001, v), t0 + Math.min(0.015, dur * 0.2));
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(out);
+    o.start(t0); o.stop(t0 + dur + 0.02);
   } catch (e) {}
 }
-function sfxBoost() { playTone(380, 0.14, 'triangle', 0.14, 720); }
-function sfxGift(coins) {
-  playTone(523, 0.12, 'sine', 0.18, 784);
-  setTimeout(() => playTone(784, 0.18, 'triangle', 0.2, 1046), 70);
-  if (coins >= 10) setTimeout(() => playTone(1046, 0.28, 'sine', 0.24, 1568), 150);
+
+function createNoiseBuffer(durSec = 1.2) {
+  if (!audioCtx) return null;
+  const len = Math.floor(audioCtx.sampleRate * durSec);
+  const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+  const data = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+  return buf;
 }
-function sfxTick() { playTone(880, 0.08, 'square', 0.08); }
-function sfxWin() { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 0.32, 'triangle', 0.24), i * 110)); }
+
+// Dopamine Crystal Spark + Snappy Sub-Thump (Likes / Comments)
+function sfxBoost() {
+  playTone(135, 0.08, 'sine', 0.16, 52, 0);
+  playTone(587, 0.11, 'triangle', 0.14, 987, 0);
+  playTone(1174, 0.12, 'sine', 0.09, 1568, 0.04);
+}
+
+// Multi-Tier Jackpot Symphony (Scales wildly with coin power to spark dopamine & gifting!)
+function sfxGift(coins = 1) {
+  playTone(150, 0.18, 'sine', 0.24, 42, 0); // Punchy bass hit
+  playTone(523.25, 0.16, 'triangle', 0.2, 784, 0);
+  playTone(783.99, 0.20, 'sine', 0.22, 1046.5, 0.06);
+  playTone(1046.5, 0.26, 'triangle', 0.2, 1567.98, 0.12);
+  if (coins >= 5) {
+    // Sparkling diamond arpeggio + warm brass chord
+    [1318.5, 1568, 2093].forEach((f, i) => playTone(f, 0.24, 'sine', 0.18, f * 1.03, 0.15 + i * 0.055));
+    playTone(261.6, 0.42, 'sawtooth', 0.12, 261.6, 0.05);
+  }
+  if (coins >= 20) {
+    // Epic Arena Impact: Sub Drop + Royal Brass Swell
+    sfxBombImpact();
+    [196, 293.6, 392, 587.3].forEach((f, i) => playTone(f, 0.72, 'sawtooth', 0.14, f * 1.01, 0.08 + i * 0.04));
+  }
+}
+
+// Dramatic #1 Leader Overtake: Jet Whoosh + Royal Battle-Horn Chord!
+function sfxOvertake() {
+  if (!state.sfx || state.muted) return;
+  ensureAudio();
+  const out = getSfxOut();
+  if (!audioCtx || !out) return;
+  try {
+    const now = audioCtx.currentTime;
+    const master = Math.min(0.38, 0.3 * (state.volume / 100));
+    const nb = createNoiseBuffer(0.45);
+    if (nb) {
+      const src = audioCtx.createBufferSource(); src.buffer = nb;
+      const bp = audioCtx.createBiquadFilter(); bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(280, now); bp.frequency.exponentialRampToValueAtTime(2400, now + 0.36);
+      bp.Q.value = 2.0;
+      const g = audioCtx.createGain();
+      g.gain.setValueAtTime(0.001, now); g.gain.linearRampToValueAtTime(master * 0.65, now + 0.14);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 0.44);
+      src.connect(bp); bp.connect(g); g.connect(out);
+      src.start(now); src.stop(now + 0.45);
+    }
+    // Royal horn chord
+    [130.8, 196.0, 261.6, 329.6].forEach((f, i) => playTone(f, 0.52, 'sawtooth', 0.13, f * 1.015, 0.06 + i * 0.03));
+    playTone(1046.5, 0.35, 'triangle', 0.16, 1318.5, 0.14);
+  } catch (e) {}
+}
+
+function sfxTick() { playTone(980, 0.07, 'square', 0.10, 740); }
+function sfxLockClick() { playTone(1450, 0.028, 'triangle', 0.14, 620); }
+
+// Grand Stadium Victory Fanfare + Diamond Chimes + Crowd Swell
+function sfxWin() {
+  const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98];
+  notes.forEach((f, i) => {
+    playTone(f, 0.42, 'triangle', 0.22, f * 1.01, i * 0.095);
+    playTone(f * 0.5, 0.48, 'sawtooth', 0.10, f * 0.5, i * 0.095);
+  });
+  sfxBombImpact();
+}
+
+// Cinematic Inception BWAAAM + Thunder Crack for Beast Horror Mode!
+function sfxBeastHorns() {
+  if (!state.sfx || state.muted) return;
+  ensureAudio();
+  const out = getSfxOut();
+  if (!audioCtx || !out) return;
+  try {
+    const now = audioCtx.currentTime;
+    const master = Math.min(0.46, 0.38 * (state.volume / 100));
+    [55, 82.4, 110.2].forEach((f, idx) => {
+      const o = audioCtx.createOscillator();
+      const lp = audioCtx.createBiquadFilter();
+      const g = audioCtx.createGain();
+      o.type = 'sawtooth';
+      o.frequency.setValueAtTime(f * 1.04, now);
+      o.frequency.exponentialRampToValueAtTime(f * 0.94, now + 1.5);
+      lp.type = 'lowpass';
+      lp.frequency.setValueAtTime(950, now);
+      lp.frequency.exponentialRampToValueAtTime(180, now + 1.5);
+      g.gain.setValueAtTime(0.001, now);
+      g.gain.linearRampToValueAtTime(master * (idx === 0 ? 0.55 : 0.3), now + 0.09);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 1.55);
+      o.connect(lp); lp.connect(g); g.connect(out);
+      o.start(now); o.stop(now + 1.6);
+    });
+  } catch (e) {}
+}
+
+// Accelerating Adrenaline Heartbeat + War Drum + Rising Tension Riser (Final 10 Seconds!)
+function sfxFinal10Pulse(secLeft) {
+  const urgency = Math.max(0, Math.min(1, (11 - secLeft) / 10));
+  // Double heartbeat thump (Lub-Dub)
+  playTone(95 + urgency * 30, 0.14, 'sine', 0.34, 34, 0);
+  playTone(82 + urgency * 24, 0.16, 'sine', 0.28, 30, 0.19);
+  // Rising high-adrenaline tension ping
+  playTone(620 + urgency * 680, 0.16, 'sawtooth', 0.14, 780 + urgency * 820, 0.02);
+  sfxBombImpact();
+}
+
+function sfxLionRoar() {
+  if (!state.sfx || state.muted) return;
+  ensureAudio(); const out = getSfxOut(); if (!audioCtx || !out) return;
+  try {
+    const now = audioCtx.currentTime;
+    const master = Math.min(0.46, 0.38 * (state.volume / 100));
+    [76, 114, 152].forEach((baseF, idx) => {
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      const lfo = audioCtx.createOscillator();
+      const lfoG = audioCtx.createGain();
+      o.type = idx === 0 ? 'sawtooth' : 'square';
+      o.frequency.setValueAtTime(baseF * 1.28, now);
+      o.frequency.exponentialRampToValueAtTime(baseF * 0.54, now + 1.45);
+      lfo.frequency.setValueAtTime(26, now);
+      lfoG.gain.setValueAtTime(16, now);
+      lfo.connect(lfoG); lfoG.connect(o.frequency);
+      g.gain.setValueAtTime(0.001, now);
+      g.gain.linearRampToValueAtTime(master * (idx === 0 ? 0.55 : 0.24), now + 0.14);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 1.52);
+      const flt = audioCtx.createBiquadFilter();
+      flt.type = 'lowpass'; flt.frequency.setValueAtTime(480, now);
+      o.connect(flt); flt.connect(g); g.connect(out);
+      o.start(now); lfo.start(now); o.stop(now + 1.55); lfo.stop(now + 1.55);
+    });
+    const nb = createNoiseBuffer(1.5);
+    if (nb) {
+      const src = audioCtx.createBufferSource(); src.buffer = nb;
+      const bp = audioCtx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.setValueAtTime(360, now); bp.Q.value = 1.3;
+      const ng = audioCtx.createGain();
+      ng.gain.setValueAtTime(0.001, now);
+      ng.gain.linearRampToValueAtTime(master * 0.85, now + 0.18);
+      ng.gain.exponentialRampToValueAtTime(0.0001, now + 1.48);
+      src.connect(bp); bp.connect(ng); ng.connect(out);
+      src.start(now); src.stop(now + 1.5);
+    }
+  } catch (e) {}
+}
+
+function sfxWolfHowl() {
+  if (!state.sfx || state.muted) return;
+  ensureAudio(); const out = getSfxOut(); if (!audioCtx || !out) return;
+  try {
+    const now = audioCtx.currentTime;
+    const master = Math.min(0.40, 0.32 * (state.volume / 100));
+    const o = audioCtx.createOscillator();
+    const o2 = audioCtx.createOscillator();
+    const vib = audioCtx.createOscillator();
+    const vibG = audioCtx.createGain();
+    const g = audioCtx.createGain();
+    o.type = 'triangle'; o2.type = 'sine';
+    o.frequency.setValueAtTime(250, now);
+    o.frequency.exponentialRampToValueAtTime(680, now + 0.45);
+    o.frequency.exponentialRampToValueAtTime(530, now + 1.05);
+    o.frequency.exponentialRampToValueAtTime(290, now + 1.72);
+    o2.frequency.setValueAtTime(500, now);
+    o2.frequency.exponentialRampToValueAtTime(1360, now + 0.45);
+    o2.frequency.exponentialRampToValueAtTime(580, now + 1.72);
+    vib.frequency.setValueAtTime(6.8, now); vibG.gain.setValueAtTime(14, now);
+    vib.connect(vibG); vibG.connect(o.frequency);
+    g.gain.setValueAtTime(0.001, now);
+    g.gain.linearRampToValueAtTime(master, now + 0.25);
+    g.gain.setValueAtTime(master * 0.88, now + 1.05);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 1.78);
+    const lp = audioCtx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1550;
+    o.connect(lp); o2.connect(lp); lp.connect(g); g.connect(out);
+    o.start(now); o2.start(now); vib.start(now);
+    o.stop(now + 1.82); o2.stop(now + 1.82); vib.stop(now + 1.82);
+  } catch (e) {}
+}
+
+function sfxFoxCry() {
+  if (!state.sfx || state.muted) return;
+  playTone(700, 0.16, 'sawtooth', 0.24, 1420, 0);
+  playTone(1340, 0.24, 'triangle', 0.22, 440, 0.14);
+}
+
+function sfxBombImpact() {
+  if (!state.sfx || state.muted) return;
+  ensureAudio(); const out = getSfxOut(); if (!audioCtx || !out) return;
+  try {
+    const now = audioCtx.currentTime;
+    const master = Math.min(0.48, 0.40 * (state.volume / 100));
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(155, now);
+    o.frequency.exponentialRampToValueAtTime(26, now + 0.56);
+    g.gain.setValueAtTime(master, now);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.64);
+    o.connect(g); g.connect(out);
+    o.start(now); o.stop(now + 0.66);
+    const nb = createNoiseBuffer(0.68);
+    if (nb) {
+      const src = audioCtx.createBufferSource(); src.buffer = nb;
+      const lp = audioCtx.createBiquadFilter(); lp.type = 'lowpass';
+      lp.frequency.setValueAtTime(580, now); lp.frequency.exponentialRampToValueAtTime(85, now + 0.62);
+      const ng = audioCtx.createGain();
+      ng.gain.setValueAtTime(master * 0.8, now);
+      ng.gain.exponentialRampToValueAtTime(0.0001, now + 0.64);
+      src.connect(lp); lp.connect(ng); ng.connect(out);
+      src.start(now); src.stop(now + 0.66);
+    }
+  } catch (e) {}
+}
+
+function sfxAlarmSiren() {
+  if (!state.sfx || state.muted) return;
+  playTone(540, 0.34, 'sawtooth', 0.18, 1040, 0);
+  playTone(1040, 0.34, 'sawtooth', 0.17, 500, 0.34);
+}
 
 // Pro USB Sound Card / External Microphone Studio Engine
 async function scanAndStartAudioInterface(deviceId = '') {
@@ -1563,7 +2350,10 @@ const state = {
   topCommenter: { name: '—', avatar: '', country: 'sa', count: 0 },
   topLiker: { name: '—', avatar: '', country: 'eg', count: 0 },
   topFollower: { name: '—', avatar: '', country: 'iq', count: 0 },
-  userCountry: {}
+  userCountry: {},
+  userRoundContrib: {},
+  beastMode: false,
+  wantFullscreen: true
 };
 
 (function loadPrefs() {
@@ -1576,17 +2366,24 @@ const state = {
   } catch (e) {}
 })();
 
-function savePrefs() {
-  try {
-    localStorage.setItem('royal_race_prefs_v4', JSON.stringify({
-      account: state.account, wsUrl: state.wsUrl, laneCount: state.laneCount,
-      roundDuration: state.roundDuration, safeZone: state.safeZone,
-      safeTop: state.safeTop, safeBottom: state.safeBottom, orientMode: state.orientMode,
-      sfx: state.sfx, volume: state.volume, autoEscalate: state.autoEscalate,
-      autoStopDemo: state.autoStopDemo, autoDucking: state.autoDucking,
-      micGain: state.micGain, micEcho: state.micEcho
-    }));
-  } catch (e) {}
+function getPrefsPayload() {
+  return {
+    account: state.account, wsUrl: state.wsUrl, laneCount: state.laneCount,
+    roundDuration: state.roundDuration, safeZone: state.safeZone,
+    safeTop: state.safeTop, safeBottom: state.safeBottom, orientMode: state.orientMode,
+    sfx: state.sfx, volume: state.volume, autoEscalate: state.autoEscalate,
+    autoStopDemo: state.autoStopDemo, autoDucking: state.autoDucking,
+    micGain: state.micGain, micEcho: state.micEcho, wantFullscreen: state.wantFullscreen
+  };
+}
+function savePrefs(permanent = false) {
+  const payload = getPrefsPayload();
+  try { localStorage.setItem('royal_race_prefs_v4', JSON.stringify(payload)); } catch (e) {}
+  dbSet('permanent_defaults_v5', payload);
+  if (permanent) {
+    const b = document.getElementById('perm-save-badge');
+    if (b) b.textContent = '✅ محفوظة دائماً الآن';
+  }
 }
 
 // =========================================================================
@@ -1624,6 +2421,9 @@ function getCurrentTierGifts() { return GIFT_TIERS[state.tierIndex].gifts; }
 function initRound(resetWins = false) {
   state.roundActive = true;
   state.timeLeft = state.roundDuration;
+  state.userRoundContrib = {}; lastLeaderCode = '';
+  document.body.classList.remove('final-10');
+  hideHologram();
   if (resetWins) {
     state.countryWins = {};
     state.supporters = {};
@@ -1682,6 +2482,8 @@ function renderAllLanes() {
     el.innerHTML = `
       <div class="lane-runway">
         <img class="lane-flag-bg" src="${flagUri}" alt="${c.ar}">
+        <div class="flag-wave-sheen"></div>
+        <div class="lane-fire-fx"></div>
         <div class="lane-speedlines"></div>
         <div class="lane-progress-glow" id="glow-${lane.code}"></div>
         <div class="horse-mover" id="horse-${lane.code}" style="right:${lane.progress}%">
@@ -1693,6 +2495,7 @@ function renderAllLanes() {
           <img src="${flagUri}" alt="${c.ar}">
           <span>${c.ar}</span>
         </div>
+        <div class="lane-top-badge" id="tbadge-${lane.code}">#1 👑</div>
       </div>
       <div class="lane-gift-col">
         <div class="rank-num" id="rnum-${lane.code}">${idx + 1}</div>
@@ -1715,9 +2518,13 @@ function hexToRgba(hex, a) {
   return `rgba(${parseInt(h.substring(0,2),16)||30},${parseInt(h.substring(2,4),16)||41},${parseInt(h.substring(4,6),16)||59},${a})`;
 }
 
+let lastLeaderCode = '';
+let lastOvertakeAt = 0;
 function updateLanePositions() {
   const sorted = [...state.lanes].sort((a, b) => (b.progress - a.progress) || (b.score - a.score));
   const stepPct = 100 / state.laneCount;
+  const topLabels = ['👑 #1', '🔥 #2', '⚡ #3'];
+
   sorted.forEach((lane, rankIdx) => {
     const el = document.getElementById('lane-' + lane.code);
     if (!el) return;
@@ -1731,6 +2538,9 @@ function updateLanePositions() {
     const rnum = document.getElementById('rnum-' + lane.code);
     if (rnum) rnum.textContent = String(rankIdx + 1);
 
+    const tb = document.getElementById('tbadge-' + lane.code);
+    if (tb && rankIdx < 3) tb.textContent = topLabels[rankIdx];
+
     // Horse moves RIGHT -> LEFT by increasing `right` percentage!
     const horse = document.getElementById('horse-' + lane.code);
     if (horse) horse.style.right = Math.min(84, Math.max(2, lane.progress)) + '%';
@@ -1738,6 +2548,25 @@ function updateLanePositions() {
     const glow = document.getElementById('glow-' + lane.code);
     if (glow) glow.style.width = Math.min(100, lane.progress + 10) + '%';
   });
+
+  // Dramatic Overtake Shockwave & Epic Battle-Horn when a stronger competitor steals #1!
+  if (sorted.length > 0 && sorted[0].score > 0) {
+    const newLeader = sorted[0].code;
+    const now = Date.now();
+    if (lastLeaderCode && lastLeaderCode !== newLeader && (now - lastOvertakeAt) > 2200) {
+      lastOvertakeAt = now;
+      const winEl = document.getElementById('lane-' + newLeader);
+      if (winEl) {
+        winEl.classList.remove('overtake-flash');
+        void winEl.offsetWidth;
+        winEl.classList.add('overtake-flash');
+      }
+      sfxOvertake();
+      const cName = COUNTRY_MAP[newLeader] ? COUNTRY_MAP[newLeader].ar : newLeader;
+      setTicker(`🔥 انقلاب ناري! ${cName} خطفت المركز #1 واشتعل علمها بالمضمار! 👑`);
+    }
+    lastLeaderCode = newLeader;
+  }
 }
 
 // Continuous Marquee of ALL waiting countries with 1-COIN gifts ONLY & price cleanly BELOW icon!
@@ -1848,8 +2677,12 @@ function renderEngagement() {
   const setPill = (prefix, data, fallbackIcon) => {
     document.getElementById(prefix + '-name').textContent = data.name;
     document.getElementById(prefix + '-cnt').textContent = data.count;
+    const unifiedCode = (data.name && data.name !== '—' && state.userCountry[data.name])
+      ? state.userCountry[data.name]
+      : (data.country || 'sy');
+    data.country = unifiedCode;
     const fl = document.getElementById(prefix + '-flag');
-    if (fl) fl.src = getFlagUrl(data.country || 'sy');
+    if (fl) fl.src = getFlagUrl(unifiedCode);
     const av = document.getElementById(prefix + '-av');
     if (data.avatar) {
       av.innerHTML = `<img src="${data.avatar}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${makeAvatarPlaceholder(data.name)}'">`;
@@ -1970,13 +2803,102 @@ function bringCountryIntoRace(code, userName = 'مشاهد', avatar = '', coins 
   if (!skipRecord && coins > 0) recordContribution(userName, { avatar, country: code, coins });
 }
 
+function switchUserCountryAndTransfer(userName, newCode, avatar = '') {
+  if (!userName || !newCode || !COUNTRY_MAP[newCode]) return;
+  state.userCountry[userName] = newCode;
+
+  if (state.supporters[userName]) {
+    state.supporters[userName].country = newCode;
+    if (avatar) state.supporters[userName].avatar = avatar;
+  }
+
+  [state.topSharer, state.topCommenter, state.topLiker, state.topFollower].forEach(slot => {
+    if (slot && slot.name === userName) {
+      slot.country = newCode;
+      if (avatar) slot.avatar = avatar;
+    }
+  });
+
+  const prev = state.userRoundContrib[userName];
+  if (prev && prev.code && prev.code !== newCode && (prev.progress > 0 || prev.score > 0)) {
+    const oldLane = state.lanes.find(l => l.code === prev.code);
+    if (oldLane) {
+      oldLane.progress = Math.max(2, oldLane.progress - prev.progress);
+      oldLane.score = Math.max(0, oldLane.score - prev.score);
+    }
+    let newLane = state.lanes.find(l => l.code === newCode);
+    if (!newLane) {
+      bringCountryIntoRace(newCode, userName, avatar, 0, true);
+      newLane = state.lanes.find(l => l.code === newCode);
+    }
+    if (newLane) {
+      newLane.progress = Math.min(84, newLane.progress + prev.progress);
+      newLane.score += prev.score;
+    }
+    state.userRoundContrib[userName] = { code: newCode, progress: prev.progress, score: prev.score };
+    updateLanePositions();
+    setTicker(`🔄 ${userName} نقل جميع إنجازاته إلى علم ${COUNTRY_MAP[newCode].ar}!`);
+  }
+  renderThrone();
+  renderEngagement();
+}
+
+let holoHideTimer = null;
+function triggerHologram(animalKey = 'lion', customLabel = '', durationMs = 2600, playSound = true) {
+  const card = document.getElementById('holo-card');
+  const img = document.getElementById('holo-img');
+  const lbl = document.getElementById('holo-label');
+  if (!card || !img) return;
+  const meta = {
+    lion: { src: state.monsters.lion, label: '🦁 زئير الأسد الملكي — مود الوحش', sfx: sfxLionRoar },
+    wolf: { src: state.monsters.wolf, label: '🐺 عواء الذئب — تصعيد المعركة', sfx: sfxWolfHowl },
+    fox:  { src: state.monsters.fox,  label: '🦊 ومضة الثعلب — هجوم سريع', sfx: sfxFoxCry }
+  }[animalKey] || { src: state.monsters.lion, label: '🦁 مود الوحش 3D', sfx: sfxLionRoar };
+
+  img.src = meta.src;
+  lbl.textContent = customLabel || meta.label;
+  card.classList.remove('show');
+  void card.offsetWidth;
+  card.classList.add('show');
+  if (playSound && meta.sfx) meta.sfx();
+  clearTimeout(holoHideTimer);
+  holoHideTimer = setTimeout(() => card.classList.remove('show'), durationMs);
+}
+function hideHologram() {
+  clearTimeout(holoHideTimer);
+  const card = document.getElementById('holo-card');
+  if (card) card.classList.remove('show');
+}
+function setBeastHorrorMode(on, announce = true) {
+  const changed = state.beastMode !== !!on;
+  state.beastMode = !!on;
+  document.body.classList.toggle('beast-horror', state.beastMode);
+  const bBtn = document.getElementById('btn-toggle-beast');
+  if (bBtn) bBtn.classList.toggle('active', state.beastMode);
+  if (state.beastMode && changed && announce) {
+    sfxBombImpact();
+    sfxBeastHorns();
+    setTimeout(() => triggerHologram('lion', '👹 تم تفعيل مود الوحش المرعب! ادعم الآن 🔥', 3400, true), 250);
+    setTicker('👹 مود الوحش اشتعل! الهولوغرام والزئير يطالبان ببطل اللايف الآن 🔥');
+  }
+}
+
 function boostCountry(code, deltaProgress, userName = 'مشاهد', avatar = '', coins = 0, giftLabel = '', skipRecord = false, popText = '') {
   if (!state.roundActive) return;
   let lane = state.lanes.find(l => l.code === code);
   if (!lane) { bringCountryIntoRace(code, userName, avatar, coins, skipRecord); return; }
 
-  lane.score += coins > 0 ? coins * 10 : Math.max(1, Math.round(deltaProgress));
+  const addScore = coins > 0 ? coins * 10 : Math.max(1, Math.round(deltaProgress));
+  lane.score += addScore;
   lane.progress = Math.min(86, lane.progress + deltaProgress);
+
+  if (userName && userName !== 'المذيع' && userName !== 'تجربة') {
+    if (!state.userRoundContrib[userName] || state.userRoundContrib[userName].code !== code) {
+      state.userRoundContrib[userName] = { code, progress: 0, score: 0 };
+    }
+    state.userRoundContrib[userName].progress += deltaProgress;
+    state.userRoundContrib[userName].score += addScore;
+  }
 
   const el = document.getElementById('lane-' + code);
   if (el) {
@@ -2035,7 +2957,10 @@ function recordContribution(name, opts = {}) {
 
   if (coins > 0) {
     state.sessionCoins += coins;
-    // Auto-escalate ONLY on real high gift flow (keeps start fair at 1 coin much longer!)
+    if (coins >= 20) triggerHologram('lion', `🦁 ${key} أشعل المضمار بـ 🪙${coins}!`, 2800, true);
+    else if (coins >= 5) triggerHologram('wolf', `🐺 ${key} يدعم بقوة 🪙${coins}!`, 2100, true);
+    else if (state.beastMode) triggerHologram('fox', `🦊 ${key} أرسل هدية في مود الوحش!`, 1600, true);
+
     if (state.autoEscalate) {
       let targetTier = 0;
       if (state.sessionCoins >= 600) targetTier = 3;
@@ -2043,6 +2968,9 @@ function recordContribution(name, opts = {}) {
       else if (state.sessionCoins >= 80) targetTier = 1;
       if (targetTier > state.tierIndex) setGiftTier(targetTier, true);
     }
+  }
+  if (!state.beastMode && (state.tierIndex >= 3 || state.sessionCoins >= 180 || s.impact >= 500)) {
+    setBeastHorrorMode(true, true);
   }
   renderThrone();
 }
@@ -2072,6 +3000,8 @@ function speakArabicAI(text) {
 function finishRound(winnerCode) {
   if (!state.roundActive) return;
   state.roundActive = false;
+  document.body.classList.remove('final-10');
+  hideHologram();
 
   const sorted = [...state.lanes].sort((a, b) => (b.progress - a.progress) || (b.score - a.score));
   const winCode = winnerCode || sorted[0].code;
@@ -2184,19 +3114,49 @@ function launchConfetti() {
   step();
 }
 
+function fmtTimeMMSS(totalSec) {
+  const s = Math.max(0, Math.round(totalSec));
+  return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+}
 function updateTimerUI() {
-  const m = String(Math.floor(state.timeLeft / 60)).padStart(2, '0');
-  const s = String(state.timeLeft % 60).padStart(2, '0');
   const tb = document.getElementById('timer-display');
-  tb.textContent = `${m}:${s}`;
-  tb.classList.toggle('urgent', state.timeLeft <= 10 && state.roundActive);
+  tb.textContent = fmtTimeMMSS(state.timeLeft);
+  const inFinal10 = state.timeLeft <= 10 && state.timeLeft > 0 && state.roundActive;
+  tb.classList.toggle('urgent', inFinal10);
+  document.body.classList.toggle('final-10', inFinal10);
+  const fNum = document.getElementById('final10-num');
+  if (fNum && inFinal10) fNum.textContent = state.timeLeft;
 }
 setInterval(() => {
   if (!state.roundActive) return;
   state.timeLeft--;
-  if (state.timeLeft <= 10 && state.timeLeft > 0) sfxTick();
-  if (state.timeLeft <= 0) { state.timeLeft = 0; updateTimerUI(); finishRound(null); }
-  else updateTimerUI();
+  if (state.timeLeft <= 10 && state.timeLeft > 0) {
+    updateTimerUI();
+    sfxFinal10Pulse(state.timeLeft);
+    if (state.timeLeft === 10) {
+      sfxAlarmSiren();
+      triggerHologram('lion', '⚠️ آخر 10 ثوانٍ! زئير الأسد يحسم المعركة 🦁🔥', 2400, true);
+      setTicker('🚨 خطر! آخر 10 ثوانٍ حاسمة — كبّس وادعم الآن قبل الصافرة! 🔥');
+    } else if (state.timeLeft === 7) {
+      triggerHologram('wolf', '🐺 7 ثوانٍ متبقية! عواء الذئب للحسم!', 2200, true);
+    } else if (state.timeLeft === 5) {
+      sfxAlarmSiren();
+      triggerHologram('fox', '🦊 5 ثوانٍ أخيرة! الهجوم الأخير!', 1800, true);
+    } else if (state.timeLeft === 3) {
+      triggerHologram('lion', '🦁 3.. 2.. 1.. الحسم الناري الآن!!', 2600, true);
+    } else {
+      sfxTick();
+    }
+    return;
+  }
+  if (state.timeLeft <= 0) {
+    state.timeLeft = 0;
+    updateTimerUI();
+    sfxBombImpact();
+    finishRound(null);
+  } else {
+    updateTimerUI();
+  }
 }, 1000);
 
 // =========================================================================
@@ -2255,8 +3215,12 @@ function handleTikTokEvent(d) {
   if (type === 'comment' || type === 'chat') {
     const text = d.text || d.comment || d.content || '';
     const code = findCountryInText(text);
+    const prevCode = state.userCountry[user];
+    if (code) {
+      switchUserCountryAndTransfer(user, code, avatar);
+    }
     const chosen = code || state.userCountry[user] || (state.lanes[0] ? state.lanes[0].code : 'sy');
-    if (code) state.userCountry[user] = code;
+    state.userCountry[user] = chosen;
 
     recordContribution(user, { avatar, country: chosen, comments: 1 });
     state.topCommenter.count++;
@@ -2266,7 +3230,7 @@ function handleTikTokEvent(d) {
     renderEngagement();
 
     if (code) {
-      setTicker(`💬 ${user} علّق بعلم ${COUNTRY_MAP[code].ar}!`);
+      if (!prevCode || prevCode === code) setTicker(`💬 ${user} علّق بعلم ${COUNTRY_MAP[code].ar}!`);
       boostCountry(code, 6.0, user, avatar, 0, '', true, `💬 +6`);
     } else if (text.trim()) {
       setTicker(`💬 ${user}: ${text.trim().slice(0, 42)}`);
@@ -2548,13 +3512,16 @@ setInterval(() => {
   const u = DEMO_USERS[Math.floor(Math.random() * DEMO_USERS.length)];
   const lane = state.lanes[Math.floor(Math.random() * state.lanes.length)];
   if (!lane) return;
-  state.userCountry[u] = lane.code;
+  if (!state.userCountry[u]) state.userCountry[u] = lane.code;
   const r = Math.random();
-  if (r < 0.36) handleTikTokEvent({ type: 'comment', user: u, text: COUNTRY_MAP[lane.code].ar });
-  else if (r < 0.62) handleTikTokEvent({ type: 'like', user: u, count: 15 + Math.floor(Math.random() * 25) });
-  else if (r < 0.76) handleTikTokEvent({ type: 'share', user: u });
-  else if (r < 0.87) handleTikTokEvent({ type: 'follow', user: u });
-  else handleTikTokEvent({ type: 'gift', user: u, giftId: lane.gift.id, giftName: lane.gift.name, coins: lane.gift.coins });
+  if (r < 0.28) handleTikTokEvent({ type: 'comment', user: u, text: COUNTRY_MAP[lane.code].ar });
+  else if (r < 0.58) handleTikTokEvent({ type: 'like', user: u, count: 15 + Math.floor(Math.random() * 25) });
+  else if (r < 0.74) handleTikTokEvent({ type: 'share', user: u });
+  else if (r < 0.86) handleTikTokEvent({ type: 'follow', user: u });
+  else {
+    const myLane = state.lanes.find(l => l.code === state.userCountry[u]) || lane;
+    handleTikTokEvent({ type: 'gift', user: u, giftId: myLane.gift.id, giftName: myLane.gift.name, coins: myLane.gift.coins });
+  }
 }, 1450);
 
 // =========================================================================
@@ -2628,9 +3595,146 @@ document.getElementById('btn-mute-quick').onclick = () => {
   showToast(state.muted ? '🔇 تم كتم الصوت' : '🔊 تم تشغيل الصوت (تحكّم بالقوة بأزرار الهاتف)');
 };
 
+let wakeLockSentinel = null;
+async function enterFullscreenSafe(silent = true) {
+  try {
+    if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+      await document.documentElement.requestFullscreen({ navigationUI: 'hide' });
+    }
+  } catch (e) {
+    try {
+      if (!document.fullscreenElement && document.documentElement.webkitRequestFullscreen) {
+        document.documentElement.webkitRequestFullscreen();
+      }
+    } catch (_) {}
+  }
+  try {
+    if ('wakeLock' in navigator && !wakeLockSentinel) {
+      wakeLockSentinel = await navigator.wakeLock.request('screen');
+      wakeLockSentinel.addEventListener('release', () => { wakeLockSentinel = null; });
+    }
+  } catch (e) {}
+}
+
 document.getElementById('btn-fs').onclick = () => {
-  if (!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {});
-  else document.exitFullscreen && document.exitFullscreen().catch(() => {});
+  if (!document.fullscreenElement) {
+    state.wantFullscreen = true; savePrefs();
+    enterFullscreenSafe(false);
+  } else {
+    state.wantFullscreen = false; savePrefs();
+    if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+  }
+};
+
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && state.wantFullscreen && !document.fullscreenElement) {
+    enterFullscreenSafe(true);
+  }
+});
+window.addEventListener('focus', () => {
+  if (state.wantFullscreen && !document.fullscreenElement) enterFullscreenSafe(true);
+});
+document.addEventListener('pointerdown', () => {
+  if (state.wantFullscreen && !document.fullscreenElement && !document.getElementById('settings-modal').classList.contains('open')) {
+    enterFullscreenSafe(true);
+  }
+}, { passive: true });
+
+// ===== SUITCASE COMBINATION LOCK TIMER DIAL ENGINE =====
+let dialMin = 0, dialSec = 45;
+function renderSuitcaseDial() {
+  const pad = n => String(n).padStart(2, '0');
+  const prevMin = (dialMin + 5) % 6, nextMin = (dialMin + 1) % 6;
+  const prevSec = (dialSec + 55) % 60, nextSec = (dialSec + 5) % 60;
+  document.getElementById('tw-min-prev').textContent = pad(prevMin);
+  document.getElementById('tw-min-curr').textContent = pad(dialMin);
+  document.getElementById('tw-min-next').textContent = pad(nextMin);
+  document.getElementById('tw-sec-prev').textContent = pad(prevSec);
+  document.getElementById('tw-sec-curr').textContent = pad(dialSec);
+  document.getElementById('tw-sec-next').textContent = pad(nextSec);
+}
+function stepDialMin(delta) {
+  dialMin = (dialMin + delta + 6) % 6;
+  if (dialMin === 5) dialSec = 0;
+  if (dialMin === 0 && dialSec < 15) dialSec = 15;
+  sfxLockClick();
+  if (navigator.vibrate) try { navigator.vibrate(12); } catch (_) {}
+  renderSuitcaseDial();
+}
+function stepDialSec(delta) {
+  if (dialMin === 5 && delta > 0) { dialMin = 0; dialSec = 15; }
+  else {
+    dialSec = (dialSec + delta * 5 + 60) % 60;
+    if (dialMin === 5 && dialSec > 0) dialMin = 4;
+    if (dialMin === 0 && dialSec < 15) dialSec = delta > 0 ? 15 : 55;
+  }
+  sfxLockClick();
+  if (navigator.vibrate) try { navigator.vibrate(12); } catch (_) {}
+  renderSuitcaseDial();
+}
+function openSuitcaseDial() {
+  const cur = Math.max(15, Math.min(300, Number(state.roundDuration) || 45));
+  dialMin = Math.floor(cur / 60);
+  dialSec = Math.floor((cur % 60) / 5) * 5;
+  renderSuitcaseDial();
+  document.getElementById('dial-modal').classList.add('open');
+}
+function attachWheelSwipe(el, onStep) {
+  let startY = 0;
+  el.addEventListener('pointerdown', e => { startY = e.clientY; el.setPointerCapture && el.setPointerCapture(e.pointerId); });
+  el.addEventListener('pointermove', e => {
+    if (!startY) return;
+    const dy = e.clientY - startY;
+    if (Math.abs(dy) >= 22) {
+      onStep(dy < 0 ? 1 : -1);
+      startY = e.clientY;
+    }
+  });
+  el.addEventListener('pointerup', () => { startY = 0; });
+  el.addEventListener('wheel', e => { e.preventDefault(); onStep(e.deltaY < 0 ? 1 : -1); }, { passive: false });
+}
+attachWheelSwipe(document.getElementById('wheel-min'), stepDialMin);
+attachWheelSwipe(document.getElementById('wheel-sec'), stepDialSec);
+document.getElementById('dial-min-up').onclick = () => stepDialMin(1);
+document.getElementById('dial-min-dn').onclick = () => stepDialMin(-1);
+document.getElementById('dial-sec-up').onclick = () => stepDialSec(1);
+document.getElementById('dial-sec-dn').onclick = () => stepDialSec(-1);
+document.getElementById('timer-display').onclick = openSuitcaseDial;
+document.getElementById('btn-open-dial-from-set').onclick = () => { closeSettings(); openSuitcaseDial(); };
+document.getElementById('btn-dial-close').onclick = () => document.getElementById('dial-modal').classList.remove('open');
+document.getElementById('dial-modal').onclick = e => { if (e.target.id === 'dial-modal') document.getElementById('dial-modal').classList.remove('open'); };
+document.querySelectorAll('[data-preset]').forEach(b => {
+  b.onclick = () => {
+    const p = Number(b.dataset.preset);
+    dialMin = Math.floor(p / 60); dialSec = p % 60;
+    sfxLockClick(); renderSuitcaseDial();
+  };
+});
+document.getElementById('btn-dial-apply').onclick = () => {
+  const total = Math.max(15, Math.min(300, dialMin * 60 + dialSec));
+  state.roundDuration = total;
+  state.timeLeft = total;
+  document.getElementById('rng-roundsec').value = total;
+  document.getElementById('lbl-roundsec').textContent = fmtTimeMMSS(total);
+  savePrefs(true);
+  updateTimerUI();
+  document.getElementById('dial-modal').classList.remove('open');
+  showToast(`🔐 تم اعتماد وقت النزال دائماً: ${fmtTimeMMSS(total)}`);
+};
+
+document.getElementById('btn-save-permanent').onclick = () => {
+  savePrefs(true);
+  showToast('📌 تم اعتماد وحفظ جميع الأبعاد والوقت والإعدادات بشكل دائم ✓');
+};
+document.getElementById('btn-toggle-beast').onclick = () => {
+  setBeastHorrorMode(!state.beastMode, true);
+  showToast(state.beastMode ? '👹 تم تفعيل مود الوحش المرعب!' : '✨ تم العودة للوضع الملكي العادي');
+};
+document.getElementById('btn-test-holo').onclick = () => {
+  closeSettings();
+  sfxBombImpact();
+  triggerHologram('lion', '🦁 زئير الأسد — هولوغرام ثلاثي الأبعاد 🔥', 3000, true);
+  setTimeout(() => triggerHologram('wolf', '🐺 عواء الذئب — تصعيد الأدرينالين!', 2600, true), 3100);
 };
 
 document.getElementById('btn-orient').onclick = async () => {
@@ -2691,7 +3795,7 @@ document.getElementById('set-8-lanes').onclick = () => { state.laneCount = 8; sa
 document.getElementById('chk-safezone').onchange = e => { state.safeZone = e.target.checked; state.forceSafePreview = e.target.checked; savePrefs(); applyLayoutAndOrientation(); };
 document.getElementById('rng-safetop').oninput = e => { state.safeTop = Number(e.target.value); state.forceSafePreview = true; document.getElementById('lbl-safetop').textContent = state.safeTop + '%'; savePrefs(); applyLayoutAndOrientation(); };
 document.getElementById('rng-safebot').oninput = e => { state.safeBottom = Number(e.target.value); state.forceSafePreview = true; document.getElementById('lbl-safebot').textContent = state.safeBottom + '%'; savePrefs(); applyLayoutAndOrientation(); };
-document.getElementById('rng-roundsec').oninput = e => { state.roundDuration = Number(e.target.value); state.timeLeft = Math.min(state.timeLeft, state.roundDuration); document.getElementById('lbl-roundsec').textContent = state.roundDuration; savePrefs(); updateTimerUI(); };
+document.getElementById('rng-roundsec').oninput = e => { state.roundDuration = Number(e.target.value); state.timeLeft = state.roundDuration; document.getElementById('lbl-roundsec').textContent = fmtTimeMMSS(state.roundDuration); savePrefs(); updateTimerUI(); };
 
 document.querySelectorAll('[data-tier]').forEach(btn => { btn.onclick = () => setGiftTier(Number(btn.dataset.tier)); });
 document.getElementById('btn-sync-gifts').onclick = () => {
@@ -2798,6 +3902,15 @@ document.getElementById('btn-reset-round').onclick = () => { initRound(true); sh
 // 13. BOOTSTRAP
 // =========================================================================
 async function boot() {
+  try {
+    const perm = await dbGet('permanent_defaults_v5');
+    if (perm && typeof perm === 'object') {
+      ['account','wsUrl','laneCount','roundDuration','safeZone','safeTop','safeBottom','orientMode','sfx','volume','autoEscalate','autoStopDemo','autoDucking','micGain','micEcho','wantFullscreen'].forEach(k => {
+        if (perm[k] !== undefined) state[k] = perm[k];
+      });
+      state.timeLeft = state.roundDuration;
+    }
+  } catch (e) {}
   document.getElementById('inp-ws').value = state.wsUrl;
   document.getElementById('inp-user').value = state.account === '__AUTO__' ? 'monsurgani' : state.account;
   document.getElementById('chk-autostop').checked = state.autoStopDemo;
@@ -2807,7 +3920,7 @@ async function boot() {
   document.getElementById('rng-safebot').value = state.safeBottom;
   document.getElementById('lbl-safebot').textContent = state.safeBottom + '%';
   document.getElementById('rng-roundsec').value = state.roundDuration;
-  document.getElementById('lbl-roundsec').textContent = state.roundDuration;
+  document.getElementById('lbl-roundsec').textContent = fmtTimeMMSS(state.roundDuration);
   document.getElementById('chk-sfx').checked = state.sfx;
   document.getElementById('rng-vol').value = state.volume;
   document.getElementById('lbl-vol').textContent = state.volume + '%';
