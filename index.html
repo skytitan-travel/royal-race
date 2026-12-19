@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#070910">
 <meta name="referrer" content="no-referrer">
-<title>مضمار الملوك الدولي — Royal Countries Race Pro v7.2 TikTok-Safe Shield</title>
+<title>مضمار الملوك الدولي — Royal Countries Race Pro v8.0 Royal Arabian Shield Pro</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
 <script>
@@ -1496,6 +1496,286 @@ button:active, label.btn-dark:active, .monster-slot:active{
 .vic-hero-avbox .rf-wrap{width:36px;height:36px;}
 .vic-hero-fl,.vic-mvp-flag{z-index:7 !important;}
 
+
+/* =========================================================================
+   v8.0 ROYAL ARABIAN SHIELD PRO — ZERO GIFT STICKERS, WIDE TRACK, RED FINISH LINE,
+   REAL ARABIAN HORSES, QUEEN WHITE MARE, HOST CAM DOCK, 6 AUTO-CYCLING ARENA MOODS
+   ========================================================================= */
+
+/* 1. Top Bar Zero-Overlap Precision Layout */
+.top-ctrl-bar{
+  gap:4px !important;
+  padding:3px 5px !important;
+  min-height:32px !important;
+  flex-wrap:nowrap !important;
+  overflow:hidden !important;
+}
+.ctrl-right{
+  display:flex !important;align-items:center !important;gap:3px !important;
+  flex:0 1 auto !important;min-width:0 !important;overflow:hidden !important;
+}
+.ctrl-center{
+  display:flex !important;align-items:center !important;justify-content:center !important;
+  flex:1 1 auto !important;min-width:0 !important;overflow:hidden !important;
+}
+.ctrl-left{
+  display:flex !important;align-items:center !important;gap:2.5px !important;
+  flex:0 0 auto !important;
+}
+.go-live-btn{
+  max-width:118px !important;
+  overflow:hidden !important;
+  padding:3px 7px !important;
+  font-size:9.3px !important;
+  gap:4px !important;
+}
+#live-btn-txt{
+  overflow:hidden !important;text-overflow:ellipsis !important;white-space:nowrap !important;
+  max-width:92px !important;display:inline-block !important;direction:ltr !important;
+}
+.mode-pill{display:none !important;}
+.auto-esc-btn{
+  padding:2px 5.5px !important;font-size:9px !important;flex-shrink:0 !important;
+}
+.manual-mode-btn{
+  display:inline-flex !important;align-items:center !important;gap:2px !important;
+  padding:2px 6px !important;font-size:9px !important;flex-shrink:0 !important;
+  background:linear-gradient(135deg, rgba(245,200,76,0.24), rgba(217,119,6,0.22)) !important;
+  border:1px solid rgba(253,224,71,0.75) !important;color:#fef08a !important;
+  box-shadow:0 0 8px rgba(245,200,76,0.25) !important;
+}
+.manual-mode-btn.is-beast{
+  background:linear-gradient(135deg, #dc2626, #7f1d1d) !important;
+  border-color:#fca5a5 !important;color:#fff !important;
+}
+.icon-btn{width:22px !important;height:22px !important;font-size:11.5px !important;flex-shrink:0 !important;}
+.icon-btn.cam-active{
+  background:rgba(34,197,94,0.22) !important;border-color:#4ade80 !important;color:#86efac !important;
+}
+.timer-box{
+  min-width:43px !important;padding:1px 4px !important;font-size:11.5px !important;
+}
+
+/* 2. Toggleable Host Live Cam Dock ABOVE the Scrolling Flags Strip */
+#host-cam-dock{
+  display:flex;align-items:center;gap:8px;
+  background:linear-gradient(90deg, rgba(16,22,38,0.95), rgba(34,25,10,0.92), rgba(16,22,38,0.95));
+  border:1.3px solid rgba(245,200,76,0.55);
+  border-radius:11px;
+  padding:4px 7px;
+  position:relative;overflow:hidden;
+  box-shadow:0 3px 14px rgba(0,0,0,0.55), inset 0 0 12px rgba(245,200,76,0.12);
+  transition:all .22s ease;
+}
+#host-cam-dock.hidden-dock{display:none !important;}
+.host-cam-frame{
+  position:relative;width:46px;height:46px;border-radius:10px;flex-shrink:0;
+  background:radial-gradient(circle at 50% 35%, #1e293b, #060912);
+  border:1.8px solid #fde047;
+  overflow:hidden;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;box-shadow:0 0 12px rgba(245,200,76,0.45);
+}
+#host-cam-video{
+  width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:none;
+}
+#host-cam-video.live-on{display:block;}
+.host-cam-placeholder{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  font-size:15px;color:#fef08a;text-align:center;line-height:1;
+}
+.host-cam-placeholder span{font-size:7px;font-weight:900;color:#cbd5e1;}
+.host-cam-live-dot{
+  position:absolute;top:2px;right:2px;width:7px;height:7px;border-radius:50%;
+  background:#22c55e;box-shadow:0 0 6px #22c55e;display:none;
+}
+.host-cam-frame.has-video .host-cam-live-dot{display:block;}
+.host-cam-frame.has-video .host-cam-placeholder{display:none;}
+.host-cam-body{
+  flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;
+}
+.host-cam-top{
+  display:flex;align-items:center;justify-content:space-between;gap:4px;
+}
+.host-cam-title{
+  font-size:9.5px;font-weight:900;color:#fde047;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.host-cam-cue{
+  font-size:9px;font-weight:800;color:#e2e8f0;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.host-cam-actions{
+  display:flex;align-items:center;gap:4px;flex-shrink:0;
+}
+.host-cam-btn{
+  background:rgba(245,200,76,0.16);border:1px solid rgba(245,200,76,0.55);
+  color:#fef08a;font-family:inherit;font-size:8.8px;font-weight:900;
+  padding:2px 6px;border-radius:7px;cursor:pointer;white-space:nowrap;
+}
+.host-cam-close{
+  width:20px;height:20px;border-radius:6px;
+  background:rgba(239,68,68,0.18);border:1px solid rgba(248,113,113,0.5);
+  color:#fecaca;font-size:11px;font-weight:900;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+}
+
+/* 3. WIDE OPEN RACE TRACK + BOLD RED FINISH LINE WITH EMPTY VICTORY ZONE BEHIND IT! */
+.finish-line{
+  position:absolute !important;
+  top:0;bottom:0;
+  left:34px !important; /* Space behind the red finish line on far left! */
+  width:5px !important;
+  z-index:22 !important;
+  background:linear-gradient(180deg, #ff1e38 0%, #ff6b6b 25%, #dc2626 50%, #ff4d4d 75%, #b91c1c 100%) !important;
+  box-shadow:0 0 14px rgba(239,68,68,0.95), 0 0 28px rgba(220,38,38,0.75) !important;
+}
+.finish-line::before{
+  content:'🏁';
+  position:absolute;top:2px;left:50%;transform:translateX(-50%);
+  font-size:11px;filter:drop-shadow(0 0 5px #000);
+}
+.finish-line::after{
+  content:'';
+  position:absolute;top:0;bottom:0;left:-34px;width:34px;
+  background:linear-gradient(90deg, rgba(220,38,38,0.14), rgba(15,23,42,0.55));
+  border-right:1px dashed rgba(254,202,202,0.35);
+  pointer-events:none;
+}
+#lanes-stage{
+  position:absolute !important;
+  top:0;bottom:0;
+  left:0 !important; /* Full width so horses can sprint ACROSS the red finish line into the 34px Victory Zone! */
+  right:0 !important;
+  overflow:hidden !important;
+}
+
+/* Clean Starting Gate on RIGHT (NO TikTok gift icons, Rank cleanly ABOVE Flag!) */
+.lane-start-gate{
+  width:72px;flex-shrink:0;
+  background:linear-gradient(270deg, rgba(6,9,17,0.98), rgba(16,22,38,0.92));
+  border-left:1.5px solid rgba(245,200,76,0.48);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:2px 3px;gap:1.5px;position:relative;z-index:12;direction:rtl;
+}
+.gate-rank-top{
+  font-size:8.6px;font-weight:900;line-height:1.15;
+  padding:0.5px 6px;border-radius:999px;
+  background:#1e293b;color:#cbd5e1;border:1px solid rgba(255,255,255,0.2);
+  direction:ltr;white-space:nowrap;
+}
+.lane.rank-1 .gate-rank-top{
+  background:linear-gradient(135deg,#fff7cc,#facc15,#d97706);
+  color:#111;border-color:#fff;box-shadow:0 0 10px rgba(250,204,21,0.9);
+  animation:rankBadgePulse 1.15s ease-in-out infinite;
+}
+.lane.rank-2 .gate-rank-top{
+  background:linear-gradient(135deg,#f8fafc,#cbd5e1,#64748b);
+  color:#0f172a;border-color:#fff;
+}
+.lane.rank-3 .gate-rank-top{
+  background:linear-gradient(135deg,#fed7aa,#fb923c,#c2410c);
+  color:#1c0a00;border-color:#ffedd5;
+}
+.gate-flag-img{
+  width:30px;height:20px;border-radius:3px;object-fit:cover;
+  border:1.2px solid rgba(255,255,255,0.55);
+  box-shadow:0 2px 6px rgba(0,0,0,0.85);
+  display:block;
+}
+.lane.rank-1 .gate-flag-img{border-color:#fde047;box-shadow:0 0 10px rgba(250,204,21,0.75);}
+.gate-country-name{
+  font-size:8.8px;font-weight:900;color:#f8fafc;line-height:1.1;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:66px;
+  text-shadow:0 1px 3px #000;
+}
+
+/* Wide Runway with subtle yard markers & ZERO overlapping left pills! */
+.lane-runway{
+  flex:1;min-width:0;position:relative;overflow:visible !important;
+  display:flex;align-items:center;
+}
+.lane-yard-ticks{
+  position:absolute;inset:0;left:39px;pointer-events:none;z-index:2;
+  background:repeating-linear-gradient(90deg, rgba(255,255,255,0.06) 0 1px, transparent 1px 20%);
+}
+
+/* Authentic Arabian Horse Mover + Floating Crown/Power Badge ABOVE the Horse Itself! */
+.horse-mover{
+  position:absolute;top:56%;right:2%;
+  transform:translateY(-50%);
+  height:78% !important;aspect-ratio:1.52 / 1 !important;
+  z-index:16 !important;
+  transition:right 0.55s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  pointer-events:none;display:flex;align-items:center;justify-content:center;
+}
+.horse-top-tag{
+  position:absolute;top:-11px;left:50%;transform:translateX(-50%);
+  background:rgba(7,10,19,0.86);
+  border:1px solid rgba(245,200,76,0.68);
+  color:#fef08a;font-size:8px;font-weight:900;line-height:1.2;
+  padding:0.5px 5.5px;border-radius:999px;white-space:nowrap;
+  box-shadow:0 2px 6px rgba(0,0,0,0.9);
+  direction:rtl;z-index:20;
+}
+.lane.rank-1 .horse-top-tag{
+  background:linear-gradient(90deg,#f59e0b,#ef4444);
+  border-color:#fef08a;color:#fff;
+  box-shadow:0 0 10px rgba(250,204,21,0.9);
+}
+.lane.queen-lane .horse-top-tag{
+  background:linear-gradient(90deg,#ec4899,#a855f7,#f59e0b) !important;
+  border-color:#fff !important;color:#fff !important;
+  box-shadow:0 0 12px rgba(236,72,153,0.95) !important;
+}
+.lane.queen-lane .horse-svg{
+  filter:drop-shadow(0 0 10px rgba(255,255,255,0.95)) drop-shadow(0 0 18px rgba(244,114,182,0.8)) !important;
+}
+.queen-sparkle-trail{
+  position:absolute;right:-16px;top:45%;transform:translateY(-50%);
+  width:24px;height:16px;pointer-events:none;display:none;
+  background:radial-gradient(circle, rgba(255,255,255,0.95) 12%, rgba(244,114,182,0.7) 48%, transparent 78%);
+  filter:blur(2px);
+  animation:queenShimmer 0.9s ease-in-out infinite alternate;
+}
+.lane.queen-lane .queen-sparkle-trail{display:block;}
+@keyframes queenShimmer{from{opacity:.65;transform:translateY(-50%) scale(0.9);}to{opacity:1;transform:translateY(-50%) scale(1.22);}}
+
+/* Winner Finish-Line Burst Effect */
+.lane.winner-burst{
+  box-shadow:inset 0 0 42px rgba(250,204,21,0.95), inset 0 0 22px rgba(239,68,68,0.95) !important;
+  animation:winnerFlashPulse 0.35s ease-in-out infinite alternate;
+}
+@keyframes winnerFlashPulse{
+  from{filter:brightness(1.1) saturate(1.3);}
+  to{filter:brightness(1.65) saturate(1.9);}
+}
+.finish-boom-burst{
+  position:absolute;left:20px;top:50%;transform:translate(-50%,-50%);
+  width:72px;height:72px;border-radius:50%;pointer-events:none;z-index:30;
+  background:radial-gradient(circle, #fff 0%, #fde047 30%, #ef4444 65%, transparent 76%);
+  animation:finishBoomAnim 0.85s ease-out forwards;
+}
+@keyframes finishBoomAnim{
+  0%{transform:translate(-50%,-50%) scale(0.2);opacity:1;}
+  55%{transform:translate(-50%,-50%) scale(1.55);opacity:0.95;}
+  100%{transform:translate(-50%,-50%) scale(2.2);opacity:0;}
+}
+
+/* 4. 6 DYNAMIC ARENA MOOD THEMES (AUTO-CYCLE EVERY 80s OR MANUAL!) */
+body.mood-storm #viewport-root{background:radial-gradient(circle at 50% 12%, #0c2642 0%, #05101e 62%, #02060d 100%) !important;}
+body.mood-storm #studio-grid{box-shadow:0 0 0 1.7px #38bdf8, 0 0 28px rgba(56,189,248,0.34), inset 0 0 24px rgba(56,189,248,0.12) !important;}
+body.mood-volcano #viewport-root{background:radial-gradient(circle at 50% 15%, #3b1108 0%, #160504 62%, #070202 100%) !important;}
+body.mood-volcano #studio-grid{box-shadow:0 0 0 1.7px #fb923c, 0 0 28px rgba(249,115,22,0.42), inset 0 0 24px rgba(239,68,68,0.18) !important;}
+body.mood-galaxy #viewport-root{background:radial-gradient(circle at 50% 12%, #241046 0%, #0b0618 62%, #04020a 100%) !important;}
+body.mood-galaxy #studio-grid{box-shadow:0 0 0 1.7px #c084fc, 0 0 28px rgba(168,85,247,0.38), inset 0 0 24px rgba(168,85,247,0.16) !important;}
+body.mood-diamond #viewport-root{background:radial-gradient(circle at 50% 12%, #112b38 0%, #07131c 62%, #03070c 100%) !important;}
+body.mood-diamond #studio-grid{box-shadow:0 0 0 1.7px #e0f2fe, 0 0 28px rgba(186,230,253,0.42), inset 0 0 24px rgba(56,189,248,0.14) !important;}
+
+/* Responsive adjustment for 6 vs 8 lanes */
+body.is-landscape .lane-start-gate{width:64px;}
+body.is-landscape #host-cam-dock{padding:3px 5px;}
+body.is-landscape .host-cam-frame{width:34px;height:34px;}
+
 </style>
 </head>
 <body>
@@ -1537,29 +1817,30 @@ button:active, label.btn-dark:active, .monster-slot:active{
       <div id="hud-col">
         <!-- 1. Hook Banner -->
         <div class="hook-banner" id="hook-banner" title="3 نقرات سريعة لفتح الإعدادات">
-          🎮 لعبة تفاعلية للترفيه • التفاعل الأساسي عبر التعليقات والتكبيس • المشاركة اختيارية ✨
+          🎮 لعبة ترفيهية تفاعلية • شارك بعلم بلدك والتكبيس ✨
         </div>
 
-        <!-- 2. Control & Timer Bar -->
+        <!-- 2. Control & Timer Bar (Zero-Overlap Precision) -->
         <div class="top-ctrl-bar">
           <div class="ctrl-right">
             <div class="mode-pill" id="mode-pill">
               <img id="mode-icon" referrerpolicy="no-referrer" alt="">
-              <span id="mode-label">مرحلة 1</span>
+              <span id="mode-label">ملكي</span>
             </div>
             <button class="auto-esc-btn" id="btn-auto-esc">تطور ذكي ✓</button>
-            <button class="manual-mode-btn" id="btn-manual-mode" title="تغيير وضعية البث من الأول حتى مود الوحش">✨ مرحلة 1 ▸</button>
+            <button class="manual-mode-btn" id="btn-manual-mode" title="تغيير أجواء المضمار والهولوغرام">👑 ملكي ▸</button>
           </div>
 
           <div class="ctrl-center">
             <button class="go-live-btn" id="btn-oneclick-live">
               <span class="dot"></span>
-              <span id="live-btn-txt">تحويل مباشر للبث</span>
+              <span id="live-btn-txt">تحويل للبث</span>
             </button>
           </div>
 
           <div class="ctrl-left">
             <div class="timer-box" id="timer-display">00:45</div>
+            <button class="icon-btn" id="btn-cam-dock" title="إظهار/إخفاء نافذة الكاميرا">📷</button>
             <button class="icon-btn" id="btn-mute-quick" title="تشغيل/كتم الموسيقى">🔊</button>
             <button class="icon-btn" id="btn-orient" title="تبديل عمودي / أفقي">🖥️</button>
             <button class="icon-btn" id="btn-fs" title="ملء الشاشة">⛶</button>
@@ -1650,7 +1931,26 @@ button:active, label.btn-dark:active, .monster-slot:active{
           </div>
         </div>
 
-        <!-- 5. Continuous Scrolling Quick Join Strip (ALWAYS 1 COIN + Price Below Icon) -->
+        <!-- 4B. Toggleable Host Live Camera / Engagement Studio Dock (Above Flags Strip) -->
+        <div id="host-cam-dock">
+          <div class="host-cam-frame" id="host-cam-frame" title="اضغط لتشغيل/إيقاف الكاميرا الأمامية">
+            <video id="host-cam-video" autoplay playsinline muted></video>
+            <div class="host-cam-placeholder">📷<span>الكاميرا</span></div>
+            <div class="host-cam-live-dot"></div>
+          </div>
+          <div class="host-cam-body">
+            <div class="host-cam-top">
+              <span class="host-cam-title">🎙️ استوديو المذيع المباشر</span>
+            </div>
+            <div class="host-cam-cue" id="host-cam-cue">تفاعل بصوتك مع المتصدرين واسأل الجمهور عن علم بلدهم!</div>
+          </div>
+          <div class="host-cam-actions">
+            <button class="host-cam-btn" id="btn-toggle-livecam">تشغيل 📷</button>
+            <button class="host-cam-close" id="btn-hide-camdock" title="إخفاء نافذة الكاميرا">×</button>
+          </div>
+        </div>
+
+        <!-- 5. Continuous Scrolling Quick Join Strip (Arab Flags First + Fast Glide) -->
         <div class="qjoin-row">
           <div class="qjoin-marquee-viewport">
             <div class="qjoin-track" id="qjoin-track"></div>
@@ -1912,15 +2212,16 @@ button:active, label.btn-dark:active, .monster-slot:active{
 
         <div class="card-sec">
           <h3>
-            <span>وضعيات هدايا المضمار (8 هدايا فريدة بدون تكرار)</span>
+            <span>أوضاع وأجواء المضمار التفاعلية (تتبدل تلقائياً كل 80 ثانية)</span>
             <button class="auto-esc-btn" id="btn-sync-gifts">🔄 مزامنة</button>
           </h3>
           <div class="btn-row" style="flex-wrap:wrap">
-            <button class="btn-dark" data-tier="0">🌹 1 عملة</button>
-            <button class="btn-dark" data-tier="1">🫰 5-15</button>
-            <button class="btn-dark" data-tier="2">💎 20-99</button>
-            <button class="btn-dark" data-tier="3">👑 الملوك</button>
-            <button class="btn-dark" data-tier="4">👹 الوحش</button>
+            <button class="btn-dark" data-tier="0">👑 العرش الملكي</button>
+            <button class="btn-dark" data-tier="1">⚡ عاصفة البرق</button>
+            <button class="btn-dark" data-tier="2">🔥 بركان الأبطال</button>
+            <button class="btn-dark" data-tier="3">🌌 مجرة الملوك</button>
+            <button class="btn-dark" data-tier="4">💎 القصر الماسي</button>
+            <button class="btn-dark" data-tier="5">👹 ملحمة الأساطير</button>
           </div>
           <div class="gift-preview-grid" id="gift-preview-grid"></div>
         </div>
@@ -2132,33 +2433,207 @@ const GIFT_TIERS = [
   }
 ];
 
-// Stylized Galloping Horse SVG (flipped via .horse-flip to gallop RIGHT -> LEFT!)
-const HORSE_PALETTES = [
-  { body: '#d98a3c', dark: '#9a5418', mane: '#3b1d0a', saddle: '#16a34a' },
-  { body: '#f1f5f9', dark: '#94a3b8', mane: '#cbd5e1', saddle: '#dc2626' },
-  { body: '#92400e', dark: '#542307', mane: '#1c0f08', saddle: '#eab308' },
-  { body: '#e2e8f0', dark: '#64748b', mane: '#475569', saddle: '#2563eb' },
-  { body: '#c26529', dark: '#7c3410', mane: '#271308', saddle: '#dc2626' },
-  { body: '#475569', dark: '#1e293b', mane: '#0f172a', saddle: '#f59e0b' },
-  { body: '#b45309', dark: '#713106', mane: '#2a1204', saddle: '#16a34a' },
-  { body: '#f8fafc', dark: '#cbd5e1', mane: '#94a3b8', saddle: '#db2777' }
+// Authentic Purebred Arabian Horse Silhouettes (Inspired by Real Arabian Stallions & Queen's Long-Mane White Mare!)
+const ARABIAN_COATS = [
+  { name: 'أدهم ملكي', body1: '#3b4252', body2: '#11151f', shade: '#090b12', mane: '#05070c', sock: '#94a3b8', blaze: '#cbd5e1', gold: '#f5c84c' },
+  { name: 'أشقر عربي', body1: '#c86428', body2: '#7a2e0b', shade: '#4d1904', mane: '#381205', sock: '#f8fafc', blaze: '#fff7ed', gold: '#fde047' },
+  { name: 'كميت أصيل', body1: '#9f3b1d', body2: '#5c1808', shade: '#360c03', mane: '#120806', sock: '#1c1917', blaze: '#fef3c7', gold: '#f59e0b' },
+  { name: 'رمادي ملوكي', body1: '#e2e8f0', body2: '#94a3b8', shade: '#475569', mane: '#f1f5f9', sock: '#64748b', blaze: '#ffffff', gold: '#38bdf8' },
+  { name: 'ذهبي عربي', body1: '#eab308', body2: '#a16207', shade: '#713f12', mane: '#fef9c3', sock: '#fefce8', blaze: '#ffffff', gold: '#fb923c' },
+  { name: 'كستنائي فاخر', body1: '#854d27', body2: '#4a2511', shade: '#2a1206', mane: '#1c0b04', sock: '#f1f5f9', blaze: '#fde68a', gold: '#facc15' },
+  { name: 'أسود ليلي', body1: '#334155', body2: '#0f172a', shade: '#020617', mane: '#000000', sock: '#e2e8f0', blaze: '#f8fafc', gold: '#ef4444' },
+  { name: 'نحاسي ناري', body1: '#b45309', body2: '#6b2706', shade: '#3b1203', mane: '#260b02', sock: '#fef3c7', blaze: '#fffbeb', gold: '#fde047' }
 ];
-function buildHorseSVG(idx) {
-  const p = HORSE_PALETTES[idx % HORSE_PALETTES.length];
-  return `<div class="horse-flip"><svg class="horse-svg" viewBox="0 0 120 88" xmlns="http://www.w3.org/2000/svg">
-    <defs><linearGradient id="hb${idx}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${p.body}"/><stop offset="100%" stop-color="${p.dark}"/></linearGradient></defs>
-    <path d="M26 42 C12 38, 6 48, 5 58 C12 56, 18 53, 28 49 Z" fill="${p.mane}"/>
-    <g class="horse-leg-b"><path d="M35 50 L24 72 L18 79 L24 81 L32 72 L43 53 Z" fill="${p.dark}"/><path d="M40 51 L33 74 L29 82 L35 83 L42 73 L48 53 Z" fill="url(#hb${idx})"/></g>
-    <g class="horse-leg-f"><path d="M74 49 L88 68 L97 74 L93 79 L82 71 L69 52 Z" fill="${p.dark}"/><path d="M78 48 L95 62 L106 66 L104 72 L91 67 L73 53 Z" fill="url(#hb${idx})"/></g>
-    <path d="M27 44 C28 33, 45 31, 66 33 C75 30, 82 20, 88 14 C91 10, 95 10, 98 13 L111 22 C114 25, 112 31, 107 31 L98 29 C93 34, 88 43, 84 51 C70 57, 45 58, 30 52 Z" fill="url(#hb${idx})"/>
-    <path d="M87 14 C80 17, 73 24, 67 32 L73 33 C79 27, 84 21, 90 17 Z" fill="${p.mane}"/>
-    <polygon points="90,13 94,5 98,12" fill="${p.body}"/>
-    <circle cx="99" cy="19" r="2" fill="#0f172a"/><circle cx="99.6" cy="18.4" r="0.6" fill="#fff"/>
-    <path d="M46 32 L68 33 L66 47 L44 46 Z" fill="#ffffff"/>
-    <path d="M48 34 L66 35 L64 45 L46 44 Z" fill="${p.saddle}"/>
-    <rect x="52" y="37" width="10" height="5" rx="1" fill="#fde047" opacity="0.85"/>
+
+function buildHorseSVG(idx, isQueenMare = false) {
+  const uid = `ah_${idx}_${isQueenMare ? 'q' : 's'}`;
+  if (isQueenMare) {
+    // PURE PEARL-WHITE ARABIAN MARE WITH LONG FLOWING WAVY SILVER-WHITE MANE & TAIL (Queen Supporter Exclusive!)
+    return `<div class="horse-flip"><svg class="horse-svg" viewBox="0 0 144 92" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="${uid}_body" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="58%" stop-color="#f1f5f9"/>
+          <stop offset="100%" stop-color="#cbd5e1"/>
+        </linearGradient>
+        <linearGradient id="${uid}_mane" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="50%" stop-color="#fdf2f8"/>
+          <stop offset="100%" stop-color="#e0f2fe"/>
+        </linearGradient>
+        <linearGradient id="${uid}_gold" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#fde047"/>
+          <stop offset="50%" stop-color="#f472b6"/>
+          <stop offset="100%" stop-color="#fffbeb"/>
+        </linearGradient>
+      </defs>
+      <!-- High-Flagged Cascading Long Wavy Silver-White Tail -->
+      <path d="M32 41 C18 28, 6 33, 3 47 C8 44, 12 48, 7 58 C14 55, 19 60, 14 70 C24 64, 29 56, 36 48 Z" fill="url(#${uid}_mane)" stroke="#e2e8f0" stroke-width="0.9"/>
+      <path d="M31 43 C19 36, 12 44, 11 54 C17 51, 22 54, 19 63" fill="none" stroke="#f9a8d4" stroke-width="1.2" opacity="0.65"/>
+      <!-- Hind Legs (Graceful Arabian Stride) -->
+      <g class="horse-leg-b">
+        <path d="M40 50 L31 66 L22 79 L26 82 L36 69 L47 54 Z" fill="#cbd5e1"/>
+        <path d="M46 51 L41 68 L35 81 L40 83 L47 70 L54 53 Z" fill="url(#${uid}_body)"/>
+        <rect x="21" y="78" width="6" height="4" rx="1.5" fill="#94a3b8"/>
+        <rect x="34" y="80" width="6" height="4" rx="1.5" fill="#94a3b8"/>
+      </g>
+      <!-- Forelegs (High Arabian Action) -->
+      <g class="horse-leg-f">
+        <path d="M84 49 L99 63 L111 72 L107 76 L94 67 L79 53 Z" fill="#cbd5e1"/>
+        <path d="M89 47 L107 56 L122 57 L120 63 L103 62 L84 53 Z" fill="url(#${uid}_body)"/>
+        <rect x="106" y="72" width="6" height="4" rx="1.5" fill="#94a3b8"/>
+        <rect x="119" y="57" width="5" height="5" rx="1.5" fill="#94a3b8"/>
+      </g>
+      <!-- Sculpted Arabian Body & High Arched Swan Neck + Dished Arabian Head -->
+      <path d="M32 45 C32 33, 47 30, 69 33 C79 31, 88 21, 96 11 C100 6, 106 5, 111 9 L115 13 L127 20 C130 22, 129 27, 125 29 C121 30, 117 28, 113 26 C108 32, 102 42, 96 50 C81 56, 54 57, 36 52 Z" fill="url(#${uid}_body)" stroke="#e2e8f0" stroke-width="0.9"/>
+      <!-- Soft Arabian Muzzle Shading -->
+      <path d="M122 18 L128 21 C130 23, 129 27, 125 28 L119 26 Z" fill="#fbcfe8" opacity="0.65"/>
+      <!-- Iconic Flowing Extra-Long Wavy White Mane (Cascading Down Neck & Shoulder!) -->
+      <path d="M104 8 C94 10, 84 18, 76 28 C70 35, 62 43, 52 47 C58 49, 68 47, 76 41 C72 48, 63 54, 55 56 C66 56, 78 49, 86 39 C82 47, 74 54, 67 57 C78 56, 89 46, 95 34 C99 25, 104 16, 108 11 Z" fill="url(#${uid}_mane)" stroke="#f8fafc" stroke-width="0.8"/>
+      <path d="M100 11 C90 17, 81 29, 71 42 M95 16 C87 24, 78 36, 65 49" fill="none" stroke="#f9a8d4" stroke-width="1" opacity="0.7"/>
+      <!-- Perked Arabian Ears & Expressive Dark Eye -->
+      <polygon points="103,8 106,1 110,7" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.6"/>
+      <polygon points="107,8 111,2 113,8" fill="#fdf2f8"/>
+      <circle cx="115" cy="17" r="2.1" fill="#0f172a"/><circle cx="115.7" cy="16.3" r="0.7" fill="#fff"/>
+      <!-- Delicate Silver Arabian Halter & Sparkling Queen Tiara -->
+      <path d="M109 10 L114 25 M114 25 L125 23" fill="none" stroke="url(#${uid}_gold)" stroke-width="1.3"/>
+      <polygon points="102,4 106,0 109,4 112,0 115,4 113,7 104,7" fill="#fde047" stroke="#ec4899" stroke-width="0.6"/>
+      <!-- Pearl-Rose Royal Arabian Saddle Cloth -->
+      <path d="M55 32 L76 34 L73 47 L52 45 Z" fill="url(#${uid}_gold)" opacity="0.92"/>
+      <path d="M58 34 L73 35.5 L71 44 L56 43 Z" fill="#fdf2f8" opacity="0.8"/>
+      <!-- Sparkles -->
+      <circle cx="80" cy="15" r="1.5" fill="#fde047"/><circle cx="62" cy="24" r="1.3" fill="#f472b6"/><circle cx="18" cy="36" r="1.4" fill="#ffffff"/>
+    </svg></div>`;
+  }
+
+  const c = ARABIAN_COATS[idx % ARABIAN_COATS.length];
+  return `<div class="horse-flip"><svg class="horse-svg" viewBox="0 0 140 90" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="${uid}_b" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="${c.body1}"/>
+        <stop offset="62%" stop-color="${c.body2}"/>
+        <stop offset="100%" stop-color="${c.shade}"/>
+      </linearGradient>
+    </defs>
+    <!-- Authentic High-Flagged Arabian Tail -->
+    <path d="M31 41 C18 29, 8 34, 5 48 C11 45, 16 49, 12 58 C21 54, 27 50, 35 46 Z" fill="${c.mane}"/>
+    <!-- Muscular Arabian Hind Legs -->
+    <g class="horse-leg-b">
+      <path d="M39 49 L30 65 L21 78 L25 81 L35 68 L46 53 Z" fill="${c.shade}"/>
+      <path d="M45 50 L40 67 L34 80 L39 82 L46 69 L53 52 Z" fill="url(#${uid}_b)"/>
+      <path d="M36 74 L34 80 L39 82 L41 75 Z" fill="${c.sock}"/>
+    </g>
+    <!-- Extended Arabian Forelegs -->
+    <g class="horse-leg-f">
+      <path d="M83 48 L98 63 L109 73 L105 77 L93 67 L78 52 Z" fill="${c.shade}"/>
+      <path d="M88 46 L105 56 L120 59 L118 65 L102 62 L83 52 Z" fill="url(#${uid}_b)"/>
+      <path d="M111 58 L120 59 L118 65 L110 63 Z" fill="${c.sock}"/>
+    </g>
+    <!-- Sleek Arabian Body, High Arched Neck & Dished Arabian Face -->
+    <path d="M31 44 C31 32, 47 29, 69 32 C79 30, 88 20, 96 11 C100 6, 106 5, 111 9 L115 13 L127 20 C130 22, 129 27, 124 28 C120 29, 116 27, 112 25 C107 32, 101 41, 95 49 C80 55, 53 56, 35 51 Z" fill="url(#${uid}_b)"/>
+    <!-- Glossy Arabian Coat Highlight & White Face Blaze -->
+    <path d="M42 36 C56 33, 72 34, 84 37" fill="none" stroke="#ffffff" stroke-width="1.6" opacity="0.22" stroke-linecap="round"/>
+    <path d="M114 13 L126 20 L124 22 L113 15 Z" fill="${c.blaze}" opacity="0.72"/>
+    <!-- Flowing Arabian Mane -->
+    <path d="M102 9 C93 12, 84 20, 76 29 C81 30, 86 27, 92 22 C96 18, 101 14, 106 11 Z" fill="${c.mane}"/>
+    <path d="M97 14 C88 20, 80 28, 71 33 C76 34, 83 31, 89 26 Z" fill="${c.mane}" opacity="0.88"/>
+    <!-- Perked Ears & Fiery Eye -->
+    <polygon points="103,8 106,1 110,7" fill="${c.body1}"/>
+    <polygon points="107,8 111,2 113,8" fill="${c.shade}"/>
+    <circle cx="114.5" cy="17" r="2" fill="#090b10"/><circle cx="115.2" cy="16.3" r="0.65" fill="#fff"/>
+    <!-- Arabian Royal Gold Bridle & Ornamental Saddle Blanket -->
+    <path d="M108 10 L113 24 L124 22" fill="none" stroke="${c.gold}" stroke-width="1.2"/>
+    <path d="M54 31 L75 33 L72 46 L51 44 Z" fill="#0f172a" stroke="${c.gold}" stroke-width="1.3"/>
+    <path d="M57 34 L72 35.5 L70 43 L55 41.5 Z" fill="${c.gold}" opacity="0.88"/>
   </svg></div>`;
 }
+
+// =========================================================================
+// 2B. 6 DYNAMIC ARENA MOODS + MULTI-8D INTERACTIVE HOLOGRAMS + FEMALE QUEEN ENGINE
+// =========================================================================
+function makeHoloArtSvg(emoji, c1, c2, ringTxt = '') {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 180">
+    <defs>
+      <radialGradient id="hg" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="${c1}" stop-opacity="0.95"/>
+        <stop offset="55%" stop-color="${c2}" stop-opacity="0.45"/>
+        <stop offset="100%" stop-color="${c2}" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <ellipse cx="110" cy="92" rx="92" ry="72" fill="url(#hg)"/>
+    <path d="M35,112 Q110,32 185,112" fill="none" stroke="${c1}" stroke-width="2.2" opacity="0.55"/>
+    <path d="M48,70 Q110,148 172,70" fill="none" stroke="#ffffff" stroke-width="1.4" opacity="0.4"/>
+    <text x="110" y="106" text-anchor="middle" dominant-baseline="middle" font-size="88">${emoji}</text>
+  </svg>`;
+  return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+}
+
+const HOLO_GALLERY = {
+  falcon:   makeHoloArtSvg('🦅', '#38bdf8', '#0284c7'),
+  phoenix:  makeHoloArtSvg('🔥', '#fb923c', '#dc2626'),
+  stallion: makeHoloArtSvg('🐎', '#c084fc', '#4f46e5'),
+  queen:    makeHoloArtSvg('🦄', '#f472b6', '#ffffff'),
+  dragon:   makeHoloArtSvg('🐉', '#ef4444', '#f59e0b'),
+  crown:    makeHoloArtSvg('👑', '#fde047', '#d97706')
+};
+
+const ARENA_MOODS = [
+  { id: 0, name: 'العرش الملكي 👑', short: '👑 ملكي', bodyClass: '', holoKey: 'lion', holoLabel: '🦁 حضور الأسد الملكي 8D — اشتعل المضمار!', beast: false },
+  { id: 1, name: 'عاصفة البرق ⚡', short: '⚡ برق', bodyClass: 'mood-storm', holoKey: 'falcon', holoLabel: '🦅 صقر العاصفة 8D — سرعة البرق في الساحة!', beast: false },
+  { id: 2, name: 'بركان الأبطال 🔥', short: '🔥 بركان', bodyClass: 'mood-volcano', holoKey: 'phoenix', holoLabel: '🔥 عنقاء البركان 8D — المضمار يشتعل ناراً!', beast: false },
+  { id: 3, name: 'مجرة الملوك 🌌', short: '🌌 مجرة', bodyClass: 'mood-galaxy', holoKey: 'stallion', holoLabel: '🐎 الجواد المجري 8D — منافسة بين النجوم!', beast: false },
+  { id: 4, name: 'القصر الماسي 💎', short: '💎 ماسي', bodyClass: 'mood-diamond', holoKey: 'queen', holoLabel: '🦄 الفرس البيضاء الملكية 8D — بريق الماس!', beast: false },
+  { id: 5, name: 'ملحمة الأساطير 👹', short: '👹 أساطير', bodyClass: '', holoKey: 'dragon', holoLabel: '🐉 تنين الأساطير 8D — لحظة الحسم الكبرى!', beast: true }
+];
+
+const ARAB_COUNTRY_CODES = new Set([
+  'sy','sa','iq','iq-kr','eg','ps','jo','lb','ae','kw','qa','bh','om','ye',
+  'ma','dz','tn','ly','sd','mr','so','dj','km'
+]);
+
+const FEMALE_KEYWORDS = [
+  'نور','سارة','ساره','مريم','فاطمة','فاطمه','زينب','ريم','ريماس','لينا','ديمة','ديمه',
+  'دانة','دانه','هبة','هبه','آية','ايه','جود','حنين','ملاك','شهد','رغد','روان','تالا',
+  'سلمى','سلمى','يارا','ياسمين','هديل','أسيل','اسيل','أمل','امل','منى','ندى','ليلى','ليلي',
+  'لمى','جنا','جنى','غزل','شمس','قمر','ملك','أميرة','اميرة','اميره','فرح','مرح','وعد',
+  'العنود','نوف','مها','عبير','رشا','رنا','غادة','غاده','نورة','نوره','خديجة','عائشة',
+  'ميس','بيسان','سدن','تولين','تالين','لارا','مايا','نغم','سما','كادي','ليان','وتين',
+  'ريتاج','سيلين','إيلين','ايلين','ميار','جوري','رسيل','حلا','نرجس','فيروز','زهرة',
+  'بنت','أم ','ام ','ملكة','ملكه','الملكة','الملكه','الأميرة','الاميرة','الاميره','حواء',
+  'ديما','راما','رغدة','سجى','ضحى','تسنيم','رؤى','نوال','سعاد','سهام','إيمان','ايمان',
+  'ألاء','الاء','شيماء','أسماء','اسماء','صفاء','مروة','مروه','هند','بسمة','بسمه','نسمة',
+  'queen','princess','lady','girl','sara','sarah','nour','noor','mariam','maryam','fatima',
+  'reem','rimas','lina','maya','salma','yara','layla','nada','hana','farah','amira','kenzy',
+  'rama','dima','dana','hiba','aya','joud','haneen','malak','shahd','raghad','rawan','tala',
+  '🌸','🦋','💅','👸','🧕','👩','💖','🌷','🎀'
+];
+
+function isFemaleSupporterName(name) {
+  const s = String(name || '').toLowerCase().trim();
+  if (!s) return false;
+  for (const kw of FEMALE_KEYWORDS) {
+    if (s.includes(kw)) return true;
+  }
+  return false;
+}
+
+function getStrongestFemaleSupporter() {
+  const list = getSortedContributors();
+  for (const s of list) {
+    if (isFemaleSupporterName(s.name) && (s.impact > 0 || s.coins > 0 || s.comments > 0 || s.likes > 0)) {
+      return s;
+    }
+  }
+  return null;
+}
+
+const HOST_COACH_CUES = [
+  '🎙️ حيّ المتابعين الجدد واطلب منهم التعليق بعلم بلدهم!',
+  '🔥 الصراع مشتعل! اقرأ اسم المتصدر وحمّس منافسيه الآن!',
+  '💬 اسأل الجمهور: أي دولة ستقطع الخط الأحمر اليوم؟',
+  '🦄 شجّع أقوى ملكة بالبث لتظهر الفرس البيضاء الملكية ببلدها!',
+  '⚡ تفاعل بصوتك مع كل تعليق وتكبيس لرفع انتشار البث!'
+];
 
 // =========================================================================
 // 3. INDEXEDDB PERSISTENCE (MONSTERS, PERMANENT BGM BLOB, SYNCED GIFTS)
@@ -2694,13 +3169,17 @@ const state = {
   userCountry: {},
   userRoundContrib: {},
   beastMode: false,
-  wantFullscreen: true
+  wantFullscreen: true,
+  showCamDock: true,
+  queenCountryCode: "",
+  queenName: "",
+  lastMoodSwitchAt: Date.now()
 };
 
 (function loadPrefs() {
   try {
     const saved = JSON.parse(localStorage.getItem('royal_race_prefs_v4') || '{}');
-    ['account','wsUrl','laneCount','roundDuration','safeZone','safeTop','safeBottom','orientMode','sfx','volume','autoEscalate','autoStopDemo','autoDucking','micGain','micEcho'].forEach(k => {
+    ['account','wsUrl','laneCount','roundDuration','safeZone','safeTop','safeBottom','orientMode','sfx','volume','autoEscalate','autoStopDemo','autoDucking','micGain','micEcho','showCamDock'].forEach(k => {
       if (saved[k] !== undefined) state[k] = saved[k];
     });
     state.timeLeft = state.roundDuration;
@@ -2714,7 +3193,7 @@ function getPrefsPayload() {
     safeTop: state.safeTop, safeBottom: state.safeBottom, orientMode: state.orientMode,
     sfx: state.sfx, volume: state.volume, autoEscalate: state.autoEscalate,
     autoStopDemo: state.autoStopDemo, autoDucking: state.autoDucking,
-    micGain: state.micGain, micEcho: state.micEcho, wantFullscreen: state.wantFullscreen
+    micGain: state.micGain, micEcho: state.micEcho, wantFullscreen: state.wantFullscreen, showCamDock: state.showCamDock
   };
 }
 function savePrefs(permanent = false) {
@@ -2795,49 +3274,91 @@ function initRound(resetWins = false) {
 }
 
 function renderModeBar() {
-  const tier = GIFT_TIERS[state.tierIndex] || GIFT_TIERS[0];
-  const g0 = tier.gifts[0];
-  const img = document.getElementById('mode-icon');
-  if (img && g0) {
-    img.src = g0.img;
-    img.onerror = () => { img.onerror = null; img.src = emojiToSvgUri(g0.fallback); };
-  }
+  const mood = ARENA_MOODS[state.tierIndex % ARENA_MOODS.length] || ARENA_MOODS[0];
   const lbl = document.getElementById('mode-label');
-  if (lbl) lbl.textContent = state.autoEscalate ? tier.short : 'يدوي';
+  if (lbl) lbl.textContent = mood.short;
 
   const escBtn = document.getElementById('btn-auto-esc');
   if (escBtn) {
     escBtn.classList.toggle('off', !state.autoEscalate);
     escBtn.textContent = state.autoEscalate ? 'تطور ذكي ✓' : 'تحكم يدوي';
   }
-  document.body.classList.toggle('manual-mode-on', !state.autoEscalate);
   const manBtn = document.getElementById('btn-manual-mode');
   if (manBtn) {
-    manBtn.classList.toggle('visible', !state.autoEscalate);
-    manBtn.classList.toggle('is-beast', !!tier.beast || state.beastMode);
-    manBtn.textContent = `${tier.short} ▸`;
+    manBtn.classList.add('visible');
+    manBtn.classList.toggle('is-beast', !!mood.beast || state.beastMode);
+    manBtn.textContent = `${mood.short} ▸`;
+  }
+}
+
+function applyArenaMood(idx, silent = false) {
+  const moodIdx = ((Number(idx) || 0) % ARENA_MOODS.length + ARENA_MOODS.length) % ARENA_MOODS.length;
+  state.tierIndex = moodIdx;
+  state.lastMoodSwitchAt = Date.now();
+  const mood = ARENA_MOODS[moodIdx];
+
+  document.body.classList.remove('mood-storm', 'mood-volcano', 'mood-galaxy', 'mood-diamond');
+  if (mood.bodyClass) document.body.classList.add(mood.bodyClass);
+  setBeastHorrorMode(!!mood.beast, false);
+
+  renderModeBar();
+  if (typeof syncButtonStates === 'function') syncButtonStates();
+
+  if (!silent) {
+    triggerHologram(mood.holoKey, mood.holoLabel, 2800, true);
+    setTicker(`✨ تغيّرت أجواء المضمار إلى: ${mood.name}!`);
+    showToast(`✨ أجواء المضمار: ${mood.name}`);
   }
 }
 
 function evaluateAutoEscalation() {
-  if (!state.autoEscalate) return;
-  const v = Number(state.viewers || 0);
-  const c = Number(state.sessionCoins || 0);
-  let target = 0;
-  if (v >= 350 || c >= 800) target = 4;       // 👹 وضع الوحش
-  else if (v >= 180 || c >= 400) target = 3;  // 👑 وضع الملوك
-  else if (v >= 75 || c >= 150) target = 2;   // 💎 وضع النخبة 20-99
-  else if (v >= 25 || c >= 40) target = 1;    // 🫰 وضع 5-15 عملة
-
-  if (target !== state.tierIndex) {
-    setGiftTier(target, true);
-    setTicker(`⚡ ارتفع حماس المضمار إلى: ${GIFT_TIERS[target].name}!`);
+  // Now driven smoothly by auto-mood cycling (every 75-85s) so the live stream stays visually fresh for TikTok!
+  if (!state.autoEscalate || !state.roundActive) return;
+  const now = Date.now();
+  if (now - (state.lastMoodSwitchAt || 0) >= 80000) {
+    const nextIdx = (state.tierIndex + 1) % ARENA_MOODS.length;
+    applyArenaMood(nextIdx, false);
   }
 }
+// Auto-cycle arena mood + 8D hologram every ~80 seconds when "تطور ذكي" is ON!
+setInterval(() => {
+  if (state.autoEscalate && state.roundActive) evaluateAutoEscalation();
+}, 10000);
 
 function cycleManualMode() {
-  const next = (state.tierIndex + 1) % GIFT_TIERS.length;
-  setGiftTier(next, false);
+  const next = (state.tierIndex + 1) % ARENA_MOODS.length;
+  applyArenaMood(next, false);
+}
+
+// Compute Proportional Horse Positions along the wide track (NEVER finishes before timer hits 00:00!)
+function recomputeProportionalPositions() {
+  const totalSec = Math.max(15, Number(state.roundDuration) || 45);
+  const elapsed = Math.max(0, totalSec - Math.max(0, Number(state.timeLeft) || 0));
+  const timeRatio = Math.min(1, elapsed / totalSec); // 0 -> 1 smoothly over the full round duration!
+
+  let maxScore = 0;
+  for (const l of state.lanes) {
+    if (l.score > maxScore) maxScore = l.score;
+  }
+
+  // Leader advances proportionally with BOTH time AND interaction energy (up to 84% right before the Red Finish Line!)
+  // Leaving the dramatic crossing (94% across the Red Finish Line) for 00:00!
+  const activityFactor = maxScore > 0 ? Math.min(1, Math.log1p(maxScore) / Math.log1p(180)) : 0;
+  const leaderCeiling = maxScore > 0
+    ? Math.min(83, 14 + timeRatio * 54 + activityFactor * 16)
+    : (3 + timeRatio * 8);
+
+  state.lanes.forEach(lane => {
+    if (maxScore <= 0 || lane.score <= 0) {
+      lane.progress = Math.max(2, Math.min(10, 2 + timeRatio * 4));
+    } else {
+      const ratio = lane.score / maxScore; // 0..1
+      // Gentle sqrt curve keeps competition exciting & proportional without bunching everyone at 0!
+      const rel = Math.pow(ratio, 0.78);
+      const target = 5 + rel * (leaderCeiling - 5);
+      lane.progress = Math.min(83, Math.max(3, target));
+    }
+  });
 }
 
 function renderAllLanes() {
@@ -2845,47 +3366,49 @@ function renderAllLanes() {
   stage.innerHTML = '';
   document.documentElement.style.setProperty('--lanes', String(state.laneCount));
 
+  // Identify strongest female supporter for the Queen's Long-Mane White Arabian Mare!
+  const queen = getStrongestFemaleSupporter();
+  const queenCode = queen ? (state.userCountry[queen.key] || queen.country || '') : '';
+  state.queenCountryCode = queenCode;
+  state.queenName = queen ? queen.name : '';
+
   state.lanes.forEach((lane, idx) => {
     const c = COUNTRY_MAP[lane.code] || COUNTRIES[0];
+    const isQueenLane = Boolean(queenCode && lane.code === queenCode);
+    lane.isQueen = isQueenLane;
+
     const el = document.createElement('div');
-    el.className = 'lane';
+    el.className = 'lane' + (isQueenLane ? ' queen-lane' : '');
     el.id = 'lane-' + lane.code;
     el.style.background = `linear-gradient(270deg, rgba(8,11,18,0.95) 0%, ${hexToRgba(c.c1, 0.34)} 48%, ${hexToRgba(c.c2, 0.36)} 100%)`;
-    el.onclick = () => { if (state.tiktokLive) { boostCountry(lane.code, 5, 'المذيع', '', 0, '', true); } else { boostCountry(lane.code, 10, 'تجربة', '', lane.gift.coins, lane.gift.name); } };
+    el.onclick = () => {
+      if (state.tiktokLive) boostCountry(lane.code, 12, 'المذيع', '', 0, '', true, '⚡ +12');
+      else boostCountry(lane.code, 16, 'تجربة', '', 1, 'تيربو');
+    };
 
     const flagUri = getFlagUrl(lane.code);
-    // Runway on LEFT (next to finish-line), Gift column stays on RIGHT!
+    // ZERO TikTok gift icons! Wide open runway on LEFT (with Red Finish Line + empty zone), Starting Gate on RIGHT (Rank ABOVE Flag)!
     el.innerHTML = `
       <div class="lane-runway">
         <img class="lane-flag-bg" src="${flagUri}" alt="${c.ar}">
         <div class="flag-wave-sheen"></div>
         <div class="lane-fire-fx"></div>
+        <div class="lane-yard-ticks"></div>
         <div class="lane-speedlines"></div>
         <div class="lane-progress-glow" id="glow-${lane.code}"></div>
         <div class="horse-mover" id="horse-${lane.code}" style="right:${lane.progress}%">
+          <div class="horse-top-tag" id="htag-${lane.code}">${isQueenLane ? '🦄 ' + state.queenName.slice(0, 10) : ('⚡ ' + Math.round(lane.score))}</div>
           <div class="nitro-flame"></div>
-          <div class="leader-crown">👑</div>
-          ${buildHorseSVG(lane.horseIdx)}
-        </div>
-        <div class="lane-left-cluster">
-          <div class="lane-top-badge" id="tbadge-${lane.code}">👑 #1</div>
-          <div class="lane-country-pill">
-            <img src="${flagUri}" alt="${c.ar}">
-            <span>${c.ar}</span>
-          </div>
+          <div class="queen-sparkle-trail"></div>
+          <div class="horse-svg-holder" id="hsvg-${lane.code}">${buildHorseSVG(lane.horseIdx, isQueenLane)}</div>
         </div>
       </div>
-      <div class="lane-gift-col">
-        <div class="rank-num" id="rnum-${lane.code}">${idx + 1}</div>
-        <img class="lane-gift-icon" id="gimg-${lane.code}" referrerpolicy="no-referrer" src="${lane.gift.img}" alt="${lane.gift.name}">
-        <div class="lane-gift-meta">
-          <div class="lane-gift-name" id="gname-${lane.code}">${lane.gift.name}</div>
-          <div class="lane-gift-coin">⚡ +<span id="gcoin-${lane.code}">${lane.gift.coins * 10}</span></div>
-        </div>
+      <div class="lane-start-gate">
+        <div class="gate-rank-top" id="rnum-${lane.code}">#${idx + 1}</div>
+        <img class="gate-flag-img" src="${flagUri}" alt="${c.ar}">
+        <div class="gate-country-name">${c.ar}</div>
       </div>
     `;
-    const gimg = el.querySelector('.lane-gift-icon');
-    gimg.onerror = () => { gimg.onerror = null; gimg.src = emojiToSvgUri(lane.gift.fallback || '⚡'); };
     stage.appendChild(el);
   });
   updateLanePositions();
@@ -2898,8 +3421,40 @@ function hexToRgba(hex, a) {
 
 let lastLeaderCode = '';
 let lastOvertakeAt = 0;
+let lastQueenAnnouncedKey = '';
 function updateLanePositions() {
-  const sorted = [...state.lanes].sort((a, b) => (b.progress - a.progress) || (b.score - a.score));
+  if (state.roundActive) recomputeProportionalPositions();
+
+  // Check if Strongest Female Supporter switched lanes -> transform her lane's horse into the White Long-Mane Arabian Mare!
+  const queen = getStrongestFemaleSupporter();
+  const newQueenCode = queen ? (state.userCountry[queen.key] || queen.country || '') : '';
+  const newQueenName = queen ? queen.name : '';
+  if (newQueenCode !== state.queenCountryCode || newQueenName !== state.queenName) {
+    const oldQueenCode = state.queenCountryCode;
+    state.queenCountryCode = newQueenCode;
+    state.queenName = newQueenName;
+    [oldQueenCode, newQueenCode].forEach(qCode => {
+      if (!qCode) return;
+      const l = state.lanes.find(x => x.code === qCode);
+      const lEl = document.getElementById('lane-' + qCode);
+      const holder = document.getElementById('hsvg-' + qCode);
+      if (l && lEl && holder) {
+        const isQ = qCode === newQueenCode;
+        l.isQueen = isQ;
+        lEl.classList.toggle('queen-lane', isQ);
+        holder.innerHTML = buildHorseSVG(l.horseIdx, isQ);
+      }
+    });
+    if (queen && newQueenCode && lastQueenAnnouncedKey !== (queen.key + ':' + newQueenCode)) {
+      lastQueenAnnouncedKey = queen.key + ':' + newQueenCode;
+      const qcAr = COUNTRY_MAP[newQueenCode] ? COUNTRY_MAP[newQueenCode].ar : '';
+      if (qcAr && queen.impact >= 15) {
+        triggerHologram('queen', `🦄 الفرس البيضاء الملكية دخلت لمضمار ${qcAr} بقيادة ${queen.name}! 👑`, 2400, false);
+      }
+    }
+  }
+
+  const sorted = [...state.lanes].sort((a, b) => (b.score - a.score) || (b.progress - a.progress));
   const stepPct = 100 / state.laneCount;
   const topLabels = ['👑 #1', '🔥 #2', '⚡ #3'];
 
@@ -2914,24 +3469,35 @@ function updateLanePositions() {
     else if (rankIdx === 2) el.classList.add('rank-3');
 
     const rnum = document.getElementById('rnum-' + lane.code);
-    if (rnum) rnum.textContent = String(rankIdx + 1);
+    if (rnum) rnum.textContent = rankIdx < 3 ? topLabels[rankIdx] : `#${rankIdx + 1}`;
 
-    const tb = document.getElementById('tbadge-' + lane.code);
-    if (tb && rankIdx < 3) tb.textContent = topLabels[rankIdx];
+    const htag = document.getElementById('htag-' + lane.code);
+    if (htag) {
+      if (lane.isQueen && state.queenName) {
+        htag.textContent = `🦄 ${state.queenName.slice(0, 9)} • ⚡${Math.round(lane.score)}`;
+      } else if (rankIdx === 0 && lane.score > 0) {
+        htag.textContent = `👑 #1 • ⚡${Math.round(lane.score)}`;
+      } else {
+        htag.textContent = `⚡ ${Math.round(lane.score)}`;
+      }
+    }
 
-    // Horse moves RIGHT -> LEFT by increasing `right` percentage!
+    // Horse moves RIGHT -> LEFT cleanly (0%..84% during race, 94% on dramatic crossing at 00:00!)
     const horse = document.getElementById('horse-' + lane.code);
-    if (horse) horse.style.right = Math.min(84, Math.max(2, lane.progress)) + '%';
+    if (horse) {
+      const cap = state.roundActive ? 83 : 95;
+      horse.style.right = Math.min(cap, Math.max(2, lane.progress)) + '%';
+    }
 
     const glow = document.getElementById('glow-' + lane.code);
     if (glow) glow.style.width = Math.min(100, lane.progress + 10) + '%';
   });
 
-  // Dramatic Overtake Shockwave & Epic Battle-Horn when a stronger competitor steals #1!
-  if (sorted.length > 0 && sorted[0].score > 0) {
+  // Dramatic Overtake Shockwave when a stronger competitor steals #1!
+  if (state.roundActive && sorted.length > 0 && sorted[0].score > 0) {
     const newLeader = sorted[0].code;
     const now = Date.now();
-    if (lastLeaderCode && lastLeaderCode !== newLeader && (now - lastOvertakeAt) > 2200) {
+    if (lastLeaderCode && lastLeaderCode !== newLeader && (now - lastOvertakeAt) > 3000) {
       lastOvertakeAt = now;
       const winEl = document.getElementById('lane-' + newLeader);
       if (winEl) {
@@ -2947,15 +3513,19 @@ function updateLanePositions() {
   }
 }
 
-// Continuous Marquee of ALL waiting countries with 1-COIN gifts ONLY & price cleanly BELOW icon!
+// FAST Scrolling Quick Join Strip — ARAB FLAGS FIRST & DOMINANT, Foreign Flags Strictly at the END!
 function renderScrollingQuickJoin() {
   const track = document.getElementById('qjoin-track');
   const activeSet = new Set(state.lanes.map(l => l.code));
-  const waiting = COUNTRIES.filter(c => !activeSet.has(c.code));
+  const waitingAll = COUNTRIES.filter(c => !activeSet.has(c.code));
 
-  // ZERO duplicate gifts colliding with active track lanes!
-  // Clean luxury flags — viewers enter any waiting country instantly by commenting its flag!
-  const buildCards = () => waiting.map(c => `
+  const waitingArab = waitingAll.filter(c => ARAB_COUNTRY_CODES.has(c.code));
+  const waitingForeign = waitingAll.filter(c => !ARAB_COUNTRY_CODES.has(c.code));
+
+  // Arab countries always appear FIRST (repeated twice for rich Arab presence), foreign countries strictly at the END!
+  const ordered = [...waitingArab, ...waitingArab, ...waitingForeign];
+
+  const buildCards = () => ordered.map(c => `
     <div class="qj-card" data-code="${c.code}">
       <img class="qj-flag" src="${getFlagUrl(c.code)}" alt="${c.ar}">
       <div class="qj-name">${c.ar}</div>
@@ -2964,7 +3534,8 @@ function renderScrollingQuickJoin() {
 
   const chunk = buildCards();
   track.innerHTML = chunk + chunk;
-  const durSec = Math.max(36, Math.round(waiting.length * 1.9));
+  // Noticeably faster & livelier smooth scroll (~26-34s instead of 95s!)
+  const durSec = Math.max(18, Math.round(ordered.length * 0.65));
   track.style.setProperty('--qj-dur', durSec + 's');
 
   track.querySelectorAll('.qj-card').forEach(card => {
@@ -3487,15 +4058,16 @@ function bringCountryIntoRace(code, userName = 'مشاهد', avatar = '', coins 
   }
   let lowestIdx = 0;
   for (let i = 1; i < state.lanes.length; i++) {
-    if (state.lanes[i].progress < state.lanes[lowestIdx].progress) lowestIdx = i;
+    if (state.lanes[i].score < state.lanes[lowestIdx].score) lowestIdx = i;
   }
   const tierGifts = getCurrentTierGifts();
   state.lanes[lowestIdx] = {
-    code, score: coins > 0 ? coins * 10 : 6,
-    progress: coins > 0 ? Math.min(35, 11 + coins * 1.8) : 10,
+    code, score: coins > 0 ? coins * 15 : 10,
+    progress: 10,
     gift: tierGifts[lowestIdx % tierGifts.length],
-    horseIdx: lowestIdx, boostTimer: null
+    horseIdx: lowestIdx, boostTimer: null, isQueen: false
   };
+  recomputeProportionalPositions();
   renderAllLanes();
   renderScrollingQuickJoin();
   const c = COUNTRY_MAP[code];
@@ -3569,10 +4141,16 @@ function triggerHologram(mode = 'lion', customLabel = '', durationMs = 2800, pla
 
   const isAvatarMode = mode === 'throne' && !!customAvatarUrl;
   const meta = {
-    lion:   { src: state.monsters.lion, label: '🦁 حضور الأسد الملكي — طاقة أسطورية', mega: true },
-    wolf:   { src: state.monsters.wolf, label: '🐺 طيف الذئب 8D — سرعة خارقة', mega: false },
-    fox:    { src: state.monsters.fox,  label: '🦊 طيف الثعلب 8D — اشتعال المضمار', mega: false },
-    throne: { src: customAvatarUrl || state.monsters.lion, label: '👑 انقلاب بالعرش الملكي!', mega: true }
+    lion:     { src: state.monsters.lion, label: '🦁 حضور الأسد الملكي — طاقة أسطورية', mega: true },
+    wolf:     { src: state.monsters.wolf, label: '🐺 طيف الذئب 8D — سرعة خارقة', mega: false },
+    fox:      { src: state.monsters.fox,  label: '🦊 طيف الثعلب 8D — اشتعال المضمار', mega: false },
+    falcon:   { src: HOLO_GALLERY.falcon, label: '🦅 صقر العاصفة 8D — سرعة البرق!', mega: false },
+    phoenix:  { src: HOLO_GALLERY.phoenix, label: '🔥 عنقاء البركان 8D — اشتعال الساحة!', mega: true },
+    stallion: { src: HOLO_GALLERY.stallion, label: '🐎 الجواد العربي 8D — انطلاقة مجرية!', mega: true },
+    queen:    { src: HOLO_GALLERY.queen, label: '🦄 الفرس البيضاء الملكية 8D — تاج الساحة!', mega: true },
+    dragon:   { src: HOLO_GALLERY.dragon, label: '🐉 تنين الأساطير 8D — قوة خارقة!', mega: true },
+    crown:    { src: HOLO_GALLERY.crown, label: '👑 التاج الملكي 8D — من سيحسم الجولة؟', mega: false },
+    throne:   { src: customAvatarUrl || state.monsters.lion, label: '👑 انقلاب بالعرش الملكي!', mega: true }
   }[mode] || { src: state.monsters.lion, label: '🦁 هولوغرام 8D ملكي', mega: true };
 
   img.classList.toggle('is-avatar', isAvatarMode);
@@ -3628,9 +4206,9 @@ function boostCountry(code, deltaProgress, userName = 'مشاهد', avatar = '',
   let lane = state.lanes.find(l => l.code === code);
   if (!lane) { bringCountryIntoRace(code, userName, avatar, coins, skipRecord, uKey, avatarFallbacks); return; }
 
-  const addScore = coins > 0 ? coins * 10 : Math.max(1, Math.round(deltaProgress));
+  const addScore = coins > 0 ? coins * 15 : Math.max(1, Math.round(deltaProgress));
   lane.score += addScore;
-  lane.progress = Math.min(86, lane.progress + deltaProgress);
+  recomputeProportionalPositions();
 
   if (uKey && userName !== 'المذيع' && userName !== 'تجربة') {
     if (!state.userRoundContrib[uKey] || state.userRoundContrib[uKey].code !== code) {
@@ -3666,7 +4244,7 @@ function boostCountry(code, deltaProgress, userName = 'مشاهد', avatar = '',
 
   scheduleUI('lanes');
   checkRivalryTension();
-  if (lane.progress >= 84) finishRound(lane.code);
+  // Round ONLY ends when the precision timer reaches 00:00 (proportional suspense until the last second!)
 }
 
 let _lastDethroneHoloAt = 0;
@@ -3784,16 +4362,7 @@ setInterval(() => {
 }, 60000);
 
 function setGiftTier(idx, silent = false) {
-  state.tierIndex = Math.max(0, Math.min(GIFT_TIERS.length - 1, idx));
-  const tier = GIFT_TIERS[state.tierIndex];
-  const tierGifts = getCurrentTierGifts();
-  state.lanes.forEach((l, i) => { l.gift = tierGifts[i % tierGifts.length]; });
-  setBeastHorrorMode(!!tier.beast, !silent);
-  renderAllLanes();
-  renderModeBar();
-  renderGiftPreviewGrid();
-  if (typeof syncButtonStates === 'function') syncButtonStates();
-  if (!silent) showToast(`⚡ تم التحويل إلى: ${tier.name}`);
+  applyArenaMood(idx, silent);
 }
 
 function speakArabicAI(text) {
@@ -3812,96 +4381,133 @@ function finishRound(winnerCode) {
   document.body.classList.remove('final-10');
   hideHologram();
 
-  const sorted = [...state.lanes].sort((a, b) => (b.progress - a.progress) || (b.score - a.score));
-  const winCode = winnerCode || sorted[0].code;
+  // Sort strictly by highest SCORE first (then progress) -> 100% accurate winner & flag!
+  const sorted = [...state.lanes].sort((a, b) => (b.score - a.score) || (b.progress - a.progress));
+  const winCode = (winnerCode && COUNTRY_MAP[winnerCode]) ? winnerCode : (sorted[0] ? sorted[0].code : 'sy');
   const wc = COUNTRY_MAP[winCode] || COUNTRIES[0];
+
+  // Dramatic Winning Horse Dash ACROSS the Red Finish Line into the Victory Zone + Explosion!
+  const winLane = state.lanes.find(l => l.code === winCode);
+  if (winLane) {
+    winLane.progress = 95;
+    const winEl = document.getElementById('lane-' + winCode);
+    const horseEl = document.getElementById('horse-' + winCode);
+    if (horseEl) horseEl.style.right = '94%';
+    if (winEl) {
+      winEl.classList.add('winner-burst');
+      const rw = winEl.querySelector('.lane-runway');
+      if (rw) {
+        const boom = document.createElement('div');
+        boom.className = 'finish-boom-burst';
+        rw.appendChild(boom);
+        setTimeout(() => boom.remove(), 950);
+      }
+    }
+  }
+
   state.countryWins[winCode] = (state.countryWins[winCode] || 0) + 1;
   renderTop3Podium();
   sfxWin();
+  setTicker(`🏆 ${wc.ar} قطعت الخط الأحمر وتُوّجت بطلة الجولة رسمياً! 👑🔥`);
   speakArabicAI(`مبروك فوز دولة ${wc.ar} ببطولة الجولة!`);
 
-  document.getElementById('vic-flag').src = getFlagUrl(winCode);
-  document.getElementById('vic-title').textContent = `🏆 بطل الجولة: ${wc.ar}!`;
+  setTimeout(() => {
+    const winEl = document.getElementById('lane-' + winCode);
+    if (winEl) winEl.classList.remove('winner-burst');
 
-  const heroes = getSortedContributors();
-  const king = heroes[0];
-  const mvpBg = document.getElementById('vic-mvp-bg');
-  const mvpFlag = document.getElementById('vic-mvp-flag');
-  const mvpBadge = document.getElementById('vic-mvp-badge');
-  const mvpName = document.getElementById('vic-mvp-name');
-  const mvpStats = document.getElementById('vic-mvp-stats');
-  const mvpRfWrap = document.getElementById('vic-mvp-rf-wrap');
-  const mvpRfSvg = document.getElementById('vic-mvp-rf-svg');
-  const mvpCore = document.getElementById('vic-mvp-av-core');
+    // Guarantee EXACT winning country flag & title!
+    const vf = document.getElementById('vic-flag');
+    if (vf) { vf.src = getFlagUrl(winCode); vf.alt = wc.ar; }
+    document.getElementById('vic-title').textContent = `🏆 بطل الجولة: ${wc.ar}!`;
 
-  if (king) {
-    const fm = getFrameMetaForUser(king, king.gifterLevel || 0);
-    mvpBg.style.backgroundImage = `url("${state.monsters[fm.animal]}")`;
-    if (mvpRfWrap) mvpRfWrap.className = 'rf-wrap ' + fm.cls;
-    if (mvpRfSvg) mvpRfSvg.innerHTML = getRoyalFrameSvg(fm.tier);
-    if (mvpCore) mvpCore.innerHTML = buildAvatarImgHtml(king.name, king.avatar, king.avatarFallbacks);
-    mvpFlag.src = getFlagUrl(state.userCountry[king.key] || king.country || winCode);
-    mvpBadge.textContent = `${fm.label} — نجم التفاعل في الجولة`;
-    mvpName.textContent = king.name;
-    const st = [`⚡ ${Math.round(king.impact)} نقطة`];
-    if (king.coins > 0) st.push(`🚀 +${king.coins * 10}`);
-    if (king.likes > 0) st.push(`❤️ ${king.likes}`);
-    if (king.shares > 0) st.push(`🔥 ${king.shares}`);
-    if (king.comments > 0) st.push(`💬 ${king.comments}`);
-    mvpStats.textContent = st.join(' • ');
-  } else {
-    mvpBg.style.backgroundImage = `url("${state.monsters.lion}")`;
-    if (mvpRfWrap) mvpRfWrap.className = 'rf-wrap rf-t3';
-    if (mvpRfSvg) mvpRfSvg.innerHTML = getRoyalFrameSvg(3);
-    if (mvpCore) mvpCore.innerHTML = `<img src="${state.monsters.lion}" alt="الأسد">`;
-    mvpFlag.src = getFlagUrl(winCode);
-    mvpBadge.textContent = '🦁 أسد الجولة';
-    mvpName.textContent = `جمهور ${wc.ar} البطل!`;
-    mvpStats.textContent = 'علّق وكبّس لتظهر صورتك هنا!';
-  }
+    const heroes = getSortedContributors();
+    // Prefer top hero who backed the WINNING country so their flag matches the winner, fallback to #1 overall!
+    const winCountryHeroes = heroes.filter(h => (state.userCountry[h.key] || h.country) === winCode);
+    const king = winCountryHeroes[0] || heroes[0];
 
-  const heroesBox = document.getElementById('vic-heroes');
-  const rankEmojis = ['🥇', '🥈', '🥉'];
-  heroesBox.innerHTML = heroes.slice(0, 3).map((h, i) => {
-    const fm = getFrameMetaForUser(h, h.gifterLevel || 0);
-    const avHtml = buildAvatarImgHtml(h.name, h.avatar, h.avatarFallbacks);
-    const hc = state.userCountry[h.key] || h.country || winCode;
-    return `<div class="vic-hero-frame h${i+1}">
-      <div class="vic-hero-avbox">
-        <div class="rf-wrap ${fm.cls}"><div class="rf-aura"></div><div class="rf-core">${avHtml}</div><div class="rf-svg">${getRoyalFrameSvg(fm.tier)}</div></div>
-        <img class="vic-hero-fl" src="${getFlagUrl(hc)}" alt="">
-      </div>
-      <div class="vic-hero-txt">
-        <div class="vic-hero-nm">${rankEmojis[i]} ${h.name}</div>
-        <div class="vic-hero-pt">${fm.short} • ⚡${Math.round(h.impact)} نقطة</div>
-      </div>
-    </div>`;
-  }).join('');
+    const mvpBg = document.getElementById('vic-mvp-bg');
+    const mvpFlag = document.getElementById('vic-mvp-flag');
+    const mvpBadge = document.getElementById('vic-mvp-badge');
+    const mvpName = document.getElementById('vic-mvp-name');
+    const mvpStats = document.getElementById('vic-mvp-stats');
+    const mvpRfWrap = document.getElementById('vic-mvp-rf-wrap');
+    const mvpRfSvg = document.getElementById('vic-mvp-rf-svg');
+    const mvpCore = document.getElementById('vic-mvp-av-core');
 
-  const medals = ['🥇', '🥈', '🥉'];
-  document.getElementById('vic-top3').innerHTML = sorted.slice(0, 3).map((l, i) => {
-    const c = COUNTRY_MAP[l.code] || COUNTRIES[0];
-    return `<div class="vic-p-card"><span>${medals[i]}</span><img src="${getFlagUrl(l.code)}"><span>${c.ar}</span></div>`;
-  }).join('');
-  document.getElementById('vic-tag').textContent = `@${state.account === '__AUTO__' ? 'monsurgani' : state.account} • مضمار الملوك الدولي`;
-
-  const ov = document.getElementById('victory-overlay');
-  ov.classList.add('show');
-  launchConfetti();
-
-  let sec = 10;
-  document.getElementById('vic-next').textContent = `الجولة الجديدة تبدأ خلال ${sec} ثوانٍ...`;
-  clearInterval(state._vicTimer);
-  state._vicTimer = setInterval(() => {
-    sec--;
-    if (sec <= 0) {
-      clearInterval(state._vicTimer);
-      ov.classList.remove('show');
-      initRound(false);
+    if (king) {
+      const fm = getFrameMetaForUser(king, king.gifterLevel || 0);
+      const kingCountry = (state.userCountry[king.key] && COUNTRY_MAP[state.userCountry[king.key]])
+        ? state.userCountry[king.key]
+        : (king.country && COUNTRY_MAP[king.country] ? king.country : winCode);
+      mvpBg.style.backgroundImage = `url("${state.monsters[fm.animal]}")`;
+      if (mvpRfWrap) mvpRfWrap.className = 'rf-wrap ' + fm.cls;
+      if (mvpRfSvg) mvpRfSvg.innerHTML = getRoyalFrameSvg(fm.tier);
+      if (mvpCore) mvpCore.innerHTML = buildAvatarImgHtml(king.name, king.avatar, king.avatarFallbacks);
+      mvpFlag.src = getFlagUrl(kingCountry);
+      mvpBadge.textContent = `${fm.label} — نجم التتويج (${COUNTRY_MAP[kingCountry].ar})`;
+      mvpName.textContent = king.name;
+      const st = [`⚡ ${Math.round(king.impact)} نقطة`];
+      if (king.coins > 0) st.push(`🚀 +${king.coins * 15}`);
+      if (king.likes > 0) st.push(`❤️ ${king.likes}`);
+      if (king.shares > 0) st.push(`🔥 ${king.shares}`);
+      if (king.comments > 0) st.push(`💬 ${king.comments}`);
+      mvpStats.textContent = st.join(' • ');
     } else {
-      document.getElementById('vic-next').textContent = `الجولة الجديدة تبدأ خلال ${sec} ثوانٍ...`;
+      mvpBg.style.backgroundImage = `url("${state.monsters.lion}")`;
+      if (mvpRfWrap) mvpRfWrap.className = 'rf-wrap rf-t3';
+      if (mvpRfSvg) mvpRfSvg.innerHTML = getRoyalFrameSvg(3);
+      if (mvpCore) mvpCore.innerHTML = `<img src="${state.monsters.lion}" alt="الأسد">`;
+      mvpFlag.src = getFlagUrl(winCode);
+      mvpBadge.textContent = '🦁 أسد الجولة';
+      mvpName.textContent = `جمهور ${wc.ar} البطل!`;
+      mvpStats.textContent = 'علّق بعلم بلدك وكبّس لتظهر صورتك هنا!';
     }
-  }, 1000);
+
+    const heroesBox = document.getElementById('vic-heroes');
+    const rankEmojis = ['🥇', '🥈', '🥉'];
+    heroesBox.innerHTML = heroes.slice(0, 3).map((h, i) => {
+      const fm = getFrameMetaForUser(h, h.gifterLevel || 0);
+      const avHtml = buildAvatarImgHtml(h.name, h.avatar, h.avatarFallbacks);
+      const hc = (state.userCountry[h.key] && COUNTRY_MAP[state.userCountry[h.key]])
+        ? state.userCountry[h.key]
+        : (h.country && COUNTRY_MAP[h.country] ? h.country : winCode);
+      return `<div class="vic-hero-frame h${i+1}">
+        <div class="vic-hero-avbox">
+          <div class="rf-wrap ${fm.cls}"><div class="rf-aura"></div><div class="rf-core">${avHtml}</div><div class="rf-svg">${getRoyalFrameSvg(fm.tier)}</div></div>
+          <img class="vic-hero-fl" src="${getFlagUrl(hc)}" alt="">
+        </div>
+        <div class="vic-hero-txt">
+          <div class="vic-hero-nm">${rankEmojis[i]} ${h.name}</div>
+          <div class="vic-hero-pt">${fm.short} • ⚡${Math.round(h.impact)}</div>
+        </div>
+      </div>`;
+    }).join('');
+
+    const medals = ['🥇', '🥈', '🥉'];
+    document.getElementById('vic-top3').innerHTML = sorted.slice(0, 3).map((l, i) => {
+      const c = COUNTRY_MAP[l.code] || COUNTRIES[0];
+      return `<div class="vic-p-card"><span>${medals[i]}</span><img src="${getFlagUrl(l.code)}"><span>${c.ar}</span></div>`;
+    }).join('');
+    document.getElementById('vic-tag').textContent = `@${state.account === '__AUTO__' ? 'monsurgani' : state.account} • مضمار الملوك الدولي`;
+
+    const ov = document.getElementById('victory-overlay');
+    ov.classList.add('show');
+    launchConfetti();
+
+    let sec = 8;
+    document.getElementById('vic-next').textContent = `الجولة الجديدة تبدأ خلال ${sec} ثوانٍ...`;
+    clearInterval(state._vicTimer);
+    state._vicTimer = setInterval(() => {
+      sec--;
+      if (sec <= 0) {
+        clearInterval(state._vicTimer);
+        ov.classList.remove('show');
+        initRound(false);
+      } else {
+        document.getElementById('vic-next').textContent = `الجولة الجديدة تبدأ خلال ${sec} ثوانٍ...`;
+      }
+    }, 1000);
+  }, 950);
 }
 
 function launchConfetti() {
@@ -3960,6 +4566,7 @@ setInterval(() => {
     finishRound(null);
   } else {
     updateTimerUI();
+    scheduleUI('lanes');
   }
 }, 1000);
 
@@ -4070,8 +4677,9 @@ function handleTikTokEvent(d) {
     if (code) {
       didSwitch = switchUserCountryAndTransfer(userKey, user, code, avatar, avatarFallbacks);
     }
-    const chosen = code || state.userCountry[userKey] || (state.lanes[0] ? state.lanes[0].code : 'sy');
-    state.userCountry[userKey] = chosen;
+    const lockedCode = code || state.userCountry[userKey] || '';
+    const chosen = lockedCode || (state.lanes[0] ? state.lanes[0].code : 'sy');
+    if (lockedCode) state.userCountry[userKey] = lockedCode;
 
     recordContribution(userKey, { name: user, avatar, avatarFallbacks, country: chosen, comments: 1, gifterLevel });
     const sc = state.supporters[userKey];
@@ -4087,10 +4695,15 @@ function handleTikTokEvent(d) {
     scheduleUI('engage');
 
     if (code) {
-      if (!didSwitch) setTicker(`💬 ${user} علّق بعلم ${COUNTRY_MAP[code].ar}!`);
-      boostCountry(code, 6.0, user, avatar, 0, '', true, `💬 +6`, userKey, avatarFallbacks);
+      if (!didSwitch) setTicker(`💬 ${user} أشعل مضمار ${COUNTRY_MAP[code].ar} بتعليقه! 🔥`);
+      boostCountry(code, 10, user, avatar, 0, '', true, `💬⚡ +10`, userKey, avatarFallbacks);
+    } else if (lockedCode && COUNTRY_MAP[lockedCode]) {
+      // Every subsequent message from a viewer who already declared their country turns into a TURBO BOOST for their country!
+      const snippet = text.trim() ? ` («${text.trim().slice(0, 22)}»)` : '';
+      setTicker(`🚀 رسالة ${user}${snippet} سرّعت حصان ${COUNTRY_MAP[lockedCode].ar}!`);
+      boostCountry(lockedCode, 8, user, avatar, 0, '', true, `💬🚀 +8`, userKey, avatarFallbacks);
     } else if (text.trim()) {
-      setTicker(`💬 ${user}: ${text.trim().slice(0, 42)}`);
+      setTicker(`💬 ${user}: ${text.trim().slice(0, 36)} — علّق بعلم بلدك لتفعيل حصانك!`);
     }
     return;
   }
@@ -4120,7 +4733,7 @@ function handleTikTokEvent(d) {
     if (!targetLane) {
       targetLane = state.lanes[0] || state.lanes[Math.floor(Math.random() * state.lanes.length)];
     }
-    state.userCountry[userKey] = targetLane.code;
+    if (matchedExact) state.userCountry[userKey] = targetLane.code;
     const delta = Math.min(48, 8 + Math.sqrt(coins) * 5.8);
     boostCountry(targetLane.code, delta, user, avatar, coins, giftName, false, '', userKey, avatarFallbacks);
     if (!matchedExact) {
@@ -4132,8 +4745,7 @@ function handleTikTokEvent(d) {
 
   if (type === 'like') {
     const cnt = Math.max(1, Number(d.count || d.likeCount || 1));
-    const code = state.userCountry[userKey] || state.lanes[Math.floor(Math.random() * state.lanes.length)].code;
-    state.userCountry[userKey] = code;
+    const code = state.userCountry[userKey] || (state.lanes[0] ? state.lanes[0].code : 'sy');
 
     recordContribution(userKey, { name: user, avatar, avatarFallbacks, country: code, likes: cnt, gifterLevel });
     const sl = state.supporters[userKey];
@@ -4155,8 +4767,7 @@ function handleTikTokEvent(d) {
   }
 
   if (type === 'share') {
-    const code = state.userCountry[userKey] || state.lanes[Math.floor(Math.random() * state.lanes.length)].code;
-    state.userCountry[userKey] = code;
+    const code = state.userCountry[userKey] || (state.lanes[0] ? state.lanes[0].code : 'sy');
 
     recordContribution(userKey, { name: user, avatar, avatarFallbacks, country: code, shares: 1, gifterLevel });
     const ss = state.supporters[userKey];
@@ -4177,8 +4788,7 @@ function handleTikTokEvent(d) {
   }
 
   if (type === 'follow') {
-    const code = state.userCountry[userKey] || state.lanes[Math.floor(Math.random() * state.lanes.length)].code;
-    state.userCountry[userKey] = code;
+    const code = state.userCountry[userKey] || (state.lanes[0] ? state.lanes[0].code : 'sy');
 
     recordContribution(userKey, { name: user, avatar, avatarFallbacks, country: code, follows: 1, gifterLevel });
     const sf = state.supporters[userKey];
@@ -4359,11 +4969,11 @@ function updateLiveUIState() {
     tBadge.textContent = 'مباشر';
   } else if (state.bridgeOpen) {
     pill.textContent = '🟡 الجسر متصل (بانتظار البث)'; pill.className = 'status-pill warn';
-    btn.className = 'go-live-btn'; txt.textContent = 'تحويل مباشر للبث';
+    btn.className = 'go-live-btn'; txt.textContent = 'تحويل للبث';
     tBadge.textContent = state.demoMode ? 'محاكاة' : 'بانتظار البث';
   } else {
     pill.textContent = '🔴 الجسر غير متصل'; pill.className = 'status-pill';
-    btn.className = 'go-live-btn'; txt.textContent = 'تحويل مباشر للبث';
+    btn.className = 'go-live-btn'; txt.textContent = 'تحويل للبث';
     tBadge.textContent = state.demoMode ? 'محاكاة' : 'مباشر';
   }
 }
@@ -4619,8 +5229,8 @@ document.getElementById('btn-toggle-beast').onclick = () => {
 };
 document.getElementById('btn-test-holo').onclick = () => {
   closeSettings();
-  triggerHologram('lion', '👑 حضور الأسد الملكي — هولوغرام 8D ضبابي', 3000, true);
-  setTimeout(() => triggerHologram('wolf', '🐺 طيف الذئب 8D — طاقة المستوى الثالث', 2600, true), 3300);
+  triggerHologram('queen', '🦄 الفرس البيضاء الملكية 8D — إطلالة ملكة المضمار!', 2600, true);
+  setTimeout(() => triggerHologram('phoenix', '🔥 عنقاء البركان 8D — اشتعال المضمار!', 2600, true), 2900);
 };
 document.getElementById('btn-test-vip').onclick = () => {
   closeSettings();
@@ -4700,10 +5310,21 @@ document.getElementById('btn-sync-gifts').onclick = () => {
 
 function renderGiftPreviewGrid() {
   const g = document.getElementById('gift-preview-grid');
-  g.innerHTML = getCurrentTierGifts().map(item => `
-    <div class="gp-item">
-      <img referrerpolicy="no-referrer" src="${item.img}" onerror="this.onerror=null;this.src='${emojiToSvgUri(item.fallback)}'">
-      <span>${item.name}</span><b>🪙 ${item.coins}</b>
+  if (!g) return;
+  const items = [
+    { key: 'lion', name: 'الأسد 8D', img: state.monsters.lion },
+    { key: 'wolf', name: 'الذئب 8D', img: state.monsters.wolf },
+    { key: 'falcon', name: 'الصقر 8D', img: HOLO_GALLERY.falcon },
+    { key: 'phoenix', name: 'العنقاء 8D', img: HOLO_GALLERY.phoenix },
+    { key: 'stallion', name: 'الجواد 8D', img: HOLO_GALLERY.stallion },
+    { key: 'queen', name: 'الفرس البيضاء', img: HOLO_GALLERY.queen },
+    { key: 'dragon', name: 'التنين 8D', img: HOLO_GALLERY.dragon },
+    { key: 'crown', name: 'التاج 8D', img: HOLO_GALLERY.crown }
+  ];
+  g.innerHTML = items.map(it => `
+    <div class="gp-item" style="cursor:pointer" onclick="closeSettings();triggerHologram('${it.key}','',2800,true);">
+      <img src="${it.img}" alt="${it.name}">
+      <span>${it.name}</span><b>تشغيل 8D</b>
     </div>`).join('');
 }
 
@@ -4793,6 +5414,72 @@ document.getElementById('btn-test-gift').onclick = () => {
 document.getElementById('btn-test-win').onclick = () => { closeSettings(); finishRound(state.lanes[0].code); };
 document.getElementById('btn-reset-round').onclick = () => { initRound(true); showToast('تم تصفير السباق'); };
 
+
+// =========================================================================
+// 12B. TOGGLEABLE HOST LIVE CAMERA DOCK & HUMAN ENGAGEMENT COACH
+// =========================================================================
+let hostCamStream = null;
+function applyCamDockVisibility() {
+  const dock = document.getElementById('host-cam-dock');
+  const btn = document.getElementById('btn-cam-dock');
+  if (dock) dock.classList.toggle('hidden-dock', !state.showCamDock);
+  if (btn) btn.classList.toggle('cam-active', !!state.showCamDock);
+}
+async function toggleHostLiveCamera() {
+  const video = document.getElementById('host-cam-video');
+  const frame = document.getElementById('host-cam-frame');
+  const btn = document.getElementById('btn-toggle-livecam');
+  if (hostCamStream) {
+    hostCamStream.getTracks().forEach(t => t.stop());
+    hostCamStream = null;
+    if (video) { video.srcObject = null; video.classList.remove('live-on'); }
+    if (frame) frame.classList.remove('has-video');
+    if (btn) btn.textContent = 'تشغيل 📷';
+    showToast('📷 تم إيقاف الكاميرا الأمامية');
+    return;
+  }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    showToast('⚠️ استخدم نافذة الكاميرا كإطار لفقاعة كاميرا تيك توك');
+    return;
+  }
+  try {
+    hostCamStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: 'user', width: { ideal: 320 }, height: { ideal: 320 } },
+      audio: false
+    });
+    if (video) { video.srcObject = hostCamStream; video.classList.add('live-on'); video.play().catch(()=>{}); }
+    if (frame) frame.classList.add('has-video');
+    if (btn) btn.textContent = 'إيقاف 📷';
+    showToast('✅ تم تشغيل الكاميرا المباشرة داخل الإطار الملكي!');
+  } catch (err) {
+    showToast('📷 يمكنك وضع فقاعة كاميرا تيك توك فوق هذا الإطار أو منح إذن الكاميرا');
+  }
+}
+
+document.getElementById('btn-cam-dock').onclick = () => {
+  state.showCamDock = !state.showCamDock;
+  savePrefs();
+  applyCamDockVisibility();
+  showToast(state.showCamDock ? '📷 تم إظهار نافذة الكاميرا فوق شريط الأعلام' : '🙈 تم إخفاء نافذة الكاميرا');
+};
+document.getElementById('btn-hide-camdock').onclick = () => {
+  if (hostCamStream) toggleHostLiveCamera();
+  state.showCamDock = false;
+  savePrefs();
+  applyCamDockVisibility();
+  showToast('🙈 تم إخفاء نافذة الكاميرا (يمكنك إعادتها من زر 📷 بالأعلى)');
+};
+document.getElementById('btn-toggle-livecam').onclick = toggleHostLiveCamera;
+document.getElementById('host-cam-frame').onclick = toggleHostLiveCamera;
+
+let _coachIdx = 0;
+setInterval(() => {
+  const cue = document.getElementById('host-cam-cue');
+  if (!cue || !state.showCamDock) return;
+  _coachIdx = (_coachIdx + 1) % HOST_COACH_CUES.length;
+  cue.textContent = HOST_COACH_CUES[_coachIdx];
+}, 14000);
+
 // =========================================================================
 // 13. BOOTSTRAP
 // =========================================================================
@@ -4800,7 +5487,7 @@ async function boot() {
   try {
     const perm = await dbGet('permanent_defaults_v5');
     if (perm && typeof perm === 'object') {
-      ['account','wsUrl','laneCount','roundDuration','safeZone','safeTop','safeBottom','orientMode','sfx','volume','autoEscalate','autoStopDemo','autoDucking','micGain','micEcho','wantFullscreen'].forEach(k => {
+      ['account','wsUrl','laneCount','roundDuration','safeZone','safeTop','safeBottom','orientMode','sfx','volume','autoEscalate','autoStopDemo','autoDucking','micGain','micEcho','wantFullscreen','showCamDock'].forEach(k => {
         if (perm[k] !== undefined) state[k] = perm[k];
       });
       state.timeLeft = state.roundDuration;
@@ -4851,6 +5538,7 @@ async function boot() {
     registerMediaSession(state.bgmName);
   }
 
+  applyCamDockVisibility();
   initRound(false);
   applyLayoutAndOrientation();
   syncButtonStates();
