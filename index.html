@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#070910">
 <meta name="referrer" content="no-referrer">
-<title>مضمار الملوك الدولي — Royal Countries Race Pro v6 Master</title>
+<title>مضمار الملوك الدولي — Royal Countries Race Pro v6.1 Clean</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
 <script>
@@ -156,12 +156,14 @@ body.beast-horror #studio-grid{
   border:1.2px solid var(--gold-dim);border-radius:10px;
   padding:3px 6px;min-height:34px;
 }
-.ctrl-right{display:flex;align-items:center;gap:4px;min-width:0;}
+.ctrl-right{display:flex;align-items:center;gap:3px;min-width:0;flex-shrink:1;}
 .mode-pill{
-  display:flex;align-items:center;gap:4px;
-  font-size:11px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  display:flex;align-items:center;gap:3px;
+  font-size:9.5px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
-.mode-pill img{width:18px;height:18px;object-fit:contain;}
+.mode-pill img{width:16px;height:16px;object-fit:contain;flex-shrink:0;}
+.mode-pill img:not([src]), .mode-pill img[src=""]{display:none;}
+body.manual-mode-on .mode-pill{display:none;}
 .auto-esc-btn{
   background:rgba(245,200,76,0.16);border:1px solid rgba(245,200,76,0.55);
   color:var(--gold2);font-family:inherit;font-size:9.5px;font-weight:900;
@@ -190,8 +192,8 @@ body.beast-horror #studio-grid{
   display:flex;align-items:center;gap:5px;
   background:linear-gradient(135deg, #e11d48, #be123c);
   border:1.2px solid #fda4af;color:#fff;
-  font-family:inherit;font-size:10.5px;font-weight:900;
-  padding:3px 9px;border-radius:999px;cursor:pointer;
+  font-family:inherit;font-size:9.8px;font-weight:900;
+  padding:3px 7px;border-radius:999px;cursor:pointer;
   box-shadow:0 0 14px rgba(225,29,72,0.55);white-space:nowrap;
   animation:livePulse 1.8s infinite;
 }
@@ -211,8 +213,8 @@ body.beast-horror #studio-grid{
   position:relative;cursor:pointer;
   background:linear-gradient(180deg,#111827,#050810);
   border:1.3px solid var(--gold-dim);border-radius:8px;
-  padding:1px 7px;font-size:13px;font-weight:900;font-variant-numeric:tabular-nums;
-  color:#fff;letter-spacing:0.6px;min-width:54px;text-align:center;
+  padding:1px 5px;font-size:12px;font-weight:900;font-variant-numeric:tabular-nums;
+  color:#fff;letter-spacing:0.4px;min-width:46px;text-align:center;
   box-shadow:inset 0 1px 0 rgba(255,255,255,0.12);
 }
 .timer-box::before{
@@ -236,29 +238,6 @@ body.beast-horror #studio-grid{
 @keyframes bloodDrip{0%,100%{transform:translateY(0) scaleY(0.95);opacity:.95;}50%{transform:translateY(3px) scaleY(1.22);opacity:1;}}
 @keyframes urgentBlink{0%,100%{transform:scale(1);}50%{transform:scale(1.09);}}
 
-/* ===== MID-SCREEN PROMINENT INSTRUCTION BANNER ===== */
-.mid-cta-banner{
-  position:relative;overflow:hidden;
-  background:linear-gradient(90deg, rgba(180,83,9,0.22), rgba(245,200,76,0.30), rgba(225,29,72,0.22));
-  border:1.5px solid rgba(245,200,76,0.85);
-  border-radius:11px;
-  padding:4px 8px;
-  text-align:center;
-  display:flex;align-items:center;justify-content:center;gap:6px;
-  box-shadow:0 0 18px rgba(245,200,76,0.28), inset 0 1px 0 rgba(255,255,255,0.22);
-  animation:ctaGlow 2.4s ease-in-out infinite;
-}
-.mid-cta-banner::after{
-  content:'';position:absolute;top:0;bottom:0;left:-40%;width:35%;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.22),transparent);
-  transform:skewX(-24deg);animation:ctaShine 3.6s ease-in-out infinite;pointer-events:none;
-}
-.mid-cta-txt{
-  font-size:clamp(10.5px, 2.85vw, 13px);font-weight:900;color:#fffbeb;
-  text-shadow:0 2px 8px rgba(0,0,0,0.95), 0 0 10px rgba(245,200,76,0.55);
-  line-height:1.25;letter-spacing:0.1px;
-}
-@keyframes ctaGlow{0%,100%{box-shadow:0 0 14px rgba(245,200,76,0.24);}50%{box-shadow:0 0 24px rgba(245,200,76,0.52);}}
 @keyframes ctaShine{0%{left:-40%;}60%,100%{left:125%;}}
 
 /* ===== BEAST HORROR MODE & FINAL 10 SECONDS ADRENALINE FX ===== */
@@ -278,10 +257,6 @@ body.beast-horror #horror-vignette{
 body.beast-horror .track-shell{
   border-color:#ef4444;
   box-shadow:0 0 28px rgba(220,38,38,0.55), inset 0 0 28px rgba(127,29,29,0.55);
-}
-body.beast-horror .mid-cta-banner{
-  background:linear-gradient(90deg, rgba(153,27,27,0.55), rgba(220,38,38,0.45), rgba(153,27,27,0.55));
-  border-color:#f87171;
 }
 body.final-10 #horror-vignette{
   opacity:1 !important;
@@ -467,7 +442,7 @@ body.final-10 #final10-num{display:block;}
   display:flex;flex-direction:column;gap:6px;
 }
 .icon-btn{
-  width:26px;height:26px;border-radius:7px;
+  width:24px;height:24px;border-radius:7px;
   background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.15);
   color:#e2e8f0;font-size:12.5px;display:flex;align-items:center;justify-content:center;cursor:pointer;
 }
@@ -476,7 +451,7 @@ body.final-10 #final10-num{display:block;}
 
 /* ===== 3. ROYAL DIAMOND-GOLD-FIRE THRONE + RADIANT LIVE INSTRUCTIONS OPPOSITE IT ===== */
 .arena-row{
-  display:grid;grid-template-columns:1.28fr 1fr;gap:5px;min-width:0;align-items:stretch;
+  display:grid;grid-template-columns:1.36fr 1fr;gap:5px;min-width:0;align-items:stretch;
 }
 .throne-card{
   background:#101422;
@@ -498,7 +473,7 @@ body.final-10 #final10-num{display:block;}
 }
 /* ROYAL ANIMATED GOLD + DIAMOND + JEWELS + HOLOGRAPHIC FIRE FRAME */
 .throne-avatar-wrap{
-  position:relative;width:62px;height:62px;flex-shrink:0;z-index:3;
+  position:relative;width:54px;height:54px;flex-shrink:0;z-index:3;
   display:flex;align-items:center;justify-content:center;
 }
 /* Layer 1: Bursting Holographic Fire Aura */
@@ -556,7 +531,7 @@ body.final-10 #final10-num{display:block;}
 
 .throne-avatar-ring{
   position:relative;z-index:3;
-  width:52px;height:52px;border-radius:50%;
+  width:46px;height:46px;border-radius:50%;
   border:2px solid #fff7d6;
   background:radial-gradient(circle, #2a210d, #0b0e17);
   overflow:hidden;display:flex;align-items:center;justify-content:center;
@@ -587,14 +562,14 @@ body.final-10 #final10-num{display:block;}
   text-shadow:0 2px 6px rgba(0,0,0,0.95);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
-.throne-tags{display:flex;align-items:center;gap:4px;flex-wrap:nowrap;}
+.throne-tags{display:flex;align-items:center;gap:3px;flex-wrap:wrap;}
 .tag-gold{
   background:linear-gradient(90deg, #fef08a, #f5c84c, #eab308);
-  color:#0b0e17;font-size:9px;font-weight:900;padding:1px 6px;border-radius:5px;white-space:nowrap;
+  color:#0b0e17;font-size:8.3px;font-weight:900;padding:1px 5px;border-radius:5px;white-space:nowrap;
 }
 .tag-dark{
   background:rgba(7,10,18,0.78);border:1px solid rgba(245,200,76,0.52);
-  color:var(--gold2);font-size:9px;font-weight:800;padding:1px 6px;border-radius:5px;white-space:nowrap;
+  color:var(--gold2);font-size:8.3px;font-weight:800;padding:1px 5px;border-radius:5px;white-space:nowrap;
 }
 .throne-stats{
   font-size:10.5px;font-weight:900;color:var(--gold2);
@@ -677,6 +652,7 @@ body.final-10 #final10-num{display:block;}
   font-size:10px;font-weight:900;color:var(--gold2);overflow:hidden;
 }
 .eng-av img{width:100%;height:100%;object-fit:cover;}
+.eng-flag:not([src]),.eng-flag[src=""],.throne-flag-mini:not([src]),.throne-flag-mini[src=""]{opacity:0;}
 .eng-flag{
   position:absolute;bottom:-2px;left:-2px;
   width:13px;height:9.8px;border-radius:2px;
@@ -1131,7 +1107,6 @@ body.is-landscape .eng-pill{padding:2px 4px;}
 body.is-landscape .eng-av-wrap,body.is-landscape .eng-av{width:20px;height:20px;}
 body.is-landscape .qjoin-cta{display:none;}
 body.is-landscape .qj-card{width:54px;padding:3px 2px;}
-body.is-landscape .qj-gift-img{width:22px;height:22px;}
 body.is-landscape .qj-flag{width:22px;height:16.5px;}
 body.is-landscape .live-ticker{min-height:22px;padding:2px 5px;}
 body.is-landscape .ticker-msg{font-size:9.5px;}
@@ -1871,6 +1846,23 @@ function localizeGiftName(id, enName) {
   return (enName || 'هدية').slice(0, 12);
 }
 
+function emojiToSvgUri(em) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-size="46">${em}</text></svg>`;
+  return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+}
+
+function makeAvatarPlaceholder(name) {
+  const raw = String(name || 'م').trim();
+  const letterMatch = raw.match(/[\u0621-\u064AA-Za-z0-9]/);
+  const ch = letterMatch ? letterMatch[0] : (Array.from(raw)[0] || 'م');
+  const colors = ['#b45309','#be123c','#15803d','#1d4ed8','#7e22ce','#0f766e'];
+  let hash = 0;
+  for (let i = 0; i < raw.length; i++) hash = (hash * 31 + raw.charCodeAt(i)) % colors.length;
+  const bg = colors[Math.abs(hash) % colors.length];
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="32" fill="${bg}"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#fff" font-family="Cairo,sans-serif" font-weight="900" font-size="28">${ch}</text></svg>`;
+  return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+}
+
 // ALL 8 starting gifts are STRICTLY 1 COIN & 100% UNIQUE (ZERO DUPLICATES!)
 const CHEAP_JOIN_GIFTS = [
   { id: 5655, name: 'وردة', en: 'Rose', coins: 1, img: CDN + 'eba3a9bb85c33e017f3648eaf88d7189~tplv-obj.webp', fallback: '🌹' },
@@ -1942,66 +1934,6 @@ const GIFT_TIERS = [
     ]
   }
 ];
-
-const GIFT_TIERS = [
-  { name: 'وضع العملة الواحدة', minCoins: 1, gifts: CHEAP_JOIN_GIFTS.map(g => ({ ...g, coins: 1 })) },
-  {
-    name: 'وضع 5 عملات 🔥', minCoins: 5,
-    gifts: [
-      { id: 5487, name: 'قلب أصابع', en: 'Finger Heart', coins: 5, img: CDN + 'a4c4dc437fd3a6632aba149769491f49~tplv-obj.webp', fallback: '🫰' },
-      { id: 8913, name: 'روزا', en: 'Rosa', coins: 10, img: CDN + 'eb77ead5c3abb6da6034d3cf6cfeb438~tplv-obj.webp', fallback: '🌷' },
-      { id: 5487, name: 'قلب أصابع', en: 'Finger Heart', coins: 5, img: CDN + 'a4c4dc437fd3a6632aba149769491f49~tplv-obj.webp', fallback: '🫰' },
-      { id: 8913, name: 'روزا', en: 'Rosa', coins: 10, img: CDN + 'eb77ead5c3abb6da6034d3cf6cfeb438~tplv-obj.webp', fallback: '🌷' },
-      { id: 5487, name: 'قلب أصابع', en: 'Finger Heart', coins: 5, img: CDN + 'a4c4dc437fd3a6632aba149769491f49~tplv-obj.webp', fallback: '🫰' },
-      { id: 8913, name: 'روزا', en: 'Rosa', coins: 10, img: CDN + 'eb77ead5c3abb6da6034d3cf6cfeb438~tplv-obj.webp', fallback: '🌷' },
-      { id: 5487, name: 'قلب أصابع', en: 'Finger Heart', coins: 5, img: CDN + 'a4c4dc437fd3a6632aba149769491f49~tplv-obj.webp', fallback: '🫰' },
-      { id: 8913, name: 'روزا', en: 'Rosa', coins: 10, img: CDN + 'eb77ead5c3abb6da6034d3cf6cfeb438~tplv-obj.webp', fallback: '🌷' }
-    ]
-  },
-  {
-    name: 'وضع التحدي 10-30 💎', minCoins: 10,
-    gifts: [
-      { id: 8913, name: 'روزا', en: 'Rosa', coins: 10, img: CDN + 'eb77ead5c3abb6da6034d3cf6cfeb438~tplv-obj.webp', fallback: '🌷' },
-      { id: 5658, name: 'عطر فاخر', en: 'Perfume', coins: 20, img: CDN + '20b8f61246c7b6032777bb81bf4ee055~tplv-obj.webp', fallback: '🧴' },
-      { id: 5879, name: 'دونات', en: 'Doughnut', coins: 30, img: CDN + '4e7ad6bdf0a1d860c538f38026d4e812~tplv-obj.webp', fallback: '🍩' },
-      { id: 8913, name: 'روزا', en: 'Rosa', coins: 10, img: CDN + 'eb77ead5c3abb6da6034d3cf6cfeb438~tplv-obj.webp', fallback: '🌷' },
-      { id: 5658, name: 'عطر فاخر', en: 'Perfume', coins: 20, img: CDN + '20b8f61246c7b6032777bb81bf4ee055~tplv-obj.webp', fallback: '🧴' },
-      { id: 5879, name: 'دونات', en: 'Doughnut', coins: 30, img: CDN + '4e7ad6bdf0a1d860c538f38026d4e812~tplv-obj.webp', fallback: '🍩' },
-      { id: 8913, name: 'روزا', en: 'Rosa', coins: 10, img: CDN + 'eb77ead5c3abb6da6034d3cf6cfeb438~tplv-obj.webp', fallback: '🌷' },
-      { id: 5658, name: 'عطر فاخر', en: 'Perfume', coins: 20, img: CDN + '20b8f61246c7b6032777bb81bf4ee055~tplv-obj.webp', fallback: '🧴' }
-    ]
-  },
-  {
-    name: 'وضع الملوك 99+ 👑', minCoins: 99,
-    gifts: [
-      { id: 5659, name: 'طائر ورقي', en: 'Paper Crane', coins: 99, img: CDN + '0f158a08f7886189cdabf496e8a0747e~tplv-obj.webp', fallback: '🕊️' },
-      { id: 5660, name: 'قلوب اليد', en: 'Hand Hearts', coins: 100, img: CDN + '6cd022271dc4669d182cad856384870f~tplv-obj.webp', fallback: '🫶' },
-      { id: 6267, name: 'كورجي', en: 'Corgi', coins: 299, img: CDN + '148eef112f84f8c4746f50d998d1a000~tplv-obj.webp', fallback: '🐶' },
-      { id: 6093, name: 'المجرة', en: 'Galaxy', coins: 1000, img: CDN + '265e25537c2c40203a0a55264f78d88a~tplv-obj.webp', fallback: '🌌' },
-      { id: 5659, name: 'طائر ورقي', en: 'Paper Crane', coins: 99, img: CDN + '0f158a08f7886189cdabf496e8a0747e~tplv-obj.webp', fallback: '🕊️' },
-      { id: 5660, name: 'قلوب اليد', en: 'Hand Hearts', coins: 100, img: CDN + '6cd022271dc4669d182cad856384870f~tplv-obj.webp', fallback: '🫶' },
-      { id: 6267, name: 'كورجي', en: 'Corgi', coins: 299, img: CDN + '148eef112f84f8c4746f50d998d1a000~tplv-obj.webp', fallback: '🐶' },
-      { id: 6093, name: 'المجرة', en: 'Galaxy', coins: 1000, img: CDN + '265e25537c2c40203a0a55264f78d88a~tplv-obj.webp', fallback: '🌌' }
-    ]
-  }
-];
-
-function emojiToSvgUri(em) {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-size="46">${em}</text></svg>`;
-  return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
-}
-
-function makeAvatarPlaceholder(name) {
-  const raw = String(name || 'م').trim();
-  const letterMatch = raw.match(/[\u0621-\u064AA-Za-z0-9]/);
-  const ch = letterMatch ? letterMatch[0] : (Array.from(raw)[0] || 'م');
-  const colors = ['#b45309','#be123c','#15803d','#1d4ed8','#7e22ce','#0f766e'];
-  let hash = 0;
-  for (let i = 0; i < raw.length; i++) hash = (hash * 31 + raw.charCodeAt(i)) % colors.length;
-  const bg = colors[Math.abs(hash) % colors.length];
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="32" fill="${bg}"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#fff" font-family="Cairo,sans-serif" font-weight="900" font-size="28">${ch}</text></svg>`;
-  return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
-}
 
 // Stylized Galloping Horse SVG (flipped via .horse-flip to gallop RIGHT -> LEFT!)
 const HORSE_PALETTES = [
@@ -2127,6 +2059,56 @@ function ensureAudio() {
   if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(()=>{});
 }
 function getSfxOut() { return sfxBus || (audioCtx ? audioCtx.destination : null); }
+
+function registerMediaSession(trackName) {
+  if (!('mediaSession' in navigator)) return;
+  try {
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: trackName || 'موسيقى مضمار الملوك الدولي',
+      artist: 'Royal Countries Race Pro',
+      album: 'TikTok Live Studio'
+    });
+    navigator.mediaSession.setActionHandler('play', () => playBgm());
+    navigator.mediaSession.setActionHandler('pause', () => pauseBgm());
+  } catch (e) {}
+}
+
+function applyBgmVolume(duckFactor = 1.0) {
+  const bgm = document.getElementById('bgm-player');
+  if (!bgm) return;
+  const target = state.muted ? 0 : Math.min(1, Math.max(0, (state.volume / 100) * duckFactor));
+  bgm.volume = target;
+}
+
+function playBgm() {
+  const bgm = document.getElementById('bgm-player');
+  if (!bgm || !bgm.src) return;
+  ensureAudio();
+  applyBgmVolume(1.0);
+  bgm.play().then(() => {
+    bgmPlaying = true;
+    registerMediaSession(state.bgmName);
+    const b = document.getElementById('btn-bgm-play');
+    if (b) b.textContent = '⏸️ إيقاف مؤقت';
+  }).catch(() => {});
+}
+
+function pauseBgm() {
+  const bgm = document.getElementById('bgm-player');
+  if (!bgm) return;
+  try { bgm.pause(); } catch (e) {}
+  bgmPlaying = false;
+  const b = document.getElementById('btn-bgm-play');
+  if (b) b.textContent = '▶️ تشغيل / إيقاف';
+}
+
+function updateMuteQuickUI() {
+  const btn = document.getElementById('btn-mute-quick');
+  if (!btn) return;
+  btn.textContent = state.muted ? '🔇' : '🔊';
+  btn.classList.toggle('muted', !!state.muted);
+}
+
 
 function playTone(freq, dur, type='sine', vol=0.14, slide=null, delaySec=0, useReverb=false, panVal=0) {
   if (!state.sfx || state.muted) return;
@@ -2603,6 +2585,7 @@ function renderModeBar() {
     escBtn.classList.toggle('off', !state.autoEscalate);
     escBtn.textContent = state.autoEscalate ? 'تصعيد تلقائي ✓' : 'تصعيد يدوي';
   }
+  document.body.classList.toggle('manual-mode-on', !state.autoEscalate);
   const manBtn = document.getElementById('btn-manual-mode');
   if (manBtn) {
     manBtn.classList.toggle('visible', !state.autoEscalate);
