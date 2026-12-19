@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#070910">
+<title>بوابة إدارة مضمار الملوك — Royal Admin & AI Control Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06080f;--card:#101522;--card2:#161d2f;--gold:#f5c84c;--gold2:#fde047;
+  --gold-dim:rgba(245,200,76,0.34);--green:#22c55e;--red:#ef4444;--blue:#38bdf8;
+  --text:#f8fafc;--muted:#94a3b8;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{
+  background:radial-gradient(circle at 50% 0%, #172036, #06080f 65%);
+  color:var(--text);font-family:'Cairo',system-ui,sans-serif;
+  min-height:100dvh;padding:10px 10px 76px 10px;
+}
+.wrap{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:10px;}
+
+/* Header */
+.topbar{
+  background:linear-gradient(135deg, rgba(245,200,76,0.14), rgba(16,21,34,0.96));
+  border:1.4px solid var(--gold-dim);border-radius:14px;
+  padding:10px 13px;display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.brand h1{font-size:15.5px;font-weight:900;color:var(--gold2);}
+.brand p{font-size:10.5px;color:var(--muted);}
+.conn-badge{
+  font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;
+  background:rgba(239,68,68,0.18);border:1px solid #ef4444;color:#fca5a5;white-space:nowrap;
+}
+.conn-badge.ok{background:rgba(34,197,94,0.18);border-color:#22c55e;color:#86efac;}
+.conn-badge.warn{background:rgba(245,158,11,0.18);border-color:#f59e0b;color:#fde68a;}
+
+/* Live Telemetry Strip */
+.tele-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:6px;
+}
+.tele-box{
+  background:var(--card);border:1px solid rgba(255,255,255,0.08);
+  border-radius:11px;padding:7px 5px;text-align:center;
+}
+.tele-box span{display:block;font-size:9.5px;color:var(--muted);font-weight:700;}
+.tele-box b{font-size:13.5px;font-weight:900;color:var(--gold2);}
+
+/* Nav Tabs */
+.nav-tabs{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:5px;
+  background:#0a0e18;padding:5px;border-radius:12px;border:1px solid rgba(255,255,255,0.08);
+}
+.nav-btn{
+  background:transparent;border:1px solid transparent;color:var(--muted);
+  font-family:inherit;font-size:11px;font-weight:800;padding:7px 4px;border-radius:9px;cursor:pointer;
+}
+.nav-btn.active{background:rgba(245,200,76,0.16);border-color:var(--gold);color:var(--gold2);}
+
+.pane{display:none;flex-direction:column;gap:10px;}
+.pane.active{display:flex;}
+
+.card{
+  background:var(--card);border:1px solid rgba(255,255,255,0.09);
+  border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:9px;
+}
+.card h2{
+  font-size:13.5px;font-weight:900;color:var(--gold2);
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+}
+.sub{font-size:11px;color:var(--muted);line-height:1.5;}
+
+.row{display:flex;gap:7px;flex-wrap:wrap;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
+
+.inp,.sel,.txt{
+  width:100%;background:#070a12;border:1px solid rgba(255,255,255,0.16);
+  border-radius:9px;padding:9px 10px;color:#fff;font-family:inherit;font-size:12.5px;
+}
+.inp.ltr{direction:ltr;text-align:left;}
+.txt{min-height:74px;resize:vertical;}
+
+.btn{
+  flex:1;background:#1e293b;border:1px solid rgba(255,255,255,0.16);
+  color:#f8fafc;font-family:inherit;font-size:12px;font-weight:800;
+  padding:9px 10px;border-radius:10px;cursor:pointer;text-align:center;
+}
+.btn:active{transform:scale(0.96);}
+.btn-gold{background:linear-gradient(135deg,#f5c84c,#d97706);color:#000;border:none;font-weight:900;}
+.btn-green{background:linear-gradient(135deg,#16a34a,#15803d);border-color:#86efac;color:#fff;}
+.btn-red{background:linear-gradient(135deg,#dc2626,#991b1b);border-color:#fca5a5;color:#fff;}
+.btn-blue{background:linear-gradient(135deg,#0284c7,#0369a1);border-color:#7dd3fc;color:#fff;}
+.btn.active-opt{border-color:var(--gold);background:rgba(245,200,76,0.18);color:var(--gold2);}
+
+.chk{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;gap:8px;}
+.chk input{width:18px;height:18px;accent-color:var(--gold);}
+.slider{display:flex;flex-direction:column;gap:4px;font-size:11.5px;font-weight:700;}
+.slider input{width:100%;accent-color:var(--gold);}
+
+.file-drop{
+  background:#080c16;border:1.5px dashed rgba(245,200,76,0.45);
+  border-radius:11px;padding:12px;text-align:center;cursor:pointer;
+  font-size:12px;font-weight:800;color:var(--gold2);display:block;
+}
+.file-drop span{display:block;font-size:10.5px;color:var(--muted);margin-top:3px;font-weight:600;}
+
+.console-log{
+  background:#05070c;border:1px solid rgba(255,255,255,0.12);border-radius:10px;
+  padding:8px;height:165px;overflow-y:auto;font-family:monospace;font-size:11px;
+  direction:ltr;text-align:left;color:#86efac;line-height:1.45;
+}
+#toast{
+  position:fixed;bottom:16px;left:50%;transform:translateX(-50%) translateY(24px);
+  background:#0d1220;border:1.5px solid var(--gold);color:#fff;
+  font-size:12px;font-weight:800;padding:9px 18px;border-radius:999px;
+  box-shadow:0 8px 26px rgba(0,0,0,0.85);opacity:0;pointer-events:none;transition:all .25s;z-index:99;
+  white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis;
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- TOP HEADER -->
+  <div class="topbar">
+    <div class="brand">
+      <h1>🛡️ بوابة إدارة مضمار الملوك Pro</h1>
+      <p>تحكم عن بُعد • ذكاء اصطناعي • رفع تحديثات شاملة لـ Termux واللعبة</p>
+    </div>
+    <div class="conn-badge" id="conn-badge">غير متصل</div>
+  </div>
+
+  <!-- LIVE TELEMETRY -->
+  <div class="tele-grid">
+    <div class="tele-box"><span>المشاهدون</span><b id="t-viewers">0</b></div>
+    <div class="tele-box"><span>العملات</span><b id="t-coins">0</b></div>
+    <div class="tele-box"><span>المتصدر</span><b id="t-leader">—</b></div>
+    <div class="tele-box"><span>الوقت</span><b id="t-time">00:45</b></div>
+  </div>
+
+  <!-- CONNECTION BAR -->
+  <div class="card">
+    <h2>📡 الاتصال بجسر الهاتف الباثّ (Termux Wi-Fi)</h2>
+    <div class="row">
+      <input class="inp ltr" id="ws-url" style="flex:2" value="ws://127.0.0.1:8081" placeholder="ws://192.168.1.5:8081">
+      <button class="btn btn-gold" id="btn-ws-conn" style="flex:0.8">اتصال</button>
+    </div>
+    <div class="sub">على نفس الهاتف اتركه <b>ws://127.0.0.1:8081</b> — ومن هاتف ثانٍ على نفس الواي فاي اكتب عنوان IP الظاهر عند تشغيل Termux.</div>
+  </div>
+
+  <!-- NAVIGATION TABS -->
+  <div class="nav-tabs">
+    <button class="nav-btn active" data-pane="p-remote">🎮 التحكم</button>
+    <button class="nav-btn" data-pane="p-ai">🤖 الذكاء AI</button>
+    <button class="nav-btn" data-pane="p-ota">🚀 التحديثات</button>
+    <button class="nav-btn" data-pane="p-sys">🎙️ الصوت/السجل</button>
+  </div>
+
+  <!-- ===== TAB 1: REMOTE LIVE CONTROL ===== -->
+  <div class="pane active" id="p-remote">
+    <div class="card">
+      <h2>🔴 التبديل السريع لحسابات البث</h2>
+      <div class="grid2">
+        <button class="btn acc-pick active-opt" data-acc="monsurgani">👑 @monsurgani</button>
+        <button class="btn acc-pick" data-acc="skndar.tshello.travel">✈️ @skndar.tshello.travel</button>
+        <button class="btn acc-pick" data-acc="yayha723">🎮 @yayha723</button>
+        <button class="btn acc-pick" data-acc="__AUTO__">📡 رادار تلقائي</button>
+      </div>
+      <div class="row">
+        <input class="inp ltr" id="custom-user" placeholder="يوزر مخصص (أحرف صغيرة بدون @)" value="monsurgani">
+        <input class="inp ltr" id="custom-room" placeholder="Room ID احتياطي (اختياري)">
+      </div>
+      <div class="row">
+        <button class="btn btn-green" id="cmd-go-live">🔴 تشغيل البث الحقيقي باللعبة</button>
+        <button class="btn btn-blue" id="cmd-sync-gifts">🎁 مزامنة هدايا تيك توك</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🏁 أوامر المضمار والسباق المباشرة</h2>
+      <div class="grid3">
+        <button class="btn" id="cmd-reset">🔄 تصفير جولة</button>
+        <button class="btn" id="cmd-reset-all">🗑️ تصفير الكل</button>
+        <button class="btn btn-gold" id="cmd-win">🏆 تتويج فوري</button>
+      </div>
+      <div class="grid4">
+        <button class="btn tier-pick" data-t="0">🌹 1</button>
+        <button class="btn tier-pick" data-t="1">🫰 5</button>
+        <button class="btn tier-pick" data-t="2">💎 10-99</button>
+        <button class="btn tier-pick" data-t="3">👑 الملوك</button>
+      </div>
+      <div class="grid3">
+        <button class="btn" id="cmd-portrait">📱 عمودي</button>
+        <button class="btn" id="cmd-landscape">🖥️ أفقي</button>
+        <button class="btn" id="cmd-6lanes">6 مسارات</button>
+      </div>
+      <div class="row">
+        <button class="btn" id="cmd-8lanes">8 مسارات كاملة</button>
+        <button class="btn" id="cmd-demo-off">⏹ إيقاف المحاكي</button>
+        <button class="btn" id="cmd-demo-on">▶️ تشغيل المحاكي</button>
+      </div>
+      <div class="row">
+        <select class="sel" id="boost-country-sel" style="flex:1.4">
+          <option value="sy">🇸🇾 سوريا</option><option value="sa">🇸🇦 السعودية</option>
+          <option value="iq">🇮🇶 العراق</option><option value="iq-kr">كردستان</option>
+          <option value="eg">🇪🇬 مصر</option><option value="ps">🇵🇸 فلسطين</option>
+          <option value="jo">🇯🇴 الأردن</option><option value="lb">🇱🇧 لبنان</option>
+          <option value="ae">🇦🇪 الإمارات</option><option value="kw">🇰🇼 الكويت</option>
+          <option value="qa">🇶🇦 قطر</option><option value="ma">🇲🇦 المغرب</option>
+          <option value="dz">🇩🇿 الجزائر</option><option value="ye">🇾🇪 اليمن</option>
+        </select>
+        <button class="btn btn-gold" id="cmd-boost">⚡ دفعة سريعة (+15)</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>📐 ضبط منطقة أمان تعليقات تيك توك عن بُعد</h2>
+      <div class="slider">
+        <span>الهامش العلوي: <b id="v-top">10%</b></span>
+        <input type="range" id="r-top" min="0" max="18" value="10">
+      </div>
+      <div class="slider">
+        <span>هامش التعليقات بالأسفل: <b id="v-bot">24%</b></span>
+        <input type="range" id="r-bot" min="0" max="36" value="24">
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TAB 2: FUTURE AI BROADCAST HUB ===== -->
+  <div class="pane" id="p-ai">
+    <div class="card">
+      <h2>🤖 مركز ربط الذكاء الاصطناعي (AI Broadcast Host)</h2>
+      <div class="sub">جهّز الربط المستقبلي لمذيع ذكاء اصطناعي يتفاعل صوتياً ونصياً مع الداعمين والمعلقين ويقترح تحديات لرفع هدايا البث.</div>
+      <label style="font-size:11.5px;font-weight:700">مزوّد الذكاء الاصطناعي:</label>
+      <select class="sel" id="ai-provider">
+        <option value="gemini">Google Gemini API (موصى به — سريع وعربي فصيح)</option>
+        <option value="openai">OpenAI GPT API</option>
+        <option value="webhook">Webhook مخصص (n8n / Make / خادم خاص)</option>
+      </select>
+      <label style="font-size:11.5px;font-weight:700">مفتاح الربط (API Key / Webhook URL — مشفّر):</label>
+      <input class="inp ltr" id="ai-key" type="password" placeholder="أدخل مفتاح API عند التفعيل مستقبلاً...">
+      <label style="font-size:11.5px;font-weight:700">شخصية المعلّق الذكي:</label>
+      <textarea class="txt" id="ai-persona">أنت معلّق رياضي حماسي في بث مباشر على تيك توك، رحّب بالداعمين بأسمائهم وشجّع الجمهور على دعم دولهم بأسلوب ممتع وقصير.</textarea>
+      <label class="chk"><span>تفعيل القراءة الصوتية العربية الفورية باللعبة (TTS)</span><input type="checkbox" id="ai-tts"></label>
+      <label class="chk"><span>تفعيل التحليل والرد التلقائي عند وجود API Key</span><input type="checkbox" id="ai-enabled"></label>
+      <div class="row">
+        <button class="btn btn-gold" id="btn-save-ai">💾 حفظ ومزامنة إعدادات AI مع Termux</button>
+        <button class="btn btn-blue" id="btn-test-tts">🗣️ تجربة صوت المذيع الآن</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TAB 3: UNIFIED OTA UPDATE CENTER (TERMUX + GAME + GITHUB) ===== -->
+  <div class="pane" id="p-ota">
+    <div class="card">
+      <h2>🚀 1. رفع تحديث مباشر لملف الجسر (bridge.js في Termux)</h2>
+      <div class="sub">ارفع ملف <b>bridge.js</b> الجديد أو ملف حزمة التحديث الشامل <b>update.json</b> من هنا مباشرة — سيقوم Termux بحفظ نسخة احتياطية وتحديث نفسه وإعادة التشغيل تلقائياً بدون كتابة أي أمر!</div>
+      <label class="file-drop">
+        📂 اختر ملف التحديث (bridge.js أو update.json)
+        <span>يدعم تحديث جسر Termux + إعدادات اللعبة بضغطة واحدة</span>
+        <input type="file" accept=".js,.json" hidden id="ota-bridge-file">
+      </label>
+      <div class="sub" id="ota-bridge-info">لم يتم اختيار ملف بعد.</div>
+      <button class="btn btn-gold" id="btn-push-bridge">⚡ إرسال التحديث وتطبيقه فوراً في Termux</button>
+    </div>
+
+    <div class="card">
+      <h2>🌐 2. رفع تحديث ملف اللعبة (index.html / admin.html) مباشرة إلى GitHub</h2>
+      <div class="sub">ارفع التحديثات لـ GitHub Pages مباشرة من بوابة الإدارة دون فتح موقع GitHub (يُحفظ الـ Token محلياً ومخفياً على هاتف الإدارة فقط).</div>
+      <input class="inp ltr" id="gh-repo" value="skytitan-travel/royal-race" placeholder="owner/repo">
+      <input class="inp ltr" id="gh-token" type="password" placeholder="GitHub Personal Access Token (ghp_...)">
+      <div class="grid2">
+        <select class="sel" id="gh-target">
+          <option value="index.html">تحديث ملف اللعبة (index.html)</option>
+          <option value="admin.html">تحديث بوابة الإدارة (admin.html)</option>
+        </select>
+        <label class="btn" style="display:flex;align-items:center;justify-content:center">
+          📄 اختر ملف HTML
+          <input type="file" accept=".html" hidden id="gh-file">
+        </label>
+      </div>
+      <div class="sub" id="gh-status">جاهز لرفع التحديثات.</div>
+      <button class="btn btn-green" id="btn-push-gh">☁️ نشر التحديث مباشرة على GitHub Pages</button>
+    </div>
+  </div>
+
+  <!-- ===== TAB 4: AUDIO & LIVE BRIDGE LOGS ===== -->
+  <div class="pane" id="p-sys">
+    <div class="card">
+      <h2>🎙️ التحكم السريع بالصوت والموسيقى عن بُعد</h2>
+      <div class="slider">
+        <span>قوة الموسيقى والمؤثرات باللعبة: <b id="v-vol">70%</b></span>
+        <input type="range" id="r-vol" min="0" max="100" value="70">
+      </div>
+      <div class="row">
+        <button class="btn btn-red" id="cmd-mute">🔇 كتم صوت اللعبة</button>
+        <button class="btn btn-green" id="cmd-unmute">🔊 تشغيل الصوت</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🖥️ سجل Termux والبث المباشر (Live Console)</h2>
+      <div class="console-log" id="console-log">[Admin Studio Ready — Connect to Termux Bridge]</div>
+      <button class="btn" id="btn-clear-log">مسح السجل</button>
+    </div>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script>
+let ws = null;
+let pendingOtaPayload = null;
+let pendingGhContent = null;
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._tm);
+  t._tm = setTimeout(() => t.classList.remove('show'), 3200);
+}
+function log(line) {
+  const c = document.getElementById('console-log');
+  const ts = new Date().toLocaleTimeString('en-GB');
+  c.textContent += `\n[${ts}] ${line}`;
+  c.scrollTop = c.scrollHeight;
+}
+
+// Navigation tabs
+document.querySelectorAll('.nav-btn').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('.nav-btn').forEach(x => x.classList.remove('active'));
+    document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
+    b.classList.add('active');
+    document.getElementById(b.dataset.pane).classList.add('active');
+  };
+});
+
+// WebSocket Connection to Termux Bridge
+function connectWS() {
+  if (ws) { try { ws.close(); } catch(e){} }
+  const url = document.getElementById('ws-url').value.trim();
+  localStorage.setItem('royal_admin_ws', url);
+  const badge = document.getElementById('conn-badge');
+  badge.textContent = 'جاري الاتصال...'; badge.className = 'conn-badge warn';
+
+  try { ws = new WebSocket(url); } catch(e) { toast('❌ عنوان WebSocket غير صالح'); return; }
+
+  ws.onopen = () => {
+    ws.send(JSON.stringify({ role: 'admin' }));
+    badge.textContent = '🟢 متصل بالجسر'; badge.className = 'conn-badge ok';
+    log('Connected to Termux Bridge at ' + url);
+    toast('✅ تم الاتصال بجسر التحكم بنجاح');
+  };
+  ws.onmessage = e => {
+    try {
+      const d = JSON.parse(e.data);
+      if (d.type === 'gameTelemetry') {
+        document.getElementById('t-viewers').textContent = d.viewers ?? 0;
+        document.getElementById('t-coins').textContent = d.sessionCoins ?? 0;
+        document.getElementById('t-leader').textContent = d.leader || '—';
+        const m = String(Math.floor((d.timeLeft||0)/60)).padStart(2,'0');
+        const s = String((d.timeLeft||0)%60).padStart(2,'0');
+        document.getElementById('t-time').textContent = `${m}:${s}`;
+        return;
+      }
+      if (d.type === 'otaResult') {
+        toast(d.ok ? '✅ تم تطبيق التحديث في Termux بنجاح!' : '❌ فشل التحديث: ' + d.message);
+        log('OTA: ' + d.message);
+        return;
+      }
+      if (d.type === 'bridgeLog') { log(d.message); return; }
+      if (d.type === 'connected') {
+        badge.textContent = `🟢 بث @${d.username}`; badge.className = 'conn-badge ok';
+        log(`TikTok LIVE CONNECTED: @${d.username}`);
+      } else if (d.type === 'status' || d.type === 'error' || d.type === 'disconnected') {
+        log(d.message || d.type);
+      } else if (d.type === 'gift') {
+        log(`🎁 GIFT: ${d.user} sent ${d.giftName} (${d.coins} coins)`);
+      } else if (d.type === 'comment') {
+        log(`💬 CHAT: ${d.user}: ${d.text}`);
+      }
+    } catch(err){}
+  };
+  ws.onclose = () => {
+    badge.textContent = '🔴 منقطع'; badge.className = 'conn-badge';
+    log('Disconnected from Termux Bridge');
+  };
+}
+
+function sendRaw(obj) {
+  if (!ws || ws.readyState !== WebSocket.OPEN) { toast('⚠️ اتصل بجسر Termux أولاً'); return false; }
+  ws.send(JSON.stringify(obj));
+  return true;
+}
+function sendAdminCmd(cmd, extra = {}) {
+  return sendRaw({ type: 'adminCommand', cmd, ...extra });
+}
+
+document.getElementById('btn-ws-conn').onclick = connectWS;
+
+// Account Picker
+document.querySelectorAll('.acc-pick').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.acc-pick').forEach(b => b.classList.remove('active-opt'));
+    btn.classList.add('active-opt');
+    const acc = btn.dataset.acc;
+    if (acc === '__AUTO__') {
+      sendRaw({ mode: 'auto' });
+      toast('📡 تم تفعيل الرادار التلقائي');
+    } else {
+      document.getElementById('custom-user').value = acc;
+      sendRaw({ username: acc.toLowerCase(), roomId: document.getElementById('custom-room').value.trim() || undefined });
+      toast(`✅ تم التحويل إلى @${acc}`);
+    }
+  };
+});
+
+document.getElementById('cmd-go-live').onclick = () => {
+  const u = document.getElementById('custom-user').value.replace(/^@/,'').trim().toLowerCase();
+  const r = document.getElementById('custom-room').value.trim();
+  if (u) sendRaw({ username: u, roomId: r || undefined });
+  sendAdminCmd('goLive');
+  toast('🔴 تم إرسال أمر البدء المباشر للعبة');
+};
+document.getElementById('cmd-sync-gifts').onclick = () => { sendRaw({ action: 'syncGifts' }); toast('🔄 جاري مزامنة الهدايا...'); };
+document.getElementById('cmd-reset').onclick = () => sendAdminCmd('resetRound', { resetWins: false });
+document.getElementById('cmd-reset-all').onclick = () => sendAdminCmd('resetRound', { resetWins: true });
+document.getElementById('cmd-win').onclick = () => sendAdminCmd('triggerWin');
+document.querySelectorAll('.tier-pick').forEach(b => { b.onclick = () => sendAdminCmd('setTier', { value: Number(b.dataset.t) }); });
+document.getElementById('cmd-portrait').onclick = () => sendAdminCmd('setOrient', { value: 'portrait' });
+document.getElementById('cmd-landscape').onclick = () => sendAdminCmd('setOrient', { value: 'landscape' });
+document.getElementById('cmd-6lanes').onclick = () => sendAdminCmd('setLanes', { value: 6 });
+document.getElementById('cmd-8lanes').onclick = () => sendAdminCmd('setLanes', { value: 8 });
+document.getElementById('cmd-demo-off').onclick = () => sendAdminCmd('toggleDemo', { value: false });
+document.getElementById('cmd-demo-on').onclick = () => sendAdminCmd('toggleDemo', { value: true });
+document.getElementById('cmd-boost').onclick = () => {
+  const code = document.getElementById('boost-country-sel').value;
+  sendAdminCmd('boostCountry', { code, amount: 15, user: 'الإدارة' });
+};
+
+document.getElementById('r-top').oninput = e => {
+  const v = Number(e.target.value); document.getElementById('v-top').textContent = v + '%';
+  sendAdminCmd('setSafeZone', { enabled: true, top: v });
+};
+document.getElementById('r-bot').oninput = e => {
+  const v = Number(e.target.value); document.getElementById('v-bot').textContent = v + '%';
+  sendAdminCmd('setSafeZone', { enabled: true, bottom: v });
+};
+
+// Audio Remote Controls
+document.getElementById('r-vol').oninput = e => {
+  const v = Number(e.target.value); document.getElementById('v-vol').textContent = v + '%';
+  sendAdminCmd('setVolume', { value: v });
+};
+document.getElementById('cmd-mute').onclick = () => sendAdminCmd('toggleMute', { value: true });
+document.getElementById('cmd-unmute').onclick = () => sendAdminCmd('toggleMute', { value: false });
+document.getElementById('btn-clear-log').onclick = () => { document.getElementById('console-log').textContent = '[Cleared]'; };
+
+// AI Hub
+document.getElementById('btn-save-ai').onclick = () => {
+  const cfg = {
+    provider: document.getElementById('ai-provider').value,
+    apiKey: document.getElementById('ai-key').value.trim(),
+    persona: document.getElementById('ai-persona').value.trim(),
+    voiceTts: document.getElementById('ai-tts').checked,
+    enabled: document.getElementById('ai-enabled').checked
+  };
+  localStorage.setItem('royal_ai_cfg', JSON.stringify(cfg));
+  sendRaw({ action: 'saveAiConfig', config: cfg });
+  toast('🤖 تم حفظ ومزامنة إعدادات الذكاء الاصطناعي');
+};
+document.getElementById('btn-test-tts').onclick = () => {
+  sendAdminCmd('speakTTS', { text: 'أهلاً بكم في مضمار الملوك الدولي! علّقوا بأعلام دولكم الآن!' });
+  toast('🗣️ تم إرسال اختبار الصوت للعبة');
+};
+
+// OTA Bridge / Unified Bundle Uploader
+document.getElementById('ota-bridge-file').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  const text = await f.text();
+  if (f.name.endsWith('.json')) {
+    try {
+      pendingOtaPayload = { kind: 'bundle', name: f.name, data: JSON.parse(text) };
+      document.getElementById('ota-bridge-info').textContent = `✅ جاهز حزمة شاملة: ${f.name} (${(f.size/1024).toFixed(1)} KB)`;
+    } catch(err) { toast('❌ ملف JSON غير صالح'); pendingOtaPayload = null; }
+  } else {
+    pendingOtaPayload = { kind: 'bridgeJs', name: f.name, code: text };
+    document.getElementById('ota-bridge-info').textContent = `✅ جاهز تحديث الجسر: ${f.name} (${(f.size/1024).toFixed(1)} KB)`;
+  }
+};
+document.getElementById('btn-push-bridge').onclick = () => {
+  if (!pendingOtaPayload) { toast('اختر ملف bridge.js أو update.json أولاً'); return; }
+  if (pendingOtaPayload.kind === 'bridgeJs') {
+    if (sendRaw({ action: 'updateBridge', code: pendingOtaPayload.code })) {
+      log('Sent bridge.js OTA update to Termux...');
+      toast('🚀 جاري تحديث Termux وإعادة تشغيله تلقائياً...');
+    }
+  } else {
+    const b = pendingOtaPayload.data;
+    if (b.gameConfig) sendAdminCmd('applyConfig', { config: b.gameConfig });
+    if (b.aiConfig) sendRaw({ action: 'saveAiConfig', config: b.aiConfig });
+    if (b.bridgeJs) sendRaw({ action: 'updateBridge', code: b.bridgeJs });
+    toast('🚀 تم إرسال الحزمة الشاملة للعبة وTermux!');
+  }
+};
+
+// GitHub Pages Direct Updater (Push index.html / admin.html straight from Admin Phone!)
+document.getElementById('gh-file').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  pendingGhContent = await f.text();
+  document.getElementById('gh-status').textContent = `📄 جاهز للنشر: ${f.name} (${(f.size/1024).toFixed(1)} KB)`;
+};
+document.getElementById('btn-push-gh').onclick = async () => {
+  const repo = document.getElementById('gh-repo').value.trim();
+  const token = document.getElementById('gh-token').value.trim();
+  const target = document.getElementById('gh-target').value;
+  if (!repo || !token || !pendingGhContent) {
+    toast('⚠️ أدخل Repo وToken واختر ملف HTML أولاً'); return;
+  }
+  localStorage.setItem('royal_gh_repo', repo);
+  localStorage.setItem('royal_gh_token', token);
+  document.getElementById('gh-status').textContent = '⏳ جاري الرفع إلى GitHub Pages...';
+  try {
+    const api = `https://api.github.com/repos/${repo}/contents/${target}`;
+    const headers = { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' };
+    let sha = undefined;
+    const getRes = await fetch(api, { headers });
+    if (getRes.ok) { const j = await getRes.json(); sha = j.sha; }
+    // UTF-8 safe base64 encoding
+    const bytes = new TextEncoder().encode(pendingGhContent);
+    let bin = ''; bytes.forEach(b => bin += String.fromCharCode(b));
+    const b64 = btoa(bin);
+    const putRes = await fetch(api, {
+      method: 'PUT', headers,
+      body: JSON.stringify({ message: `Update ${target} via Royal Admin Portal`, content: b64, sha })
+    });
+    if (!putRes.ok) throw new Error('HTTP ' + putRes.status);
+    document.getElementById('gh-status').textContent = `✅ تم نشر ${target} بنجاح! سيتحدث الموقع خلال 40 ثانية.`;
+    toast(`☁️ تم تحديث ${target} على GitHub بنجاح!`);
+  } catch (err) {
+    document.getElementById('gh-status').textContent = '❌ فشل النشر: ' + err.message;
+    toast('❌ تحقق من صلاحية الـ Token واسم المستودع');
+  }
+};
+
+// Restore saved admin prefs on boot
+(function initAdmin(){
+  const savedWs = localStorage.getItem('royal_admin_ws');
+  if (savedWs) document.getElementById('ws-url').value = savedWs;
+  const savedRepo = localStorage.getItem('royal_gh_repo');
+  if (savedRepo) document.getElementById('gh-repo').value = savedRepo;
+  const savedTok = localStorage.getItem('royal_gh_token');
+  if (savedTok) document.getElementById('gh-token').value = savedTok;
+  try {
+    const ai = JSON.parse(localStorage.getItem('royal_ai_cfg') || 'null');
+    if (ai) {
+      if (ai.provider) document.getElementById('ai-provider').value = ai.provider;
+      if (ai.apiKey) document.getElementById('ai-key').value = ai.apiKey;
+      if (ai.persona) document.getElementById('ai-persona').value = ai.persona;
+      document.getElementById('ai-tts').checked = !!ai.voiceTts;
+      document.getElementById('ai-enabled').checked = !!ai.enabled;
+    }
+  } catch(e){}
+  connectWS();
+})();
+</script>
+</body>
+</html>
