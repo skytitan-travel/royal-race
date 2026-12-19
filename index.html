@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#070910">
 <meta name="referrer" content="no-referrer">
-<title>مضمار الملوك الدولي — Royal Countries Race Pro v7.0 Ego Edition</title>
+<title>مضمار الملوك الدولي — Royal Countries Race Pro v7.1 Ego Fix</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
 <script>
@@ -572,8 +572,9 @@ body.final-10 #final10-num{display:block;}
   color:var(--gold2);font-size:8.3px;font-weight:800;padding:1px 5px;border-radius:5px;white-space:nowrap;
 }
 .throne-stats{
-  font-size:10.5px;font-weight:900;color:var(--gold2);
-  text-shadow:0 1px 4px #000;display:flex;align-items:center;gap:5px;
+  font-size:9.8px;font-weight:900;color:var(--gold2);
+  text-shadow:0 1px 4px #000;display:flex;align-items:center;gap:4px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 
 /* RADIANT GLOWING INSTRUCTIONS CARD DIRECTLY OPPOSITE THE SUPPORTER */
@@ -3045,14 +3046,18 @@ function scheduleUI(part) {
 // Safe Avatar URL Selector (Skips .heic that Android Chrome cannot render!)
 function sanitizeAvatarList(primary, fallbacks = []) {
   const all = [];
-  if (primary && typeof primary === 'string') all.push(primary);
-  if (Array.isArray(fallbacks)) {
-    for (const u of fallbacks) {
-      if (u && typeof u === 'string' && !all.includes(u)) all.push(u);
-    }
-  }
-  const nonHeic = all.filter(u => !/\.heic(\?|$)/i.test(u));
-  return nonHeic.length > 0 ? nonHeic : all;
+  const add = (u) => {
+    if (typeof u !== 'string') return;
+    const s = u.trim();
+    if (!s || all.includes(s)) return;
+    if (s.startsWith('data:image/') || s.startsWith('http://') || s.startsWith('https://')) all.push(s);
+  };
+  add(primary);
+  if (Array.isArray(fallbacks)) fallbacks.forEach(add);
+  const dataUris = all.filter(u => u.startsWith('data:image/'));
+  const goodHttp = all.filter(u => !u.startsWith('data:image/') && !/\.(heic|avif)(\?|$)/i.test(u));
+  const restHttp = all.filter(u => !u.startsWith('data:image/') && /\.(heic|avif)(\?|$)/i.test(u));
+  return [...dataUris, ...goodHttp, ...restHttp];
 }
 
 window.__tryNextAvatar = function(img) {
@@ -3225,7 +3230,7 @@ function renderThrone() {
     rfSvg.innerHTML = getRoyalFrameSvg(fm.tier);
   }
 
-  const avKey = (king.key || king.name) + '|' + (king.avatar || '');
+  const avKey = (king.key || '') + '|' + (king.name || '') + '|' + (king.avatar ? king.avatar.slice(0, 64) + ':' + king.avatar.length : '');
   if (avEl.dataset.avKey !== avKey) {
     avEl.dataset.avKey = avKey;
     avEl.innerHTML = buildAvatarImgHtml(king.name, king.avatar, king.avatarFallbacks);
@@ -3273,7 +3278,7 @@ function renderEngagement() {
 
     const sup = state.supporters[uKey] || { coins: 0, impact: data.count || 1 };
     const fm = getFrameMetaForUser(sup, sup.gifterLevel || 0);
-    const avKey = `${uKey}|${sup.avatar || data.avatar || ''}|${fm.tier}`;
+    const bestAv = sup.avatar || data.avatar || ''; const avKey = `${uKey}|${data.name}|${bestAv ? bestAv.slice(0, 48) + ':' + bestAv.length : ''}|${fm.tier}`;
     if (av.dataset.avKey !== avKey) {
       av.dataset.avKey = avKey;
       const imgHtml = buildAvatarImgHtml(data.name, sup.avatar || data.avatar, sup.avatarFallbacks || data.avatarFallbacks);
@@ -3391,7 +3396,8 @@ function collapseRepeats(str) {
 }
 
 function extractBestFlagIsoFromEmojis(text) {
-  const chars = Array.from(String(text || ''));
+  const cleaned = String(text || '').replace(/[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFE0E\uFE0F]/g, '');
+  const chars = Array.from(cleaned);
   const found = [];
   for (let i = 0; i < chars.length; i++) {
     const cp1 = chars[i].codePointAt(0);
@@ -3550,8 +3556,8 @@ function switchUserCountryAndTransfer(userKey, displayName, newCode, avatar = ''
     setTicker(`🔄 ${displayName} غيّر علمه إلى ${COUNTRY_MAP[newCode].ar} فوراً! 🏁`);
   }
 
-  scheduleUI('throne');
-  scheduleUI('engage');
+  renderThrone();
+  renderEngagement();
   return changed;
 }
 
@@ -3685,8 +3691,12 @@ function recordContribution(userKey, opts = {}) {
   }
   const s = state.supporters[key];
   s.name = displayName;
-  if (opts.avatar) s.avatar = opts.avatar;
-  if (Array.isArray(opts.avatarFallbacks) && opts.avatarFallbacks.length) s.avatarFallbacks = opts.avatarFallbacks;
+  if (opts.avatar && (!s.avatar || !s.avatar.startsWith('data:image/') || opts.avatar.startsWith('data:image/'))) {
+    s.avatar = opts.avatar;
+  }
+  if (Array.isArray(opts.avatarFallbacks) && opts.avatarFallbacks.length) {
+    s.avatarFallbacks = sanitizeAvatarList(s.avatar, opts.avatarFallbacks);
+  }
   if (opts.country && COUNTRY_MAP[opts.country]) s.country = opts.country;
   if (opts.gifterLevel && Number(opts.gifterLevel) > (s.gifterLevel || 0)) s.gifterLevel = Number(opts.gifterLevel);
 
@@ -3968,10 +3978,30 @@ function handleTikTokEvent(d) {
   }
 
   const user = String(d.user || d.nickname || d.uniqueId || 'مشاهد').trim();
-  const userKey = String(d.uniqueId || d.userId || user).trim().toLowerCase();
+  const rawUid = String(d.uniqueId || d.userId || '').trim().toLowerCase();
+  const badUid = !rawUid || rawUid === 'viewer' || rawUid === 'مشاهد' || rawUid === 'undefined' || rawUid === 'null' || rawUid === '0';
+  const userKey = badUid ? user.toLowerCase() : rawUid;
   const avatarFallbacks = sanitizeAvatarList(d.avatar || d.profilePictureUrl || '', d.avatarFallbacks || []);
   const avatar = avatarFallbacks[0] || '';
   const gifterLevel = Number(d.gifterLevel || 0);
+
+  if (type === 'avatarReady' && avatar) {
+    const s = state.supporters[userKey];
+    if (s) {
+      s.avatar = avatar;
+      s.avatarFallbacks = avatarFallbacks;
+    }
+    [state.topSharer, state.topCommenter, state.topLiker, state.topFollower].forEach(slot => {
+      if (slot && (slot.key === userKey || (user && slot.name === user))) {
+        slot.avatar = avatar;
+        slot.avatarFallbacks = avatarFallbacks;
+      }
+    });
+    if (state.vipHistory[userKey]) state.vipHistory[userKey].avatar = avatar;
+    scheduleUI('throne');
+    scheduleUI('engage');
+    return;
+  }
 
   if (type === 'adminCommand') { executeAdminCommand(d); return; }
   if (type === 'aiConfig' && d.config) { state.aiConfig = d.config; return; }
@@ -4046,13 +4076,15 @@ function handleTikTokEvent(d) {
     state.userCountry[userKey] = chosen;
 
     recordContribution(userKey, { name: user, avatar, avatarFallbacks, country: chosen, comments: 1, gifterLevel });
-    state.topCommenter.count++;
-    state.topCommenter.key = userKey;
-    state.topCommenter.name = user;
-    state.topCommenter.country = chosen;
-    if (avatar) {
-      state.topCommenter.avatar = avatar;
-      state.topCommenter.avatarFallbacks = avatarFallbacks;
+    const sc = state.supporters[userKey];
+    const myComm = sc ? sc.comments : (state.topCommenter.count + 1);
+    if (myComm >= state.topCommenter.count || state.topCommenter.key === userKey) {
+      state.topCommenter.count = myComm;
+      state.topCommenter.key = userKey;
+      state.topCommenter.name = user;
+      state.topCommenter.country = chosen;
+      if (sc && sc.avatar) { state.topCommenter.avatar = sc.avatar; state.topCommenter.avatarFallbacks = sc.avatarFallbacks || []; }
+      else if (avatar) { state.topCommenter.avatar = avatar; state.topCommenter.avatarFallbacks = avatarFallbacks; }
     }
     scheduleUI('engage');
 
@@ -4106,13 +4138,15 @@ function handleTikTokEvent(d) {
     state.userCountry[userKey] = code;
 
     recordContribution(userKey, { name: user, avatar, avatarFallbacks, country: code, likes: cnt, gifterLevel });
-    state.topLiker.count += cnt;
-    state.topLiker.key = userKey;
-    state.topLiker.name = user;
-    state.topLiker.country = code;
-    if (avatar) {
-      state.topLiker.avatar = avatar;
-      state.topLiker.avatarFallbacks = avatarFallbacks;
+    const sl = state.supporters[userKey];
+    const myLikes = sl ? sl.likes : (state.topLiker.count + cnt);
+    if (myLikes >= state.topLiker.count || state.topLiker.key === userKey) {
+      state.topLiker.count = myLikes;
+      state.topLiker.key = userKey;
+      state.topLiker.name = user;
+      state.topLiker.country = code;
+      if (sl && sl.avatar) { state.topLiker.avatar = sl.avatar; state.topLiker.avatarFallbacks = sl.avatarFallbacks || []; }
+      else if (avatar) { state.topLiker.avatar = avatar; state.topLiker.avatarFallbacks = avatarFallbacks; }
     }
     scheduleUI('engage');
 
@@ -4127,13 +4161,15 @@ function handleTikTokEvent(d) {
     state.userCountry[userKey] = code;
 
     recordContribution(userKey, { name: user, avatar, avatarFallbacks, country: code, shares: 1, gifterLevel });
-    state.topSharer.count++;
-    state.topSharer.key = userKey;
-    state.topSharer.name = user;
-    state.topSharer.country = code;
-    if (avatar) {
-      state.topSharer.avatar = avatar;
-      state.topSharer.avatarFallbacks = avatarFallbacks;
+    const ss = state.supporters[userKey];
+    const myShares = ss ? ss.shares : (state.topSharer.count + 1);
+    if (myShares >= state.topSharer.count || state.topSharer.key === userKey) {
+      state.topSharer.count = myShares;
+      state.topSharer.key = userKey;
+      state.topSharer.name = user;
+      state.topSharer.country = code;
+      if (ss && ss.avatar) { state.topSharer.avatar = ss.avatar; state.topSharer.avatarFallbacks = ss.avatarFallbacks || []; }
+      else if (avatar) { state.topSharer.avatar = avatar; state.topSharer.avatarFallbacks = avatarFallbacks; }
     }
     scheduleUI('engage');
 
@@ -4147,13 +4183,15 @@ function handleTikTokEvent(d) {
     state.userCountry[userKey] = code;
 
     recordContribution(userKey, { name: user, avatar, avatarFallbacks, country: code, follows: 1, gifterLevel });
-    state.topFollower.count++;
-    state.topFollower.key = userKey;
-    state.topFollower.name = user;
-    state.topFollower.country = code;
-    if (avatar) {
-      state.topFollower.avatar = avatar;
-      state.topFollower.avatarFallbacks = avatarFallbacks;
+    const sf = state.supporters[userKey];
+    const myFollows = sf ? sf.follows : (state.topFollower.count + 1);
+    if (myFollows >= state.topFollower.count || state.topFollower.key === userKey) {
+      state.topFollower.count = myFollows;
+      state.topFollower.key = userKey;
+      state.topFollower.name = user;
+      state.topFollower.country = code;
+      if (sf && sf.avatar) { state.topFollower.avatar = sf.avatar; state.topFollower.avatarFallbacks = sf.avatarFallbacks || []; }
+      else if (avatar) { state.topFollower.avatar = avatar; state.topFollower.avatarFallbacks = avatarFallbacks; }
     }
     scheduleUI('engage');
 
