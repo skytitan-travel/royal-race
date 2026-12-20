@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#070910">
 <meta name="referrer" content="no-referrer">
-<title>مضمار الملوك الدولي — Royal Countries Race Pro v13.0 Clean Arcade Edition (حلبة الأبطال + سباق الخيول — واجهة نظيفة 100%)</title>
+<title>مضمار الملوك الدولي — Royal Arena Pro v14.0 Full-Crowd Cute-Cat & Join-Spotlight Edition</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
 <script>
@@ -2913,7 +2913,10 @@ body.game-battle .qj-name{font-size:8.8px !important;}
             <button class="btn-red" id="btn-reset-round">تصفير</button>
           </div>
           <div class="btn-row">
+            <button class="btn-dark" id="btn-test-join">👋 تجربة دخول مكبّر</button>
             <button class="btn-dark" id="btn-test-crowd">👥 حشد ضخم (+300)</button>
+          </div>
+          <div class="btn-row">
             <button class="btn-gold" id="btn-transfer-from-set">🐎 تحويل نتائج الحلبة للخيول</button>
           </div>
         </div>
@@ -3094,7 +3097,49 @@ function makeRealisticProfileAvatar(name, forceFemale = null) {
 }
 
 function makeAvatarPlaceholder(name) {
-  return makeRealisticProfileAvatar(name);
+  return makeCuteCatFallbackSvg(name);
+}
+
+// ===== REAL CUTE CAT PHOTO GENERATOR FOR WARMUP / BOT PLAYERS (MULTI-CDN FALLBACK) =====
+const PLACECAT_NAMED = ['neo','millie','bella','poppy','louie','g','neo_2','millie_neo','neo_banana'];
+function getRealCuteCatUrls(index) {
+  const i = Math.abs(Number(index) || 0);
+  const w1 = 180 + (i % 9) * 12;
+  const h1 = 180 + ((i * 5) % 9) * 12;
+  const named = PLACECAT_NAMED[i % PLACECAT_NAMED.length];
+  return [
+    `https://loremflickr.com/200/200/cute,kitten?lock=${101 + i}`,
+    `https://placecats.com/${named}/${w1}/${h1}`,
+    `https://placecats.com/${w1}/${h1}`,
+    `https://cataas.com/cat/cute?width=180&height=180&r=${i + 11}`
+  ];
+}
+
+function makeCuteCatFallbackSvg(seedName) {
+  const raw = String(seedName || 'قطة').trim();
+  let h = 0;
+  for (let i = 0; i < raw.length; i++) h = ((h << 5) - h + raw.charCodeAt(i)) | 0;
+  h = Math.abs(h);
+  const bgs = [['#ff9a9e','#fecfef'],['#a1c4fd','#c2e9fb'],['#fbc2eb','#a6c1ee'],['#f6d365','#fda085'],['#84fab0','#8fd3f4'],['#fccb90','#d57eeb']];
+  const furs = ['#fff7ed','#fde68a','#fed7aa','#e2e8f0','#f5d0fe','#fef3c7'];
+  const [b1, b2] = bgs[h % bgs.length];
+  const fur = furs[(h >> 3) % furs.length];
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+    <defs><linearGradient id="cb${h%999}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${b1}"/><stop offset="100%" stop-color="${b2}"/></linearGradient></defs>
+    <rect width="96" height="96" fill="url(#cb${h%999})"/>
+    <polygon points="24,44 20,16 42,30" fill="${fur}" stroke="#94a3b8" stroke-width="1.5"/>
+    <polygon points="72,44 76,16 54,30" fill="${fur}" stroke="#94a3b8" stroke-width="1.5"/>
+    <polygon points="26,38 24,22 37,31" fill="#fda4af"/>
+    <polygon points="70,38 72,22 59,31" fill="#fda4af"/>
+    <ellipse cx="48" cy="56" rx="28" ry="25" fill="${fur}" stroke="#cbd5e1" stroke-width="1.5"/>
+    <circle cx="37" cy="52" r="5" fill="#1e293b"/><circle cx="59" cy="52" r="5" fill="#1e293b"/>
+    <circle cx="38.5" cy="50.5" r="1.8" fill="#fff"/><circle cx="60.5" cy="50.5" r="1.8" fill="#fff"/>
+    <ellipse cx="30" cy="60" rx="4.5" ry="2.4" fill="#fb7185" opacity="0.45"/>
+    <ellipse cx="66" cy="60" rx="4.5" ry="2.4" fill="#fb7185" opacity="0.45"/>
+    <polygon points="45,58 51,58 48,62" fill="#f43f5e"/>
+    <path d="M43,64 Q48,68 48,62 Q48,68 53,64" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round"/>
+  </svg>`;
+  return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
 }
 
 // ALL 8 starting gifts are STRICTLY 1 COIN & 100% UNIQUE (ZERO DUPLICATES!)
@@ -3368,7 +3413,7 @@ const HOST_COACH_CUES = [
   '🔥 الصراع مشتعل! اقرأ اسم المتصدر وحمّس منافسيه الآن!',
   '💬 اسأل الجمهور: أي دولة ستقطع الخط الأحمر اليوم؟',
   '🦄 شجّع أقوى ملكة بالبث لتظهر الفرس البيضاء الملكية ببلدها!',
-  '⚡ تفاعل بصوتك مع كل تعليق وتكبيس لرفع انتشار البث!'
+  '🎙️ تفاعل بصوتك مع الأبطال الداخلين لرفع حماس الساحة!'
 ];
 
 // =========================================================================
@@ -4014,7 +4059,7 @@ function initRound(resetWins = false) {
   renderAllLanes();
   renderScrollingQuickJoin();
   renderTop3Podium();
-  if (state.gameMode === 'battle') { requestAnimationFrame(() => { resizeBattleCanvas(); seedBattleArena(state.demoMode, true); startBattleLoop(); }); }
+  if (state.gameMode === 'battle') { requestAnimationFrame(() => { resizeBattleCanvas(); seedBattleArena(state.demoMode, true, resetWins); startBattleLoop(); }); }
   renderThrone();
   renderEngagement();
   renderModeBar();
@@ -4384,39 +4429,61 @@ function fmtCompactHp(v) {
   return String(n);
 }
 
-function getCircularAvatarSprite(url, fallbackName) {
-  const src = url || makeAvatarPlaceholder(fallbackName || 'م');
-  let rec = battleState.spriteCache.get(src);
+function getCircularAvatarSprite(url, fallbackName, fallbackUrls = []) {
+  const candidates = [];
+  if (url) candidates.push(url);
+  if (Array.isArray(fallbackUrls)) {
+    for (const u of fallbackUrls) {
+      if (u && !candidates.includes(u)) candidates.push(u);
+    }
+  }
+  const finalFallback = makeCuteCatFallbackSvg(fallbackName || 'بطل');
+  candidates.push(finalFallback);
+
+  const cacheKey = candidates[0];
+  let rec = battleState.spriteCache.get(cacheKey);
   if (rec) return rec;
 
   const off = document.createElement('canvas');
-  off.width = 96; off.height = 96;
+  off.width = 128; off.height = 128;
   const octx = off.getContext('2d');
   rec = { canvas: off, ready: false, failed: false };
-  battleState.spriteCache.set(src, rec);
+  battleState.spriteCache.set(cacheKey, rec);
 
-  if (battleState.spriteCache.size > 340) {
+  if (battleState.spriteCache.size > 420) {
     const firstKey = battleState.spriteCache.keys().next().value;
     battleState.spriteCache.delete(firstKey);
   }
 
-  const im = new Image();
-  im.referrerPolicy = 'no-referrer';
-  im.onload = () => {
-    try {
-      octx.clearRect(0, 0, 96, 96);
-      octx.save();
-      octx.beginPath();
-      octx.arc(48, 48, 47, 0, Math.PI * 2);
-      octx.closePath();
-      octx.clip();
-      octx.drawImage(im, 0, 0, 96, 96);
-      octx.restore();
-      rec.ready = true;
-    } catch (e) { rec.failed = true; }
+  let idx = 0;
+  const tryLoad = () => {
+    if (idx >= candidates.length) { rec.failed = true; return; }
+    const nextSrc = candidates[idx++];
+    const im = new Image();
+    im.referrerPolicy = 'no-referrer';
+    im.onload = () => {
+      try {
+        const iw = im.naturalWidth || im.width || 128;
+        const ih = im.naturalHeight || im.height || 128;
+        const side = Math.min(iw, ih);
+        const sx = (iw - side) * 0.5;
+        const sy = (ih - side) * 0.5;
+        octx.clearRect(0, 0, 128, 128);
+        octx.save();
+        octx.beginPath();
+        octx.arc(64, 64, 62, 0, Math.PI * 2);
+        octx.closePath();
+        octx.clip();
+        octx.drawImage(im, sx, sy, side, side, 0, 0, 128, 128);
+        octx.restore();
+        rec.ready = true;
+        rec.failed = false;
+      } catch (e) { tryLoad(); }
+    };
+    im.onerror = () => { tryLoad(); };
+    im.src = nextSrc;
   };
-  im.onerror = () => { rec.failed = true; };
-  im.src = src;
+  tryLoad();
   return rec;
 }
 
@@ -4626,21 +4693,28 @@ function showBattleStreakBanner(text, isMega = false) {
   battleState.streakHideTimer = setTimeout(() => el.classList.remove('show'), 2100);
 }
 
+const MIN_ARENA_POPULATION = 28; // الحلبة تبقى ممتلئة دائماً بـ 28+ مقاتل على الأقل!
+const TARGET_FULL_ARENA    = 32; // العدد المثالي لملء الشاشة بشكل جذاب بدون فراغ
+
 function getCrowdScaleFactor() {
   const n = battleState.fighters.size;
-  if (n > 110) return 0.56;
-  if (n > 80)  return 0.65;
-  if (n > 50)  return 0.76;
-  if (n > 28)  return 0.86;
-  return 0.94;
+  if (n > 110) return 0.62;
+  if (n > 80)  return 0.72;
+  if (n > 55)  return 0.82;
+  if (n > 36)  return 0.90;
+  return 1.0;
 }
 
 function calcFighterRadius(hp, tapBonusR = 0) {
   const sc = getCrowdScaleFactor();
-  // Crisp compact regular orbs + extra visible Tap-to-Grow radius!
-  const base = (11.5 + Math.log10(Math.max(10, hp + 10)) * 7.2) * sc + Math.min(16, Math.max(0, tapBonusR)) * sc;
-  const maxR = Math.min(54 * sc + 10, Math.max(30, Math.min(battleState.w, battleState.h) * 0.14));
-  return Math.max(11.5, Math.min(maxR, base));
+  // حجم ممتلئ وواضح + نمو فوري ومستمر مع كل كبسة بدون تلاشي!
+  const base = (15.5 + Math.log10(Math.max(10, hp + 10)) * 6.8) * sc + Math.min(44, Math.max(0, tapBonusR)) * sc;
+  const maxR = Math.min(68 * sc + 12, Math.max(38, Math.min(battleState.w, battleState.h) * 0.185));
+  return Math.max(15.5, Math.min(maxR, base));
+}
+
+function getJoinSpotlightRadius() {
+  return Math.max(54, Math.min(72, Math.min(battleState.w || 360, battleState.h || 540) * 0.195));
 }
 
 function resizeBattleCanvas() {
@@ -4930,30 +5004,69 @@ function makeRoomInVisibleArena() {
   if (battleState.fighters.size < MAX_VISIBLE_FIGHTERS) return;
   let victimKey = null, worstScore = Infinity;
   const now = Date.now();
+  // الأولوية القصوى: استبدال بوت فقط أولاً — اللاعب الحقيقي لا يُحذف إلا لو تجاوزت الحلبة 140 لاعب حقيقي!
   for (const [k, f] of battleState.fighters.entries()) {
-    const score = (f.isBot ? 0 : 1e6) + f.hp + ((now - (f.lastActive || 0)) < 8000 ? 50000 : 0);
+    const score = (f.isBot ? 0 : 1e8) + f.hp + ((now - (f.lastActive || 0)) < 15000 ? 50000 : 0);
     if (score < worstScore) { worstScore = score; victimKey = k; }
   }
   if (victimKey) {
     const oldF = battleState.fighters.get(victimKey);
     if (oldF && !oldF.isBot) {
       const rEntry = battleState.roster.get(victimKey);
-      if (rEntry) { rEntry.hp = Math.max(10, oldF.hp); rEntry.kills = oldF.kills; }
+      if (rEntry) { rEntry.hp = Math.max(15, oldF.hp); rEntry.kills = oldF.kills; }
     }
     battleState.fighters.delete(victimKey);
   }
 }
 
+function triggerJoinSpotlightOnFighter(f) {
+  if (!f) return;
+  const nowSec = performance.now() / 1000;
+  const W = Math.max(240, battleState.w);
+  const H = Math.max(280, battleState.h);
+
+  // حد أقصى 2 مكبّرين بنفس اللحظة حتى لا تُحجب الحلبة أثناء زحمة الدخول
+  const activeSpots = [...battleState.fighters.values()]
+    .filter(x => x.key !== f.key && (x.spotlightUntil || 0) > nowSec)
+    .sort((a, b) => (a.spotlightUntil || 0) - (b.spotlightUntil || 0));
+  while (activeSpots.length >= 2) {
+    const oldest = activeSpots.shift();
+    if (oldest) oldest.spotlightUntil = 0;
+  }
+
+  f.spotlightUntil = nowSec + 3.6;
+  f.spotlightStartedAt = nowSec;
+  f.shieldUntil = Math.max(f.shieldUntil || 0, nowSec + 4.2);
+
+  // تمركز واضح بمنتصف الثلث العلوي ليلفت نظر الداخل فوراً
+  const slotOffset = activeSpots.length === 1 ? (activeSpots[0].x > W * 0.5 ? -W * 0.22 : W * 0.22) : ((Math.random() - 0.5) * 34);
+  f.spotX = Math.max(76, Math.min(W - 76, W * 0.5 + slotOffset));
+  f.spotY = Math.max(92, Math.min(H * 0.44, H * 0.31 + (Math.random() - 0.5) * 20));
+  f.x = f.spotX;
+  f.y = f.spotY;
+  f.r = getJoinSpotlightRadius() * 0.72; // يبدأ كبيراً ويتمدد بنعومة للحجم الكامل!
+  f.targetR = getJoinSpotlightRadius();
+  f.powerGlow = 1.6;
+  f.tapBounce = 1.0;
+
+  addBattleRing(f.x, f.y, f.targetR * 1.9, '#fde047');
+  addBattleRing(f.x, f.y, f.targetR * 1.45, '#f472b6');
+  addBattleBurst(f.x, f.y, '#fde047', 10, 175);
+}
+
 function spawnOrPowerBattleFighter(userKey, opts = {}) {
   const key = String(userKey || opts.name || 'viewer').trim().toLowerCase();
   if (!key) return null;
-  const name = String(opts.name || userKey || 'مقاتل').trim();
+  const name = String(opts.name || userKey || 'بطل').trim();
   const hpGain = Math.max(4, Number(opts.hpGain || 25));
   const coins = Number(opts.coins || 0);
   const isShareDouble = Boolean(opts.shareDouble);
   const avatar = opts.avatar || '';
+  const avatarFallbacks = Array.isArray(opts.avatarFallbacks) ? opts.avatarFallbacks : [];
+  // لا نفرض علماً على اللاعب الحقيقي إلا إذا كتب بلده فعلاً!
   const country = (opts.country && COUNTRY_MAP[opts.country]) ? opts.country : (state.userCountry[key] || '');
   const now = Date.now();
+  const nowSec = performance.now() / 1000;
 
   let rRec = battleState.roster.get(key);
   if (!rRec) {
@@ -4963,7 +5076,7 @@ function spawnOrPowerBattleFighter(userKey, opts = {}) {
       }
     }
     rRec = {
-      key, name, avatar, country,
+      key, name, avatar, avatarFallbacks, country,
       hp: hpGain, maxHp: hpGain, kills: 0, coins,
       isFemale: isFemaleSupporterName(name),
       isBot: Boolean(opts.isBot),
@@ -4973,58 +5086,76 @@ function spawnOrPowerBattleFighter(userKey, opts = {}) {
   } else {
     rRec.name = name || rRec.name;
     if (avatar) rRec.avatar = avatar;
+    if (avatarFallbacks.length) rRec.avatarFallbacks = avatarFallbacks;
     if (country) rRec.country = country;
+    if (!opts.isBot) rRec.isBot = false;
     rRec.lastActive = now;
     rRec.coins = (rRec.coins || 0) + coins;
     if (isShareDouble) {
       const bonus = Math.max(120, Math.min(25000, Math.round(rRec.hp)));
       rRec.hp += bonus;
-    } else {
+    } else if (!opts.isJoinSpotlight) {
       rRec.hp += hpGain;
     }
     if (rRec.hp > rRec.maxHp) rRec.maxHp = rRec.hp;
   }
 
   let f = battleState.fighters.get(key);
-  const pad = 26;
+  const pad = 28;
   const W = Math.max(240, battleState.w);
   const H = Math.max(280, battleState.h);
 
-  // Auto-retire a warmup bot smoothly once real players fill the arena (>= 14 real players)!
-  if (!opts.isBot) {
-    let realCount = 0, firstBotKey = null;
+  // لا نحذف بوت إلا عندما تمتلئ الشاشة فوق 34 لاعب حقيقي/وهمي فتبقى الشاشة ممتلئة دائماً!
+  if (!opts.isBot && !f && battleState.fighters.size >= TARGET_FULL_ARENA + 4) {
     for (const [fk, fv] of battleState.fighters.entries()) {
-      if (fv.isBot) { if (!firstBotKey) firstBotKey = fk; }
-      else realCount++;
-    }
-    if (realCount >= 6 && firstBotKey) {
-      battleState.fighters.delete(firstBotKey);
-      battleState.roster.delete(firstBotKey);
+      if (fv.isBot) {
+        battleState.fighters.delete(fk);
+        battleState.roster.delete(fk);
+        break;
+      }
     }
   }
+
   if (!f) {
     makeRoomInVisibleArena();
-    const startHp = Math.max(15, rRec.hp);
-    const rad = calcFighterRadius(startHp);
+    const startHp = Math.max(18, rRec.hp);
+    const initTapBonus = opts.tapGrow ? Math.min(44, Number(opts.tapGrowAmt || 3.2)) : 0;
+    const rad = calcFighterRadius(startHp, initTapBonus);
     const angle = Math.random() * Math.PI * 2;
-    const spd = 68 + Math.random() * 62;
+    const spd = 56 + Math.random() * 58;
     const palette = ['#fde047','#38bdf8','#f472b6','#4ade80','#fb923c','#c084fc','#f87171'];
     let hash = 0;
     for (let i = 0; i < key.length; i++) hash = (hash * 31 + key.charCodeAt(i)) % palette.length;
+
+    // توزيع شبكي عشوائي ذكي يملأ الشاشة بالكامل من أول لحظة بدون تكدس بزاوية واحدة
+    const idxHint = battleState.fighters.size;
+    const cols = 5, rows = 6;
+    const cellW = Math.max(40, (W - pad * 2) / cols);
+    const cellH = Math.max(40, (H - pad * 2 - 44) / rows);
+    const col = idxHint % cols;
+    const row = Math.floor(idxHint / cols) % rows;
+    const spawnX = pad + col * cellW + (0.2 + Math.random() * 0.6) * cellW;
+    const spawnY = pad + 32 + row * cellH + (0.2 + Math.random() * 0.6) * cellH;
+
     f = {
-      key, name: rRec.name, avatar: rRec.avatar,
-      fallbackAvatar: makeAvatarPlaceholder(rRec.name),
+      key, name: rRec.name,
+      avatar: rRec.avatar,
+      avatarFallbacks: rRec.avatarFallbacks || [],
+      fallbackAvatar: makeCuteCatFallbackSvg(rRec.name),
       country: rRec.country,
       hp: startHp, maxHp: Math.max(startHp, rRec.maxHp),
-      tapBonusR: opts.tapGrow ? Math.min(16, Number(opts.tapGrowAmt || 2.4)) : 0,
+      tapBonusR: initTapBonus,
       tapBounce: opts.tapGrow ? 1.0 : 0,
       r: rad, targetR: rad,
-      x: pad + Math.random() * Math.max(40, W - pad * 2),
-      y: pad + 26 + Math.random() * Math.max(40, H - pad * 2 - 34),
+      x: spawnX, y: spawnY,
       vx: Math.cos(angle) * spd, vy: Math.sin(angle) * spd,
       kills: rRec.kills || 0,
       streak: 0, streakAt: 0,
       hitFlash: 0, powerGlow: 1.0,
+      shieldUntil: nowSec + 1.5,
+      spotlightUntil: 0,
+      spotlightStartedAt: 0,
+      spotX: spawnX, spotY: spawnY,
       fleeTimer: 0, fleeFromX: W * 0.5, fleeFromY: H * 0.5,
       weaponAngle: Math.random() * Math.PI * 2,
       gunUntil: 0, gunTick: 0,
@@ -5034,45 +5165,62 @@ function spawnOrPowerBattleFighter(userKey, opts = {}) {
       supernovaUntil: 0,
       ringColor: palette[Math.abs(hash) % palette.length],
       isFemale: rRec.isFemale,
-      isBot: rRec.isBot,
+      isBot: Boolean(opts.isBot),
       cooldown: 0,
       coins: rRec.coins || 0,
       lastActive: now
     };
     battleState.fighters.set(key, f);
-    if (!opts.silentSpawn) {
-      addBattleRing(f.x, f.y, rad * 1.9, isShareDouble ? '#4ade80' : '#38bdf8');
-      addBattlePopup(f.x, f.y - rad - 4, opts.popLabel || `+${fmtCompactHp(startHp)}`, '#4ade80', 0.92);
+
+    if (opts.isJoinSpotlight) {
+      triggerJoinSpotlightOnFighter(f);
+    } else if (!opts.silentSpawn) {
+      addBattleRing(f.x, f.y, rad * 2.1, opts.tapGrow ? '#f472b6' : (isShareDouble ? '#4ade80' : '#38bdf8'));
+      addBattlePopup(f.x, f.y - rad - 6, opts.popLabel || `✨ ${name.slice(0, 10)}`, '#fde047', 1.0);
     }
   } else {
     f.name = rRec.name;
     if (rRec.avatar) f.avatar = rRec.avatar;
+    if (rRec.avatarFallbacks && rRec.avatarFallbacks.length) f.avatarFallbacks = rRec.avatarFallbacks;
     if (rRec.country) f.country = rRec.country;
+    if (!opts.isBot) f.isBot = false;
     f.lastActive = now;
-    if (isShareDouble) {
-      const addDbl = Math.max(120, Math.min(25000, Math.round(f.hp)));
-      f.hp += addDbl;
+
+    if (opts.isJoinSpotlight) {
+      // لو أعاد الدخول نرحب به بتكبير واضح مرة أخرى
+      triggerJoinSpotlightOnFighter(f);
     } else {
-      f.hp += hpGain;
-    }
-    rRec.hp = f.hp;
-    if (f.hp > f.maxHp) { f.maxHp = f.hp; rRec.maxHp = f.hp; }
-    if (opts.tapGrow) {
-      f.tapBonusR = Math.min(16, (f.tapBonusR || 0) + Number(opts.tapGrowAmt || 2.2));
-      f.tapBounce = 1.0;
-    }
-    f.targetR = calcFighterRadius(f.hp, f.tapBonusR || 0);
-    f.powerGlow = isShareDouble ? 1.8 : (opts.tapGrow ? 1.35 : 1.1);
-    f.coins = rRec.coins;
+      // لو بدأ يكبس وهو في وضع الترحيب المكبّر، ينتقل فوراً للعب والتضخم بالتكبيس!
+      if (opts.tapGrow && (f.spotlightUntil || 0) > nowSec) {
+        f.spotlightUntil = 0;
+        f.r = Math.max(calcFighterRadius(f.hp, f.tapBonusR), f.r * 0.62);
+      }
+      if (isShareDouble) {
+        const addDbl = Math.max(120, Math.min(25000, Math.round(f.hp)));
+        f.hp += addDbl;
+      } else {
+        f.hp += hpGain;
+      }
+      rRec.hp = f.hp;
+      if (f.hp > f.maxHp) { f.maxHp = f.hp; rRec.maxHp = f.hp; }
+      if (opts.tapGrow) {
+        // كل كبسة تزيد حجمه بشكل دائم وملحوظ جداً!
+        f.tapBonusR = Math.min(44, (f.tapBonusR || 0) + Number(opts.tapGrowAmt || 2.8));
+        f.tapBounce = 1.0;
+      }
+      f.targetR = calcFighterRadius(f.hp, f.tapBonusR || 0);
+      f.powerGlow = isShareDouble ? 1.8 : (opts.tapGrow ? 1.55 : 1.15);
+      f.coins = rRec.coins;
 
-    const boostAngle = Math.atan2(f.vy, f.vx) || (Math.random() * Math.PI * 2);
-    const kick = coins > 0 ? 175 : (isShareDouble ? 125 : 80);
-    f.vx += Math.cos(boostAngle) * kick;
-    f.vy += Math.sin(boostAngle) * kick;
+      const boostAngle = Math.atan2(f.vy, f.vx) || (Math.random() * Math.PI * 2);
+      const kick = coins > 0 ? 165 : (isShareDouble ? 120 : 65);
+      f.vx += Math.cos(boostAngle) * kick;
+      f.vy += Math.sin(boostAngle) * kick;
 
-    if (!opts.silentSpawn) {
-      addBattleRing(f.x, f.y, f.r * (isShareDouble ? 2.7 : 1.75), isShareDouble ? '#4ade80' : (coins > 0 ? '#fde047' : '#38bdf8'));
-      if (opts.popLabel) addBattlePopup(f.x, f.y - f.r - 5, opts.popLabel, isShareDouble ? '#4ade80' : (coins > 0 ? '#fde047' : '#86efac'), isShareDouble ? 1.25 : 0.98);
+      if (!opts.silentSpawn) {
+        addBattleRing(f.x, f.y, f.r * (isShareDouble ? 2.6 : 1.85), opts.tapGrow ? '#f472b6' : (isShareDouble ? '#4ade80' : (coins > 0 ? '#fde047' : '#38bdf8')));
+        if (opts.popLabel) addBattlePopup(f.x, f.y - f.r - 5, opts.popLabel, opts.tapGrow ? '#fda4af' : (isShareDouble ? '#4ade80' : (coins > 0 ? '#fde047' : '#86efac')), isShareDouble ? 1.25 : 1.04);
+      }
     }
   }
 
@@ -5086,29 +5234,30 @@ function spawnOrPowerBattleFighter(userKey, opts = {}) {
   return f;
 }
 
+// ===== نظام عدم الاختفاء نهائياً: عند هبوط طاقة أي مقاتل يرتد بدرع طاقة ويبقى في الحلبة! =====
 function handleBattleKnockout(killer, victim) {
   if (!victim) return;
-  addBattleBurst(victim.x, victim.y, '#ef4444', 11, 200);
-  addBattleRing(victim.x, victim.y, victim.r * 2.4, '#ef4444');
-  addBattlePopup(victim.x, victim.y, '💥 KO!', '#ff4d6d', 1.18);
+  const nowSec = performance.now() / 1000;
+  addBattleBurst(victim.x, victim.y, '#f472b6', 10, 185);
+  addBattleRing(victim.x, victim.y, victim.r * 2.2, '#38bdf8');
+  addBattlePopup(victim.x, victim.y, '💥 ضربة!', '#fde047', 1.1);
   sfxBattleKO();
 
   if (killer && killer.key !== victim.key) {
     killer.kills = (killer.kills || 0) + 1;
-    const loot = Math.max(12, Math.round(victim.maxHp * 0.22));
+    const loot = Math.max(10, Math.round((victim.maxHp || 30) * 0.18));
     killer.hp += loot;
     killer.maxHp = Math.max(killer.maxHp, killer.hp);
-    killer.targetR = calcFighterRadius(killer.hp);
-    killer.powerGlow = 1.0;
+    killer.targetR = calcFighterRadius(killer.hp, killer.tapBonusR || 0);
+    killer.powerGlow = 1.05;
 
-    // Killstreak Tracker (Double / Triple / Legendary!)
     const nowMs = performance.now();
     if (nowMs - (killer.streakAt || 0) < 5500) killer.streak = (killer.streak || 0) + 1;
     else killer.streak = 1;
     killer.streakAt = nowMs;
 
     if (killer.streak === 2) {
-      showBattleStreakBanner(`🔥 إقصاء مزدوج — ${killer.name}!`, false);
+      showBattleStreakBanner(`🔥 سيطرة مزدوجة — ${killer.name}!`, false);
       sfxKillstreak(1);
     } else if (killer.streak === 3) {
       showBattleStreakBanner(`⚡ ثلاثية نارية — ${killer.name}! 🔥`, true);
@@ -5120,11 +5269,22 @@ function handleBattleKnockout(killer, victim) {
 
     const kr = battleState.roster.get(killer.key);
     if (kr) { kr.hp = killer.hp; kr.maxHp = killer.maxHp; kr.kills = killer.kills; }
-    addBattlePopup(killer.x, killer.y - killer.r - 6, `+${fmtCompactHp(loot)} ⚔️`, '#4ade80', 1.02);
+    addBattlePopup(killer.x, killer.y - killer.r - 6, `+${fmtCompactHp(loot)} ⚡`, '#4ade80', 1.02);
+
+    // دفع المرتد بعيداً بدرع حماية مؤقت بدلاً من حذفه!
+    const dx = victim.x - killer.x, dy = victim.y - killer.y;
+    const d = Math.max(1, Math.hypot(dx, dy));
+    victim.vx = (dx / d) * 210;
+    victim.vy = (dy / d) * 210;
   }
+
+  // استعادة فورية لطاقة المقاتل مع درع حماية 2.2 ثانية — لا يختفي أبداً من الحلبة!
+  victim.hp = Math.max(18, Math.round((victim.maxHp || 30) * 0.30));
+  victim.shieldUntil = nowSec + 2.2;
+  victim.hitFlash = 0.65;
+  victim.targetR = calcFighterRadius(victim.hp, victim.tapBonusR || 0);
   const vr = battleState.roster.get(victim.key);
-  if (vr) vr.hp = Math.max(5, Math.round(vr.maxHp * 0.15));
-  battleState.fighters.delete(victim.key);
+  if (vr) vr.hp = victim.hp;
 }
 
 function triggerBattleArenaShockwave(cx, cy) {
@@ -5159,31 +5319,40 @@ const BATTLE_BOT_PROFILES = [
   { n: 'شيركو', c: 'iq-kr', f: false },    { n: 'تالا 🌸', c: 'jo', f: true },
   { n: 'مازن الجزائري', c: 'dz', f: false },{ n: 'فارس اليمن', c: 'ye', f: false },
   { n: 'يزن الدمشقي', c: 'sy', f: false }, { n: 'روان الخليج', c: 'kw', f: true },
-  { n: 'حسين البغدادي', c: 'iq', f: false },{ n: 'جود العمانية', c: 'om', f: true }
+  { n: 'حسين البغدادي', c: 'iq', f: false },{ n: 'جود العمانية', c: 'om', f: true },
+  { n: 'ميشو 🐱', c: 'lb', f: true },      { n: 'لولو كيوت', c: 'sa', f: true },
+  { n: 'سمسم 🐾', c: 'sy', f: false },     { n: 'كوكي 😻', c: 'ae', f: true },
+  { n: 'ميمو البطل', c: 'iq', f: false },  { n: 'توتو 🐱', c: 'eg', f: true }
 ];
 const BATTLE_BOT_NAMES = BATTLE_BOT_PROFILES.map(p => p.n);
 
-function injectRealisticWarmupPlayers(count = 10, announce = false) {
+function spawnOneCuteCatBot(idx) {
+  const p = BATTLE_BOT_PROFILES[idx % BATTLE_BOT_PROFILES.length];
+  const catUrls = getRealCuteCatUrls(idx);
+  const hp = 24 + Math.floor(Math.random() * 145);
+  return spawnOrPowerBattleFighter('catbot_' + idx, {
+    name: p.n,
+    avatar: catUrls[0],
+    avatarFallbacks: catUrls.slice(1),
+    country: p.c,
+    hpGain: hp,
+    isBot: true,
+    silentSpawn: true
+  });
+}
+
+function injectRealisticWarmupPlayers(count = TARGET_FULL_ARENA, announce = false) {
   for (const [fk, fv] of [...battleState.fighters.entries()]) {
     if (fv.isBot) battleState.fighters.delete(fk);
   }
   for (const [rk, rv] of [...battleState.roster.entries()]) {
     if (rv.isBot) battleState.roster.delete(rk);
   }
-  const pool = [...BATTLE_BOT_PROFILES].sort(() => Math.random() - 0.5);
-  const total = Math.min(count, pool.length);
-  for (let i = 0; i < total; i++) {
-    const p = pool[i];
-    const hp = 25 + Math.floor(Math.random() * 95);
-    const realisticAv = makeRealisticProfileAvatar(p.n + '_' + i, p.f);
-    spawnOrPowerBattleFighter('warmup_' + p.c + '_' + i, {
-      name: p.n,
-      avatar: realisticAv,
-      country: p.c,
-      hpGain: hp,
-      isBot: true,
-      silentSpawn: true
-    });
+  const realCount = [...battleState.fighters.values()].filter(v => !v.isBot).length;
+  const need = Math.max(0, Math.min(BATTLE_BOT_PROFILES.length, Math.max(count, MIN_ARENA_POPULATION - realCount)));
+  const indices = BATTLE_BOT_PROFILES.map((_, idx) => idx).sort(() => Math.random() - 0.5);
+  for (let i = 0; i < need; i++) {
+    spawnOneCuteCatBot(indices[i]);
   }
   updateBattleHud();
   if (announce) {
@@ -5191,11 +5360,30 @@ function injectRealisticWarmupPlayers(count = 10, announce = false) {
     state.timeLeft = state.roundDuration;
     updateTimerUI();
     sfxShareDouble();
-    showBattleAlertBanner('⚔️ انطلقت جولة جديدة في الساحة!', 'تحدي الأعلام والمنافسة مستمر الآن 🔥', true, 2000);
+    showBattleAlertBanner('⚔️ انطلقت جولة جديدة في الساحة!', 'الساحة ممتلئة بالأبطال — المس الشاشة للتضخم! 🔥', true, 2000);
   }
 }
 
-function seedBattleArena(useDemoBots = false, forceWarmup = false) {
+function seedBattleArena(useDemoBots = false, forceWarmup = false, clearReal = false) {
+  // الحفاظ على جميع اللاعبين الحقيقيين الموجودين في الحلبة حتى لو انتهت الجولة أو خرجوا من البث!
+  const preservedReal = [];
+  if (!clearReal) {
+    for (const f of battleState.fighters.values()) {
+      if (!f.isBot) {
+        preservedReal.push({
+          key: f.key,
+          name: f.name,
+          avatar: f.avatar,
+          avatarFallbacks: f.avatarFallbacks || [],
+          country: state.userCountry[f.key] || f.country || '',
+          hp: Math.max(25, Math.min(350, Math.round(f.hp * 0.45))),
+          tapBonusR: Math.min(18, (f.tapBonusR || 0) * 0.4),
+          coins: f.coins || 0
+        });
+      }
+    }
+  }
+
   battleState.fighters.clear();
   battleState.roster.clear();
   battleState.bullets = [];
@@ -5207,25 +5395,45 @@ function seedBattleArena(useDemoBots = false, forceWarmup = false) {
   battleState.bombTargets = [];
   battleState.stormRadius = Math.max(battleState.w, battleState.h) * 0.85;
 
-  const realList = getSortedContributors().filter(s => s.name !== 'تجربة' && s.name !== 'المذيع').slice(0, 80);
-  realList.forEach(s => {
-    const hp = Math.max(25, Math.round(25 + s.impact * 1.4 + s.coins * 35));
-    spawnOrPowerBattleFighter(s.key, {
-      name: s.name,
-      avatar: sanitizeAvatarList(s.avatar, s.avatarFallbacks)[0] || '',
-      country: state.userCountry[s.key] || s.country || '',
-      hpGain: hp,
-      coins: s.coins || 0,
+  const seenReal = new Set();
+  preservedReal.forEach(p => {
+    seenReal.add(p.key);
+    const f = spawnOrPowerBattleFighter(p.key, {
+      name: p.name,
+      avatar: p.avatar,
+      avatarFallbacks: p.avatarFallbacks,
+      country: p.country,
+      hpGain: p.hp,
+      coins: p.coins,
       isBot: false,
       silentSpawn: true
     });
+    if (f && p.tapBonusR) f.tapBonusR = p.tapBonusR;
   });
 
-  // Keep a clean, modest 10-player arena at startup until real players arrive
-  if (useDemoBots || forceWarmup || realList.length < 8) {
-    const botNeed = useDemoBots ? 14 : Math.max(0, 10 - realList.length);
-    if (botNeed > 0) injectRealisticWarmupPlayers(botNeed, false);
+  if (!clearReal) {
+    const realList = getSortedContributors().filter(s => s.name !== 'تجربة' && s.name !== 'المذيع').slice(0, 100);
+    realList.forEach(s => {
+      if (seenReal.has(s.key)) return;
+      const hp = Math.max(25, Math.round(25 + s.impact * 1.4 + s.coins * 35));
+      const avList = sanitizeAvatarList(s.avatar, s.avatarFallbacks);
+      spawnOrPowerBattleFighter(s.key, {
+        name: s.name,
+        avatar: avList[0] || '',
+        avatarFallbacks: avList.slice(1),
+        country: state.userCountry[s.key] || '',
+        hpGain: hp,
+        coins: s.coins || 0,
+        isBot: false,
+        silentSpawn: true
+      });
+    });
   }
+
+  // دائماً نملأ الشاشة بالكامل بـ 30 مقاتل (صور قطط لطيفة حقيقية للبوتات + اللاعبين الحقيقيين)!
+  const currentReal = battleState.fighters.size;
+  const botNeed = Math.max(0, TARGET_FULL_ARENA - currentReal);
+  if (botNeed > 0) injectRealisticWarmupPlayers(botNeed, false);
   updateBattleHud();
 }
 
@@ -5233,9 +5441,11 @@ function simulateMassiveBattleCrowd(count = 300) {
   for (let i = 0; i < count; i++) {
     const nm = BATTLE_BOT_NAMES[i % BATTLE_BOT_NAMES.length] + ' ' + (i + 1);
     const cc = DEFAULT_START_CODES[i % 16];
+    const catUrls = getRealCuteCatUrls(i + 40);
     const hp = 20 + Math.floor(Math.random() * 650);
     spawnOrPowerBattleFighter('crowd_' + Date.now() + '_' + i, {
-      name: nm, country: cc, hpGain: hp, isBot: true, silentSpawn: true
+      name: nm, avatar: catUrls[0], avatarFallbacks: catUrls.slice(1),
+      country: cc, hpGain: hp, isBot: true, silentSpawn: true
     });
   }
   updateBattleHud();
@@ -5341,10 +5551,24 @@ function stepBattlePhysics(dt) {
   // 1. Move fighters + Active Weapons Tick (Gun Bullets, Tesla Zaps, Sawblade Spin, Laser Beams)
   for (let i = 0; i < count; i++) {
     const f = arr[i];
-    if (f.tapBounce > 0) f.tapBounce = Math.max(0, f.tapBounce - dt * 4.5);
-    if (f.tapBonusR > 0) f.tapBonusR = Math.max(0, f.tapBonusR - dt * 0.12);
-    f.targetR = calcFighterRadius(Math.max(10, f.hp), f.tapBonusR || 0);
-    f.r += (f.targetR - f.r) * Math.min(1, dt * 7.5);
+    const inSpotlight = (f.spotlightUntil || 0) > nowSec;
+    if (f.tapBounce > 0) f.tapBounce = Math.max(0, f.tapBounce - dt * 4.2);
+    // لا يوجد نقصان في tapBonusR — كلما كبّس المشاهد يكبر ويبقى كبيراً!
+    if (inSpotlight) {
+      f.targetR = getJoinSpotlightRadius();
+      f.r += (f.targetR - f.r) * Math.min(1, dt * 8.5);
+      // حركة طفو ناعمة ومميزة في مركز الانتباه
+      const wobbleX = Math.sin(nowSec * 3.1 + i) * 5;
+      const wobbleY = Math.cos(nowSec * 2.6 + i) * 4;
+      f.x += ((f.spotX + wobbleX) - f.x) * Math.min(1, dt * 8);
+      f.y += ((f.spotY + wobbleY) - f.y) * Math.min(1, dt * 8);
+      f.weaponAngle = (f.weaponAngle || 0) + dt * 4.2;
+      if (f.hitFlash > 0) f.hitFlash = Math.max(0, f.hitFlash - dt * 3.2);
+      if (f.powerGlow > 0) f.powerGlow = Math.max(0.5, f.powerGlow - dt * 0.4);
+      continue;
+    }
+    f.targetR = calcFighterRadius(Math.max(12, f.hp), f.tapBonusR || 0);
+    f.r += (f.targetR - f.r) * Math.min(1, dt * 6.5);
     f.weaponAngle = (f.weaponAngle || 0) + dt * 5.8;
     if (f.hitFlash > 0) f.hitFlash = Math.max(0, f.hitFlash - dt * 3.2);
     if (f.powerGlow > 0) f.powerGlow = Math.max(0, f.powerGlow - dt * 1.3);
@@ -5422,9 +5646,9 @@ function stepBattlePhysics(dt) {
     } else {
       const toCx = cx - f.x, toCy = cy - f.y;
       const distC = Math.max(1, Math.hypot(toCx, toCy));
-      const pull = inFinal10 ? 120 : 25;
-      f.vx += (toCx / distC) * pull * dt + (Math.random() - 0.5) * 38 * dt;
-      f.vy += (toCy / distC) * pull * dt + (Math.random() - 0.5) * 38 * dt;
+      const pull = inFinal10 ? 95 : 10;
+      f.vx += (toCx / distC) * pull * dt + (Math.random() - 0.5) * 46 * dt;
+      f.vy += (toCy / distC) * pull * dt + (Math.random() - 0.5) * 46 * dt;
     }
 
     // Smooth fluid damping on high-speed knockbacks
@@ -5543,7 +5767,9 @@ function stepBattlePhysics(dt) {
           b.vx += (imp / massB) * nx; b.vy += (imp / massB) * ny;
         }
 
-        if (state.roundActive && a.cooldown <= 0 && b.cooldown <= 0) {
+        const aProtected = (a.spotlightUntil || 0) > nowSec || (a.shieldUntil || 0) > nowSec;
+        const bProtected = (b.spotlightUntil || 0) > nowSec || (b.shieldUntil || 0) > nowSec;
+        if (state.roundActive && !aProtected && !bProtected && a.cooldown <= 0 && b.cooldown <= 0) {
           a.cooldown = 0.28; b.cooldown = 0.28;
           const mult = inFinal10 ? 1.8 : 1.0;
           const isCrit = Math.random() < 0.36;
@@ -5601,11 +5827,15 @@ function stepBattlePhysics(dt) {
     }
   }
 
-  if (state.demoMode && state.roundActive && battleState.fighters.size < 22) {
-    const nm = BATTLE_BOT_NAMES[Math.floor(Math.random() * BATTLE_BOT_NAMES.length)];
-    spawnOrPowerBattleFighter('bot_r_' + Date.now() + '_' + Math.floor(Math.random() * 99), {
-      name: nm, country: DEFAULT_START_CODES[Math.floor(Math.random() * 14)],
-      hpGain: 30 + Math.floor(Math.random() * 260), isBot: true, silentSpawn: true
+  // ضمان بقاء الشاشة ممتلئة دائماً (سواء في البث المباشر أو التجربة) بصور قطط لطيفة حقيقية!
+  if (battleState.fighters.size < MIN_ARENA_POPULATION) {
+    const idx = Math.floor(Math.random() * BATTLE_BOT_PROFILES.length);
+    const p = BATTLE_BOT_PROFILES[idx];
+    const catUrls = getRealCuteCatUrls(idx + battleState.fighters.size);
+    spawnOrPowerBattleFighter('catbot_fill_' + Date.now() + '_' + idx, {
+      name: p.n, avatar: catUrls[0], avatarFallbacks: catUrls.slice(1),
+      country: p.c, hpGain: 24 + Math.floor(Math.random() * 140),
+      isBot: true, silentSpawn: true
     });
   }
 
@@ -5730,7 +5960,12 @@ function drawBattleArena() {
   const leaderKey = sortedByHp[0] ? sortedByHp[0].key : '';
   const topFemale = sortedByHp.find(f => f.isFemale);
   const queenKey = topFemale ? topFemale.key : '';
-  const drawOrder = [...battleState.fighters.values()].sort((a, b) => a.r - b.r);
+  const drawOrder = [...battleState.fighters.values()].sort((a, b) => {
+    const as = (a.spotlightUntil || 0) > nowSec ? 1 : 0;
+    const bs = (b.spotlightUntil || 0) > nowSec ? 1 : 0;
+    if (as !== bs) return as - bs;
+    return a.r - b.r;
+  });
 
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
@@ -5768,8 +6003,24 @@ function drawBattleArena() {
       ctx.fill();
     }
 
-    // 3. Pre-clipped circular avatar draw
-    const sp = getCircularAvatarSprite(f.avatar, f.name);
+    const inSpotlight = (f.spotlightUntil || 0) > nowSec;
+    const inShield = !inSpotlight && (f.shieldUntil || 0) > nowSec;
+
+    // 2B. هالة الترحيب الضخمة للداخل الجديد
+    if (inSpotlight) {
+      const spPulse = 1 + Math.sin(nowPerf * 0.012) * 0.1;
+      const grd = ctx.createRadialGradient(f.x, f.y, r * 0.85, f.x, f.y, r * 1.48 * spPulse);
+      grd.addColorStop(0, 'rgba(250,204,21,0.72)');
+      grd.addColorStop(0.55, 'rgba(244,114,182,0.45)');
+      grd.addColorStop(1, 'rgba(244,114,182,0)');
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, r * 1.48 * spPulse, 0, Math.PI * 2);
+      ctx.fillStyle = grd;
+      ctx.fill();
+    }
+
+    // 3. Pre-clipped circular avatar draw (مع سلاسل الصور الاحتياطية لقطط كيوت وصور تيك توك)
+    const sp = getCircularAvatarSprite(f.avatar, f.name, f.avatarFallbacks);
     if (sp && sp.ready && !sp.failed) {
       ctx.drawImage(sp.canvas, f.x - r, f.y - r, r * 2, r * 2);
     } else {
@@ -5779,6 +6030,13 @@ function drawBattleArena() {
         ctx.beginPath(); ctx.arc(f.x, f.y, r, 0, Math.PI * 2);
         ctx.fillStyle = '#1e293b'; ctx.fill();
       }
+    }
+
+    if (inShield) {
+      ctx.beginPath(); ctx.arc(f.x, f.y, r + 3, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(56,189,248,0.82)';
+      ctx.lineWidth = 2.4;
+      ctx.stroke();
     }
 
     if (f.hitFlash > 0.08) {
@@ -5857,6 +6115,41 @@ function drawBattleArena() {
     if (isKing || isQueen) {
       ctx.font = `${Math.max(13, Math.round(r * 0.52))}px sans-serif`;
       ctx.fillText(isKing ? '👑' : '🦄', f.x, f.y - r - 6);
+    }
+
+    // 10. شارة الترحيب الواضحة للداخل الجديد (يلاحظ دخوله فوراً + دعوة لطيفة للمس الشاشة ليكبر!)
+    if (inSpotlight) {
+      const beat = 1 + Math.sin(nowPerf * 0.014) * 0.06;
+      const shortNm = String(f.name || 'بطل').slice(0, 14);
+      const line1 = `👋 أهلاً ${shortNm}!`;
+      const line2 = `❤️ المس الشاشة لتكبر!`;
+
+      ctx.save();
+      ctx.translate(f.x, f.y + r + 22);
+      ctx.scale(beat, beat);
+
+      const boxW = Math.min(W - 24, Math.max(152, Math.max(line1.length, line2.length) * 8.2 + 24));
+      const boxH = 42;
+      const bx = -boxW * 0.5, by = -boxH * 0.5;
+
+      // خلفية داكنة متوهجة عالية التباين
+      ctx.fillStyle = 'rgba(11, 15, 28, 0.94)';
+      ctx.strokeStyle = '#fde047';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(bx, by, boxW, boxH, 12);
+      else ctx.rect(bx, by, boxW, boxH);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.font = '900 12px Cairo, sans-serif';
+      ctx.fillStyle = '#fef08a';
+      ctx.fillText(line1, 0, -8);
+
+      ctx.font = '900 11.5px Cairo, sans-serif';
+      ctx.fillStyle = '#fda4af';
+      ctx.fillText(line2, 0, 10);
+      ctx.restore();
     }
   }
 
@@ -6229,7 +6522,7 @@ function renderThrone() {
     nameEl.textContent = 'في انتظار ملك اللايف...';
     flagEl.src = getFlagUrl(state.lanes[0] ? state.lanes[0].code : 'sy');
     coinsEl.textContent = '⚡ 0 نقطة';
-    usdEl.textContent = 'علّق بعلمك وكبّس لترتدي الإطار الملكي!';
+    usdEl.textContent = '✨ تنافس على العرش الملكي الآن!';
     titleEl.textContent = '👑 العرش الملكي فارغ';
     titleEl.className = 'tag-tier t3';
     badgeEl.textContent = '👑';
@@ -6909,7 +7202,7 @@ function finishRound(winnerCode) {
       mvpFlag.src = getFlagUrl(winCode);
       mvpBadge.textContent = '🦁 أسد الجولة';
       mvpName.textContent = `جمهور ${wc.ar} البطل!`;
-      mvpStats.textContent = 'علّق بعلم بلدك وكبّس لتظهر صورتك هنا!';
+      mvpStats.textContent = 'انطلق الآن لتتصدر منصة الأبطال!';
     }
 
     const heroesBox = document.getElementById('vic-heroes');
@@ -7010,8 +7303,8 @@ function finishBattleRound() {
       if (mvpCore) mvpCore.innerHTML = `<img src="${state.monsters.lion}" alt="الأسد">`;
       mvpFlag.src = getFlagUrl('sy');
       mvpBadge.textContent = '⚔️ حلبة صدام الصور';
-      mvpName.textContent = 'علّق أو كبّس الآن!';
-      mvpStats.textContent = 'لتنزل صورتك إلى الحلبة فوراً!';
+      mvpName.textContent = 'ساحة الأبطال المباشرة!';
+      mvpStats.textContent = 'الجولة القادمة تنطلق الآن!';
     }
 
     const heroesBox = document.getElementById('vic-heroes');
@@ -7154,9 +7447,9 @@ function handleTikTokEvent(d) {
     });
     if (state.vipHistory[userKey]) state.vipHistory[userKey].avatar = avatar;
     const bf = battleState.fighters.get(userKey);
-    if (bf) bf.avatar = avatar;
+    if (bf) { bf.avatar = avatar; bf.avatarFallbacks = avatarFallbacks; }
     const br = battleState.roster.get(userKey);
-    if (br) br.avatar = avatar;
+    if (br) { br.avatar = avatar; br.avatarFallbacks = avatarFallbacks; }
     scheduleUI('throne');
     scheduleUI('engage');
     return;
@@ -7211,11 +7504,41 @@ function handleTikTokEvent(d) {
   if (type === 'member') {
     const pastVip = state.vipHistory[userKey];
     const pastCoins = pastVip ? Number(pastVip.coins || 0) : 0;
+    const bestAv = avatar || (pastVip && pastVip.avatar) || '';
+
+    // تسجيل سريع لصاحب الدخول حتى لو وصلت صورته عبر avatarReady بعد لحظات تُحدّث فوراً!
+    if (!state.supporters[userKey]) {
+      state.supporters[userKey] = {
+        key: userKey, name: user, avatar: bestAv, avatarFallbacks,
+        country: state.userCountry[userKey] || '',
+        coins: 0, likes: 0, comments: 0, shares: 0, follows: 0,
+        impact: 1, gifterLevel
+      };
+    } else if (bestAv) {
+      state.supporters[userKey].avatar = bestAv;
+      if (avatarFallbacks.length) state.supporters[userKey].avatarFallbacks = avatarFallbacks;
+    }
+
+    // أي شخص يدخل اللايف تنزل صورته مباشرة كبيرة في الحلبة حتى يلاحظ دخوله ثم تصغر وتبقى!
+    if (state.gameMode === 'battle') {
+      spawnOrPowerBattleFighter(userKey, {
+        name: user,
+        avatar: bestAv,
+        avatarFallbacks,
+        country: state.userCountry[userKey] || '',
+        hpGain: 25,
+        isBot: false,
+        isJoinSpotlight: true
+      });
+      sfxVipArrive();
+      updateBattleHud();
+    }
+
     if (pastCoins >= 30 || gifterLevel >= 15) {
       enqueueVipEntrance({
         key: userKey,
         name: user,
-        avatar: avatar || (pastVip && pastVip.avatar) || '',
+        avatar: bestAv,
         avatarFallbacks,
         gifterLevel,
         pastCoins
@@ -7250,7 +7573,7 @@ function handleTikTokEvent(d) {
 
     if (state.gameMode === 'battle') {
       const avBest = (sc && sc.avatar) ? sc.avatar : avatar;
-      spawnOrPowerBattleFighter(userKey, { name: user, avatar: avBest, country: lockedCode || chosen, hpGain: code ? 45 : 32, popLabel: '💬 +35' });
+      spawnOrPowerBattleFighter(userKey, { name: user, avatar: avBest, avatarFallbacks: (sc && sc.avatarFallbacks) || avatarFallbacks, country: lockedCode || '', hpGain: code ? 48 : 35, popLabel: code ? `${COUNTRY_MAP[code]?.ar || ''} +48` : '💬 +35' });
       const sn = text.trim() ? `: «${text.trim().slice(0, 26)}»` : '';
       setTicker(`⚔️ ${user} دخل حلبة الصدام${sn} (+35 قوة)!`);
       return;
@@ -7288,7 +7611,8 @@ function handleTikTokEvent(d) {
                    : coins >= 5   ? `⚡ برق +${fmtCompactHp(gain)}`
                    : `⚡ بلازما +${fmtCompactHp(gain)}`;
       spawnOrPowerBattleFighter(userKey, {
-        name: user, avatar: avBest, country: bCountry,
+        name: user, avatar: avBest, avatarFallbacks: (sb && sb.avatarFallbacks) || avatarFallbacks,
+        country: state.userCountry[userKey] || '',
         hpGain: gain, coins,
         popLabel: popTag
       });
@@ -7323,7 +7647,7 @@ function handleTikTokEvent(d) {
     const delta = Math.min(48, 8 + Math.sqrt(coins) * 5.8);
     boostCountry(targetLane.code, delta, user, avatar, coins, giftName, false, '', userKey, avatarFallbacks);
     if (!matchedExact) {
-      setTicker(`⚡ ${user} أطلق دفعة ${giftName} قوية! علّق بعلم بلدك لنقل نقاطك لبلدك فوراً 🔥`);
+      setTicker(`⚡ ${user} أطلق دفعة ${giftName} قوية أشعلت المضمار! 🔥`);
     }
     if (coins >= 25) speakArabicAI(`شكراً ${user} على تفاعلك الرائع مع ${COUNTRY_MAP[targetLane.code].ar}`);
     return;
@@ -7348,18 +7672,19 @@ function handleTikTokEvent(d) {
 
     if (state.gameMode === 'battle') {
       const avBest = (sl && sl.avatar) ? sl.avatar : avatar;
-      const gain = Math.min(95, 12 + cnt * 2);
-      const growPx = Math.min(3.5, 0.9 + cnt * 0.14);
+      const avBacks = (sl && sl.avatarFallbacks && sl.avatarFallbacks.length) ? sl.avatarFallbacks : avatarFallbacks;
+      const gain = Math.min(120, 14 + cnt * 3);
+      const growPx = Math.min(4.8, 1.4 + cnt * 0.22);
       const f = spawnOrPowerBattleFighter(userKey, {
-        name: user, avatar: avBest,
-        country: state.userCountry[userKey] || code,
+        name: user, avatar: avBest, avatarFallbacks: avBacks,
+        country: state.userCountry[userKey] || '', // ينزل فوراً حتى بدون كتابة علم بلده!
         hpGain: gain,
         tapGrow: true,
         tapGrowAmt: growPx,
-        popLabel: `⚡ +${gain}`
+        popLabel: `❤️ +${cnt}`
       });
-      if (f) addBattleRing(f.x, f.y, f.r * 1.95, '#fb7185');
-      setTicker(`⚡ ${user} رفع قوته في الساحة (+${cnt})!`);
+      if (f) addBattleRing(f.x, f.y, f.r * 2.1, '#f472b6');
+      setTicker(`❤️ ${user} كبّر حجمه وقوته في الحلبة (+${cnt})!`);
       return;
     }
     const delta = Math.min(7.5, 2.0 + cnt * 0.22);
@@ -7387,15 +7712,15 @@ function handleTikTokEvent(d) {
     if (state.gameMode === 'battle') {
       const avBest = (ss && ss.avatar) ? ss.avatar : avatar;
       spawnOrPowerBattleFighter(userKey, {
-        name: user, avatar: avBest,
-        country: state.userCountry[userKey] || code,
+        name: user, avatar: avBest, avatarFallbacks: (ss && ss.avatarFallbacks) || avatarFallbacks,
+        country: state.userCountry[userKey] || '',
         hpGain: 120, shareDouble: true, popLabel: '⚡ طاقة ×2!'
       });
       setTicker(`⚡ ${user} فعّل طاقة مضاعفة ×2 في الحلبة! 🔥`);
       return;
     }
-    setTicker(`🔥 ${user} شارك البث وسرّع حصان ${COUNTRY_MAP[code].ar}!`);
-    boostCountry(code, 8.0, user, avatar, 0, '', true, `🔥 مشاركة +8`, userKey, avatarFallbacks);
+    setTicker(`🔥 ${user} أطلق دفعة اندفاع سرّعت حصان ${COUNTRY_MAP[code].ar}!`);
+    boostCountry(code, 8.0, user, avatar, 0, '', true, `🔥 اندفاع +8`, userKey, avatarFallbacks);
     return;
   }
 
@@ -7417,7 +7742,7 @@ function handleTikTokEvent(d) {
 
     if (state.gameMode === 'battle') {
       const avBest = (sf && sf.avatar) ? sf.avatar : avatar;
-      spawnOrPowerBattleFighter(userKey, { name: user, avatar: avBest, country: state.userCountry[userKey] || code, hpGain: 95, popLabel: '⭐ +95' });
+      spawnOrPowerBattleFighter(userKey, { name: user, avatar: avBest, avatarFallbacks: (sf && sf.avatarFallbacks) || avatarFallbacks, country: state.userCountry[userKey] || '', hpGain: 95, popLabel: '⭐ +95' });
       setTicker(`⭐ ${user} تابع الحساب ونزل بقوة إلى الحلبة!`);
       return;
     }
@@ -7630,9 +7955,13 @@ setInterval(() => {
   const lane = state.lanes[Math.floor(Math.random() * state.lanes.length)];
   if (!lane) return;
   if (!state.userCountry[u]) state.userCountry[u] = lane.code;
+  const demoIdx = DEMO_USERS.indexOf(u);
+  const demoCats = getRealCuteCatUrls(demoIdx >= 0 ? demoIdx + 70 : 75);
   const r = Math.random();
-  if (r < 0.28) handleTikTokEvent({ type: 'comment', user: u, text: COUNTRY_MAP[lane.code].ar });
-  else if (r < 0.58) handleTikTokEvent({ type: 'like', user: u, count: 15 + Math.floor(Math.random() * 25) });
+  if (state.gameMode === 'battle' && r < 0.16) {
+    handleTikTokEvent({ type: 'member', user: u, uniqueId: 'demo_' + demoIdx, avatar: demoCats[0], avatarFallbacks: demoCats.slice(1) });
+  } else if (r < 0.34) handleTikTokEvent({ type: 'comment', user: u, uniqueId: 'demo_' + demoIdx, avatar: demoCats[0], avatarFallbacks: demoCats.slice(1), text: COUNTRY_MAP[lane.code].ar });
+  else if (r < 0.64) handleTikTokEvent({ type: 'like', user: u, uniqueId: 'demo_' + demoIdx, avatar: demoCats[0], avatarFallbacks: demoCats.slice(1), count: 12 + Math.floor(Math.random() * 22) });
   else if (r < 0.74) handleTikTokEvent({ type: 'share', user: u });
   else if (r < 0.86) handleTikTokEvent({ type: 'follow', user: u });
   else {
@@ -8012,6 +8341,22 @@ document.getElementById('btn-test-supernova').onclick = () => {
   setTimeout(() => handleTikTokEvent({ type: 'gift', user: 'إمبراطور الاختبار', giftId: 5655, giftName: 'سوبرنوفا', coins: 350 }), 120);
 };
 
+document.getElementById('btn-test-join').onclick = () => {
+  closeSettings();
+  if (state.gameMode !== 'battle') setGameMode('battle', false);
+  const idx = Math.floor(Math.random() * BATTLE_BOT_PROFILES.length);
+  const sample = BATTLE_BOT_PROFILES[idx];
+  const cats = getRealCuteCatUrls(idx + 200 + Math.floor(Math.random() * 50));
+  setTimeout(() => {
+    handleTikTokEvent({
+      type: 'member',
+      user: sample.n,
+      uniqueId: 'guest_' + Date.now(),
+      avatar: cats[0],
+      avatarFallbacks: cats.slice(1)
+    });
+  }, 160);
+};
 document.getElementById('btn-test-crowd').onclick = () => {
   closeSettings();
   if (state.gameMode !== 'battle') setGameMode('battle', false);
@@ -8019,7 +8364,7 @@ document.getElementById('btn-test-crowd').onclick = () => {
 };
 
 document.getElementById('btn-battle-start').onclick = () => {
-  injectRealisticWarmupPlayers(10, true);
+  injectRealisticWarmupPlayers(TARGET_FULL_ARENA, true);
 };
 
 document.getElementById('battle-canvas').addEventListener('pointerdown', e => {
@@ -8042,7 +8387,7 @@ document.getElementById('battle-canvas').addEventListener('pointerdown', e => {
   const growName = targetOrb ? targetOrb.name : ('@' + hostKey);
   const existingSup = state.supporters[growKey];
   const av = (targetOrb && targetOrb.avatar) || (existingSup && existingSup.avatar) || '';
-  const cc = (targetOrb && targetOrb.country) || state.userCountry[growKey] || 'sy';
+  const cc = (targetOrb && targetOrb.country) || state.userCountry[growKey] || '';
 
   const grown = spawnOrPowerBattleFighter(growKey, {
     name: growName,
