@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#070910">
 <meta name="referrer" content="no-referrer">
-<title>مضمار الملوك الدولي — Royal Countries Race Pro v11.1 TikTok-Shield Pro (حلبة صدام الأبطال 2000 لاعب + سباق الخيول)</title>
+<title>مضمار الملوك الدولي — Royal Countries Race Pro v12.0 Auto-Pilot Realistic Arena Pro (حلبة صدام الأبطال 2000 لاعب + سباق الخيول)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
 <script>
@@ -2236,6 +2236,75 @@ body.game-battle .throne-stats{
 #throne-coins{flex-shrink:0;}
 #throne-usd{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 
+
+/* =========================================================================
+   v12.0 AUTO-PILOT REALISTIC ARENA PRO — FLAGS STRIP IN BATTLE + START BTN
+   ========================================================================= */
+
+/* Show compact, crystal-clear Scrolling Flags Strip in Battle Mode too! */
+body.game-battle .qjoin-row{
+  display:flex !important;
+  align-items:stretch !important;
+  gap:4px !important;
+  height:52px !important;
+  flex-shrink:0 !important;
+}
+body.game-battle .qj-card{
+  width:58px !important;
+  padding:2.5px 2px !important;
+  gap:1.5px !important;
+  border-radius:8px !important;
+  border-color:rgba(253,224,71,0.45) !important;
+  background:linear-gradient(180deg, rgba(20,27,44,0.94), rgba(9,12,21,0.97)) !important;
+}
+body.game-battle .qj-flag{
+  width:28px !important;
+  height:19px !important;
+  border-radius:3px !important;
+}
+body.game-battle .qj-name{
+  font-size:8.6px !important;
+  line-height:1.1 !important;
+}
+body.game-battle .qj-entry-tag{
+  font-size:7px !important;
+  padding:0 3.5px !important;
+  line-height:1.25 !important;
+}
+body.game-battle .qjoin-cta{
+  width:64px !important;
+  padding:2px 3px !important;
+  border-radius:8px !important;
+  font-size:8.8px !important;
+  line-height:1.15 !important;
+  background:linear-gradient(180deg, rgba(245,200,76,0.26), rgba(217,119,6,0.12)) !important;
+  border-color:#fde047 !important;
+}
+body.game-battle .qjoin-cta span{
+  font-size:7.2px !important;
+  color:#fef08a !important;
+  margin-top:1px !important;
+}
+
+/* Battle Start / Warm-up Crowd Button right inside Battle HUD */
+.battle-hud-actions{
+  display:flex;align-items:center;gap:4px;flex-shrink:0;pointer-events:auto;
+}
+.battle-start-btn{
+  pointer-events:auto;
+  background:linear-gradient(135deg, #16a34a, #22c55e);
+  border:1.3px solid #bbf7d0;
+  color:#041208;
+  font-family:inherit;font-size:9.2px;font-weight:900;
+  padding:2.5px 8px;border-radius:999px;cursor:pointer;white-space:nowrap;
+  box-shadow:0 0 12px rgba(34,197,94,0.7);
+}
+.battle-start-btn:active{transform:scale(0.92);}
+
+/* Landscape Battle Adjustment for compact flags strip */
+body.is-landscape.game-battle .qjoin-row{height:42px !important;}
+body.is-landscape.game-battle .qj-entry-tag{display:none !important;}
+
 </style>
 </head>
 <body>
@@ -2296,7 +2365,7 @@ body.game-battle .throne-stats{
           <div class="ctrl-center"></div>
 
           <div class="ctrl-left">
-            <div class="timer-box" id="timer-display">00:45</div>
+            <div class="timer-box" id="timer-display">02:00</div>
             <button class="icon-btn" id="btn-cam-dock" title="إظهار/إخفاء نافذة الكاميرا">📷</button>
             <button class="icon-btn" id="btn-mute-quick" title="تشغيل/كتم الموسيقى">🔊</button>
             <button class="icon-btn" id="btn-orient" title="تبديل عمودي / أفقي">🖥️</button>
@@ -2342,10 +2411,10 @@ body.game-battle .throne-stats{
               <span class="cta-step-chip">✨ تفاعل</span>
             </div>
             <div class="battle-rules-grid">
-              <div class="br-line"><span>💬 علم بلدك</span><b>دخول + قوة</b></div>
-              <div class="br-line"><span>🔄 المشاركة</span><b>نمو ×2</b></div>
-              <div class="br-line br-bolt"><span>⚡ قوى البرق والليزر</span><b>إبعاد الجميع</b></div>
-              <div class="br-line br-bomb"><span>☄️ طاقة عملاقة</span><b>إنذار وهروب!</b></div>
+              <div class="br-line"><span>💬 اسم البلد أو العلم</span><b>دخول + قوة</b></div>
+              <div class="br-line"><span>❤️ التكبيس عالشاشة</span><b>تكبير خانتك</b></div>
+              <div class="br-line br-bolt"><span>🔄 المشاركة</span><b>نمو ×2</b></div>
+              <div class="br-line br-bomb"><span>⚡ البرق والليزر</span><b>إبعاد وهروب!</b></div>
             </div>
           </div>
         </div>
@@ -2420,7 +2489,7 @@ body.game-battle .throne-stats{
           </div>
           <div class="qjoin-cta">
             دخول فوري
-            <span>💬 علّق بعلمك</span>
+            <span>💬 البلد أو العلم</span>
           </div>
         </div>
 
@@ -2445,14 +2514,17 @@ body.game-battle .throne-stats{
             <div class="battle-hud-bar">
               <span class="battle-stat-chip" id="battle-count-pill">👥 0 مقاتل</span>
               <div class="battle-top3-mini" id="battle-top3-mini"></div>
-              <button class="battle-shock-btn" id="btn-battle-shock" title="إطلاق صاعقة طاقة وسط الحلبة">⚡ صاعقة</button>
+              <div class="battle-hud-actions">
+                <button class="battle-start-btn" id="btn-battle-start" title="إدخال متسابقين واقعيين لإشعال الساحة وبدء الجولة فوراً">🚀 ابدأ</button>
+                <button class="battle-shock-btn" id="btn-battle-shock" title="إطلاق صاعقة طاقة وسط الحلبة">⚡ صاعقة</button>
+              </div>
             </div>
             <div id="battle-alert-banner">
               <div class="ba-title" id="ba-title">🚨 إنذار عاصفة النيازك — هروب فوري!</div>
               <div class="ba-sub" id="ba-sub">الجميع يبتعد عن منطقة الصدمة الآن!</div>
             </div>
             <div id="battle-streak-banner">🔥 إقصاء ثلاثي ناري!</div>
-            <div class="battle-bottom-hint" id="battle-bottom-hint">💬 علّق بعلم بلدك للدخول • 🔄 شارك لنمو ×2 • ❤️ كبّس للقوة!</div>
+            <div class="battle-bottom-hint" id="battle-bottom-hint">💬 علّق باسم بلدك أو العلم • ❤️ كبّس لتكبر خانتك • 🔄 شارك ×2!</div>
           </div>
         </div>
       </div>
@@ -2667,8 +2739,8 @@ body.game-battle .throne-stats{
             <input type="range" id="rng-safebot" min="0" max="36" value="24">
           </div>
           <div class="slider-row">
-            <span>مدة النزال (حتى 5 دقائق): <b id="lbl-roundsec">00:45</b></span>
-            <input type="range" id="rng-roundsec" min="20" max="300" step="5" value="45">
+            <span>مدة النزال (حتى 5 دقائق): <b id="lbl-roundsec">02:00</b></span>
+            <input type="range" id="rng-roundsec" min="20" max="300" step="5" value="120">
           </div>
         </div>
       </div>
@@ -2732,8 +2804,8 @@ body.game-battle .throne-stats{
             <button class="btn-red" id="btn-bgm-clear">حذف الأغنية</button>
           </div>
           <div class="slider-row">
-            <span>قوة الموسيقى والمؤثرات (تتأثر بأزرار صوت الهاتف): <b id="lbl-vol">70%</b></span>
-            <input type="range" id="rng-vol" min="0" max="100" value="70">
+            <span>قوة الموسيقى والمؤثرات (تتأثر بأزرار صوت الهاتف): <b id="lbl-vol">55%</b></span>
+            <input type="range" id="rng-vol" min="0" max="100" value="55">
           </div>
           <label class="chk-row">
             <span>تفعيل المؤثرات الصوتية الحماسية (ريمكس خالٍ من حقوق النشر)</span>
@@ -2855,16 +2927,130 @@ function emojiToSvgUri(em) {
   return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
 }
 
-function makeAvatarPlaceholder(name) {
-  const raw = String(name || 'م').trim();
-  const letterMatch = raw.match(/[\u0621-\u064AA-Za-z0-9]/);
-  const ch = letterMatch ? letterMatch[0] : (Array.from(raw)[0] || 'م');
-  const colors = ['#b45309','#be123c','#15803d','#1d4ed8','#7e22ce','#0f766e'];
+function makeRealisticProfileAvatar(name, forceFemale = null) {
+  const raw = String(name || 'بطل').trim();
   let hash = 0;
-  for (let i = 0; i < raw.length; i++) hash = (hash * 31 + raw.charCodeAt(i)) % colors.length;
-  const bg = colors[Math.abs(hash) % colors.length];
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="32" fill="${bg}"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#fff" font-family="Cairo,sans-serif" font-weight="900" font-size="28">${ch}</text></svg>`;
+  for (let i = 0; i < raw.length; i++) hash = ((hash << 5) - hash + raw.charCodeAt(i)) | 0;
+  const h = Math.abs(hash);
+  const female = forceFemale !== null ? !!forceFemale : isFemaleSupporterName(raw);
+
+  const bgs = [
+    ['#1e3a8a','#0ea5e9','#fde047'], // coastal sunset bokeh
+    ['#4c1d95','#db2777','#f97316'], // neon studio glow
+    ['#064e3b','#10b981','#a7f3d0'], // emerald lights
+    ['#7c2d12','#ea580c','#fed7aa'], // golden hour warm
+    ['#1e293b','#475569','#38bdf8'], // luxury urban studio
+    ['#701a75','#c026d3','#f5d0fe'], // soft glam violet
+    ['#7f1d1d','#dc2626','#fca5a5'], // dramatic red rim
+    ['#172554','#3b82f6','#bfdbfe']  // cool midnight blue
+  ];
+  const skins = [
+    ['#f8d5b8','#dfb08a'],
+    ['#f1c29b','#d49b72'],
+    ['#e5ad82','#c28258'],
+    ['#d4956a','#ad6f48'],
+    ['#fadcc4','#e2b898'],
+    ['#c6865c','#9c603c']
+  ];
+  const outfits = ['#0f172a','#1e3a8a','#991b1b','#065f46','#4c1d95','#b45309','#334155','#be185d'];
+  const hairs = ['#111827','#1c1917','#292524','#3f2718','#0f172a','#451a03'];
+  const hijabs = ['#f8fafc','#0f172a','#be185d','#0f766e','#b45309','#4338ca','#9f1239'];
+
+  const [bg1, bg2, bokeh] = bgs[h % bgs.length];
+  const [sk1, sk2] = skins[(h >> 3) % skins.length];
+  const outfit = outfits[(h >> 6) % outfits.length];
+  const hair = hairs[(h >> 9) % hairs.length];
+  const styleVar = (h >> 12) % 4; // 0..3 distinct looks
+  const id = 'p' + (h % 99999);
+
+  let headGear = '';
+  let hairBack = '';
+  let hairFront = '';
+  let facialExtra = '';
+
+  if (female) {
+    if (styleVar === 0 || styleVar === 2) {
+      // Elegant silk hijab portrait
+      const hj = hijabs[(h >> 5) % hijabs.length];
+      hairBack = `<ellipse cx="48" cy="48" rx="28" ry="30" fill="${hj}"/><path d="M18,54 Q20,84 48,88 Q76,84 78,54 Q66,64 48,64 Q30,64 18,54 Z" fill="${hj}"/>`;
+      hairFront = `<path d="M25,44 Q28,20 48,20 Q68,20 71,44 Q67,30 48,29 Q29,30 25,44 Z" fill="${hj}" opacity="0.96"/>`;
+    } else {
+      // Flowing salon hair portrait
+      hairBack = `<path d="M18,46 Q18,16 48,16 Q78,16 78,46 L81,76 Q66,84 48,84 Q30,84 15,76 Z" fill="${hair}"/>`;
+      hairFront = `<path d="M24,42 Q30,22 48,23 Q66,22 72,42 Q64,31 52,32 Q36,31 24,42 Z" fill="${hair}"/>`;
+    }
+    facialExtra = `
+      <ellipse cx="38" cy="49" rx="4.2" ry="2.2" fill="#f43f5e" opacity="0.22"/>
+      <ellipse cx="58" cy="49" rx="4.2" ry="2.2" fill="#f43f5e" opacity="0.22"/>
+      <path d="M42,56 Q48,60 54,56" fill="none" stroke="#be185d" stroke-width="2.3" stroke-linecap="round"/>
+      <circle cx="29" cy="52" r="2" fill="#fde047"/><circle cx="67" cy="52" r="2" fill="#fde047"/>
+    `;
+  } else {
+    if (styleVar === 0) {
+      // Stylish Gulf Ghutra & Egal
+      hairBack = `<path d="M20,38 Q22,16 48,16 Q74,16 76,38 L82,82 Q64,86 48,86 Q32,86 14,82 Z" fill="#f8fafc"/>
+        <path d="M22,36 Q48,28 74,36" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="3,2" opacity="0.75"/>`;
+      headGear = `<rect x="26" y="21" width="44" height="5.5" rx="3" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+        <rect x="28" y="26.5" width="40" height="3.2" rx="1.6" fill="#090d16"/>`;
+    } else if (styleVar === 1) {
+      // Modern fade + stylish beard + sunglasses!
+      hairFront = `<path d="M27,40 Q27,20 48,19 Q69,20 69,40 Q62,28 48,28 Q34,28 27,40 Z" fill="${hair}"/>`;
+      headGear = `<rect x="31" y="40" width="15" height="9" rx="3.5" fill="#090d16" stroke="#fde047" stroke-width="1.2"/>
+        <rect x="50" y="40" width="15" height="9" rx="3.5" fill="#090d16" stroke="#fde047" stroke-width="1.2"/>
+        <line x1="46" y1="44" x2="50" y2="44" stroke="#fde047" stroke-width="1.4"/>
+        <line x1="33" y1="42" x2="39" y2="47" stroke="rgba(255,255,255,0.45)" stroke-width="1.3"/>
+        <line x1="52" y1="42" x2="58" y2="47" stroke="rgba(255,255,255,0.45)" stroke-width="1.3"/>`;
+    } else {
+      // Trendy sculpted hairstyle + beard
+      hairFront = `<path d="M26,41 Q25,18 48,17 Q71,18 70,41 Q64,29 52,27 Q36,27 26,41 Z" fill="${hair}"/>`;
+    }
+    // Natural sculpted beard / stubble
+    facialExtra = `
+      <path d="M31,51 Q33,66 48,67 Q63,66 65,51 Q61,58 48,59 Q35,58 31,51 Z" fill="${hair}" opacity="${styleVar === 2 ? '0.45' : '0.82'}"/>
+      <path d="M42,56 Q48,59.5 54,56" fill="none" stroke="#7c2d12" stroke-width="1.9" stroke-linecap="round"/>
+    `;
+  }
+
+  const eyes = (styleVar === 1 && !female) ? '' : `
+    <ellipse cx="40" cy="44.5" rx="3.1" ry="2.4" fill="#ffffff"/>
+    <ellipse cx="56" cy="44.5" rx="3.1" ry="2.4" fill="#ffffff"/>
+    <circle cx="40.3" cy="44.5" r="1.7" fill="#1e1b18"/>
+    <circle cx="56.3" cy="44.5" r="1.7" fill="#1e1b18"/>
+    <circle cx="41" cy="43.8" r="0.65" fill="#ffffff"/>
+    <circle cx="57" cy="43.8" r="0.65" fill="#ffffff"/>
+    <path d="M35.5,40.5 Q40,38.5 44,40.2" fill="none" stroke="${hair}" stroke-width="1.7" stroke-linecap="round"/>
+    <path d="M52,40.2 Q56,38.5 60.5,40.5" fill="none" stroke="${hair}" stroke-width="1.7" stroke-linecap="round"/>
+  `;
+
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+    <defs>
+      <linearGradient id="${id}b" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/>
+      </linearGradient>
+      <radialGradient id="${id}s" cx="44%" cy="38%" r="60%">
+        <stop offset="0%" stop-color="${sk1}"/><stop offset="100%" stop-color="${sk2}"/>
+      </radialGradient>
+    </defs>
+    <rect width="96" height="96" fill="url(#${id}b)"/>
+    <circle cx="18" cy="22" r="14" fill="${bokeh}" opacity="0.22"/>
+    <circle cx="80" cy="28" r="11" fill="#ffffff" opacity="0.16"/>
+    <circle cx="76" cy="76" r="18" fill="${bokeh}" opacity="0.18"/>
+    ${hairBack}
+    <path d="M14,96 Q18,70 48,69 Q78,70 82,96 Z" fill="${outfit}"/>
+    <path d="M36,71 L48,84 L60,71" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="2"/>
+    <rect x="41" y="59" width="14" height="15" rx="6" fill="${sk2}"/>
+    <ellipse cx="48" cy="45" rx="19" ry="22" fill="url(#${id}s)"/>
+    <path d="M47,47 L46,51.5 L50,51.5" fill="none" stroke="rgba(120,60,30,0.34)" stroke-width="1.4" stroke-linecap="round"/>
+    ${eyes}
+    ${facialExtra}
+    ${hairFront}
+    ${headGear}
+  </svg>`;
   return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+}
+
+function makeAvatarPlaceholder(name) {
+  return makeRealisticProfileAvatar(name);
 }
 
 // ALL 8 starting gifts are STRICTLY 1 COIN & 100% UNIQUE (ZERO DUPLICATES!)
@@ -3633,16 +3819,17 @@ const DEFAULT_MONSTER = {
 };
 
 const state = {
-  laneCount: 8,
-  roundDuration: 45,
-  timeLeft: 45,
+  laneCount: 6,
+  roundDuration: 120,
+  timeLeft: 120,
+  autoRoundTiming: true,
   roundActive: true,
   tierIndex: 0,
   autoEscalate: true,
   demoMode: true,
   sfx: true,
   muted: false,
-  volume: 70,
+  volume: 55,
   bgmName: '',
   micGain: 100,
   micEcho: 15,
@@ -3651,7 +3838,7 @@ const state = {
   safeZone: true,
   safeTop: 10,
   safeBottom: 24,
-  orientMode: 'auto',
+  orientMode: 'portrait',
   account: 'monsurgani',
   wsUrl: 'ws://127.0.0.1:8081',
   roomId: '',
@@ -3676,8 +3863,8 @@ const state = {
   userRoundContrib: {},
   beastMode: false,
   wantFullscreen: true,
-  gameMode: "race",
-  showCamDock: true,
+  gameMode: "battle",
+  showCamDock: false,
   queenCountryCode: "",
   queenName: "",
   lastMoodSwitchAt: Date.now()
@@ -3685,10 +3872,19 @@ const state = {
 
 (function loadPrefs() {
   try {
-    const saved = JSON.parse(localStorage.getItem('royal_race_prefs_v4') || '{}');
-    ['account','wsUrl','laneCount','roundDuration','safeZone','safeTop','safeBottom','orientMode','sfx','volume','autoEscalate','autoStopDemo','autoDucking','micGain','micEcho','showCamDock','gameMode'].forEach(k => {
-      if (saved[k] !== undefined) state[k] = saved[k];
-    });
+    const savedV12 = JSON.parse(localStorage.getItem('royal_race_prefs_v12') || 'null');
+    if (savedV12 && typeof savedV12 === 'object') {
+      ['account','wsUrl','laneCount','roundDuration','autoRoundTiming','safeZone','safeTop','safeBottom','orientMode','sfx','volume','autoEscalate','autoStopDemo','autoDucking','micGain','micEcho','showCamDock','gameMode'].forEach(k => {
+        if (savedV12[k] !== undefined) state[k] = savedV12[k];
+      });
+    } else {
+      // Carry over ONLY connection credentials from older versions while applying v12 automatic optimal TikTok defaults!
+      const old = JSON.parse(localStorage.getItem('royal_race_prefs_v4') || '{}');
+      if (old.account) state.account = old.account;
+      if (old.wsUrl) state.wsUrl = old.wsUrl;
+      if (old.micGain !== undefined) state.micGain = old.micGain;
+      if (old.micEcho !== undefined) state.micEcho = old.micEcho;
+    }
     state.timeLeft = state.roundDuration;
   } catch (e) {}
 })();
@@ -3700,13 +3896,13 @@ function getPrefsPayload() {
     safeTop: state.safeTop, safeBottom: state.safeBottom, orientMode: state.orientMode,
     sfx: state.sfx, volume: state.volume, autoEscalate: state.autoEscalate,
     autoStopDemo: state.autoStopDemo, autoDucking: state.autoDucking,
-    micGain: state.micGain, micEcho: state.micEcho, wantFullscreen: state.wantFullscreen, showCamDock: state.showCamDock, gameMode: state.gameMode
+    micGain: state.micGain, micEcho: state.micEcho, wantFullscreen: state.wantFullscreen, showCamDock: state.showCamDock, gameMode: state.gameMode, autoRoundTiming: state.autoRoundTiming
   };
 }
 function savePrefs(permanent = false) {
   const payload = getPrefsPayload();
-  try { localStorage.setItem('royal_race_prefs_v4', JSON.stringify(payload)); } catch (e) {}
-  dbSet('permanent_defaults_v5', payload);
+  try { localStorage.setItem('royal_race_prefs_v12', JSON.stringify(payload)); } catch (e) {}
+  dbSet('permanent_defaults_v12', payload);
   if (permanent) {
     const b = document.getElementById('perm-save-badge');
     if (b) b.textContent = '✅ محفوظة دائماً الآن';
@@ -3774,7 +3970,7 @@ function initRound(resetWins = false) {
   renderAllLanes();
   renderScrollingQuickJoin();
   renderTop3Podium();
-  if (state.gameMode === 'battle') { requestAnimationFrame(() => { resizeBattleCanvas(); seedBattleArena(state.demoMode); startBattleLoop(); }); }
+  if (state.gameMode === 'battle') { requestAnimationFrame(() => { resizeBattleCanvas(); seedBattleArena(state.demoMode, true); startBattleLoop(); }); }
   renderThrone();
   renderEngagement();
   renderModeBar();
@@ -4024,7 +4220,9 @@ function updateLanePositions() {
 // FAST Scrolling Quick Join Strip — ARAB FLAGS FIRST & DOMINANT, Foreign Flags Strictly at the END!
 function renderScrollingQuickJoin() {
   const track = document.getElementById('qjoin-track');
-  const activeSet = new Set(state.lanes.map(l => l.code));
+  if (!track) return;
+  const inBattle = state.gameMode === 'battle';
+  const activeSet = inBattle ? new Set() : new Set(state.lanes.map(l => l.code));
   const waitingAll = COUNTRIES.filter(c => !activeSet.has(c.code));
 
   const waitingArab = waitingAll.filter(c => ARAB_COUNTRY_CODES.has(c.code));
@@ -4033,21 +4231,37 @@ function renderScrollingQuickJoin() {
   // Arab countries always appear FIRST (repeated twice for rich Arab presence), foreign countries strictly at the END!
   const ordered = [...waitingArab, ...waitingArab, ...waitingForeign];
 
+  const tagTxt = inBattle ? '💬 الاسم أو العلم' : '💬 علّق بالعلم';
   const buildCards = () => ordered.map(c => `
     <div class="qj-card" data-code="${c.code}">
       <img class="qj-flag" src="${getFlagUrl(c.code)}" alt="${c.ar}">
       <div class="qj-name">${c.ar}</div>
-      <div class="qj-entry-tag">💬 علّق بالعلم</div>
+      <div class="qj-entry-tag">${tagTxt}</div>
     </div>`).join('');
 
   const chunk = buildCards();
   track.innerHTML = chunk + chunk;
-  // Noticeably faster & livelier smooth scroll (~26-34s instead of 95s!)
-  const durSec = Math.max(18, Math.round(ordered.length * 0.65));
+  const durSec = Math.max(20, Math.round(ordered.length * 0.62));
   track.style.setProperty('--qj-dur', durSec + 's');
 
   track.querySelectorAll('.qj-card').forEach(card => {
-    card.onclick = () => bringCountryIntoRace(card.dataset.code, 'دخول فوري', '', 0, true);
+    card.onclick = () => {
+      const code = card.dataset.code;
+      if (state.gameMode === 'battle') {
+        const hostKey = String(state.account || 'host').replace(/^@/, '').toLowerCase();
+        state.userCountry[hostKey] = code;
+        spawnOrPowerBattleFighter(hostKey, {
+          name: '@' + hostKey,
+          country: code,
+          hpGain: 45,
+          tapGrow: true,
+          popLabel: `🏳️ ${COUNTRY_MAP[code]?.ar || ''}`
+        });
+        showToast(`🏳️ تم اختيار علم ${COUNTRY_MAP[code]?.ar || code} وتكبير خانتك!`);
+      } else {
+        bringCountryIntoRace(code, 'دخول فوري', '', 0, true);
+      }
+    };
   });
 }
 
@@ -4377,11 +4591,11 @@ function getCrowdScaleFactor() {
   return 0.94;
 }
 
-function calcFighterRadius(hp) {
+function calcFighterRadius(hp, tapBonusR = 0) {
   const sc = getCrowdScaleFactor();
-  // Crisp compact regular orbs so the arena feels spacious & holds massive crowds cleanly!
-  const base = (11.5 + Math.log10(Math.max(10, hp + 10)) * 7.2) * sc;
-  const maxR = Math.min(44 * sc + 8, Math.max(26, Math.min(battleState.w, battleState.h) * 0.115));
+  // Crisp compact regular orbs + extra visible Tap-to-Grow radius!
+  const base = (11.5 + Math.log10(Math.max(10, hp + 10)) * 7.2) * sc + Math.min(16, Math.max(0, tapBonusR)) * sc;
+  const maxR = Math.min(54 * sc + 10, Math.max(30, Math.min(battleState.w, battleState.h) * 0.14));
   return Math.max(11.5, Math.min(maxR, base));
 }
 
@@ -4732,6 +4946,18 @@ function spawnOrPowerBattleFighter(userKey, opts = {}) {
   const W = Math.max(240, battleState.w);
   const H = Math.max(280, battleState.h);
 
+  // Auto-retire a warmup bot smoothly once real players fill the arena (>= 14 real players)!
+  if (!opts.isBot) {
+    let realCount = 0, firstBotKey = null;
+    for (const [fk, fv] of battleState.fighters.entries()) {
+      if (fv.isBot) { if (!firstBotKey) firstBotKey = fk; }
+      else realCount++;
+    }
+    if (realCount >= 14 && firstBotKey) {
+      battleState.fighters.delete(firstBotKey);
+      battleState.roster.delete(firstBotKey);
+    }
+  }
   if (!f) {
     makeRoomInVisibleArena();
     const startHp = Math.max(15, rRec.hp);
@@ -4746,6 +4972,8 @@ function spawnOrPowerBattleFighter(userKey, opts = {}) {
       fallbackAvatar: makeAvatarPlaceholder(rRec.name),
       country: rRec.country,
       hp: startHp, maxHp: Math.max(startHp, rRec.maxHp),
+      tapBonusR: opts.tapGrow ? Math.min(16, Number(opts.tapGrowAmt || 2.4)) : 0,
+      tapBounce: opts.tapGrow ? 1.0 : 0,
       r: rad, targetR: rad,
       x: pad + Math.random() * Math.max(40, W - pad * 2),
       y: pad + 26 + Math.random() * Math.max(40, H - pad * 2 - 34),
@@ -4785,8 +5013,12 @@ function spawnOrPowerBattleFighter(userKey, opts = {}) {
     }
     rRec.hp = f.hp;
     if (f.hp > f.maxHp) { f.maxHp = f.hp; rRec.maxHp = f.hp; }
-    f.targetR = calcFighterRadius(f.hp);
-    f.powerGlow = isShareDouble ? 1.8 : 1.1;
+    if (opts.tapGrow) {
+      f.tapBonusR = Math.min(16, (f.tapBonusR || 0) + Number(opts.tapGrowAmt || 2.2));
+      f.tapBounce = 1.0;
+    }
+    f.targetR = calcFighterRadius(f.hp, f.tapBonusR || 0);
+    f.powerGlow = isShareDouble ? 1.8 : (opts.tapGrow ? 1.35 : 1.1);
     f.coins = rRec.coins;
 
     const boostAngle = Math.atan2(f.vy, f.vx) || (Math.random() * Math.PI * 2);
@@ -4869,14 +5101,55 @@ function triggerBattleArenaShockwave(cx, cy) {
   }
 }
 
-const BATTLE_BOT_NAMES = [
-  'فهد العتيبي','نور الشام','سارة الملكية','أبو كرم','شيركو','يحيى مراد','أمير الخليج','ريماس',
-  'أبو عبيدة','لينا الدمشقية','علي العراقي','حمزة الأردني','مريم المغربية','عمر المصري','سلطان نجد','ديمة',
-  'كريم اللبناني','حسين البصراوي','جود','راشد الإماراتي','طارق التونسي','شهد','بشار الحلبي','يزن',
-  'آية الفلسطينية','سيف الكويتي','روان','مازن الجزائري','فارس اليمن','تالا','نجم بيروت','أبو جود'
+const BATTLE_BOT_PROFILES = [
+  { n: 'فهد العتيبي', c: 'sa', f: false }, { n: 'سارة الشمري', c: 'sa', f: true },
+  { n: 'ابو_كرم99', c: 'sy', f: false },  { n: 'نور الهدى', c: 'sy', f: true },
+  { n: 'ياسر العراقي', c: 'iq', f: false },{ n: 'مريم البصراوي', c: 'iq', f: true },
+  { n: 'حمزة الاردني', c: 'jo', f: false },{ n: 'لينا الشام', c: 'lb', f: true },
+  { n: 'كريم بيروت', c: 'lb', f: false },  { n: 'عمر القاهري', c: 'eg', f: false },
+  { n: 'شهد 👑', c: 'eg', f: true },       { n: 'مريم المغربية', c: 'ma', f: true },
+  { n: 'سلطان نجد', c: 'sa', f: false },   { n: 'راشد الامارات', c: 'ae', f: false },
+  { n: 'امير الكويت', c: 'kw', f: false }, { n: 'ديمة قطر', c: 'qa', f: true },
+  { n: 'طارق التونسي', c: 'tn', f: false },{ n: 'آية القدس', c: 'ps', f: true },
+  { n: 'بشار الحلبي', c: 'sy', f: false }, { n: 'ريماس ✨', c: 'ae', f: true },
+  { n: 'شيركو', c: 'iq-kr', f: false },    { n: 'تالا 🌸', c: 'jo', f: true },
+  { n: 'مازن الجزائري', c: 'dz', f: false },{ n: 'فارس اليمن', c: 'ye', f: false },
+  { n: 'يزن الدمشقي', c: 'sy', f: false }, { n: 'روان الخليج', c: 'kw', f: true },
+  { n: 'حسين البغدادي', c: 'iq', f: false },{ n: 'جود العمانية', c: 'om', f: true }
 ];
+const BATTLE_BOT_NAMES = BATTLE_BOT_PROFILES.map(p => p.n);
 
-function seedBattleArena(useDemoBots = false) {
+function injectRealisticWarmupPlayers(count = 18, announce = false) {
+  const pool = [...BATTLE_BOT_PROFILES].sort(() => Math.random() - 0.5);
+  const total = Math.min(count, pool.length);
+  for (let i = 0; i < total; i++) {
+    const p = pool[i];
+    const roll = Math.random();
+    const hp = roll > 0.88 ? (550 + Math.floor(Math.random() * 680))
+             : roll > 0.62 ? (160 + Math.floor(Math.random() * 280))
+             : (35 + Math.floor(Math.random() * 115));
+    const realisticAv = makeRealisticProfileAvatar(p.n + '_' + i, p.f);
+    spawnOrPowerBattleFighter('warmup_' + p.c + '_' + i, {
+      name: p.n,
+      avatar: realisticAv,
+      country: p.c,
+      hpGain: hp,
+      isBot: true,
+      silentSpawn: !announce || i > 6
+    });
+  }
+  updateBattleHud();
+  if (announce) {
+    state.roundActive = true;
+    state.timeLeft = state.roundDuration;
+    updateTimerUI();
+    sfxShareDouble();
+    showBattleAlertBanner('🚀 انطلق النزال — الساحة مشتعلة!', 'علّق باسم بلدك أو العلم لتدخل صورتك وتكبّس لتكبر خانتك! 🔥', true, 2400);
+    showToast(`🚀 تم إدخال ${total} متسابقاً واقعياً بصور ملف شخصي لإشعال الساحة!`);
+  }
+}
+
+function seedBattleArena(useDemoBots = false, forceWarmup = false) {
   battleState.fighters.clear();
   battleState.roster.clear();
   battleState.bullets = [];
@@ -4902,23 +5175,10 @@ function seedBattleArena(useDemoBots = false) {
     });
   });
 
-  if (useDemoBots) {
-    const count = 36;
-    for (let i = 0; i < count; i++) {
-      const nm = BATTLE_BOT_NAMES[i % BATTLE_BOT_NAMES.length];
-      const cc = DEFAULT_START_CODES[i % 14];
-      const tierRoll = Math.random();
-      const hp = tierRoll > 0.90 ? (1800 + Math.floor(Math.random() * 4800))
-               : tierRoll > 0.72 ? (280 + Math.floor(Math.random() * 750))
-               : (22 + Math.floor(Math.random() * 140));
-      spawnOrPowerBattleFighter('bot_' + i + '_' + nm, {
-        name: nm,
-        country: cc,
-        hpGain: hp,
-        isBot: true,
-        silentSpawn: true
-      });
-    }
+  // Always keep the arena lively at startup (even on Live before the first 15 real viewers enter!)
+  if (useDemoBots || forceWarmup || realList.length < 12) {
+    const botNeed = useDemoBots ? 24 : Math.max(0, 16 - realList.length);
+    if (botNeed > 0) injectRealisticWarmupPlayers(botNeed, false);
   }
   updateBattleHud();
 }
@@ -5022,8 +5282,10 @@ function stepBattlePhysics(dt) {
   // 1. Move fighters + Active Weapons Tick (Gun Bullets, Tesla Zaps, Sawblade Spin, Laser Beams)
   for (let i = 0; i < count; i++) {
     const f = arr[i];
-    f.targetR = calcFighterRadius(Math.max(10, f.hp));
-    f.r += (f.targetR - f.r) * Math.min(1, dt * 6);
+    if (f.tapBounce > 0) f.tapBounce = Math.max(0, f.tapBounce - dt * 4.5);
+    if (f.tapBonusR > 0) f.tapBonusR = Math.max(0, f.tapBonusR - dt * 0.12);
+    f.targetR = calcFighterRadius(Math.max(10, f.hp), f.tapBonusR || 0);
+    f.r += (f.targetR - f.r) * Math.min(1, dt * 7.5);
     f.weaponAngle = (f.weaponAngle || 0) + dt * 5.8;
     if (f.hitFlash > 0) f.hitFlash = Math.max(0, f.hitFlash - dt * 3.2);
     if (f.powerGlow > 0) f.powerGlow = Math.max(0, f.powerGlow - dt * 1.3);
@@ -5418,7 +5680,8 @@ function drawBattleArena() {
     const f = drawOrder[i];
     const isKing = f.key === leaderKey && f.hp > 0;
     const isQueen = f.key === queenKey && f.hp > 0;
-    const r = f.r;
+    const bounceScale = f.tapBounce > 0 ? (1 + Math.sin(f.tapBounce * Math.PI) * 0.18) : 1;
+    const r = f.r * bounceScale;
     const hasSaw = f.sawUntil > nowSec;
     const hasLaser = f.laserUntil > nowSec;
     const hasTesla = f.teslaUntil > nowSec;
@@ -5653,14 +5916,26 @@ function setGameMode(mode, announce = true) {
   savePrefs();
   if (typeof syncButtonStates === 'function') syncButtonStates();
 
+  if (state.autoRoundTiming) {
+    const autoSec = target === 'battle' ? 120 : 90;
+    state.roundDuration = autoSec;
+    if (!state.roundActive || state.timeLeft > autoSec || state.timeLeft <= 5) state.timeLeft = autoSec;
+    const rngR = document.getElementById('rng-roundsec');
+    const lblR = document.getElementById('lbl-roundsec');
+    if (rngR) rngR.value = autoSec;
+    if (lblR) lblR.textContent = fmtTimeMMSS(autoSec);
+    updateTimerUI();
+  }
+
   if (target === 'battle') {
+    renderScrollingQuickJoin();
     requestAnimationFrame(() => {
       resizeBattleCanvas();
-      seedBattleArena(state.demoMode);
+      seedBattleArena(state.demoMode, true);
       startBattleLoop();
     });
     if (announce) {
-      setTicker('⚔️ انطلقت حلبة صدام الأبطال! علّق بعلم بلدك للدخول والمشاركة نمو ×2 🔥');
+      setTicker('⚔️ انطلقت حلبة صدام الأبطال! علّق باسم بلدك أو العلم وكبّس لتكبر خانتك 🔥');
       showToast('⚔️ تم التبديل إلى: حلبة صدام الأبطال (تستوعب 2000 مقاتل)!');
     }
   } else {
@@ -7014,9 +7289,18 @@ function handleTikTokEvent(d) {
 
     if (state.gameMode === 'battle') {
       const avBest = (sl && sl.avatar) ? sl.avatar : avatar;
-      const gain = Math.min(90, 10 + cnt * 2);
-      spawnOrPowerBattleFighter(userKey, { name: user, avatar: avBest, country: state.userCountry[userKey] || code, hpGain: gain, popLabel: `❤️ +${gain}` });
-      setTicker(`❤️ ${user} كبّس (+${cnt}) وضخّ قوة لصورته في الحلبة!`);
+      const gain = Math.min(95, 12 + cnt * 2);
+      const growPx = Math.min(3.5, 0.9 + cnt * 0.14);
+      const f = spawnOrPowerBattleFighter(userKey, {
+        name: user, avatar: avBest,
+        country: state.userCountry[userKey] || code,
+        hpGain: gain,
+        tapGrow: true,
+        tapGrowAmt: growPx,
+        popLabel: `❤️ +نمو`
+      });
+      if (f) addBattleRing(f.x, f.y, f.r * 1.95, '#fb7185');
+      setTicker(`❤️ ${user} كبّس (+${cnt}) فكبرت خانته في الحلبة!`);
       return;
     }
     const delta = Math.min(7.5, 2.0 + cnt * 0.22);
@@ -7520,8 +7804,14 @@ document.getElementById('btn-apply-tiktok-preset').onclick = () => {
   document.getElementById('lbl-safebot').textContent = state.safeBottom + '%';
   document.getElementById('rng-roundsec').value = state.roundDuration;
   document.getElementById('lbl-roundsec').textContent = fmtTimeMMSS(state.roundDuration);
-  applyOrientation();
-  applySafeZone();
+  state.autoRoundTiming = true;
+  state.laneCount = 6;
+  state.volume = 55;
+  state.showCamDock = false;
+  document.getElementById('rng-vol').value = state.volume;
+  document.getElementById('lbl-vol').textContent = state.volume + '%';
+  applyCamDockVisibility();
+  applyLayoutAndOrientation();
   updateTimerUI();
   savePrefs();
   if (typeof syncButtonStates === 'function') syncButtonStates();
@@ -7669,29 +7959,60 @@ document.getElementById('btn-test-crowd').onclick = () => {
   setTimeout(() => simulateMassiveBattleCrowd(300), 150);
 };
 
+document.getElementById('btn-battle-start').onclick = () => {
+  injectRealisticWarmupPlayers(18, true);
+};
+
 document.getElementById('battle-canvas').addEventListener('pointerdown', e => {
   const rect = e.currentTarget.getBoundingClientRect();
   const x = e.clientX - rect.left;
   const y = e.clientY - rect.top;
-  triggerBattleArenaShockwave(x, y);
-  if (state.demoMode && state.roundActive) {
-    const nm = BATTLE_BOT_NAMES[Math.floor(Math.random() * BATTLE_BOT_NAMES.length)];
-    const f = spawnOrPowerBattleFighter('tap_' + Date.now(), {
-      name: nm,
-      country: DEFAULT_START_CODES[Math.floor(Math.random() * 14)],
-      hpGain: 80 + Math.floor(Math.random() * 220),
-      isBot: true,
-      popLabel: '⚔️ دخول!'
-    });
-    if (f) { f.x = x; f.y = y; }
+
+  // Check if user tapped directly on an existing fighter orb first
+  let targetOrb = null;
+  for (const f of battleState.fighters.values()) {
+    if (Math.hypot(f.x - x, f.y - y) <= f.r + 8) {
+      targetOrb = f;
+      break;
+    }
   }
+
+  // Otherwise grow YOUR OWN orb (account orb) slightly on every screen tap!
+  const hostKey = String(state.account && state.account !== '__AUTO__' ? state.account : 'سكندر').replace(/^@/, '').toLowerCase();
+  const growKey = targetOrb ? targetOrb.key : hostKey;
+  const growName = targetOrb ? targetOrb.name : ('@' + hostKey);
+  const existingSup = state.supporters[growKey];
+  const av = (targetOrb && targetOrb.avatar) || (existingSup && existingSup.avatar) || '';
+  const cc = (targetOrb && targetOrb.country) || state.userCountry[growKey] || 'sy';
+
+  const grown = spawnOrPowerBattleFighter(growKey, {
+    name: growName,
+    avatar: av,
+    country: cc,
+    hpGain: 24,
+    tapGrow: true,
+    tapGrowAmt: 1.9,
+    isBot: false,
+    popLabel: '❤️ تكبيس +نمو'
+  });
+  if (grown) {
+    if (!targetOrb && Math.hypot(grown.x - x, grown.y - y) > 400) {
+      grown.x = Math.max(grown.r + 6, Math.min(battleState.w - grown.r - 6, x));
+      grown.y = Math.max(grown.r + 30, Math.min(battleState.h - grown.r - 24, y));
+    }
+    addBattleRing(grown.x, grown.y, grown.r * 2.1, '#fb7185');
+    addBattleBurst(grown.x, grown.y, '#fde047', 6, 130);
+    sfxBattleCrit(false);
+  }
+  addBattleRing(x, y, 42, 'rgba(251,113,133,0.85)');
 });
 
 
 document.getElementById('chk-safezone').onchange = e => { state.safeZone = e.target.checked; state.forceSafePreview = e.target.checked; savePrefs(); applyLayoutAndOrientation(); };
 document.getElementById('rng-safetop').oninput = e => { state.safeTop = Number(e.target.value); state.forceSafePreview = true; document.getElementById('lbl-safetop').textContent = state.safeTop + '%'; savePrefs(); applyLayoutAndOrientation(); };
 document.getElementById('rng-safebot').oninput = e => { state.safeBottom = Number(e.target.value); state.forceSafePreview = true; document.getElementById('lbl-safebot').textContent = state.safeBottom + '%'; savePrefs(); applyLayoutAndOrientation(); };
-document.getElementById('rng-roundsec').oninput = e => { state.roundDuration = Number(e.target.value); state.timeLeft = state.roundDuration; document.getElementById('lbl-roundsec').textContent = fmtTimeMMSS(state.roundDuration); savePrefs(); updateTimerUI(); };
+document.getElementById('rng-roundsec').oninput = e => { state.autoRoundTiming = false;
+  state.roundDuration = Number(e.target.value); state.timeLeft = state.roundDuration; document.getElementById('lbl-roundsec').textContent = fmtTimeMMSS(state.roundDuration); savePrefs(); updateTimerUI(); };
 
 document.querySelectorAll('[data-tier]').forEach(btn => { btn.onclick = () => setGiftTier(Number(btn.dataset.tier)); });
 document.getElementById('btn-sync-gifts').onclick = () => {
@@ -7892,9 +8213,9 @@ setInterval(() => {
 // =========================================================================
 async function boot() {
   try {
-    const perm = await dbGet('permanent_defaults_v5');
+    const perm = await dbGet('permanent_defaults_v12');
     if (perm && typeof perm === 'object') {
-      ['account','wsUrl','laneCount','roundDuration','safeZone','safeTop','safeBottom','orientMode','sfx','volume','autoEscalate','autoStopDemo','autoDucking','micGain','micEcho','wantFullscreen','showCamDock','gameMode'].forEach(k => {
+      ['account','wsUrl','laneCount','roundDuration','autoRoundTiming','safeZone','safeTop','safeBottom','orientMode','sfx','volume','autoEscalate','autoStopDemo','autoDucking','micGain','micEcho','wantFullscreen','showCamDock','gameMode'].forEach(k => {
         if (perm[k] !== undefined) state[k] = perm[k];
       });
       state.timeLeft = state.roundDuration;
