@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#070910">
 <meta name="referrer" content="no-referrer">
-<title>مضمار الملوك الدولي — Royal Countries Race Pro v8.0 Royal Arabian Shield Pro</title>
+<title>مضمار الملوك الدولي — Royal Countries Race Pro v11.0 Legendary Arsenal Pro (حلبة صدام الأسلحة 2000 لاعب + سباق الخيول)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
 <script>
@@ -1701,9 +1701,9 @@ button:active, label.btn-dark:active, .monster-slot:active{
 
 /* Authentic Arabian Horse Mover + Floating Crown/Power Badge ABOVE the Horse Itself! */
 .horse-mover{
-  position:absolute;top:56%;right:2%;
+  position:absolute;top:56%;right:4px;
   transform:translateY(-50%);
-  height:78% !important;aspect-ratio:1.52 / 1 !important;
+  height:76% !important;width:54px !important;
   z-index:16 !important;
   transition:right 0.55s cubic-bezier(0.22, 1, 0.36, 1) !important;
   pointer-events:none;display:flex;align-items:center;justify-content:center;
@@ -1776,6 +1776,421 @@ body.is-landscape .lane-start-gate{width:64px;}
 body.is-landscape #host-cam-dock{padding:3px 5px;}
 body.is-landscape .host-cam-frame{width:34px;height:34px;}
 
+
+/* =========================================================================
+   v9.0 DUAL ARENA PRO — GAME 1 (ARABIAN HORSE RACE) + GAME 2 (AVATAR BATTLE ROYALE)
+   ========================================================================= */
+.game-switch-btn{
+  display:inline-flex;align-items:center;gap:3px;
+  background:linear-gradient(135deg, #2563eb, #7c3aed);
+  border:1.2px solid #93c5fd;color:#fff;
+  font-family:inherit;font-size:9px;font-weight:900;
+  padding:2px 6px;border-radius:7px;cursor:pointer;white-space:nowrap;flex-shrink:0;
+  box-shadow:0 0 10px rgba(99,102,241,0.55);
+}
+body.game-battle .game-switch-btn{
+  background:linear-gradient(135deg, #d97706, #b45309);
+  border-color:#fde047;color:#fffbeb;
+  box-shadow:0 0 10px rgba(245,200,76,0.55);
+}
+
+/* Hide horse-specific strips in Battle Mode so the Avatar Battle Canvas gets MAXIMUM vertical arena height! */
+body.game-battle .qjoin-row,
+body.game-battle .podium-card{
+  display:none !important;
+}
+body.game-battle .finish-line,
+body.game-battle #lanes-stage{
+  display:none !important;
+}
+
+/* Battle Arena Canvas Stage (inside .track-shell) */
+#battle-stage{
+  display:none;position:absolute;inset:0;overflow:hidden;
+  background:radial-gradient(circle at 50% 48%, #121a30 0%, #070b15 68%, #04060c 100%);
+}
+body.game-battle #battle-stage{display:block;}
+#battle-canvas{
+  position:absolute;inset:0;width:100%;height:100%;display:block;
+  touch-action:none;cursor:pointer;
+}
+
+/* Crisp Non-Blocking Battle Arena HUD Strip at Top of Canvas */
+.battle-hud-bar{
+  position:absolute;top:5px;left:6px;right:6px;z-index:12;
+  display:flex;align-items:center;justify-content:space-between;gap:5px;
+  pointer-events:none;direction:rtl;
+}
+.battle-stat-chip{
+  background:rgba(6,9,18,0.78);
+  border:1px solid rgba(245,200,76,0.52);
+  border-radius:999px;padding:2px 8px;
+  font-size:9.5px;font-weight:900;color:#fef08a;
+  backdrop-filter:blur(4px);white-space:nowrap;
+  box-shadow:0 2px 10px rgba(0,0,0,0.65);
+}
+.battle-top3-mini{
+  flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:4px;
+  overflow:hidden;
+}
+.bt3-pill{
+  background:rgba(7,11,22,0.82);border:1px solid rgba(255,255,255,0.2);
+  border-radius:999px;padding:1.5px 6px;
+  font-size:8.8px;font-weight:900;color:#f8fafc;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:105px;
+  backdrop-filter:blur(4px);
+}
+.bt3-pill.r1{border-color:#fde047;color:#fef08a;background:rgba(217,119,6,0.28);}
+.battle-shock-btn{
+  pointer-events:auto;
+  background:linear-gradient(135deg, rgba(239,68,68,0.88), rgba(234,88,12,0.9));
+  border:1.2px solid #fde047;color:#fff;
+  font-family:inherit;font-size:9px;font-weight:900;
+  padding:2px 8px;border-radius:999px;cursor:pointer;white-space:nowrap;
+  box-shadow:0 0 12px rgba(239,68,68,0.6);
+}
+.battle-bottom-hint{
+  position:absolute;bottom:5px;left:50%;transform:translateX(-50%);z-index:12;
+  background:rgba(6,9,18,0.72);border:1px solid rgba(56,189,248,0.42);
+  border-radius:999px;padding:1.5px 10px;
+  font-size:9px;font-weight:800;color:#bae6fd;
+  pointer-events:none;white-space:nowrap;backdrop-filter:blur(4px);
+}
+body.mood-storm #battle-stage{background:radial-gradient(circle at 50% 45%, #0c2c4d 0%, #051222 70%, #02060d 100%);}
+body.mood-volcano #battle-stage{background:radial-gradient(circle at 50% 45%, #431407 0%, #180604 70%, #070202 100%);}
+body.mood-galaxy #battle-stage{background:radial-gradient(circle at 50% 45%, #2b1256 0%, #0c061b 70%, #04020a 100%);}
+body.mood-diamond #battle-stage{background:radial-gradient(circle at 50% 45%, #123344 0%, #07151f 70%, #03070c 100%);}
+body.beast-horror #battle-stage{background:radial-gradient(circle at 50% 45%, #3b0a12 0%, #110306 70%, #040102 100%);}
+
+
+/* =========================================================================
+   v10.0 ULTRA-CLEAN DISTRACTION-FREE BATTLE ARENA + BIG TIMER + 2000-PLAYER UI
+   ========================================================================= */
+
+/* Distraction-Free Full-Screen Battle Mode: Hide ALL clutter so Arena fills ~80% of screen! */
+body.game-battle .hook-banner,
+body.game-battle .engage-row,
+body.game-battle .qjoin-row,
+body.game-battle .podium-card,
+body.game-battle .live-ticker{
+  display:none !important;
+}
+body.game-battle #host-cam-dock:not(.force-show-battle){
+  display:none !important;
+}
+body.game-battle #hud-col{
+  gap:4px !important;
+}
+body.game-battle .top-ctrl-bar{
+  min-height:38px !important;
+  padding:3px 6px !important;
+  background:linear-gradient(180deg, rgba(16,22,38,0.97), rgba(8,11,20,0.98)) !important;
+  border-color:rgba(253,224,71,0.65) !important;
+}
+
+/* BIG BOLD COUNTDOWN TIMER IN BATTLE MODE (Ultra-readable on slow internet!) */
+body.game-battle .timer-box{
+  font-size:19px !important;
+  min-width:74px !important;
+  padding:2px 9px !important;
+  border:2px solid #fde047 !important;
+  background:linear-gradient(180deg, #1e1b0a, #090c14) !important;
+  color:#fffbeb !important;
+  text-shadow:0 0 12px rgba(250,204,21,0.85), 0 2px 4px #000 !important;
+  box-shadow:0 0 14px rgba(245,200,76,0.38), inset 0 1px 0 rgba(255,255,255,0.2) !important;
+  letter-spacing:0.8px !important;
+}
+body.game-battle .timer-box::before{
+  font-size:9px !important;top:-5px !important;left:-3px !important;
+}
+
+/* Hide auto-esc/manual mood text buttons in Battle top bar to give clean room for Big Timer + Transfer Button */
+body.game-battle .auto-esc-btn,
+body.game-battle .manual-mode-btn{
+  display:none !important;
+}
+
+/* 1-CLICK TRANSFER RESULTS TO HORSE RACE BUTTON (Visible prominently at top in Battle Mode!) */
+.transfer-race-btn{
+  display:none;align-items:center;gap:4px;
+  background:linear-gradient(135deg, #16a34a, #eab308);
+  border:1.5px solid #fef08a;
+  color:#050810;
+  font-family:inherit;font-size:10px;font-weight:900;
+  padding:3px 8px;border-radius:8px;cursor:pointer;white-space:nowrap;flex-shrink:0;
+  box-shadow:0 0 14px rgba(34,197,94,0.55), 0 0 8px rgba(250,204,21,0.45);
+  text-shadow:0 1px 0 rgba(255,255,255,0.45);
+}
+body.game-battle .transfer-race-btn{
+  display:inline-flex !important;
+}
+
+/* Compact Live Dot in Battle Mode so top bar never crowds */
+body.game-battle .go-live-btn{
+  max-width:86px !important;
+  padding:3px 6px !important;
+  font-size:8.8px !important;
+}
+body.game-battle #live-btn-txt{
+  max-width:62px !important;
+}
+
+/* HIGH-CONTRAST LOW-BITRATE-FRIENDLY CORNER RULES CARD IN BATTLE MODE */
+body.game-battle .arena-row{
+  grid-template-columns:1.18fr 1.12fr !important;
+  gap:5px !important;
+}
+body.game-battle .throne-card{
+  padding:7px 8px !important;
+}
+body.game-battle .throne-name{
+  font-size:14.5px !important;
+  text-shadow:0 2px 5px #000, 0 0 10px rgba(0,0,0,0.9) !important;
+}
+body.game-battle .throne-stats{
+  font-size:10.5px !important;
+}
+body.game-battle .cta-hero-card{
+  padding:4px 6px !important;
+  gap:3px !important;
+  border-width:2px !important;
+  background:linear-gradient(180deg, rgba(32,20,6,0.96), rgba(14,10,18,0.98)) !important;
+}
+.battle-rules-grid{
+  display:none;width:100%;
+  grid-template-columns:1fr;gap:2.5px;
+  text-align:right;direction:rtl;
+}
+body.game-battle .cta-hero-main,
+body.game-battle .cta-hero-steps{
+  display:none !important;
+}
+body.game-battle .battle-rules-grid{
+  display:grid !important;
+}
+.br-line{
+  display:flex;align-items:center;justify-content:space-between;gap:4px;
+  background:rgba(0,0,0,0.68);
+  border:1px solid rgba(253,224,71,0.42);
+  border-radius:6px;padding:1.5px 6px;
+  font-size:10px;font-weight:900;color:#ffffff;
+  text-shadow:0 1.5px 3px #000;
+  white-space:nowrap;overflow:hidden;
+}
+.br-line b{
+  color:#fde047;font-weight:900;flex-shrink:0;
+}
+.br-line.br-bolt{border-color:rgba(56,189,248,0.65);}
+.br-line.br-bolt b{color:#38bdf8;}
+.br-line.br-bomb{border-color:rgba(248,113,113,0.72);background:rgba(69,10,10,0.72);}
+.br-line.br-bomb b{color:#fca5a5;}
+
+/* FULL-ARENA BOMBARDMENT / EVACUATION ALERT BANNER OVER CANVAS */
+#battle-alert-banner{
+  position:absolute;top:36px;left:50%;transform:translateX(-50%) scale(0.9);
+  z-index:26;pointer-events:none;opacity:0;
+  width:92%;max-width:360px;
+  background:linear-gradient(90deg, rgba(127,29,29,0.96), rgba(220,38,38,0.96), rgba(127,29,29,0.96));
+  border:2px solid #fde047;border-radius:12px;
+  padding:6px 12px;text-align:center;
+  box-shadow:0 0 28px rgba(239,68,68,0.95), 0 4px 18px rgba(0,0,0,0.9);
+  transition:opacity .2s ease, transform .22s ease;
+}
+#battle-alert-banner.show{
+  opacity:1;transform:translateX(-50%) scale(1);
+  animation:bombAlertBlink 0.35s ease-in-out infinite alternate;
+}
+#battle-alert-banner.is-bolt{
+  background:linear-gradient(90deg, rgba(12,74,110,0.95), rgba(2,132,199,0.95), rgba(12,74,110,0.95));
+  border-color:#7dd3fc;
+  box-shadow:0 0 24px rgba(56,189,248,0.9), 0 4px 16px rgba(0,0,0,0.9);
+}
+.ba-title{
+  font-size:13.5px;font-weight:900;color:#fffbeb;
+  text-shadow:0 2px 6px #000;line-height:1.25;
+}
+.ba-sub{
+  font-size:10.5px;font-weight:900;color:#fef08a;
+  text-shadow:0 1.5px 4px #000;
+}
+@keyframes bombAlertBlink{
+  from{filter:brightness(1);box-shadow:0 0 18px rgba(239,68,68,0.85);}
+  to{filter:brightness(1.28);box-shadow:0 0 36px rgba(250,204,21,0.95);}
+}
+
+/* Crisp Low-Bitrate Battle Bottom Bar & HUD Pills */
+.battle-stat-chip{
+  font-size:10.5px !important;
+  padding:2.5px 9px !important;
+  border-width:1.4px !important;
+  text-shadow:0 1.5px 3px #000 !important;
+}
+.bt3-pill{
+  font-size:9.8px !important;
+  padding:2px 7px !important;
+  text-shadow:0 1.5px 3px #000 !important;
+}
+.battle-bottom-hint{
+  font-size:10.5px !important;
+  font-weight:900 !important;
+  color:#fffbeb !important;
+  background:rgba(4,7,15,0.86) !important;
+  border:1.3px solid rgba(253,224,71,0.6) !important;
+  padding:2.5px 12px !important;
+  text-shadow:0 1.5px 4px #000 !important;
+}
+
+/* Extra room in Landscape Battle Mode */
+body.is-landscape.game-battle .timer-box{
+  font-size:15px !important;min-width:58px !important;padding:1px 6px !important;
+}
+body.is-landscape.game-battle .br-line{font-size:8.8px !important;padding:1px 4px !important;}
+
+
+/* =========================================================================
+   v11.0 LEGENDARY ARSENAL PRO — DEAD-CORNER LIVE PILL + MAX-SPACE ARENA + KILLSTREAK
+   ========================================================================= */
+
+/* Move Red Live Button to Dead Bottom-Left Corner Outside BOTH Screens! */
+#btn-oneclick-live{
+  position:fixed !important;
+  bottom:4px !important;
+  left:6px !important;
+  z-index:58 !important;
+  max-width:108px !important;
+  padding:2.5px 8px !important;
+  font-size:9px !important;
+  border-radius:999px !important;
+  opacity:0.92;
+  backdrop-filter:blur(4px);
+}
+#btn-oneclick-live.is-live{
+  opacity:0.65 !important;
+  padding:2px 7px !important;
+  font-size:8.4px !important;
+}
+#btn-oneclick-live.is-live:hover,
+#btn-oneclick-live.is-live:active{
+  opacity:1 !important;
+}
+body.safe-zone-on:not(.is-landscape) #btn-oneclick-live{
+  bottom:5px !important;
+  left:8px !important;
+}
+
+/* Reclaim FULL Top Bar Width in BOTH Horse Race & Battle Arena (Zero Truncation!) */
+.ctrl-center{display:none !important;}
+.top-ctrl-bar{
+  justify-content:space-between !important;
+  gap:6px !important;
+}
+.ctrl-right{
+  flex:1 1 auto !important;
+  overflow:visible !important;
+  gap:4px !important;
+}
+.ctrl-left{
+  flex:0 0 auto !important;
+  gap:3px !important;
+}
+.transfer-race-btn{
+  padding:3px 9px !important;
+  font-size:10.5px !important;
+}
+.game-switch-btn{
+  padding:3px 8px !important;
+  font-size:10px !important;
+}
+
+/* MAXIMIZE BATTLE ARENA PLAYABLE AREA (~84% OF FULL SCREEN!) */
+body.game-battle #app{
+  padding:calc(3px + var(--safe-top)) 4px calc(3px + var(--safe-bottom)) 4px !important;
+  gap:3px !important;
+}
+body.game-battle #studio-grid{
+  padding:4px !important;
+  gap:3px !important;
+}
+body.game-battle #hud-col{
+  gap:3px !important;
+}
+body.game-battle .top-ctrl-bar{
+  min-height:33px !important;
+  padding:2px 5px !important;
+}
+body.game-battle .timer-box{
+  font-size:18px !important;
+  min-width:68px !important;
+  padding:1px 8px !important;
+}
+body.game-battle .arena-row{
+  grid-template-columns:1.12fr 1.16fr !important;
+  gap:4px !important;
+}
+body.game-battle .throne-card{
+  padding:5px 7px !important;
+  gap:7px !important;
+}
+body.game-battle .throne-avatar-wrap{
+  width:46px !important;height:46px !important;
+}
+body.game-battle .throne-avatar-wrap .rf-wrap{
+  width:42px !important;height:42px !important;
+}
+body.game-battle .throne-name{
+  font-size:13px !important;
+}
+body.game-battle .throne-stats{
+  font-size:9.5px !important;
+}
+body.game-battle .cta-hero-card{
+  padding:3px 5px !important;
+  gap:2px !important;
+}
+body.game-battle .cta-hero-pill{
+  font-size:8px !important;
+  padding:0.5px 6px !important;
+}
+body.game-battle .br-line{
+  padding:1px 5px !important;
+  font-size:9.4px !important;
+}
+body.game-battle .battle-hud-bar{
+  top:4px !important;left:5px !important;right:5px !important;
+}
+body.game-battle .battle-bottom-hint{
+  bottom:3px !important;
+  font-size:9.5px !important;
+  padding:1.5px 10px !important;
+  background:rgba(4,7,15,0.78) !important;
+}
+
+/* Keep Battle Mode 100% TikTok-Safe (Clean Sci-Fi Storm, Zero Blood-Drip SVG) */
+body.game-battle #blood-drips-top{
+  display:none !important;
+}
+
+/* Crisp Arcade Killstreak Banner (Bottom-Center of Arena, Non-Blocking) */
+#battle-streak-banner{
+  position:absolute;bottom:28px;left:50%;transform:translateX(-50%) scale(0.85);
+  z-index:24;pointer-events:none;opacity:0;
+  background:linear-gradient(90deg, rgba(15,23,42,0.92), rgba(180,83,9,0.95), rgba(15,23,42,0.92));
+  border:1.8px solid #fde047;border-radius:999px;
+  padding:3px 14px;white-space:nowrap;
+  font-size:12px;font-weight:900;color:#fffbeb;
+  text-shadow:0 2px 5px #000;
+  box-shadow:0 0 22px rgba(250,204,21,0.75), 0 4px 14px rgba(0,0,0,0.85);
+  transition:opacity .2s ease, transform .22s cubic-bezier(0.22,1,0.36,1);
+}
+#battle-streak-banner.show{
+  opacity:1;transform:translateX(-50%) scale(1);
+}
+#battle-streak-banner.s-mega{
+  background:linear-gradient(90deg, rgba(88,28,135,0.94), rgba(220,38,38,0.96), rgba(88,28,135,0.94));
+  border-color:#fca5a5;
+  box-shadow:0 0 28px rgba(239,68,68,0.88);
+}
+
 </style>
 </head>
 <body>
@@ -1827,16 +2242,13 @@ body.is-landscape .host-cam-frame{width:34px;height:34px;}
               <img id="mode-icon" referrerpolicy="no-referrer" alt="">
               <span id="mode-label">ملكي</span>
             </div>
+            <button class="game-switch-btn" id="btn-switch-game" title="تبديل اللعبة: سباق الخيول ⇄ حلبة صدام الصور">⚔️ حلبة</button>
+            <button class="transfer-race-btn" id="btn-transfer-to-race" title="تحويل جميع نتائج الحلبة والدول مباشرة لسباق الخيول">🐎 نقل للخيول</button>
             <button class="auto-esc-btn" id="btn-auto-esc">تطور ذكي ✓</button>
             <button class="manual-mode-btn" id="btn-manual-mode" title="تغيير أجواء المضمار والهولوغرام">👑 ملكي ▸</button>
           </div>
 
-          <div class="ctrl-center">
-            <button class="go-live-btn" id="btn-oneclick-live">
-              <span class="dot"></span>
-              <span id="live-btn-txt">تحويل للبث</span>
-            </button>
-          </div>
+          <div class="ctrl-center"></div>
 
           <div class="ctrl-left">
             <div class="timer-box" id="timer-display">00:45</div>
@@ -1877,12 +2289,18 @@ body.is-landscape .host-cam-frame{width:34px;height:34px;}
           </div>
 
           <div class="cta-hero-card" id="cta-hero-card">
-            <span class="cta-hero-pill">👑 نافس على العرش والإطار الملكي</span>
+            <span class="cta-hero-pill" id="cta-hero-pill">👑 نافس على العرش والإطار الملكي</span>
             <div class="cta-hero-main">🏁 علّق بعلم بلدك ليظهر حصانك — تفاعل لتتصدّر القمة!</div>
             <div class="cta-hero-steps">
               <span class="cta-step-chip">💬 علمك</span>
               <span class="cta-step-chip">❤️ كبّس</span>
               <span class="cta-step-chip">✨ تفاعل</span>
+            </div>
+            <div class="battle-rules-grid">
+              <div class="br-line"><span>💬 علم بلدك</span><b>دخول + قوة</b></div>
+              <div class="br-line"><span>🔄 المشاركة</span><b>نمو ×2</b></div>
+              <div class="br-line br-bolt"><span>⚡ رشاش وبرق ومنشار</span><b>إبعاد الجميع</b></div>
+              <div class="br-line br-bomb"><span>☄️ طاقة عملاقة</span><b>إنذار وهروب!</b></div>
             </div>
           </div>
         </div>
@@ -1977,6 +2395,20 @@ body.is-landscape .host-cam-frame{width:34px;height:34px;}
         <div class="track-shell">
           <div class="finish-line"></div>
           <div id="lanes-stage"></div>
+          <div id="battle-stage">
+            <canvas id="battle-canvas"></canvas>
+            <div class="battle-hud-bar">
+              <span class="battle-stat-chip" id="battle-count-pill">👥 0 مقاتل</span>
+              <div class="battle-top3-mini" id="battle-top3-mini"></div>
+              <button class="battle-shock-btn" id="btn-battle-shock" title="إطلاق صاعقة طاقة وسط الحلبة">⚡ صاعقة</button>
+            </div>
+            <div id="battle-alert-banner">
+              <div class="ba-title" id="ba-title">🚨 إنذار عاصفة النيازك — هروب فوري!</div>
+              <div class="ba-sub" id="ba-sub">الجميع يبتعد عن منطقة الصدمة الآن!</div>
+            </div>
+            <div id="battle-streak-banner">🔥 إقصاء ثلاثي ناري!</div>
+            <div class="battle-bottom-hint" id="battle-bottom-hint">💬 علّق بعلم بلدك للدخول • 🔄 شارك لنمو ×2 • ❤️ كبّس للقوة!</div>
+          </div>
         </div>
       </div>
     </div>
@@ -2041,6 +2473,11 @@ body.is-landscape .host-cam-frame{width:34px;height:34px;}
     <div class="vic-tag" id="vic-tag">@monsurgani • مضمار الملوك الدولي</div>
     <div class="vic-next" id="vic-next">الجولة الجديدة تبدأ خلال 10 ثوانٍ...</div>
   </div>
+
+  <button class="go-live-btn" id="btn-oneclick-live" title="تحويل مباشر للبث">
+    <span class="dot"></span>
+    <span id="live-btn-txt">تحويل للبث</span>
+  </button>
 
   <div id="toast"></div>
 </div>
@@ -2153,7 +2590,13 @@ body.is-landscape .host-cam-frame{width:34px;height:34px;}
           </div>
         </div>
         <div class="card-sec">
-          <h3>وضع البث (عمودي / أفقي) وعدد المسارات</h3>
+          <h3>🎮 اختيار اللعبة النشطة (لعبتين في نظام واحد)</h3>
+          <div class="btn-row">
+            <button class="btn-dark" id="set-game-race">🐎 سباق الخيول العربي</button>
+            <button class="btn-dark" id="set-game-battle">⚔️ حلبة صدام الصور</button>
+          </div>
+          <div style="font-size:10.5px;color:#94a3b8">تستفيد اللعبتان من نفس ربط تيك توك والعرش والهولوغرام والكاميرا والصوت والمؤقت بضغطة واحدة!</div>
+          <h3 style="margin-top:4px">وضع البث (عمودي / أفقي) وعدد المسارات</h3>
           <div class="btn-row">
             <button class="btn-dark" id="set-portrait">📱 عمودي (9:16)</button>
             <button class="btn-dark" id="set-landscape">🖥️ أفقي (16:9)</button>
@@ -2245,8 +2688,12 @@ body.is-landscape .host-cam-frame{width:34px;height:34px;}
             <input type="range" id="rng-vol" min="0" max="100" value="70">
           </div>
           <label class="chk-row">
-            <span>تفعيل المؤثرات الصوتية الحماسية</span>
+            <span>تفعيل المؤثرات الصوتية الحماسية (ريمكس خالٍ من حقوق النشر)</span>
             <input type="checkbox" id="chk-sfx" checked>
+          </label>
+          <label class="chk-row">
+            <span>إيقاع حماسي توليدي للحلبة (خالٍ 100% من حقوق النشر)</span>
+            <input type="checkbox" id="chk-arena-beat">
           </label>
           <audio id="bgm-player" loop playsinline style="display:none"></audio>
         </div>
@@ -2289,10 +2736,21 @@ body.is-landscape .host-cam-frame{width:34px;height:34px;}
             <span>تشغيل المحاكاة التجريبية (Demo)</span>
             <input type="checkbox" id="chk-demo" checked>
           </label>
-          <div class="btn-row">
-            <button class="btn-dark" id="btn-test-gift">🎁 تجربة هدية</button>
-            <button class="btn-dark" id="btn-test-win">🏆 تجربة التتويج</button>
+          <div class="btn-row" style="flex-wrap:wrap">
+            <button class="btn-dark" id="btn-test-gun">🔫 رشاش</button>
+            <button class="btn-dark" id="btn-test-gift">⚡ برق</button>
+            <button class="btn-dark" id="btn-test-saw">🪚 منشار</button>
+            <button class="btn-dark" id="btn-test-laser">⚔️ ليزر</button>
+          </div>
+          <div class="btn-row" style="flex-wrap:wrap">
+            <button class="btn-dark" id="btn-test-bomb">☄️ إنذار نيزك</button>
+            <button class="btn-dark" id="btn-test-supernova">👑 سوبرنوفا</button>
+            <button class="btn-dark" id="btn-test-win">🏆 التتويج</button>
             <button class="btn-red" id="btn-reset-round">تصفير</button>
+          </div>
+          <div class="btn-row">
+            <button class="btn-dark" id="btn-test-crowd">👥 حشد ضخم (+300)</button>
+            <button class="btn-gold" id="btn-transfer-from-set">🐎 تحويل نتائج الحلبة للخيول</button>
           </div>
         </div>
       </div>
@@ -3170,6 +3628,7 @@ const state = {
   userRoundContrib: {},
   beastMode: false,
   wantFullscreen: true,
+  gameMode: "race",
   showCamDock: true,
   queenCountryCode: "",
   queenName: "",
@@ -3179,7 +3638,7 @@ const state = {
 (function loadPrefs() {
   try {
     const saved = JSON.parse(localStorage.getItem('royal_race_prefs_v4') || '{}');
-    ['account','wsUrl','laneCount','roundDuration','safeZone','safeTop','safeBottom','orientMode','sfx','volume','autoEscalate','autoStopDemo','autoDucking','micGain','micEcho','showCamDock'].forEach(k => {
+    ['account','wsUrl','laneCount','roundDuration','safeZone','safeTop','safeBottom','orientMode','sfx','volume','autoEscalate','autoStopDemo','autoDucking','micGain','micEcho','showCamDock','gameMode'].forEach(k => {
       if (saved[k] !== undefined) state[k] = saved[k];
     });
     state.timeLeft = state.roundDuration;
@@ -3193,7 +3652,7 @@ function getPrefsPayload() {
     safeTop: state.safeTop, safeBottom: state.safeBottom, orientMode: state.orientMode,
     sfx: state.sfx, volume: state.volume, autoEscalate: state.autoEscalate,
     autoStopDemo: state.autoStopDemo, autoDucking: state.autoDucking,
-    micGain: state.micGain, micEcho: state.micEcho, wantFullscreen: state.wantFullscreen, showCamDock: state.showCamDock
+    micGain: state.micGain, micEcho: state.micEcho, wantFullscreen: state.wantFullscreen, showCamDock: state.showCamDock, gameMode: state.gameMode
   };
 }
 function savePrefs(permanent = false) {
@@ -3227,7 +3686,8 @@ function applyLayoutAndOrientation() {
   document.documentElement.style.setProperty('--safe-bottom', applySafe ? state.safeBottom + 'vh' : '0vh');
   document.documentElement.style.setProperty('--lanes', String(state.laneCount));
   document.getElementById('btn-orient').textContent = useLandscape ? '📱' : '🖥️';
-  updateLanePositions();
+  if (state.gameMode === 'battle') requestAnimationFrame(resizeBattleCanvas);
+  else updateLanePositions();
 }
 window.addEventListener('resize', applyLayoutAndOrientation);
 window.addEventListener('orientationchange', () => setTimeout(applyLayoutAndOrientation, 120));
@@ -3266,6 +3726,7 @@ function initRound(resetWins = false) {
   renderAllLanes();
   renderScrollingQuickJoin();
   renderTop3Podium();
+  if (state.gameMode === 'battle') { requestAnimationFrame(() => { resizeBattleCanvas(); seedBattleArena(state.demoMode); startBattleLoop(); }); }
   renderThrone();
   renderEngagement();
   renderModeBar();
@@ -3345,18 +3806,17 @@ function recomputeProportionalPositions() {
   // Leaving the dramatic crossing (94% across the Red Finish Line) for 00:00!
   const activityFactor = maxScore > 0 ? Math.min(1, Math.log1p(maxScore) / Math.log1p(180)) : 0;
   const leaderCeiling = maxScore > 0
-    ? Math.min(83, 14 + timeRatio * 54 + activityFactor * 16)
-    : (3 + timeRatio * 8);
+    ? Math.min(95, 16 + timeRatio * 62 + activityFactor * 17)
+    : (2 + timeRatio * 8);
 
   state.lanes.forEach(lane => {
     if (maxScore <= 0 || lane.score <= 0) {
-      lane.progress = Math.max(2, Math.min(10, 2 + timeRatio * 4));
+      lane.progress = Math.max(0, Math.min(10, timeRatio * 5));
     } else {
-      const ratio = lane.score / maxScore; // 0..1
-      // Gentle sqrt curve keeps competition exciting & proportional without bunching everyone at 0!
+      const ratio = lane.score / maxScore;
       const rel = Math.pow(ratio, 0.78);
-      const target = 5 + rel * (leaderCeiling - 5);
-      lane.progress = Math.min(83, Math.max(3, target));
+      const target = 6 + rel * (leaderCeiling - 6);
+      lane.progress = Math.min(95, Math.max(2, target));
     }
   });
 }
@@ -3396,7 +3856,7 @@ function renderAllLanes() {
         <div class="lane-yard-ticks"></div>
         <div class="lane-speedlines"></div>
         <div class="lane-progress-glow" id="glow-${lane.code}"></div>
-        <div class="horse-mover" id="horse-${lane.code}" style="right:${lane.progress}%">
+        <div class="horse-mover" id="horse-${lane.code}" style="right:calc(4px + (100% - 97px) * ${(Math.min(96, lane.progress)/100).toFixed(4)})">
           <div class="horse-top-tag" id="htag-${lane.code}">${isQueenLane ? '🦄 ' + state.queenName.slice(0, 10) : ('⚡ ' + Math.round(lane.score))}</div>
           <div class="nitro-flame"></div>
           <div class="queen-sparkle-trail"></div>
@@ -3482,11 +3942,11 @@ function updateLanePositions() {
       }
     }
 
-    // Horse moves RIGHT -> LEFT cleanly (0%..84% during race, 94% on dramatic crossing at 00:00!)
+    // Exact geometry: runway between Starting Gate (right:4px) & Red Finish Line (left:39px).
     const horse = document.getElementById('horse-' + lane.code);
     if (horse) {
-      const cap = state.roundActive ? 83 : 95;
-      horse.style.right = Math.min(cap, Math.max(2, lane.progress)) + '%';
+      const p = state.roundActive ? Math.min(96, Math.max(0, lane.progress)) : Math.min(115, Math.max(0, lane.progress));
+      horse.style.right = `calc(4px + (100% - 97px) * ${(p / 100).toFixed(4)})`;
     }
 
     const glow = document.getElementById('glow-' + lane.code);
@@ -3564,6 +4024,1608 @@ function renderTop3Podium() {
       <span class="pod-score">${wins}</span>
     </div>`;
   }).join('');
+}
+
+
+// =========================================================================
+// 7C. GAME 2 ENGINE v11.0 — 2000-PLAYER 60 FPS ARSENAL BATTLE ARENA PRO
+//     (7 Escalating Weapons: Plasma Blaster, Tesla Field, Spinning Chainsaw,
+//      Twin Laser Scythes, Meteor Vortex, Mass-Flee Alert, Royal Supernova)
+//     + 100% Original Copyright-Free Remixed WebAudio SFX + Synth Pulse Beat
+// =========================================================================
+const MAX_VISIBLE_FIGHTERS = 140; // Ultra-fluid 60 FPS on mobile while tracking 2,500+ in roster!
+const MAX_ROSTER_CAPACITY  = 2500;
+
+const battleState = {
+  roster: new Map(),      // Up to 2,500 players tracked with country & stats
+  fighters: new Map(),    // Up to 140 visible colliding orbs on Canvas
+  bullets: [],            // Active rapid-fire plasma / machine-gun tracer projectiles
+  particles: [],
+  popups: [],
+  bolts: [],
+  rings: [],
+  meteors: [],            // Falling burning meteors
+  bombTargets: [],        // Glowing red strike zones
+  spriteCache: new Map(), // Pre-clipped 96x96 offscreen circular canvases (Zero ctx.clip lag!)
+  flagCache: new Map(),
+  grid: new Map(),        // O(N) Spatial Hash Grid
+  canvas: null,
+  ctx: null,
+  w: 360,
+  h: 540,
+  dpr: 1,
+  rafId: 0,
+  lastTs: 0,
+  hudTimer: 0,
+  stormRadius: 9999,
+  bombAlertUntil: 0,
+  bombAlertHideTimer: null,
+  streakHideTimer: null,
+  lastCritSfxAt: 0,
+  lastKoSfxAt: 0,
+  lastGunSfxAt: 0,
+  lastSawSfxAt: 0,
+  lastBoltSfxAt: 0,
+  arenaBeatEnabled: false,
+  arenaBeatTimer: null,
+  arenaBeatStep: 0
+};
+
+function fmtCompactHp(v) {
+  const n = Math.max(0, Math.round(v));
+  if (n >= 1000000) return (n / 1000000).toFixed(1) + 'M';
+  if (n >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, '') + 'K';
+  return String(n);
+}
+
+function getCircularAvatarSprite(url, fallbackName) {
+  const src = url || makeAvatarPlaceholder(fallbackName || 'م');
+  let rec = battleState.spriteCache.get(src);
+  if (rec) return rec;
+
+  const off = document.createElement('canvas');
+  off.width = 96; off.height = 96;
+  const octx = off.getContext('2d');
+  rec = { canvas: off, ready: false, failed: false };
+  battleState.spriteCache.set(src, rec);
+
+  if (battleState.spriteCache.size > 340) {
+    const firstKey = battleState.spriteCache.keys().next().value;
+    battleState.spriteCache.delete(firstKey);
+  }
+
+  const im = new Image();
+  im.referrerPolicy = 'no-referrer';
+  im.onload = () => {
+    try {
+      octx.clearRect(0, 0, 96, 96);
+      octx.save();
+      octx.beginPath();
+      octx.arc(48, 48, 47, 0, Math.PI * 2);
+      octx.closePath();
+      octx.clip();
+      octx.drawImage(im, 0, 0, 96, 96);
+      octx.restore();
+      rec.ready = true;
+    } catch (e) { rec.failed = true; }
+  };
+  im.onerror = () => { rec.failed = true; };
+  im.src = src;
+  return rec;
+}
+
+function getBattleCachedFlag(code) {
+  if (!code || !COUNTRY_MAP[code]) return null;
+  let rec = battleState.flagCache.get(code);
+  if (!rec) {
+    const im = new Image();
+    rec = { img: im, ready: false };
+    im.onload = () => { rec.ready = true; };
+    im.src = getFlagUrl(code);
+    battleState.flagCache.set(code, rec);
+  }
+  return rec;
+}
+
+// =========================================================================
+// 100% COPYRIGHT-FREE REMIXED WEBAUDIO WEAPON SFX ENGINE
+// (Inspired by viral arena battles — synthesized & pitch-modified locally!)
+// =========================================================================
+function playFilteredNoiseBurst(dur, filterFreq, qVal, vol, delaySec = 0) {
+  if (!state.sfx || state.muted) return;
+  ensureAudio();
+  const out = getSfxOut();
+  if (!audioCtx || !out) return;
+  try {
+    const len = Math.max(256, Math.floor(audioCtx.sampleRate * dur));
+    const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1);
+    const src = audioCtx.createBufferSource();
+    src.buffer = buf;
+    const flt = audioCtx.createBiquadFilter();
+    flt.type = 'bandpass';
+    flt.frequency.setValueAtTime(filterFreq, audioCtx.currentTime + delaySec);
+    flt.Q.setValueAtTime(qVal, audioCtx.currentTime + delaySec);
+    const g = audioCtx.createGain();
+    const v = Math.min(0.42, vol * (state.volume / 100));
+    const t0 = audioCtx.currentTime + delaySec;
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(Math.max(0.001, v), t0 + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    src.connect(flt); flt.connect(g); g.connect(out);
+    src.start(t0); src.stop(t0 + dur + 0.02);
+  } catch (e) {}
+}
+
+function sfxBattleCrit(heavy = false) {
+  if (!state.sfx || state.muted) return;
+  const now = performance.now();
+  if (now - battleState.lastCritSfxAt < (heavy ? 85 : 150)) return;
+  battleState.lastCritSfxAt = now;
+  const pan = (Math.random() - 0.5) * 0.7;
+  if (heavy) {
+    playTone(195, 0.12, 'sawtooth', 0.10, 68, 0, false, pan);
+    playTone(1040, 0.08, 'triangle', 0.07, 1780, 0.015, false, pan);
+  } else {
+    playTone(580 + Math.random() * 260, 0.05, 'triangle', 0.055, 290, 0, false, pan);
+  }
+}
+
+// 1. Remixed Rapid-Fire Plasma Blaster / Machine-Gun Burst
+function sfxWeaponGun(burst = 1) {
+  if (!state.sfx || state.muted) return;
+  const now = performance.now();
+  if (now - battleState.lastGunSfxAt < 65) return;
+  battleState.lastGunSfxAt = now;
+  for (let i = 0; i < burst; i++) {
+    const d = i * 0.055;
+    const f = 920 + Math.random() * 240;
+    playTone(f, 0.048, 'sawtooth', 0.09, 175, d, false, (Math.random() - 0.5) * 0.6);
+    playFilteredNoiseBurst(0.04, 1950, 1.8, 0.08, d);
+  }
+}
+
+// 2. Remixed Buzzing Mechanical Sawblade / Chainsaw Slice
+function sfxWeaponSaw(rev = false) {
+  if (!state.sfx || state.muted) return;
+  const now = performance.now();
+  if (now - battleState.lastSawSfxAt < (rev ? 220 : 110)) return;
+  battleState.lastSawSfxAt = now;
+  if (rev) {
+    playTone(95, 0.34, 'sawtooth', 0.13, 215, 0, false);
+    playTone(142, 0.32, 'square', 0.07, 320, 0.02, false);
+    playFilteredNoiseBurst(0.28, 2800, 3.2, 0.09, 0.03);
+  } else {
+    playTone(175 + Math.random() * 65, 0.09, 'sawtooth', 0.08, 92, 0, false);
+    playFilteredNoiseBurst(0.08, 3400, 4.0, 0.07, 0);
+  }
+}
+
+// 3. Remixed High-Voltage Tesla Lightning Crackle
+function sfxWeaponTesla() {
+  if (!state.sfx || state.muted) return;
+  const now = performance.now();
+  if (now - battleState.lastBoltSfxAt < 170) return;
+  battleState.lastBoltSfxAt = now;
+  playTone(1680, 0.09, 'sawtooth', 0.10, 310, 0, true);
+  playTone(2350, 0.07, 'square', 0.06, 620, 0.045, false);
+  playFilteredNoiseBurst(0.14, 4200, 2.5, 0.11, 0);
+  playTone(190, 0.16, 'triangle', 0.11, 52, 0.03, true);
+}
+
+// 4. Remixed Twin Neon Laser Scythe Sweep
+function sfxWeaponLaser() {
+  if (!state.sfx || state.muted) return;
+  playTone(620, 0.24, 'sawtooth', 0.10, 1480, 0, true, -0.4);
+  playTone(930, 0.24, 'triangle', 0.09, 360, 0.06, true, 0.4);
+  playFilteredNoiseBurst(0.18, 3100, 3.5, 0.07, 0.04);
+}
+
+// 5. Remixed Meteor Strike & Seismic Sub-Bass Crater Impact
+function sfxWeaponMeteor() {
+  if (!state.sfx || state.muted) return;
+  playTone(980, 0.22, 'sine', 0.08, 160, 0, true);
+  playTone(128, 0.42, 'sawtooth', 0.16, 36, 0.16, true);
+  playFilteredNoiseBurst(0.32, 420, 1.1, 0.18, 0.16);
+}
+
+// 6. Original Remixed Futuristic Radar Alarm & Mass Evacuation Horn (Zero Copyright!)
+function sfxBombardmentSiren() {
+  if (!state.sfx || state.muted) return;
+  // Distinct twin-pulse sci-fi radar chime + deep seismic bass
+  playTone(740, 0.28, 'sawtooth', 0.10, 1120, 0.0, true);
+  playTone(1120, 0.28, 'triangle', 0.10, 560, 0.28, true);
+  playTone(740, 0.28, 'sawtooth', 0.10, 1120, 0.56, true);
+  playTone(115, 0.55, 'sawtooth', 0.16, 34, 0.35, true);
+  playFilteredNoiseBurst(0.45, 360, 1.0, 0.16, 0.38);
+}
+
+// 7. Original Royal Supernova Orchestral Synth Fanfare
+function sfxWeaponSupernova() {
+  if (!state.sfx || state.muted) return;
+  const chord = [261.6, 329.6, 392.0, 523.3, 659.3, 784.0];
+  chord.forEach((f, i) => playTone(f, 0.48, i % 2 ? 'triangle' : 'sawtooth', 0.09, f * 1.04, i * 0.045, true));
+  sfxBombardmentSiren();
+}
+
+// 8. Original Arcade Killstreak Stinger (Double / Triple / Unstoppable!)
+function sfxKillstreak(tier = 1) {
+  if (!state.sfx || state.muted) return;
+  const notes = tier >= 3 ? [523, 659, 784, 1046, 1318] : tier === 2 ? [440, 587, 880, 1174] : [440, 659, 880];
+  notes.forEach((f, idx) => playTone(f, 0.16, 'triangle', 0.11, f * 1.02, idx * 0.065, true));
+  playTone(130, 0.28, 'sine', 0.14, 48, 0.04, true);
+}
+
+function sfxShareDouble() {
+  if (!state.sfx || state.muted) return;
+  playTone(523, 0.09, 'triangle', 0.11, 784, 0, false);
+  playTone(784, 0.13, 'triangle', 0.12, 1046, 0.08, true);
+}
+
+function sfxBattleKO() {
+  if (!state.sfx || state.muted) return;
+  const now = performance.now();
+  if (now - battleState.lastKoSfxAt < 190) return;
+  battleState.lastKoSfxAt = now;
+  playTone(150, 0.19, 'sawtooth', 0.11, 44, 0, true);
+  playTone(720, 0.12, 'sine', 0.08, 1340, 0.04, true);
+}
+
+// Optional 100% Original Royalty-Free Generative Electronic Arena Pulse Beat
+function updateArenaSynthBeat() {
+  clearInterval(battleState.arenaBeatTimer);
+  battleState.arenaBeatTimer = null;
+  if (!battleState.arenaBeatEnabled || state.muted || state.gameMode !== 'battle') return;
+  // Auto-pause if user's own uploaded MP3 is already playing
+  const bgm = document.getElementById('bgm-player');
+  if (bgm && !bgm.paused) return;
+
+  const bassPattern = [55, 55, 65.4, 55, 73.4, 55, 82.4, 65.4]; // Deep A-minor hype pulse
+  battleState.arenaBeatTimer = setInterval(() => {
+    if (!battleState.arenaBeatEnabled || state.muted || state.gameMode !== 'battle' || !state.roundActive) return;
+    const bgmEl = document.getElementById('bgm-player');
+    if (bgmEl && !bgmEl.paused) return;
+    const step = battleState.arenaBeatStep++ % 8;
+    // Kick on 0, 2, 4, 6
+    if (step % 2 === 0) playTone(125, 0.14, 'sine', 0.13, 38, 0, false);
+    // Snare/hat groove on odd steps
+    if (step % 2 === 1) playFilteredNoiseBurst(0.045, 6200, 3.0, 0.055, 0);
+    if (step === 2 || step === 6) playFilteredNoiseBurst(0.08, 1800, 1.5, 0.075, 0);
+    // Driving sub-bass synth note
+    playTone(bassPattern[step], 0.17, 'sawtooth', 0.055, bassPattern[step] * 0.96, 0, false);
+  }, 235);
+}
+
+function showBattleAlertBanner(title, sub, isBolt = false, durationMs = 2600) {
+  const b = document.getElementById('battle-alert-banner');
+  const t = document.getElementById('ba-title');
+  const s = document.getElementById('ba-sub');
+  if (!b || !t || !s) return;
+  t.textContent = title;
+  s.textContent = sub;
+  b.classList.toggle('is-bolt', !!isBolt);
+  b.classList.add('show');
+  clearTimeout(battleState.bombAlertHideTimer);
+  battleState.bombAlertHideTimer = setTimeout(() => b.classList.remove('show'), durationMs);
+}
+
+function showBattleStreakBanner(text, isMega = false) {
+  const el = document.getElementById('battle-streak-banner');
+  if (!el) return;
+  el.textContent = text;
+  el.classList.toggle('s-mega', !!isMega);
+  el.classList.add('show');
+  clearTimeout(battleState.streakHideTimer);
+  battleState.streakHideTimer = setTimeout(() => el.classList.remove('show'), 2100);
+}
+
+function getCrowdScaleFactor() {
+  const n = battleState.fighters.size;
+  if (n > 110) return 0.56;
+  if (n > 80)  return 0.65;
+  if (n > 50)  return 0.76;
+  if (n > 28)  return 0.86;
+  return 0.94;
+}
+
+function calcFighterRadius(hp) {
+  const sc = getCrowdScaleFactor();
+  // Crisp compact regular orbs so the arena feels spacious & holds massive crowds cleanly!
+  const base = (11.5 + Math.log10(Math.max(10, hp + 10)) * 7.2) * sc;
+  const maxR = Math.min(44 * sc + 8, Math.max(26, Math.min(battleState.w, battleState.h) * 0.115));
+  return Math.max(11.5, Math.min(maxR, base));
+}
+
+function resizeBattleCanvas() {
+  const stage = document.getElementById('battle-stage');
+  const cv = document.getElementById('battle-canvas');
+  if (!stage || !cv) return;
+  const rect = stage.getBoundingClientRect();
+  if (rect.width < 20 || rect.height < 20) return;
+  battleState.canvas = cv;
+  battleState.ctx = cv.getContext('2d', { alpha: true });
+  battleState.dpr = Math.min(1.75, window.devicePixelRatio || 1);
+  battleState.w = rect.width;
+  battleState.h = rect.height;
+  cv.width = Math.round(rect.width * battleState.dpr);
+  cv.height = Math.round(rect.height * battleState.dpr);
+  battleState.ctx.setTransform(battleState.dpr, 0, 0, battleState.dpr, 0, 0);
+}
+
+function addBattleBurst(x, y, color, count = 8, speed = 165) {
+  for (let i = 0; i < count; i++) {
+    if (battleState.particles.length >= 130) break;
+    const ang = Math.random() * Math.PI * 2;
+    const sp = speed * (0.35 + Math.random() * 0.85);
+    battleState.particles.push({
+      x, y,
+      vx: Math.cos(ang) * sp,
+      vy: Math.sin(ang) * sp,
+      r: 1.7 + Math.random() * 2.6,
+      color,
+      life: 0.28 + Math.random() * 0.30,
+      maxLife: 0.58
+    });
+  }
+}
+
+function addBattleRing(x, y, maxR, color) {
+  if (battleState.rings.length >= 18) battleState.rings.shift();
+  battleState.rings.push({ x, y, r: 8, maxR, color, life: 0.42, maxLife: 0.42 });
+}
+
+function addBattleBolt(x1, y1, x2, y2, color = '#38bdf8') {
+  if (battleState.bolts.length >= 18) battleState.bolts.shift();
+  const pts = [{ x: x1, y: y1 }];
+  const segs = 4;
+  for (let i = 1; i < segs; i++) {
+    const t = i / segs;
+    pts.push({
+      x: x1 + (x2 - x1) * t + (Math.random() - 0.5) * 24,
+      y: y1 + (y2 - y1) * t + (Math.random() - 0.5) * 24
+    });
+  }
+  pts.push({ x: x2, y: y2 });
+  battleState.bolts.push({ pts, color, life: 0.22, maxLife: 0.22 });
+}
+
+function addBattlePopup(x, y, text, color = '#fde047', scale = 1.0) {
+  if (battleState.popups.length >= 24) battleState.popups.shift();
+  battleState.popups.push({
+    x: x + (Math.random() - 0.5) * 14,
+    y, text, color, scale,
+    vy: -46 - Math.random() * 18,
+    life: 0.74, maxLife: 0.74
+  });
+}
+
+function fireBattleBullet(owner, angle, color = '#fde047', dmg = 10, speed = 410) {
+  if (battleState.bullets.length >= 90) battleState.bullets.shift();
+  const startR = owner.r + 5;
+  battleState.bullets.push({
+    ownerKey: owner.key,
+    x: owner.x + Math.cos(angle) * startR,
+    y: owner.y + Math.sin(angle) * startR,
+    vx: Math.cos(angle) * speed,
+    vy: Math.sin(angle) * speed,
+    color,
+    dmg,
+    life: 1.15
+  });
+}
+
+// =========================================================================
+// 7-TIER ESCALATING WEAPON ARSENAL (Weak -> Light -> Medium -> Strong -> Heavy -> Mega -> Supernova)
+// =========================================================================
+function equipBattleWeaponByTier(caster, coins = 1, forcedWeapon = '') {
+  if (!caster) return;
+  const nowSec = performance.now() / 1000;
+  let w = forcedWeapon;
+  if (!w) {
+    if (coins >= 300)      w = 'supernova';
+    else if (coins >= 100) w = 'bombard';
+    else if (coins >= 50)  w = 'meteor';
+    else if (coins >= 20)  w = 'laser';
+    else if (coins >= 10)  w = 'saw';
+    else if (coins >= 5)   w = 'tesla';
+    else                   w = 'gun';
+  }
+
+  caster.powerGlow = 1.8;
+
+  if (w === 'gun') {
+    // TIER 1 (1-4 coins): Rapid-Fire 360 Plasma Blaster Turret
+    caster.gunUntil = Math.max(caster.gunUntil || 0, nowSec + 5.5);
+    caster.gunTick = 0;
+    sfxWeaponGun(3);
+    addBattleRing(caster.x, caster.y, caster.r * 2.4, '#fde047');
+    showBattleAlertBanner(`🔫 رشاش البلازما — ${caster.name}!`, 'إطلاق نار سريع بزاوية 360° يبعد الخصوم!', true, 1800);
+    return;
+  }
+
+  if (w === 'tesla') {
+    // TIER 2 (5-9 coins): High-Voltage Tesla Electric Aura + Repulsion
+    caster.teslaUntil = Math.max(caster.teslaUntil || 0, nowSec + 6.5);
+    caster.teslaTick = 0;
+    triggerLightningRepel(caster, Math.max(5, coins));
+    return;
+  }
+
+  if (w === 'saw') {
+    // TIER 3 (10-19 coins): Blazing Spinning Chainsaw / Sawblade Ring
+    caster.sawUntil = Math.max(caster.sawUntil || 0, nowSec + 8.5);
+    sfxWeaponSaw(true);
+    addBattleRing(caster.x, caster.y, caster.r * 3.0, '#fb923c');
+    showBattleAlertBanner(`🪚 المنشار الناري — ${caster.name}!`, 'شفرات دوّارة تكتسح كل من يقترب منه!', false, 2200);
+    return;
+  }
+
+  if (w === 'laser') {
+    // TIER 4 (20-49 coins): Twin Sweeping Neon Laser Scythes + Saw
+    caster.laserUntil = Math.max(caster.laserUntil || 0, nowSec + 9.5);
+    caster.gunUntil = Math.max(caster.gunUntil || 0, nowSec + 5.0);
+    sfxWeaponLaser();
+    addBattleRing(caster.x, caster.y, caster.r * 3.6, '#c084fc');
+    triggerHologram('wolf', `⚔️ إعصار الليزر من ${caster.name}! 🔥`, 2200, false);
+    showBattleAlertBanner(`⚔️ إعصار الشفرات الليزرية — ${caster.name}!`, 'أشعة ليزر دوّارة تشق الحلبة وتفتح الطريق!', true, 2400);
+    return;
+  }
+
+  if (w === 'meteor') {
+    // TIER 5 (50-99 coins): Gravity Vortex + Burning Meteor Shower
+    caster.sawUntil = Math.max(caster.sawUntil || 0, nowSec + 8.0);
+    caster.teslaUntil = Math.max(caster.teslaUntil || 0, nowSec + 6.0);
+    triggerMeteorVortex(caster, coins);
+    return;
+  }
+
+  if (w === 'bombard') {
+    // TIER 6 (100-299 coins): Mass Evacuation Meteor Storm Alert + Everyone Flees!
+    caster.sawUntil = Math.max(caster.sawUntil || 0, nowSec + 9.0);
+    caster.laserUntil = Math.max(caster.laserUntil || 0, nowSec + 8.0);
+    triggerBombardmentAlert(caster, coins);
+    return;
+  }
+
+  if (w === 'supernova') {
+    // TIER 7 (300+ coins): ROYAL SUPERNOVA TITAN — ALL WEAPONS SIMULTANEOUSLY!
+    caster.gunUntil = nowSec + 11.0;
+    caster.teslaUntil = nowSec + 11.0;
+    caster.sawUntil = nowSec + 12.0;
+    caster.laserUntil = nowSec + 11.0;
+    caster.supernovaUntil = nowSec + 12.0;
+    sfxWeaponSupernova();
+    triggerBombardmentAlert(caster, Math.max(300, coins), true);
+    triggerHologram('phoenix', `👑 سوبرنوفا الإمبراطور: ${caster.name} يسيطر على الحلبة! 🔥`, 3200, true);
+    return;
+  }
+}
+
+function triggerLightningRepel(caster, coins = 5) {
+  if (!caster) return;
+  const radius = Math.min(Math.max(battleState.w, battleState.h) * 0.62, 200 + Math.sqrt(coins) * 20);
+  addBattleRing(caster.x, caster.y, radius * 0.85, '#38bdf8');
+  addBattleRing(caster.x, caster.y, radius * 0.5, '#fde047');
+  addBattleBurst(caster.x, caster.y, '#38bdf8', 14, 220);
+  sfxWeaponTesla();
+
+  let hitCount = 0;
+  for (const o of battleState.fighters.values()) {
+    if (o.key === caster.key || o.hp <= 0) continue;
+    const dx = o.x - caster.x;
+    const dy = o.y - caster.y;
+    const dist = Math.max(8, Math.hypot(dx, dy));
+    if (dist <= radius) {
+      const push = (1 - dist / radius) * 340 + 175;
+      o.vx = (dx / dist) * push;
+      o.vy = (dy / dist) * push;
+      o.fleeTimer = Math.max(o.fleeTimer || 0, 1.5);
+      o.fleeFromX = caster.x;
+      o.fleeFromY = caster.y;
+      o.hitFlash = 1.0;
+      const dmg = Math.max(10, Math.round(12 + coins * 2.5));
+      o.hp -= dmg;
+      if (hitCount < 8) addBattleBolt(caster.x, caster.y, o.x, o.y, '#38bdf8');
+      if (hitCount < 4) addBattlePopup(o.x, o.y - o.r, `⚡ -${fmtCompactHp(dmg)}`, '#7dd3fc', 1.1);
+      if (o.hp <= 0) handleBattleKnockout(caster, o);
+      hitCount++;
+    }
+  }
+  showBattleAlertBanner(`⚡ صاعقة كهرباء من ${caster.name}!`, 'حقل كهربائي عالي الفولتية يبعد الجميع عنه!', true, 2000);
+}
+
+function triggerMeteorVortex(caster, coins = 50) {
+  const cx = caster ? caster.x : battleState.w * 0.5;
+  const cy = caster ? caster.y : battleState.h * 0.5;
+  const nm = caster ? caster.name : 'بطل الساحة';
+  sfxWeaponMeteor();
+  showBattleAlertBanner(`☄️ عاصفة نيازك من ${nm}!`, 'ثقب طاقة ونيازك مشتعلة تهز أرجاء الحلبة! 🔥', false, 2800);
+  triggerHologram('lion', `☄️ عاصفة نيازك ${nm} تكتسح الساحة! 🔥`, 2400, false);
+
+  for (let i = 0; i < 5; i++) {
+    const tx = 36 + Math.random() * Math.max(60, battleState.w - 72);
+    const ty = 50 + Math.random() * Math.max(60, battleState.h - 100);
+    setTimeout(() => {
+      if (state.gameMode !== 'battle') return;
+      battleState.meteors.push({ x: tx + 110, y: ty - 140, tx, ty, life: 0.36, maxLife: 0.36, casterKey: caster ? caster.key : '' });
+      battleState.bombTargets.push({ x: tx, y: ty, r: 46, life: 0.55, maxLife: 0.55 });
+    }, i * 260);
+  }
+  for (const o of battleState.fighters.values()) {
+    if (caster && o.key === caster.key) continue;
+    const dx = o.x - cx, dy = o.y - cy;
+    const d = Math.max(10, Math.hypot(dx, dy));
+    o.vx = (dx / d) * 280; o.vy = (dy / d) * 280;
+    o.fleeTimer = 2.0; o.fleeFromX = cx; o.fleeFromY = cy;
+  }
+}
+
+function triggerBombardmentAlert(caster, coins = 100, isSupernova = false) {
+  const cx = caster ? caster.x : battleState.w * 0.5;
+  const cy = caster ? caster.y : battleState.h * 0.5;
+  const casterName = caster ? caster.name : 'بطل الساحة';
+
+  battleState.bombAlertUntil = performance.now() + 3800;
+  if (!isSupernova) sfxBombardmentSiren();
+  showBattleAlertBanner(
+    isSupernova ? `👑 سوبرنوفا الإمبراطور — ${casterName}!` : `🚨 إنذار عاصفة النيازك — ${casterName}!`,
+    'هروب جماعي فوري — الجميع يبتعد عن منطقة الصدمة الآن! ☄️⚡',
+    false,
+    3800
+  );
+  if (!isSupernova) {
+    triggerHologram('dragon', `🚨 إنذار عاصفة النيازك من ${casterName} — هروب جماعي! 🔥`, 2700, true);
+  }
+
+  battleState.bombTargets = [];
+  const strikes = isSupernova ? 7 : 5;
+  for (let i = 0; i < strikes; i++) {
+    const tx = i === 0 ? cx : (36 + Math.random() * Math.max(60, battleState.w - 72));
+    const ty = i === 0 ? cy : (52 + Math.random() * Math.max(60, battleState.h - 104));
+    battleState.bombTargets.push({ x: tx, y: ty, r: 46 + Math.random() * 24, life: 2.6, maxLife: 2.6 });
+    setTimeout(() => {
+      if (state.gameMode !== 'battle') return;
+      battleState.meteors.push({ x: tx + 90, y: ty - 150, tx, ty, life: 0.30, maxLife: 0.30, casterKey: caster ? caster.key : '' });
+      addBattleRing(tx, ty, 135, '#ef4444');
+      addBattleRing(tx, ty, 90, '#fde047');
+      addBattleBurst(tx, ty, '#fb923c', 16, 250);
+    }, i * 280);
+  }
+
+  const dmg = Math.max(30, Math.round(28 + Math.sqrt(coins) * 14));
+  let boltShown = 0;
+  for (const o of battleState.fighters.values()) {
+    if (caster && o.key === caster.key) {
+      o.powerGlow = 2.4;
+      continue;
+    }
+    const dx = o.x - cx, dy = o.y - cy;
+    const dist = Math.max(10, Math.hypot(dx, dy));
+    o.vx = (dx / dist) * 355;
+    o.vy = (dy / dist) * 355;
+    o.fleeTimer = 3.6;
+    o.fleeFromX = cx;
+    o.fleeFromY = cy;
+    o.hitFlash = 1.0;
+    if (dist < 210) {
+      o.hp -= dmg;
+      if (boltShown < 7) {
+        addBattleBolt(cx, cy, o.x, o.y, isSupernova ? '#fde047' : '#ef4444');
+        addBattlePopup(o.x, o.y - o.r, `☄️ -${fmtCompactHp(dmg)}`, '#ff4d6d', 1.22);
+        boltShown++;
+      }
+      if (o.hp <= 0) handleBattleKnockout(caster, o);
+    }
+  }
+}
+
+function makeRoomInVisibleArena() {
+  if (battleState.fighters.size < MAX_VISIBLE_FIGHTERS) return;
+  let victimKey = null, worstScore = Infinity;
+  const now = Date.now();
+  for (const [k, f] of battleState.fighters.entries()) {
+    const score = (f.isBot ? 0 : 1e6) + f.hp + ((now - (f.lastActive || 0)) < 8000 ? 50000 : 0);
+    if (score < worstScore) { worstScore = score; victimKey = k; }
+  }
+  if (victimKey) {
+    const oldF = battleState.fighters.get(victimKey);
+    if (oldF && !oldF.isBot) {
+      const rEntry = battleState.roster.get(victimKey);
+      if (rEntry) { rEntry.hp = Math.max(10, oldF.hp); rEntry.kills = oldF.kills; }
+    }
+    battleState.fighters.delete(victimKey);
+  }
+}
+
+function spawnOrPowerBattleFighter(userKey, opts = {}) {
+  const key = String(userKey || opts.name || 'viewer').trim().toLowerCase();
+  if (!key) return null;
+  const name = String(opts.name || userKey || 'مقاتل').trim();
+  const hpGain = Math.max(4, Number(opts.hpGain || 25));
+  const coins = Number(opts.coins || 0);
+  const isShareDouble = Boolean(opts.shareDouble);
+  const avatar = opts.avatar || '';
+  const country = (opts.country && COUNTRY_MAP[opts.country]) ? opts.country : (state.userCountry[key] || '');
+  const now = Date.now();
+
+  let rRec = battleState.roster.get(key);
+  if (!rRec) {
+    if (battleState.roster.size >= MAX_ROSTER_CAPACITY) {
+      for (const [rk, rv] of battleState.roster.entries()) {
+        if (rv.isBot) { battleState.roster.delete(rk); break; }
+      }
+    }
+    rRec = {
+      key, name, avatar, country,
+      hp: hpGain, maxHp: hpGain, kills: 0, coins,
+      isFemale: isFemaleSupporterName(name),
+      isBot: Boolean(opts.isBot),
+      lastActive: now
+    };
+    battleState.roster.set(key, rRec);
+  } else {
+    rRec.name = name || rRec.name;
+    if (avatar) rRec.avatar = avatar;
+    if (country) rRec.country = country;
+    rRec.lastActive = now;
+    rRec.coins = (rRec.coins || 0) + coins;
+    if (isShareDouble) {
+      const bonus = Math.max(120, Math.min(25000, Math.round(rRec.hp)));
+      rRec.hp += bonus;
+    } else {
+      rRec.hp += hpGain;
+    }
+    if (rRec.hp > rRec.maxHp) rRec.maxHp = rRec.hp;
+  }
+
+  let f = battleState.fighters.get(key);
+  const pad = 26;
+  const W = Math.max(240, battleState.w);
+  const H = Math.max(280, battleState.h);
+
+  if (!f) {
+    makeRoomInVisibleArena();
+    const startHp = Math.max(15, rRec.hp);
+    const rad = calcFighterRadius(startHp);
+    const angle = Math.random() * Math.PI * 2;
+    const spd = 68 + Math.random() * 62;
+    const palette = ['#fde047','#38bdf8','#f472b6','#4ade80','#fb923c','#c084fc','#f87171'];
+    let hash = 0;
+    for (let i = 0; i < key.length; i++) hash = (hash * 31 + key.charCodeAt(i)) % palette.length;
+    f = {
+      key, name: rRec.name, avatar: rRec.avatar,
+      fallbackAvatar: makeAvatarPlaceholder(rRec.name),
+      country: rRec.country,
+      hp: startHp, maxHp: Math.max(startHp, rRec.maxHp),
+      r: rad, targetR: rad,
+      x: pad + Math.random() * Math.max(40, W - pad * 2),
+      y: pad + 26 + Math.random() * Math.max(40, H - pad * 2 - 34),
+      vx: Math.cos(angle) * spd, vy: Math.sin(angle) * spd,
+      kills: rRec.kills || 0,
+      streak: 0, streakAt: 0,
+      hitFlash: 0, powerGlow: 1.0,
+      fleeTimer: 0, fleeFromX: W * 0.5, fleeFromY: H * 0.5,
+      weaponAngle: Math.random() * Math.PI * 2,
+      gunUntil: 0, gunTick: 0,
+      teslaUntil: 0, teslaTick: 0,
+      sawUntil: 0,
+      laserUntil: 0,
+      supernovaUntil: 0,
+      ringColor: palette[Math.abs(hash) % palette.length],
+      isFemale: rRec.isFemale,
+      isBot: rRec.isBot,
+      cooldown: 0,
+      coins: rRec.coins || 0,
+      lastActive: now
+    };
+    battleState.fighters.set(key, f);
+    if (!opts.silentSpawn) {
+      addBattleRing(f.x, f.y, rad * 1.9, isShareDouble ? '#4ade80' : '#38bdf8');
+      addBattlePopup(f.x, f.y - rad - 4, opts.popLabel || `+${fmtCompactHp(startHp)}`, '#4ade80', 0.92);
+    }
+  } else {
+    f.name = rRec.name;
+    if (rRec.avatar) f.avatar = rRec.avatar;
+    if (rRec.country) f.country = rRec.country;
+    f.lastActive = now;
+    if (isShareDouble) {
+      const addDbl = Math.max(120, Math.min(25000, Math.round(f.hp)));
+      f.hp += addDbl;
+    } else {
+      f.hp += hpGain;
+    }
+    rRec.hp = f.hp;
+    if (f.hp > f.maxHp) { f.maxHp = f.hp; rRec.maxHp = f.hp; }
+    f.targetR = calcFighterRadius(f.hp);
+    f.powerGlow = isShareDouble ? 1.8 : 1.1;
+    f.coins = rRec.coins;
+
+    const boostAngle = Math.atan2(f.vy, f.vx) || (Math.random() * Math.PI * 2);
+    const kick = coins > 0 ? 175 : (isShareDouble ? 125 : 80);
+    f.vx += Math.cos(boostAngle) * kick;
+    f.vy += Math.sin(boostAngle) * kick;
+
+    if (!opts.silentSpawn) {
+      addBattleRing(f.x, f.y, f.r * (isShareDouble ? 2.7 : 1.75), isShareDouble ? '#4ade80' : (coins > 0 ? '#fde047' : '#38bdf8'));
+      if (opts.popLabel) addBattlePopup(f.x, f.y - f.r - 5, opts.popLabel, isShareDouble ? '#4ade80' : (coins > 0 ? '#fde047' : '#86efac'), isShareDouble ? 1.25 : 0.98);
+    }
+  }
+
+  if (isShareDouble) {
+    sfxShareDouble();
+    addBattleBurst(f.x, f.y, '#4ade80', 10, 175);
+  }
+  if (coins > 0 || opts.forcedWeapon) {
+    equipBattleWeaponByTier(f, coins, opts.forcedWeapon || '');
+  }
+  return f;
+}
+
+function handleBattleKnockout(killer, victim) {
+  if (!victim) return;
+  addBattleBurst(victim.x, victim.y, '#ef4444', 11, 200);
+  addBattleRing(victim.x, victim.y, victim.r * 2.4, '#ef4444');
+  addBattlePopup(victim.x, victim.y, '💥 KO!', '#ff4d6d', 1.18);
+  sfxBattleKO();
+
+  if (killer && killer.key !== victim.key) {
+    killer.kills = (killer.kills || 0) + 1;
+    const loot = Math.max(12, Math.round(victim.maxHp * 0.22));
+    killer.hp += loot;
+    killer.maxHp = Math.max(killer.maxHp, killer.hp);
+    killer.targetR = calcFighterRadius(killer.hp);
+    killer.powerGlow = 1.0;
+
+    // Killstreak Tracker (Double / Triple / Legendary!)
+    const nowMs = performance.now();
+    if (nowMs - (killer.streakAt || 0) < 5500) killer.streak = (killer.streak || 0) + 1;
+    else killer.streak = 1;
+    killer.streakAt = nowMs;
+
+    if (killer.streak === 2) {
+      showBattleStreakBanner(`🔥 إقصاء مزدوج — ${killer.name}!`, false);
+      sfxKillstreak(1);
+    } else if (killer.streak === 3) {
+      showBattleStreakBanner(`⚡ ثلاثية نارية — ${killer.name}! 🔥`, true);
+      sfxKillstreak(2);
+    } else if (killer.streak === 5 || (killer.streak > 5 && killer.streak % 5 === 0)) {
+      showBattleStreakBanner(`👑 إعصار أسطوري (${killer.streak}×) — ${killer.name}!`, true);
+      sfxKillstreak(3);
+    }
+
+    const kr = battleState.roster.get(killer.key);
+    if (kr) { kr.hp = killer.hp; kr.maxHp = killer.maxHp; kr.kills = killer.kills; }
+    addBattlePopup(killer.x, killer.y - killer.r - 6, `+${fmtCompactHp(loot)} ⚔️`, '#4ade80', 1.02);
+  }
+  const vr = battleState.roster.get(victim.key);
+  if (vr) vr.hp = Math.max(5, Math.round(vr.maxHp * 0.15));
+  battleState.fighters.delete(victim.key);
+}
+
+function triggerBattleArenaShockwave(cx, cy) {
+  const x = cx !== undefined ? cx : battleState.w * 0.5;
+  const y = cy !== undefined ? cy : battleState.h * 0.5;
+  addBattleRing(x, y, Math.min(battleState.w, battleState.h) * 0.48, '#fde047');
+  addBattleBurst(x, y, '#38bdf8', 15, 240);
+  sfxWeaponTesla();
+  for (const f of battleState.fighters.values()) {
+    const dx = f.x - x, dy = f.y - y;
+    const d = Math.max(12, Math.hypot(dx, dy));
+    if (d < 240) {
+      const push = (1 - d / 240) * 340 + 85;
+      f.vx += (dx / d) * push;
+      f.vy += (dy / d) * push;
+      f.hitFlash = 0.65;
+    }
+  }
+}
+
+const BATTLE_BOT_NAMES = [
+  'فهد العتيبي','نور الشام','سارة الملكية','أبو كرم','شيركو','يحيى مراد','أمير الخليج','ريماس',
+  'أبو عبيدة','لينا الدمشقية','علي العراقي','حمزة الأردني','مريم المغربية','عمر المصري','سلطان نجد','ديمة',
+  'كريم اللبناني','حسين البصراوي','جود','راشد الإماراتي','طارق التونسي','شهد','بشار الحلبي','يزن',
+  'آية الفلسطينية','سيف الكويتي','روان','مازن الجزائري','فارس اليمن','تالا','نجم بيروت','أبو جود'
+];
+
+function seedBattleArena(useDemoBots = false) {
+  battleState.fighters.clear();
+  battleState.roster.clear();
+  battleState.bullets = [];
+  battleState.particles = [];
+  battleState.popups = [];
+  battleState.bolts = [];
+  battleState.rings = [];
+  battleState.meteors = [];
+  battleState.bombTargets = [];
+  battleState.stormRadius = Math.max(battleState.w, battleState.h) * 0.85;
+
+  const realList = getSortedContributors().filter(s => s.name !== 'تجربة' && s.name !== 'المذيع').slice(0, 80);
+  realList.forEach(s => {
+    const hp = Math.max(25, Math.round(25 + s.impact * 1.4 + s.coins * 35));
+    spawnOrPowerBattleFighter(s.key, {
+      name: s.name,
+      avatar: sanitizeAvatarList(s.avatar, s.avatarFallbacks)[0] || '',
+      country: state.userCountry[s.key] || s.country || '',
+      hpGain: hp,
+      coins: s.coins || 0,
+      isBot: false,
+      silentSpawn: true
+    });
+  });
+
+  if (useDemoBots) {
+    const count = 36;
+    for (let i = 0; i < count; i++) {
+      const nm = BATTLE_BOT_NAMES[i % BATTLE_BOT_NAMES.length];
+      const cc = DEFAULT_START_CODES[i % 14];
+      const tierRoll = Math.random();
+      const hp = tierRoll > 0.90 ? (1800 + Math.floor(Math.random() * 4800))
+               : tierRoll > 0.72 ? (280 + Math.floor(Math.random() * 750))
+               : (22 + Math.floor(Math.random() * 140));
+      spawnOrPowerBattleFighter('bot_' + i + '_' + nm, {
+        name: nm,
+        country: cc,
+        hpGain: hp,
+        isBot: true,
+        silentSpawn: true
+      });
+    }
+  }
+  updateBattleHud();
+}
+
+function simulateMassiveBattleCrowd(count = 300) {
+  for (let i = 0; i < count; i++) {
+    const nm = BATTLE_BOT_NAMES[i % BATTLE_BOT_NAMES.length] + ' ' + (i + 1);
+    const cc = DEFAULT_START_CODES[i % 16];
+    const hp = 20 + Math.floor(Math.random() * 650);
+    spawnOrPowerBattleFighter('crowd_' + Date.now() + '_' + i, {
+      name: nm, country: cc, hpGain: hp, isBot: true, silentSpawn: true
+    });
+  }
+  updateBattleHud();
+  showToast(`👥 تم إدخال +${count} مقاتل للحلبة (الإجمالي: ${battleState.roster.size}) بسلاسة 60 FPS!`);
+}
+
+function getSortedBattleFighters() {
+  return [...battleState.fighters.values()].sort((a, b) => (b.hp - a.hp) || (b.kills - a.kills));
+}
+
+function updateBattleHud() {
+  const pill = document.getElementById('battle-count-pill');
+  const top3Box = document.getElementById('battle-top3-mini');
+  if (!pill || !top3Box) return;
+  const sorted = getSortedBattleFighters();
+  const totalCount = Math.max(sorted.length, battleState.roster.size);
+  pill.textContent = `👥 ${totalCount.toLocaleString('en-US')} مقاتل`;
+  const medals = ['👑', '🥈', '🥉'];
+  top3Box.innerHTML = sorted.slice(0, 3).map((f, i) =>
+    `<span class="bt3-pill ${i === 0 ? 'r1' : ''}">${medals[i]} ${f.name.slice(0, 9)} (${fmtCompactHp(f.hp)})</span>`
+  ).join('');
+}
+
+// 1-CLICK TRANSFER: Convert Battle Arena Crowd & Country Power STRAIGHT into Arabian Horse Race!
+function transferBattleResultsToRace() {
+  const totals = {};
+  for (const r of battleState.roster.values()) {
+    const c = (r.country && COUNTRY_MAP[r.country]) ? r.country : '';
+    if (!c) continue;
+    const pts = Math.max(10, Math.round((r.hp || 0) * 0.25 + (r.kills || 0) * 45 + (r.coins || 0) * 20));
+    totals[c] = (totals[c] || 0) + pts;
+  }
+  for (const f of battleState.fighters.values()) {
+    const c = (f.country && COUNTRY_MAP[f.country]) ? f.country : '';
+    if (!c) continue;
+    if (!totals[c]) totals[c] = Math.max(15, Math.round(f.hp * 0.25));
+  }
+
+  const rankedCountries = Object.entries(totals).sort((a, b) => b[1] - a[1]);
+  const chosenCodes = rankedCountries.slice(0, state.laneCount).map(x => x[0]);
+  for (const defC of DEFAULT_START_CODES) {
+    if (chosenCodes.length >= state.laneCount) break;
+    if (!chosenCodes.includes(defC)) chosenCodes.push(defC);
+  }
+
+  const tierGifts = getCurrentTierGifts();
+  const maxPts = rankedCountries[0] ? rankedCountries[0][1] : 100;
+  state.lanes = chosenCodes.map((code, idx) => {
+    const rawPts = totals[code] || 0;
+    const raceScore = rawPts > 0 ? Math.max(15, Math.round((rawPts / Math.max(1, maxPts)) * 220)) : 0;
+    return {
+      code, score: raceScore, progress: 8,
+      gift: tierGifts[idx % tierGifts.length],
+      horseIdx: idx, boostTimer: null, isQueen: false
+    };
+  });
+
+  state.roundActive = true;
+  state.timeLeft = state.roundDuration;
+  recomputeProportionalPositions();
+  setGameMode('race', false);
+  updateTimerUI();
+  sfxWin();
+
+  const topNames = chosenCodes.slice(0, 3).map(c => COUNTRY_MAP[c]?.ar || c).join(' • ');
+  const totalFighters = Math.max(battleState.roster.size, battleState.fighters.size);
+  triggerHologram('stallion', `🐎 تم تحويل حشد الحلبة (${totalFighters} مقاتل) لمضمار الخيول! 🔥`, 3000, true);
+  setTicker(`🔥 انتقل حشد الحلبة (${totalFighters} مقاتل) لسباق الخيول! المتصدرون: ${topNames} 👑`);
+  showToast(`🐎 تم تحويل نتائج ${totalFighters} مقاتل مباشرة لسباق الخيول!`);
+}
+
+function stepBattlePhysics(dt) {
+  const W = battleState.w;
+  const H = battleState.h;
+  const arr = [...battleState.fighters.values()];
+  const count = arr.length;
+  const nowSec = performance.now() / 1000;
+  const inFinal10 = state.roundActive && state.timeLeft <= 10 && state.timeLeft > 0;
+  const topPad = 28;
+  const botPad = 22;
+
+  const targetStorm = inFinal10
+    ? Math.max(66, Math.min(W, H) * (0.18 + (state.timeLeft / 10) * 0.34))
+    : Math.max(W, H) * 0.92;
+  battleState.stormRadius += (targetStorm - battleState.stormRadius) * Math.min(1, dt * 3.5);
+
+  const cx = W * 0.5, cy = H * 0.52;
+  const deadPairs = [];
+
+  // 1. Move fighters + Active Weapons Tick (Gun Bullets, Tesla Zaps, Sawblade Spin, Laser Beams)
+  for (let i = 0; i < count; i++) {
+    const f = arr[i];
+    f.targetR = calcFighterRadius(Math.max(10, f.hp));
+    f.r += (f.targetR - f.r) * Math.min(1, dt * 6);
+    f.weaponAngle = (f.weaponAngle || 0) + dt * 5.8;
+    if (f.hitFlash > 0) f.hitFlash = Math.max(0, f.hitFlash - dt * 3.2);
+    if (f.powerGlow > 0) f.powerGlow = Math.max(0, f.powerGlow - dt * 1.3);
+    if (f.cooldown > 0) f.cooldown = Math.max(0, f.cooldown - dt);
+
+    // Rapid-Fire Blaster Turret Tick!
+    if (state.roundActive && f.gunUntil > nowSec) {
+      f.gunTick = (f.gunTick || 0) - dt;
+      if (f.gunTick <= 0) {
+        f.gunTick = f.supernovaUntil > nowSec ? 0.10 : 0.15;
+        fireBattleBullet(f, f.weaponAngle, f.supernovaUntil > nowSec ? '#fde047' : '#38bdf8', 12, 430);
+        if (f.supernovaUntil > nowSec) fireBattleBullet(f, f.weaponAngle + Math.PI, '#fb923c', 12, 430);
+        sfxWeaponGun(1);
+      }
+    }
+
+    // Periodic Tesla Zap Tick!
+    if (state.roundActive && f.teslaUntil > nowSec) {
+      f.teslaTick = (f.teslaTick || 0) - dt;
+      if (f.teslaTick <= 0) {
+        f.teslaTick = 0.52;
+        const tRad = f.r + 95;
+        let zapped = 0;
+        for (let k = 0; k < count && zapped < 3; k++) {
+          const o = arr[k];
+          if (o.key === f.key || o.hp <= 0) continue;
+          const dx = o.x - f.x, dy = o.y - f.y;
+          const d = Math.hypot(dx, dy);
+          if (d < tRad && d > 1) {
+            o.vx += (dx / d) * 195; o.vy += (dy / d) * 195;
+            o.hp -= 12; o.hitFlash = 0.9;
+            addBattleBolt(f.x, f.y, o.x, o.y, '#38bdf8');
+            if (o.hp <= 0) deadPairs.push([f, o]);
+            zapped++;
+          }
+        }
+        if (zapped > 0) sfxWeaponTesla();
+      }
+    }
+
+    // Active Sawblade / Laser Scythe Proximity Shredding!
+    const hasSaw = f.sawUntil > nowSec;
+    const hasLaser = f.laserUntil > nowSec;
+    if (state.roundActive && (hasSaw || hasLaser)) {
+      const reach = hasLaser ? (f.r + 74) : (f.r + 36);
+      for (let k = 0; k < count; k++) {
+        const o = arr[k];
+        if (o.key === f.key || o.hp <= 0 || o.cooldown > 0) continue;
+        const dx = o.x - f.x, dy = o.y - f.y;
+        const distSq = dx * dx + dy * dy;
+        const minR = reach + o.r;
+        if (distSq < minR * minR && distSq > 1) {
+          const d = Math.sqrt(distSq);
+          o.cooldown = 0.28;
+          const dmg = hasLaser ? 22 : 16;
+          o.hp -= dmg;
+          o.hitFlash = 1.0;
+          o.vx += (dx / d) * 230;
+          o.vy += (dy / d) * 230;
+          addBattleBurst(o.x - (dx / d) * o.r, o.y - (dy / d) * o.r, hasLaser ? '#c084fc' : '#fb923c', 4, 155);
+          addBattlePopup(o.x, o.y - o.r, `CRIT -${dmg}`, hasLaser ? '#e879f9' : '#fb923c', 1.12);
+          if (hasSaw) sfxWeaponSaw(false);
+          if (o.hp <= 0) deadPairs.push([f, o]);
+        }
+      }
+    }
+
+    if (f.fleeTimer > 0) {
+      f.fleeTimer = Math.max(0, f.fleeTimer - dt);
+      const fx = f.x - (f.fleeFromX || cx);
+      const fy = f.y - (f.fleeFromY || cy);
+      const fd = Math.max(10, Math.hypot(fx, fy));
+      f.vx += (fx / fd) * 245 * dt;
+      f.vy += (fy / fd) * 245 * dt;
+    } else {
+      const toCx = cx - f.x, toCy = cy - f.y;
+      const distC = Math.max(1, Math.hypot(toCx, toCy));
+      const pull = inFinal10 ? 120 : 25;
+      f.vx += (toCx / distC) * pull * dt + (Math.random() - 0.5) * 38 * dt;
+      f.vy += (toCy / distC) * pull * dt + (Math.random() - 0.5) * 38 * dt;
+    }
+
+    // Smooth fluid damping on high-speed knockbacks
+    const spd = Math.hypot(f.vx, f.vy);
+    const maxSpd = f.fleeTimer > 0 ? 345 : (inFinal10 ? 265 : 185);
+    const minSpd = 46;
+    if (spd > maxSpd) { f.vx *= 0.94; f.vy *= 0.94; }
+    else if (spd < minSpd && spd > 0.1) { f.vx = (f.vx / spd) * minSpd; f.vy = (f.vy / spd) * minSpd; }
+
+    f.x += f.vx * dt;
+    f.y += f.vy * dt;
+
+    if (f.x - f.r < 3) { f.x = 3 + f.r; f.vx = Math.abs(f.vx) * 0.92; }
+    else if (f.x + f.r > W - 3) { f.x = W - 3 - f.r; f.vx = -Math.abs(f.vx) * 0.92; }
+    if (f.y - f.r < topPad) { f.y = topPad + f.r; f.vy = Math.abs(f.vy) * 0.92; }
+    else if (f.y + f.r > H - botPad) { f.y = H - botPad - f.r; f.vy = -Math.abs(f.vy) * 0.92; }
+
+    if (inFinal10) {
+      const dxC = cx - f.x, dyC = cy - f.y;
+      const dC = Math.max(1, Math.hypot(dxC, dyC));
+      if (dC + f.r > battleState.stormRadius) {
+        f.vx += (dxC / dC) * 260 * dt;
+        f.vy += (dyC / dC) * 260 * dt;
+      }
+    }
+  }
+
+  // 2. O(N) SPATIAL HASH GRID FOR ORB-ORB & BULLET-ORB COLLISIONS
+  const cellSize = 64;
+  const grid = battleState.grid;
+  grid.clear();
+  for (let i = 0; i < count; i++) {
+    const f = arr[i];
+    const minX = Math.floor((f.x - f.r) / cellSize);
+    const maxX = Math.floor((f.x + f.r) / cellSize);
+    const minY = Math.floor((f.y - f.r) / cellSize);
+    const maxY = Math.floor((f.y + f.r) / cellSize);
+    for (let gx = minX; gx <= maxX; gx++) {
+      for (let gy = minY; gy <= maxY; gy++) {
+        const hk = (gx << 10) ^ gy;
+        let bucket = grid.get(hk);
+        if (!bucket) { bucket = []; grid.set(hk, bucket); }
+        bucket.push(i);
+      }
+    }
+  }
+
+  // 2A. Update & Hit-Check Rapid-Fire Bullets!
+  for (let bi = battleState.bullets.length - 1; bi >= 0; bi--) {
+    const b = battleState.bullets[bi];
+    b.x += b.vx * dt; b.y += b.vy * dt; b.life -= dt;
+    if (b.life <= 0 || b.x < 0 || b.x > W || b.y < 0 || b.y > H) {
+      battleState.bullets.splice(bi, 1);
+      continue;
+    }
+    const hk = (Math.floor(b.x / cellSize) << 10) ^ Math.floor(b.y / cellSize);
+    const bucket = grid.get(hk);
+    if (!bucket) continue;
+    let hit = false;
+    for (let k = 0; k < bucket.length; k++) {
+      const target = arr[bucket[k]];
+      if (!target || target.hp <= 0 || target.key === b.ownerKey) continue;
+      const dx = target.x - b.x, dy = target.y - b.y;
+      if (dx * dx + dy * dy <= (target.r + 5) * (target.r + 5)) {
+        target.hp -= b.dmg;
+        target.hitFlash = 0.85;
+        target.vx += b.vx * 0.35;
+        target.vy += b.vy * 0.35;
+        addBattleBurst(b.x, b.y, b.color, 3, 120);
+        addBattlePopup(target.x, target.y - target.r, `CRIT -${b.dmg}`, b.color, 0.96);
+        if (target.hp <= 0) {
+          const owner = battleState.fighters.get(b.ownerKey);
+          deadPairs.push([owner, target]);
+        }
+        hit = true;
+        break;
+      }
+    }
+    if (hit) battleState.bullets.splice(bi, 1);
+  }
+
+  // 2B. Orb-to-Orb Elastic Collisions & CRITs
+  const checked = new Set();
+  for (const bucket of grid.values()) {
+    const blen = bucket.length;
+    if (blen < 2) continue;
+    for (let bi = 0; bi < blen; bi++) {
+      const i = bucket[bi];
+      const a = arr[i];
+      if (a.hp <= 0) continue;
+      for (let bj = bi + 1; bj < blen; bj++) {
+        const j = bucket[bj];
+        const pairId = i < j ? (i * 512 + j) : (j * 512 + i);
+        if (checked.has(pairId)) continue;
+        checked.add(pairId);
+
+        const b = arr[j];
+        if (b.hp <= 0) continue;
+        const dx = b.x - a.x, dy = b.y - a.y;
+        const minD = a.r + b.r;
+        const distSq = dx * dx + dy * dy;
+        if (distSq >= minD * minD || distSq < 0.001) continue;
+
+        const dist = Math.sqrt(distSq);
+        const nx = dx / dist, ny = dy / dist;
+        const overlap = (minD - dist) * 0.52;
+        a.x -= nx * overlap; a.y -= ny * overlap;
+        b.x += nx * overlap; b.y += ny * overlap;
+
+        const rvx = b.vx - a.vx, rvy = b.vy - a.vy;
+        const velAlongN = rvx * nx + rvy * ny;
+        if (velAlongN < 0) {
+          const massA = a.r * a.r, massB = b.r * b.r;
+          const imp = -(1.82) * velAlongN / (1 / massA + 1 / massB);
+          a.vx -= (imp / massA) * nx; a.vy -= (imp / massA) * ny;
+          b.vx += (imp / massB) * nx; b.vy += (imp / massB) * ny;
+        }
+
+        if (state.roundActive && a.cooldown <= 0 && b.cooldown <= 0) {
+          a.cooldown = 0.28; b.cooldown = 0.28;
+          const mult = inFinal10 ? 1.8 : 1.0;
+          const isCrit = Math.random() < 0.36;
+          const critVals = [4, 6, 10, 15, 20];
+          const baseHitA = Math.round((critVals[Math.floor(Math.random() * critVals.length)] + Math.sqrt(Math.max(1, a.hp)) * 0.38) * mult);
+          const baseHitB = Math.round((critVals[Math.floor(Math.random() * critVals.length)] + Math.sqrt(Math.max(1, b.hp)) * 0.38) * mult);
+
+          const dmgToB = Math.max(2, Math.round(baseHitA * (isCrit ? 1.42 : 0.7)));
+          const dmgToA = Math.max(2, Math.round(baseHitB * (isCrit ? 1.15 : 0.6)));
+          b.hp -= dmgToB; a.hp -= dmgToA;
+          a.hitFlash = 0.78; b.hitFlash = 0.78;
+
+          const mx = (a.x + b.x) * 0.5, my = (a.y + b.y) * 0.5;
+          if (isCrit) {
+            const shown = Math.max(dmgToA, dmgToB);
+            const col = shown >= 20 ? '#ff4d6d' : (shown >= 10 ? '#fde047' : '#38bdf8');
+            addBattlePopup(mx, my - 8, `CRIT -${fmtCompactHp(shown)}`, col, shown >= 20 ? 1.18 : 1.0);
+            addBattleBurst(mx, my, col, 4, 130);
+            if (shown >= 15) addBattleBolt(a.x, a.y, b.x, b.y, col);
+            sfxBattleCrit(shown >= 18);
+          }
+
+          if (b.hp <= 0 && a.hp > 0) deadPairs.push([a, b]);
+          else if (a.hp <= 0 && b.hp > 0) deadPairs.push([b, a]);
+          else if (a.hp <= 0 && b.hp <= 0) {
+            if (a.maxHp >= b.maxHp) { a.hp = 5; deadPairs.push([a, b]); }
+            else { b.hp = 5; deadPairs.push([b, a]); }
+          }
+        }
+      }
+    }
+  }
+  deadPairs.forEach(([k, v]) => handleBattleKnockout(k, v));
+
+  // 3. Falling Meteors Impact Check
+  for (let mi = battleState.meteors.length - 1; mi >= 0; mi--) {
+    const m = battleState.meteors[mi];
+    m.life -= dt;
+    if (m.life <= 0) {
+      addBattleRing(m.tx, m.ty, 96, '#fb923c');
+      addBattleBurst(m.tx, m.ty, '#fde047', 14, 220);
+      sfxWeaponMeteor();
+      const caster = battleState.fighters.get(m.casterKey);
+      for (const o of battleState.fighters.values()) {
+        if (o.key === m.casterKey) continue;
+        const dx = o.x - m.tx, dy = o.y - m.ty;
+        const d = Math.hypot(dx, dy);
+        if (d < 86 && d > 1) {
+          o.vx += (dx / d) * 290; o.vy += (dy / d) * 290;
+          o.hp -= 26; o.hitFlash = 1.0;
+          if (o.hp <= 0) handleBattleKnockout(caster, o);
+        }
+      }
+      battleState.meteors.splice(mi, 1);
+    }
+  }
+
+  if (state.demoMode && state.roundActive && battleState.fighters.size < 22) {
+    const nm = BATTLE_BOT_NAMES[Math.floor(Math.random() * BATTLE_BOT_NAMES.length)];
+    spawnOrPowerBattleFighter('bot_r_' + Date.now() + '_' + Math.floor(Math.random() * 99), {
+      name: nm, country: DEFAULT_START_CODES[Math.floor(Math.random() * 14)],
+      hpGain: 30 + Math.floor(Math.random() * 260), isBot: true, silentSpawn: true
+    });
+  }
+
+  for (let i = battleState.bombTargets.length - 1; i >= 0; i--) {
+    battleState.bombTargets[i].life -= dt;
+    if (battleState.bombTargets[i].life <= 0) battleState.bombTargets.splice(i, 1);
+  }
+  for (let i = battleState.particles.length - 1; i >= 0; i--) {
+    const p = battleState.particles[i];
+    p.x += p.vx * dt; p.y += p.vy * dt;
+    p.vx *= 0.93; p.vy *= 0.93;
+    p.life -= dt;
+    if (p.life <= 0) battleState.particles.splice(i, 1);
+  }
+  for (let i = battleState.rings.length - 1; i >= 0; i--) {
+    const r = battleState.rings[i];
+    r.life -= dt;
+    r.r = r.maxR * (1 - r.life / r.maxLife);
+    if (r.life <= 0) battleState.rings.splice(i, 1);
+  }
+  for (let i = battleState.bolts.length - 1; i >= 0; i--) {
+    battleState.bolts[i].life -= dt;
+    if (battleState.bolts[i].life <= 0) battleState.bolts.splice(i, 1);
+  }
+  for (let i = battleState.popups.length - 1; i >= 0; i--) {
+    const pop = battleState.popups[i];
+    pop.y += pop.vy * dt;
+    pop.life -= dt;
+    if (pop.life <= 0) battleState.popups.splice(i, 1);
+  }
+}
+
+// Fast Vector Serrated Buzzsaw Disc Renderer (Zero lag!)
+function drawSawblade(ctx, sx, sy, sr, spin) {
+  ctx.save();
+  ctx.translate(sx, sy);
+  ctx.rotate(spin);
+  const teeth = 8;
+  ctx.beginPath();
+  for (let t = 0; t < teeth * 2; t++) {
+    const a = (t * Math.PI) / teeth;
+    const rad = t % 2 === 0 ? sr : sr * 0.62;
+    const px = Math.cos(a) * rad, py = Math.sin(a) * rad;
+    if (t === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.closePath();
+  ctx.fillStyle = '#fb923c';
+  ctx.fill();
+  ctx.lineWidth = 1.6;
+  ctx.strokeStyle = '#fffbeb';
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(0, 0, sr * 0.28, 0, Math.PI * 2);
+  ctx.fillStyle = '#dc2626';
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawBattleArena() {
+  const ctx = battleState.ctx;
+  if (!ctx) return;
+  const W = battleState.w, H = battleState.h;
+  const nowPerf = performance.now();
+  const nowSec = nowPerf / 1000;
+  ctx.clearRect(0, 0, W, H);
+
+  if (nowPerf < battleState.bombAlertUntil) {
+    const pulse = 0.11 + Math.abs(Math.sin(nowPerf * 0.015)) * 0.16;
+    ctx.fillStyle = `rgba(220,38,38,${pulse.toFixed(2)})`;
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  // Crisp subtle arena grid
+  ctx.strokeStyle = 'rgba(245,200,76,0.05)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  for (let x = 40; x < W; x += 50) { ctx.moveTo(x, 0); ctx.lineTo(x, H); }
+  for (let y = 40; y < H; y += 50) { ctx.moveTo(0, y); ctx.lineTo(W, y); }
+  ctx.stroke();
+
+  // Target Strike Reticles
+  for (const bt of battleState.bombTargets) {
+    const a = Math.max(0, bt.life / bt.maxLife);
+    ctx.save();
+    ctx.globalAlpha = a * 0.85;
+    ctx.beginPath();
+    ctx.arc(bt.x, bt.y, bt.r, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(239,68,68,0.20)';
+    ctx.fill();
+    ctx.lineWidth = 2.4;
+    ctx.strokeStyle = '#ef4444';
+    ctx.setLineDash([6, 4]);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Final 10s Storm Circle
+  if (state.roundActive && state.timeLeft <= 10 && state.timeLeft > 0) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(W * 0.5, H * 0.52, battleState.stormRadius, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(239,68,68,0.88)';
+    ctx.lineWidth = 3;
+    ctx.setLineDash([8, 6]);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Shockwave Rings
+  for (const r of battleState.rings) {
+    ctx.globalAlpha = Math.max(0, r.life / r.maxLife) * 0.82;
+    ctx.beginPath();
+    ctx.arc(r.x, r.y, r.r, 0, Math.PI * 2);
+    ctx.strokeStyle = r.color;
+    ctx.lineWidth = 2.6;
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+
+  // Render Fighters (sorted ascending by radius so Giants & Champions draw crisply on top)
+  const sortedByHp = getSortedBattleFighters();
+  const leaderKey = sortedByHp[0] ? sortedByHp[0].key : '';
+  const topFemale = sortedByHp.find(f => f.isFemale);
+  const queenKey = topFemale ? topFemale.key : '';
+  const drawOrder = [...battleState.fighters.values()].sort((a, b) => a.r - b.r);
+
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+
+  for (let i = 0; i < drawOrder.length; i++) {
+    const f = drawOrder[i];
+    const isKing = f.key === leaderKey && f.hp > 0;
+    const isQueen = f.key === queenKey && f.hp > 0;
+    const r = f.r;
+    const hasSaw = f.sawUntil > nowSec;
+    const hasLaser = f.laserUntil > nowSec;
+    const hasTesla = f.teslaUntil > nowSec;
+    const hasGun = f.gunUntil > nowSec;
+    const isSuper = f.supernovaUntil > nowSec;
+
+    // 1. Twin Neon Laser Scythes (rendered behind orb)
+    if (hasLaser) {
+      const len = r + 66;
+      for (let b = 0; b < 2; b++) {
+        const ang = f.weaponAngle * 1.1 + b * Math.PI;
+        const ex = f.x + Math.cos(ang) * len, ey = f.y + Math.sin(ang) * len;
+        ctx.beginPath(); ctx.moveTo(f.x, f.y); ctx.lineTo(ex, ey);
+        ctx.strokeStyle = isSuper ? 'rgba(250,204,21,0.55)' : 'rgba(192,132,252,0.55)';
+        ctx.lineWidth = 9; ctx.stroke();
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2.6; ctx.stroke();
+      }
+    }
+
+    // 2. Outer Energy Aura
+    if (isKing || isQueen || isSuper || hasTesla || f.hp >= 400 || f.powerGlow > 0.15) {
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, r + (isSuper ? 10 : isKing ? 6 : 4), 0, Math.PI * 2);
+      ctx.fillStyle = isSuper ? 'rgba(250,204,21,0.44)' : hasTesla ? 'rgba(56,189,248,0.34)' : isKing ? 'rgba(250,204,21,0.34)' : isQueen ? 'rgba(244,114,182,0.34)' : 'rgba(56,189,248,0.22)';
+      ctx.fill();
+    }
+
+    // 3. Pre-clipped circular avatar draw
+    const sp = getCircularAvatarSprite(f.avatar, f.name);
+    if (sp && sp.ready && !sp.failed) {
+      ctx.drawImage(sp.canvas, f.x - r, f.y - r, r * 2, r * 2);
+    } else {
+      const fb = getCircularAvatarSprite(f.fallbackAvatar, f.name);
+      if (fb && fb.ready) ctx.drawImage(fb.canvas, f.x - r, f.y - r, r * 2, r * 2);
+      else {
+        ctx.beginPath(); ctx.arc(f.x, f.y, r, 0, Math.PI * 2);
+        ctx.fillStyle = '#1e293b'; ctx.fill();
+      }
+    }
+
+    if (f.hitFlash > 0.08) {
+      ctx.beginPath(); ctx.arc(f.x, f.y, r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255,255,255,${(f.hitFlash * 0.42).toFixed(2)})`;
+      ctx.fill();
+    }
+
+    // 4. Metallic Ring Border
+    ctx.beginPath();
+    ctx.arc(f.x, f.y, r, 0, Math.PI * 2);
+    ctx.lineWidth = isSuper ? 3.8 : isKing ? 3.0 : (isQueen ? 2.6 : (f.hp >= 500 ? 2.1 : 1.6));
+    ctx.strokeStyle = isSuper ? '#fffbeb' : hasTesla ? '#38bdf8' : isKing ? '#fde047' : (isQueen ? '#f472b6' : (f.fleeTimer > 0 ? '#ef4444' : (f.hp >= 1000 ? '#f59e0b' : f.ringColor)));
+    ctx.stroke();
+
+    // 5. Rotating Blaster Cannon Barrel on Orb Edge
+    if (hasGun) {
+      const bx1 = f.x + Math.cos(f.weaponAngle) * (r - 2);
+      const by1 = f.y + Math.sin(f.weaponAngle) * (r - 2);
+      const bx2 = f.x + Math.cos(f.weaponAngle) * (r + 12);
+      const by2 = f.y + Math.sin(f.weaponAngle) * (r + 12);
+      ctx.beginPath(); ctx.moveTo(bx1, by1); ctx.lineTo(bx2, by2);
+      ctx.strokeStyle = '#fde047'; ctx.lineWidth = 4.5; ctx.stroke();
+      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.6; ctx.stroke();
+    }
+
+    // 6. Spinning Chainsaw / Sawblade Discs Orbiting Orb!
+    if (hasSaw) {
+      const orbitR = r + 15;
+      const blades = isSuper ? 4 : 3;
+      for (let s = 0; s < blades; s++) {
+        const ang = f.weaponAngle * 1.4 + (s * Math.PI * 2) / blades;
+        drawSawblade(ctx, f.x + Math.cos(ang) * orbitR, f.y + Math.sin(ang) * orbitR, 10.5, f.weaponAngle * 4);
+      }
+    }
+
+    // 7. Crackling Tesla Ring
+    if (hasTesla) {
+      ctx.beginPath();
+      const segs = 12;
+      for (let t = 0; t <= segs; t++) {
+        const a = (t / segs) * Math.PI * 2 + f.weaponAngle;
+        const j = r + 5 + ((t % 2) ? 4 : -1);
+        const px = f.x + Math.cos(a) * j, py = f.y + Math.sin(a) * j;
+        if (t === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.strokeStyle = '#7dd3fc'; ctx.lineWidth = 1.8; ctx.stroke();
+    }
+
+    // 8. Mini Country Flag Badge
+    if (f.country && r >= 14) {
+      const frec = getBattleCachedFlag(f.country);
+      if (frec && frec.ready) {
+        const fw = Math.min(17, r * 0.56);
+        const fh = fw * 0.72;
+        const fx = f.x - r * 0.86;
+        const fy = f.y + r * 0.34;
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(fx - 1, fy - 1, fw + 2, fh + 2);
+        ctx.drawImage(frec.img, fx, fy, fw, fh);
+      }
+    }
+
+    // 9. Ultra-Legible High-Contrast HP Pill
+    const hpStr = fmtCompactHp(f.hp);
+    const fontSize = Math.max(9.5, Math.min(14.5, r * 0.46));
+    ctx.font = `900 ${fontSize}px Cairo, sans-serif`;
+    const py = f.y + r * 0.42;
+    const textW = hpStr.length * fontSize * 0.62 + 8;
+    const pillH = fontSize + 3;
+    ctx.fillStyle = isKing ? 'rgba(161,72,6,0.94)' : 'rgba(4,7,14,0.88)';
+    ctx.fillRect(f.x - textW * 0.5, py - pillH * 0.5, textW, pillH);
+    ctx.fillStyle = isKing ? '#fef08a' : '#ffffff';
+    ctx.fillText(hpStr, f.x, py + 0.5);
+
+    if (isKing || isQueen) {
+      ctx.font = `${Math.max(13, Math.round(r * 0.52))}px sans-serif`;
+      ctx.fillText(isKing ? '👑' : '🦄', f.x, f.y - r - 6);
+    }
+  }
+
+  // Active Rapid-Fire Glowing Tracer Bullets!
+  for (const b of battleState.bullets) {
+    ctx.beginPath();
+    ctx.moveTo(b.x - b.vx * 0.025, b.y - b.vy * 0.025);
+    ctx.lineTo(b.x, b.y);
+    ctx.strokeStyle = b.color;
+    ctx.lineWidth = 4.2;
+    ctx.stroke();
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+  }
+
+  // Falling Burning Meteors!
+  for (const m of battleState.meteors) {
+    const t = 1 - Math.max(0, m.life / m.maxLife);
+    const mx = m.x + (m.tx - m.x) * t;
+    const my = m.y + (m.ty - m.y) * t;
+    ctx.beginPath();
+    ctx.moveTo(mx + 22, my - 34);
+    ctx.lineTo(mx, my);
+    ctx.strokeStyle = '#fb923c';
+    ctx.lineWidth = 8;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(mx, my, 8, 0, Math.PI * 2);
+    ctx.fillStyle = '#fffbeb';
+    ctx.fill();
+  }
+
+  // Electric Lightning Bolts
+  for (const b of battleState.bolts) {
+    const alpha = Math.max(0, b.life / b.maxLife);
+    ctx.globalAlpha = alpha * 0.55;
+    ctx.beginPath();
+    b.pts.forEach((pt, idx) => idx === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y));
+    ctx.strokeStyle = b.color; ctx.lineWidth = 5.5; ctx.stroke();
+    ctx.globalAlpha = alpha;
+    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2.0; ctx.stroke();
+  }
+
+  // Spark Particles
+  for (const p of battleState.particles) {
+    ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+    ctx.fillStyle = p.color;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // Floating High-Contrast CRIT Popups
+  for (const pop of battleState.popups) {
+    ctx.globalAlpha = Math.max(0, Math.min(1, pop.life / (pop.maxLife * 0.7)));
+    ctx.font = `900 ${Math.round(13.5 * pop.scale)}px Cairo, sans-serif`;
+    ctx.lineWidth = 3.6;
+    ctx.strokeStyle = 'rgba(0,0,0,0.96)';
+    ctx.strokeText(pop.text, pop.x, pop.y);
+    ctx.fillStyle = pop.color;
+    ctx.fillText(pop.text, pop.x, pop.y);
+  }
+  ctx.globalAlpha = 1;
+}
+
+function battleLoop(ts) {
+  if (state.gameMode !== 'battle') {
+    battleState.rafId = 0;
+    return;
+  }
+  if (!battleState.lastTs) battleState.lastTs = ts;
+  const dt = Math.min(0.05, Math.max(0.004, (ts - battleState.lastTs) / 1000));
+  battleState.lastTs = ts;
+
+  stepBattlePhysics(dt);
+  drawBattleArena();
+
+  battleState.hudTimer += dt;
+  if (battleState.hudTimer >= 0.55) {
+    battleState.hudTimer = 0;
+    updateBattleHud();
+  }
+  battleState.rafId = requestAnimationFrame(battleLoop);
+}
+
+function startBattleLoop() {
+  resizeBattleCanvas();
+  if (!battleState.rafId) {
+    battleState.lastTs = 0;
+    battleState.rafId = requestAnimationFrame(battleLoop);
+  }
+  updateArenaSynthBeat();
+}
+function stopBattleLoop() {
+  if (battleState.rafId) {
+    cancelAnimationFrame(battleState.rafId);
+    battleState.rafId = 0;
+  }
+  updateArenaSynthBeat();
+}
+
+function setGameMode(mode, announce = true) {
+  const target = mode === 'battle' ? 'battle' : 'race';
+  state.gameMode = target;
+  document.body.classList.toggle('game-battle', target === 'battle');
+
+  const swBtn = document.getElementById('btn-switch-game');
+  if (swBtn) swBtn.textContent = target === 'battle' ? '🐎 خيول' : '⚔️ حلبة';
+
+  const ctaPill = document.getElementById('cta-hero-pill');
+  if (ctaPill) {
+    ctaPill.textContent = target === 'battle'
+      ? '⚔️ قوانين حلبة الصدام التفاعلية'
+      : '👑 نافس على العرش والإطار الملكي';
+  }
+
+  savePrefs();
+  if (typeof syncButtonStates === 'function') syncButtonStates();
+
+  if (target === 'battle') {
+    requestAnimationFrame(() => {
+      resizeBattleCanvas();
+      seedBattleArena(state.demoMode);
+      startBattleLoop();
+    });
+    if (announce) {
+      setTicker('⚔️ انطلقت حلبة صدام الأسلحة! علّق بعلم بلدك للدخول والمشاركة نمو ×2 🔥');
+      showToast('⚔️ تم التبديل إلى: حلبة صدام الأسلحة (تستوعب 2000 مقاتل)!');
+    }
+  } else {
+    stopBattleLoop();
+    renderAllLanes();
+    renderScrollingQuickJoin();
+    renderTop3Podium();
+    if (announce) {
+      setTicker('🐎 عاد مضمار سباق الخيول العربي! علّق بعلم بلدك ليتصدّر حصانك 🔥');
+      showToast('🐎 تم التبديل إلى: سباق الخيول العربي!');
+    }
+  }
+  pushTelemetryToAdmin();
 }
 
 // =========================================================================
@@ -4227,7 +6289,7 @@ function boostCountry(code, deltaProgress, userName = 'مشاهد', avatar = '',
     if (runway && (coins > 0 || runway.querySelectorAll('.boost-pop').length < 3)) {
       const pop = document.createElement('div');
       pop.className = 'boost-pop';
-      pop.style.right = Math.min(80, lane.progress + 6) + '%';
+      pop.style.right = `calc(24px + (100% - 97px) * ${(Math.min(94, lane.progress) / 100).toFixed(4)})`;
       pop.textContent = popText || (coins > 0 ? `⚡ +${coins * 10} 🚀` : `⚡ +${Math.max(1, Math.round(deltaProgress))}`);
       runway.appendChild(pop);
       setTimeout(() => pop.remove(), 850);
@@ -4381,6 +6443,11 @@ function finishRound(winnerCode) {
   document.body.classList.remove('final-10');
   hideHologram();
 
+  if (state.gameMode === 'battle') {
+    finishBattleRound();
+    return;
+  }
+
   // Sort strictly by highest SCORE first (then progress) -> 100% accurate winner & flag!
   const sorted = [...state.lanes].sort((a, b) => (b.score - a.score) || (b.progress - a.progress));
   const winCode = (winnerCode && COUNTRY_MAP[winnerCode]) ? winnerCode : (sorted[0] ? sorted[0].code : 'sy');
@@ -4389,10 +6456,10 @@ function finishRound(winnerCode) {
   // Dramatic Winning Horse Dash ACROSS the Red Finish Line into the Victory Zone + Explosion!
   const winLane = state.lanes.find(l => l.code === winCode);
   if (winLane) {
-    winLane.progress = 95;
+    winLane.progress = 116;
     const winEl = document.getElementById('lane-' + winCode);
     const horseEl = document.getElementById('horse-' + winCode);
-    if (horseEl) horseEl.style.right = '94%';
+    if (horseEl) horseEl.style.right = 'calc(4px + (100% - 97px) * 1.15)';
     if (winEl) {
       winEl.classList.add('winner-burst');
       const rw = winEl.querySelector('.lane-runway');
@@ -4510,6 +6577,107 @@ function finishRound(winnerCode) {
   }, 950);
 }
 
+
+function finishBattleRound() {
+  const sorted = getSortedBattleFighters();
+  const champ = sorted[0];
+  const winCode = (champ && champ.country && COUNTRY_MAP[champ.country]) ? champ.country : 'sy';
+  const wc = COUNTRY_MAP[winCode] || COUNTRIES[0];
+
+  if (champ) {
+    addBattleRing(champ.x, champ.y, 180, '#fde047');
+    addBattleBurst(champ.x, champ.y, '#fde047', 35, 260);
+    setTicker(`🏆 بطل حلبة الصور: ${champ.name} بقوة ${fmtCompactHp(champ.hp)} و ${champ.kills} إقصاء! 👑🔥`);
+    speakArabicAI(`مبروك فوز البطل ${champ.name} بحلبة صدام الصور!`);
+  } else {
+    setTicker(`🏆 انتهت جولة حلبة الصدام — استعدوا للجولة القادمة! 🔥`);
+  }
+  sfxWin();
+
+  setTimeout(() => {
+    const vf = document.getElementById('vic-flag');
+    if (vf) { vf.src = getFlagUrl(winCode); vf.alt = wc.ar; }
+    document.getElementById('vic-title').textContent = champ
+      ? `⚔️ بطل الحلبة: ${champ.name}!`
+      : `🏆 بطل حلبة الصدام!`;
+
+    const mvpBg = document.getElementById('vic-mvp-bg');
+    const mvpFlag = document.getElementById('vic-mvp-flag');
+    const mvpBadge = document.getElementById('vic-mvp-badge');
+    const mvpName = document.getElementById('vic-mvp-name');
+    const mvpStats = document.getElementById('vic-mvp-stats');
+    const mvpRfWrap = document.getElementById('vic-mvp-rf-wrap');
+    const mvpRfSvg = document.getElementById('vic-mvp-rf-svg');
+    const mvpCore = document.getElementById('vic-mvp-av-core');
+
+    if (champ) {
+      const sup = state.supporters[champ.key];
+      const fm = sup ? getFrameMetaForUser(sup, sup.gifterLevel || 0) : { tier: 3, cls: 'rf-t3', animal: 'lion', label: '👑 بطل الحلبة' };
+      mvpBg.style.backgroundImage = `url("${state.monsters[fm.animal] || state.monsters.lion}")`;
+      if (mvpRfWrap) mvpRfWrap.className = 'rf-wrap ' + fm.cls;
+      if (mvpRfSvg) mvpRfSvg.innerHTML = getRoyalFrameSvg(fm.tier);
+      if (mvpCore) mvpCore.innerHTML = buildAvatarImgHtml(champ.name, champ.avatar, sup ? sup.avatarFallbacks : []);
+      mvpFlag.src = getFlagUrl(winCode);
+      mvpBadge.textContent = `⚔️ أقوى ناجٍ في حلبة الصور`;
+      mvpName.textContent = champ.name;
+      mvpStats.textContent = `⚡ قوة ${fmtCompactHp(champ.hp)} • 💥 ${champ.kills || 0} إقصاء • 🏁 ${wc.ar}`;
+    } else {
+      mvpBg.style.backgroundImage = `url("${state.monsters.lion}")`;
+      if (mvpRfWrap) mvpRfWrap.className = 'rf-wrap rf-t3';
+      if (mvpRfSvg) mvpRfSvg.innerHTML = getRoyalFrameSvg(3);
+      if (mvpCore) mvpCore.innerHTML = `<img src="${state.monsters.lion}" alt="الأسد">`;
+      mvpFlag.src = getFlagUrl('sy');
+      mvpBadge.textContent = '⚔️ حلبة صدام الصور';
+      mvpName.textContent = 'علّق أو كبّس الآن!';
+      mvpStats.textContent = 'لتنزل صورتك إلى الحلبة فوراً!';
+    }
+
+    const heroesBox = document.getElementById('vic-heroes');
+    const rankEmojis = ['🥇', '🥈', '🥉'];
+    heroesBox.innerHTML = sorted.slice(0, 3).map((h, i) => {
+      const sup = state.supporters[h.key];
+      const fm = sup ? getFrameMetaForUser(sup, sup.gifterLevel || 0) : { tier: i === 0 ? 3 : 2, cls: i === 0 ? 'rf-t3' : 'rf-t2', short: '⚔️' };
+      const avHtml = buildAvatarImgHtml(h.name, h.avatar, sup ? sup.avatarFallbacks : []);
+      const hc = (h.country && COUNTRY_MAP[h.country]) ? h.country : 'sy';
+      return `<div class="vic-hero-frame h${i+1}">
+        <div class="vic-hero-avbox">
+          <div class="rf-wrap ${fm.cls}"><div class="rf-aura"></div><div class="rf-core">${avHtml}</div><div class="rf-svg">${getRoyalFrameSvg(fm.tier)}</div></div>
+          <img class="vic-hero-fl" src="${getFlagUrl(hc)}" alt="">
+        </div>
+        <div class="vic-hero-txt">
+          <div class="vic-hero-nm">${rankEmojis[i]} ${h.name}</div>
+          <div class="vic-hero-pt">⚡${fmtCompactHp(h.hp)} • 💥${h.kills || 0}</div>
+        </div>
+      </div>`;
+    }).join('');
+
+    const medals = ['🥇', '🥈', '🥉'];
+    document.getElementById('vic-top3').innerHTML = sorted.slice(0, 3).map((h, i) => {
+      const c = COUNTRY_MAP[h.country] || COUNTRIES[0];
+      return `<div class="vic-p-card"><span>${medals[i]}</span><img src="${getFlagUrl(c.code)}"><span>${h.name.slice(0, 12)}</span></div>`;
+    }).join('');
+    document.getElementById('vic-tag').textContent = `@${state.account === '__AUTO__' ? 'monsurgani' : state.account} • حلبة صدام الصور Pro`;
+
+    const ov = document.getElementById('victory-overlay');
+    ov.classList.add('show');
+    launchConfetti();
+
+    let sec = 8;
+    document.getElementById('vic-next').textContent = `الجولة الجديدة تبدأ خلال ${sec} ثوانٍ...`;
+    clearInterval(state._vicTimer);
+    state._vicTimer = setInterval(() => {
+      sec--;
+      if (sec <= 0) {
+        clearInterval(state._vicTimer);
+        ov.classList.remove('show');
+        initRound(false);
+      } else {
+        document.getElementById('vic-next').textContent = `الجولة الجديدة تبدأ خلال ${sec} ثوانٍ...`;
+      }
+    }, 1000);
+  }, 800);
+}
+
 function launchConfetti() {
   const cv = document.getElementById('confetti-canvas');
   const ctx = cv.getContext('2d');
@@ -4566,7 +6734,7 @@ setInterval(() => {
     finishRound(null);
   } else {
     updateTimerUI();
-    scheduleUI('lanes');
+    if (state.gameMode !== 'battle') scheduleUI('lanes');
   }
 }, 1000);
 
@@ -4603,6 +6771,10 @@ function handleTikTokEvent(d) {
       }
     });
     if (state.vipHistory[userKey]) state.vipHistory[userKey].avatar = avatar;
+    const bf = battleState.fighters.get(userKey);
+    if (bf) bf.avatar = avatar;
+    const br = battleState.roster.get(userKey);
+    if (br) br.avatar = avatar;
     scheduleUI('throne');
     scheduleUI('engage');
     return;
@@ -4694,11 +6866,17 @@ function handleTikTokEvent(d) {
     }
     scheduleUI('engage');
 
+    if (state.gameMode === 'battle') {
+      const avBest = (sc && sc.avatar) ? sc.avatar : avatar;
+      spawnOrPowerBattleFighter(userKey, { name: user, avatar: avBest, country: lockedCode || chosen, hpGain: code ? 45 : 32, popLabel: '💬 +35' });
+      const sn = text.trim() ? `: «${text.trim().slice(0, 26)}»` : '';
+      setTicker(`⚔️ ${user} دخل حلبة الصدام${sn} (+35 قوة)!`);
+      return;
+    }
     if (code) {
       if (!didSwitch) setTicker(`💬 ${user} أشعل مضمار ${COUNTRY_MAP[code].ar} بتعليقه! 🔥`);
       boostCountry(code, 10, user, avatar, 0, '', true, `💬⚡ +10`, userKey, avatarFallbacks);
     } else if (lockedCode && COUNTRY_MAP[lockedCode]) {
-      // Every subsequent message from a viewer who already declared their country turns into a TURBO BOOST for their country!
       const snippet = text.trim() ? ` («${text.trim().slice(0, 22)}»)` : '';
       setTicker(`🚀 رسالة ${user}${snippet} سرّعت حصان ${COUNTRY_MAP[lockedCode].ar}!`);
       boostCountry(lockedCode, 8, user, avatar, 0, '', true, `💬🚀 +8`, userKey, avatarFallbacks);
@@ -4713,6 +6891,32 @@ function handleTikTokEvent(d) {
     const giftId = Number(d.giftId || 0);
     const rawName = d.giftName || 'تيربو';
     const giftName = localizeGiftName(giftId, rawName);
+
+    if (state.gameMode === 'battle') {
+      const bCountry = state.userCountry[userKey] || (state.lanes[0] ? state.lanes[0].code : 'sy');
+      recordContribution(userKey, { name: user, avatar, avatarFallbacks, country: bCountry, coins, gifterLevel });
+      const sb = state.supporters[userKey];
+      const avBest = (sb && sb.avatar) ? sb.avatar : avatar;
+      const gain = Math.round(60 + coins * 55);
+      const popTag = coins >= 300 ? `👑 سوبرنوفا +${fmtCompactHp(gain)}`
+                   : coins >= 100 ? `☄️ إنذار نيزك +${fmtCompactHp(gain)}`
+                   : coins >= 50  ? `🌌 نيازك +${fmtCompactHp(gain)}`
+                   : coins >= 20  ? `⚔️ ليزر +${fmtCompactHp(gain)}`
+                   : coins >= 10  ? `🪚 منشار +${fmtCompactHp(gain)}`
+                   : coins >= 5   ? `⚡ برق +${fmtCompactHp(gain)}`
+                   : `🔫 رشاش +${fmtCompactHp(gain)}`;
+      spawnOrPowerBattleFighter(userKey, {
+        name: user, avatar: avBest, country: bCountry,
+        hpGain: gain, coins,
+        popLabel: popTag
+      });
+      if (coins >= 100) {
+        speakArabicAI(`إنذار عاصفة النيازك من البطل ${user}! الجميع يبتعد الآن!`);
+      } else if (coins >= 20) {
+        speakArabicAI(`البطل ${user} فعّل أسلحة الليزر في الحلبة!`);
+      }
+      return;
+    }
 
     const knownCode = state.userCountry[userKey];
     if (knownCode && COUNTRY_MAP[knownCode]) {
@@ -4760,6 +6964,13 @@ function handleTikTokEvent(d) {
     }
     scheduleUI('engage');
 
+    if (state.gameMode === 'battle') {
+      const avBest = (sl && sl.avatar) ? sl.avatar : avatar;
+      const gain = Math.min(90, 10 + cnt * 2);
+      spawnOrPowerBattleFighter(userKey, { name: user, avatar: avBest, country: state.userCountry[userKey] || code, hpGain: gain, popLabel: `❤️ +${gain}` });
+      setTicker(`❤️ ${user} كبّس (+${cnt}) وضخّ قوة لصورته في الحلبة!`);
+      return;
+    }
     const delta = Math.min(7.5, 2.0 + cnt * 0.22);
     setTicker(`❤️ ${user} كبّس (+${cnt}) وسرّع حصان ${COUNTRY_MAP[code].ar}!`);
     boostCountry(code, delta, user, avatar, 0, '', true, `❤️ +${cnt}`, userKey, avatarFallbacks);
@@ -4782,6 +6993,16 @@ function handleTikTokEvent(d) {
     }
     scheduleUI('engage');
 
+    if (state.gameMode === 'battle') {
+      const avBest = (ss && ss.avatar) ? ss.avatar : avatar;
+      spawnOrPowerBattleFighter(userKey, {
+        name: user, avatar: avBest,
+        country: state.userCountry[userKey] || code,
+        hpGain: 120, shareDouble: true, popLabel: '🔄 نمو ×2!'
+      });
+      setTicker(`🔄 ${user} شارك البث وتضاعف نموه ×2 في الحلبة! 🔥`);
+      return;
+    }
     setTicker(`🔥 ${user} شارك البث وسرّع حصان ${COUNTRY_MAP[code].ar}!`);
     boostCountry(code, 8.0, user, avatar, 0, '', true, `🔥 مشاركة +8`, userKey, avatarFallbacks);
     return;
@@ -4803,6 +7024,12 @@ function handleTikTokEvent(d) {
     }
     scheduleUI('engage');
 
+    if (state.gameMode === 'battle') {
+      const avBest = (sf && sf.avatar) ? sf.avatar : avatar;
+      spawnOrPowerBattleFighter(userKey, { name: user, avatar: avBest, country: state.userCountry[userKey] || code, hpGain: 95, popLabel: '⭐ +95' });
+      setTicker(`⭐ ${user} تابع الحساب ونزل بقوة إلى الحلبة!`);
+      return;
+    }
     setTicker(`⭐ ${user} تابع الحساب وسرّع حصان ${COUNTRY_MAP[code].ar}!`);
     boostCountry(code, 7.0, user, avatar, 0, '', true, `⭐ متابعة +7`, userKey, avatarFallbacks);
   }
@@ -4815,6 +7042,8 @@ function executeAdminCommand(cmd) {
   else if (a === 'resetRound') { initRound(!!cmd.resetWins); showToast('🔄 تم تصفير الجولة من الإدارة'); }
   else if (a === 'triggerWin') finishRound(cmd.code || null);
   else if (a === 'setTier') setGiftTier(Number(cmd.value));
+  else if (a === 'setGameMode') setGameMode(cmd.value === 'battle' ? 'battle' : 'race', true);
+  else if (a === 'transferToRace') transferBattleResultsToRace();
   else if (a === 'setLanes') { state.laneCount = Number(cmd.value) === 6 ? 6 : 8; savePrefs(); initRound(false); applyLayoutAndOrientation(); }
   else if (a === 'setOrient') { state.orientMode = cmd.value || 'auto'; savePrefs(); applyLayoutAndOrientation(); }
   else if (a === 'setSafeZone') {
@@ -4912,7 +7141,7 @@ function pushTelemetryToAdmin() {
     ws.send(JSON.stringify({
       type: 'gameTelemetry',
       account: state.account, tiktokLive: state.tiktokLive, demoMode: state.demoMode,
-      laneCount: state.laneCount, tierIndex: state.tierIndex, timeLeft: state.timeLeft,
+      gameMode: state.gameMode, laneCount: state.laneCount, tierIndex: state.tierIndex, timeLeft: state.timeLeft,
       viewers: state.viewers, sessionCoins: state.sessionCoins, volume: state.volume,
       muted: state.muted, safeTop: state.safeTop, safeBottom: state.safeBottom,
       leader: sorted[0] ? COUNTRY_MAP[sorted[0].code].ar : '—'
@@ -5017,7 +7246,11 @@ setInterval(() => {
   else if (r < 0.86) handleTikTokEvent({ type: 'follow', user: u });
   else {
     const myLane = state.lanes.find(l => l.code === state.userCountry[u]) || lane;
-    handleTikTokEvent({ type: 'gift', user: u, giftId: myLane.gift.id, giftName: myLane.gift.name, coins: myLane.gift.coins });
+    const battleCoinPool = [1, 1, 3, 5, 8, 12, 15, 25, 60, 120];
+    const simCoins = (state.gameMode === 'battle')
+      ? battleCoinPool[Math.floor(Math.random() * battleCoinPool.length)]
+      : myLane.gift.coins;
+    handleTikTokEvent({ type: 'gift', user: u, giftId: myLane.gift.id, giftName: myLane.gift.name, coins: simCoins });
   }
 }, 1450);
 
@@ -5044,6 +7277,8 @@ function syncButtonStates() {
   setAct('set-auto-orient', state.orientMode === 'auto');
   setAct('set-6-lanes', state.laneCount === 6);
   setAct('set-8-lanes', state.laneCount === 8);
+  setAct('set-game-race', state.gameMode !== 'battle');
+  setAct('set-game-battle', state.gameMode === 'battle');
   document.querySelectorAll('[data-tier]').forEach(b => {
     b.classList.toggle('active', Number(b.dataset.tier) === state.tierIndex);
   });
@@ -5089,6 +7324,7 @@ document.getElementById('btn-mute-quick').onclick = () => {
   applyBgmVolume(1.0);
   if (!state.muted && document.getElementById('bgm-player').src && !bgmPlaying) playBgm();
   updateMuteQuickUI();
+  updateArenaSynthBeat();
   showToast(state.muted ? '🔇 تم كتم الصوت' : '🔊 تم تشغيل الصوت (تحكّم بالقوة بأزرار الهاتف)');
 };
 
@@ -5297,6 +7533,87 @@ document.getElementById('set-auto-orient').onclick = () => { state.orientMode = 
 document.getElementById('set-6-lanes').onclick = () => { state.laneCount = 6; savePrefs(); initRound(false); applyLayoutAndOrientation(); syncButtonStates(); showToast('✅ تم تفعيل 6 مسارات كبيرة'); };
 document.getElementById('set-8-lanes').onclick = () => { state.laneCount = 8; savePrefs(); initRound(false); applyLayoutAndOrientation(); syncButtonStates(); showToast('✅ تم تفعيل 8 مسارات كاملة'); };
 
+document.getElementById('btn-switch-game').onclick = () => {
+  setGameMode(state.gameMode === 'battle' ? 'race' : 'battle', true);
+};
+document.getElementById('set-game-race').onclick = () => {
+  setGameMode('race', true);
+};
+document.getElementById('set-game-battle').onclick = () => {
+  setGameMode('battle', true);
+};
+document.getElementById('btn-battle-shock').onclick = () => {
+  triggerBattleArenaShockwave();
+  setTicker('⚡ المذيع أطلق صاعقة طاقة وسط حلبة الصدام! 🔥');
+};
+
+document.getElementById('btn-transfer-to-race').onclick = () => {
+  transferBattleResultsToRace();
+};
+document.getElementById('btn-transfer-from-set').onclick = () => {
+  closeSettings();
+  transferBattleResultsToRace();
+};
+document.getElementById('btn-test-bomb').onclick = () => {
+  closeSettings();
+  if (state.gameMode !== 'battle') setGameMode('battle', false);
+  setTimeout(() => {
+    const topF = getSortedBattleFighters()[0];
+    if (topF) triggerBombardmentAlert(topF, 120);
+    else triggerBombardmentAlert(null, 120);
+  }, 150);
+};
+document.getElementById('chk-arena-beat').onchange = e => {
+  battleState.arenaBeatEnabled = e.target.checked;
+  updateArenaSynthBeat();
+  showToast(battleState.arenaBeatEnabled ? '🎵 تم تشغيل إيقاع الحلبة الخالي من حقوق النشر' : '🔇 تم إيقاف إيقاع الحلبة');
+};
+document.getElementById('btn-test-gun').onclick = () => {
+  closeSettings();
+  if (state.gameMode !== 'battle') setGameMode('battle', false);
+  setTimeout(() => handleTikTokEvent({ type: 'gift', user: 'رشاش الاختبار', giftId: 5655, giftName: 'رشاش', coins: 2 }), 120);
+};
+document.getElementById('btn-test-saw').onclick = () => {
+  closeSettings();
+  if (state.gameMode !== 'battle') setGameMode('battle', false);
+  setTimeout(() => handleTikTokEvent({ type: 'gift', user: 'منشار الاختبار', giftId: 5655, giftName: 'منشار', coins: 12 }), 120);
+};
+document.getElementById('btn-test-laser').onclick = () => {
+  closeSettings();
+  if (state.gameMode !== 'battle') setGameMode('battle', false);
+  setTimeout(() => handleTikTokEvent({ type: 'gift', user: 'ليزر الاختبار', giftId: 5655, giftName: 'ليزر', coins: 30 }), 120);
+};
+document.getElementById('btn-test-supernova').onclick = () => {
+  closeSettings();
+  if (state.gameMode !== 'battle') setGameMode('battle', false);
+  setTimeout(() => handleTikTokEvent({ type: 'gift', user: 'إمبراطور الاختبار', giftId: 5655, giftName: 'سوبرنوفا', coins: 350 }), 120);
+};
+
+document.getElementById('btn-test-crowd').onclick = () => {
+  closeSettings();
+  if (state.gameMode !== 'battle') setGameMode('battle', false);
+  setTimeout(() => simulateMassiveBattleCrowd(300), 150);
+};
+
+document.getElementById('battle-canvas').addEventListener('pointerdown', e => {
+  const rect = e.currentTarget.getBoundingClientRect();
+  const x = e.clientX - rect.left;
+  const y = e.clientY - rect.top;
+  triggerBattleArenaShockwave(x, y);
+  if (state.demoMode && state.roundActive) {
+    const nm = BATTLE_BOT_NAMES[Math.floor(Math.random() * BATTLE_BOT_NAMES.length)];
+    const f = spawnOrPowerBattleFighter('tap_' + Date.now(), {
+      name: nm,
+      country: DEFAULT_START_CODES[Math.floor(Math.random() * 14)],
+      hpGain: 80 + Math.floor(Math.random() * 220),
+      isBot: true,
+      popLabel: '⚔️ دخول!'
+    });
+    if (f) { f.x = x; f.y = y; }
+  }
+});
+
+
 document.getElementById('chk-safezone').onchange = e => { state.safeZone = e.target.checked; state.forceSafePreview = e.target.checked; savePrefs(); applyLayoutAndOrientation(); };
 document.getElementById('rng-safetop').oninput = e => { state.safeTop = Number(e.target.value); state.forceSafePreview = true; document.getElementById('lbl-safetop').textContent = state.safeTop + '%'; savePrefs(); applyLayoutAndOrientation(); };
 document.getElementById('rng-safebot').oninput = e => { state.safeBottom = Number(e.target.value); state.forceSafePreview = true; document.getElementById('lbl-safebot').textContent = state.safeBottom + '%'; savePrefs(); applyLayoutAndOrientation(); };
@@ -5406,8 +7723,13 @@ document.getElementById('chk-monitor').onchange = e => {
   if (micMonitorGain) micMonitorGain.gain.value = state.micMonitor ? 1.0 : 0.0;
 };
 
-document.getElementById('chk-demo').onchange = e => { state.demoMode = e.target.checked; updateLiveUIState(); };
+document.getElementById('chk-demo').onchange = e => { state.demoMode = e.target.checked; updateLiveUIState(); if (state.gameMode === 'battle') seedBattleArena(state.demoMode); };
 document.getElementById('btn-test-gift').onclick = () => {
+  closeSettings();
+  if (state.gameMode === 'battle') {
+    handleTikTokEvent({ type: 'gift', user: 'برق الاختبار', giftId: 5655, giftName: 'طاقة برق', coins: 5 });
+    return;
+  }
   const l = state.lanes[0];
   if (l) handleTikTokEvent({ type: 'gift', user: 'أسد الاختبار', giftId: l.gift.id, giftName: l.gift.name, coins: Math.max(30, l.gift.coins) });
 };
@@ -5457,6 +7779,14 @@ async function toggleHostLiveCamera() {
 }
 
 document.getElementById('btn-cam-dock').onclick = () => {
+  const dock = document.getElementById('host-cam-dock');
+  if (state.gameMode === 'battle' && dock) {
+    const on = dock.classList.toggle('force-show-battle');
+    dock.classList.toggle('hidden-dock', !on);
+    requestAnimationFrame(resizeBattleCanvas);
+    showToast(on ? '📷 تم إظهار نافذة الكاميرا' : '🙈 تم إخفاء نافذة الكاميرا لتوسيع الحلبة');
+    return;
+  }
   state.showCamDock = !state.showCamDock;
   savePrefs();
   applyCamDockVisibility();
@@ -5464,9 +7794,12 @@ document.getElementById('btn-cam-dock').onclick = () => {
 };
 document.getElementById('btn-hide-camdock').onclick = () => {
   if (hostCamStream) toggleHostLiveCamera();
+  const dock = document.getElementById('host-cam-dock');
+  if (dock) dock.classList.remove('force-show-battle');
   state.showCamDock = false;
   savePrefs();
   applyCamDockVisibility();
+  if (state.gameMode === 'battle') requestAnimationFrame(resizeBattleCanvas);
   showToast('🙈 تم إخفاء نافذة الكاميرا (يمكنك إعادتها من زر 📷 بالأعلى)');
 };
 document.getElementById('btn-toggle-livecam').onclick = toggleHostLiveCamera;
@@ -5487,7 +7820,7 @@ async function boot() {
   try {
     const perm = await dbGet('permanent_defaults_v5');
     if (perm && typeof perm === 'object') {
-      ['account','wsUrl','laneCount','roundDuration','safeZone','safeTop','safeBottom','orientMode','sfx','volume','autoEscalate','autoStopDemo','autoDucking','micGain','micEcho','wantFullscreen','showCamDock'].forEach(k => {
+      ['account','wsUrl','laneCount','roundDuration','safeZone','safeTop','safeBottom','orientMode','sfx','volume','autoEscalate','autoStopDemo','autoDucking','micGain','micEcho','wantFullscreen','showCamDock','gameMode'].forEach(k => {
         if (perm[k] !== undefined) state[k] = perm[k];
       });
       state.timeLeft = state.roundDuration;
@@ -5541,6 +7874,7 @@ async function boot() {
   applyCamDockVisibility();
   initRound(false);
   applyLayoutAndOrientation();
+  setGameMode(state.gameMode === 'battle' ? 'battle' : 'race', false);
   syncButtonStates();
   updateLiveUIState();
   updateMuteQuickUI();
