@@ -2718,7 +2718,7 @@ body.beast-horror #horror-vignette{
     </div>
     <div class="vic-heroes" id="vic-heroes"></div>
     <div class="vic-top3" id="vic-top3"></div>
-    <div class="vic-tag" id="vic-tag">@monsurgani • مضمار الملوك الدولي</div>
+    <div class="vic-tag" id="vic-tag">@skndar_tshello7 • مضمار الملوك الدولي</div>
     <div class="vic-next" id="vic-next">الجولة الجديدة تبدأ خلال 10 ثوانٍ...</div>
   </div>
 
@@ -2799,16 +2799,17 @@ body.beast-horror #horror-vignette{
           </h3>
           <div style="font-size:11px;color:#94a3b8" id="bridge-detail">شغّل الجسر في Termux ثم اضغط «تحويل مباشر للبث»</div>
           <div class="acc-grid sensitive-val" id="acc-grid">
-            <button class="acc-btn active" data-acc="monsurgani"><strong>👑 @monsurgani</strong><span>الحساب الرئيسي</span></button>
-            <button class="acc-btn" data-acc="skndar.tshello.travel"><strong>✈️ @skndar.tshello.travel</strong><span>الحساب الثاني</span></button>
-            <button class="acc-btn" data-acc="yayha723"><strong>🎮 @yayha723</strong><span>حساب يحيى</span></button>
-            <button class="acc-btn" data-acc="ward.skndar"><strong>🌹 @ward.skndar</strong><span>الحساب الجديد</span></button>
-            <button class="acc-btn" data-acc="__AUTO__" style="grid-column:1 / -1"><strong>📡 رادار تلقائي</strong><span>فحص الحسابات الأربعة تلقائياً</span></button>
+            <button class="acc-btn active" data-acc="skndar_tshello7"><strong>🎮 @skndar_tshello7</strong><span>حساب الألعاب الرئيسي</span></button>
+            <button class="acc-btn" data-acc="monsurgani"><strong>👑 @monsurgani</strong><span>حساب منصور</span></button>
+            <button class="acc-btn" data-acc="skndar.tshello.travel"><strong>✈️ @skndar.tshello.travel</strong><span>حساب السفر</span></button>
+            <button class="acc-btn" data-acc="ward.skndar"><strong>🌹 @ward.skndar</strong><span>حساب ورد</span></button>
+            <button class="acc-btn" data-acc="yayha723"><strong>⚡ @yayha723</strong><span>حساب يحيى</span></button>
+            <button class="acc-btn" data-acc="__AUTO__"><strong>📡 رادار تلقائي</strong><span>فحص كل الحسابات</span></button>
           </div>
           <label style="font-size:11px;color:#cbd5e1;font-weight:700">رابط جسر WebSocket (Termux):</label>
           <input class="inp sensitive-val" id="inp-ws" type="password" value="ws://127.0.0.1:8081">
           <label style="font-size:11px;color:#cbd5e1;font-weight:700">يوزر تيك توك (أحرف صغيرة بدون @):</label>
-          <input class="inp sensitive-val" id="inp-user" type="password" value="monsurgani" placeholder="monsurgani">
+          <input class="inp sensitive-val" id="inp-user" type="password" value="skndar_tshello7" placeholder="skndar_tshello7">
           <label style="font-size:11px;color:#cbd5e1;font-weight:700">Room ID احتياطي (اختياري):</label>
           <input class="inp sensitive-val" id="inp-room" type="password" value="" placeholder="اتركه فارغاً في الوضع الطبيعي">
           <div class="btn-row">
@@ -4018,7 +4019,7 @@ const state = {
   safeTop: 14,
   safeBottom: 24,
   orientMode: 'portrait',
-  account: 'monsurgani',
+  account: 'skndar_tshello7',
   wsUrl: 'ws://127.0.0.1:8081',
   roomId: '',
   autoStopDemo: true,
@@ -7536,7 +7537,7 @@ function finishRound(winnerCode) {
       const c = COUNTRY_MAP[l.code] || COUNTRIES[0];
       return `<div class="vic-p-card"><span>${medals[i]}</span><img src="${getFlagUrl(l.code)}"><span>${c.ar}</span></div>`;
     }).join('');
-    document.getElementById('vic-tag').textContent = `@${state.account === '__AUTO__' ? 'monsurgani' : state.account} • مضمار الملوك الدولي`;
+    document.getElementById('vic-tag').textContent = `@${state.account === '__AUTO__' ? 'skndar_tshello7' : state.account} • مضمار الملوك الدولي`;
 
     const ov = document.getElementById('victory-overlay');
     ov.classList.add('show');
@@ -7637,7 +7638,7 @@ function finishBattleRound() {
       const c = COUNTRY_MAP[h.country] || COUNTRIES[0];
       return `<div class="vic-p-card"><span>${medals[i]}</span><img src="${getFlagUrl(c.code)}"><span>${h.name.slice(0, 12)}</span></div>`;
     }).join('');
-    document.getElementById('vic-tag').textContent = `@${state.account === '__AUTO__' ? 'monsurgani' : state.account} • ساحة النجوم Pro`;
+    document.getElementById('vic-tag').textContent = `@${state.account === '__AUTO__' ? 'skndar_tshello7' : state.account} • ساحة النجوم Pro`;
 
     const ov = document.getElementById('victory-overlay');
     ov.classList.add('show');
@@ -8968,7 +8969,7 @@ async function boot() {
     }
   } catch (e) {}
   document.getElementById('inp-ws').value = state.wsUrl;
-  document.getElementById('inp-user').value = state.account === '__AUTO__' ? 'monsurgani' : state.account;
+  document.getElementById('inp-user').value = state.account === '__AUTO__' ? 'skndar_tshello7' : state.account;
   document.getElementById('chk-autostop').checked = state.autoStopDemo;
   document.getElementById('chk-safezone').checked = state.safeZone;
   document.getElementById('rng-safetop').value = state.safeTop;
