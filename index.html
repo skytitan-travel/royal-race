@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#070910">
 <meta name="referrer" content="no-referrer">
-<title>مضمار الملوك الدولي — Royal Siphon Arcade Pro v16.0 (تصغير تدريجي + ارتجاج تفاعلي + سلاح سحب الطاقة + كاميرا المذيع)</title>
+<title>مضمار الملوك الدولي — Royal Host Siphon Pro v21.0 (صورتك بالعرش والدائرة + خيوط الطاقة الذهبية بالتكبيس + حلبة مشتعلة بالبث)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
 <script>
@@ -2787,6 +2787,28 @@ body.beast-horror #horror-vignette{
     <div class="modal-body">
       <!-- TAB 1: LIVE, PRIVACY & REMOTE ADMIN -->
       <div class="tab-pane active" id="t-live">
+        <div class="card-sec" id="host-profile-card" style="border-color:rgba(250,204,21,0.55);background:linear-gradient(135deg, rgba(245,200,76,0.12), rgba(19,24,38,0.96))">
+          <h3>
+            <span>👑 صورتك واسمك (العرش العلوي + دائرتك بالحلبة)</span>
+            <span class="status-pill ok" id="host-av-status">جاهز</span>
+          </h3>
+          <div style="display:flex;align-items:center;gap:10px">
+            <label style="position:relative;width:62px;height:62px;border-radius:50%;overflow:hidden;border:2.2px solid var(--gold);background:#0b0f19;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;box-shadow:0 0 14px rgba(245,200,76,0.45)">
+              <img id="prev-host-avatar" alt="صورتك" style="width:100%;height:100%;object-fit:cover;display:none">
+              <span id="prev-host-placeholder" style="font-size:24px">📸</span>
+              <input type="file" accept="image/*" hidden id="up-host-avatar">
+            </label>
+            <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:5px">
+              <input class="sel" id="inp-host-name" type="text" value="سكندر تشيللو" placeholder="اكتب اسمك هنا (مثلاً سكندر تشيللو)" style="padding:6px 9px;font-size:12px">
+              <div class="btn-row">
+                <label for="up-host-avatar" class="btn-gold" style="text-align:center;padding:6px 8px;font-size:11.5px;cursor:pointer">📸 رفع صورتي</label>
+                <button class="btn-red" id="btn-clear-host-avatar" style="padding:6px 10px;font-size:11px">مسح</button>
+              </div>
+            </div>
+          </div>
+          <div style="font-size:10.5px;color:#fde68a">✨ تُحفظ صورتك واسمك دائماً في المتصفح وتظهر فوراً على العرش العلوي وعلى دائرتك، وكل تكبيسة على الشاشة تطلق خيوط سحب الطاقة الذهبية من دائرتك!</div>
+        </div>
+
         <div class="privacy-banner">
           <span id="privacy-status-txt">🔒 حماية الخصوصية مفعّلة (البيانات مخفية عن المشاهدين)</span>
           <button class="auto-esc-btn" id="btn-toggle-privacy">👁️ إظهار</button>
@@ -2817,8 +2839,8 @@ body.beast-horror #horror-vignette{
             <button class="btn-red" id="btn-disconnect">قطع</button>
           </div>
           <label class="chk-row">
-            <span>إيقاف المحاكي تلقائياً عند اتصال البث الحقيقي</span>
-            <input type="checkbox" id="chk-autostop" checked>
+            <span>إيقاف التفاعل التلقائي عند اتصال البث (اتركه مغلقاً لتبقى الحلبة مشتعلة)</span>
+            <input type="checkbox" id="chk-autostop">
           </label>
           <div style="font-size:10.5px;color:#94a3b8;background:#0a0d16;padding:7px;border-radius:8px;border:1px solid rgba(245,200,76,0.2)">
             🛡️ <b>لتحكم كامل بدون فتح الإعدادات أثناء البث:</b> افتح بوابة الإدارة <b>admin.html</b> من هاتف ثانٍ على نفس الواي فاي.
@@ -4020,9 +4042,12 @@ const state = {
   safeBottom: 24,
   orientMode: 'portrait',
   account: 'skndar_tshello7',
+  hostName: 'سكندر تشيللو',
+  hostAvatar: '',
+  hostCountry: 'sy',
   wsUrl: 'ws://127.0.0.1:8081',
   roomId: '',
-  autoStopDemo: true,
+  autoStopDemo: false,
   privacyLocked: true,
   bridgeOpen: false,
   tiktokLive: false,
@@ -4054,7 +4079,7 @@ const state = {
   try {
     const savedV12 = JSON.parse(localStorage.getItem('royal_race_prefs_v12') || 'null');
     if (savedV12 && typeof savedV12 === 'object') {
-      ['account','wsUrl','laneCount','roundDuration','autoRoundTiming','safeZone','safeTop','safeBottom','orientMode','sfx','volume','autoEscalate','autoStopDemo','autoDucking','micGain','micEcho','showCamDock','gameMode'].forEach(k => {
+      ['account','hostName','hostCountry','wsUrl','laneCount','roundDuration','autoRoundTiming','safeZone','safeTop','safeBottom','orientMode','sfx','volume','autoEscalate','autoStopDemo','autoDucking','micGain','micEcho','showCamDock','gameMode'].forEach(k => {
         if (savedV12[k] !== undefined) state[k] = savedV12[k];
       });
     } else {
@@ -4071,7 +4096,7 @@ const state = {
 
 function getPrefsPayload() {
   return {
-    account: state.account, wsUrl: state.wsUrl, laneCount: state.laneCount,
+    account: state.account, hostName: state.hostName, hostCountry: state.hostCountry, wsUrl: state.wsUrl, laneCount: state.laneCount,
     roundDuration: state.roundDuration, safeZone: state.safeZone,
     safeTop: state.safeTop, safeBottom: state.safeBottom, orientMode: state.orientMode,
     sfx: state.sfx, volume: state.volume, autoEscalate: state.autoEscalate,
@@ -4087,6 +4112,74 @@ function savePrefs(permanent = false) {
     const b = document.getElementById('perm-save-badge');
     if (b) b.textContent = '✅ محفوظة دائماً الآن';
   }
+}
+
+function getHostIdentity() {
+  const rawAcc = String(state.account && state.account !== '__AUTO__' ? state.account : 'skndar_tshello7').replace(/^@/, '').trim().toLowerCase();
+  const key = rawAcc || 'skndar_tshello7';
+  const name = String(state.hostName || 'سكندر تشيللو').trim() || 'سكندر تشيللو';
+  const avatar = state.hostAvatar || '';
+  const country = state.userCountry[key] || state.hostCountry || 'sy';
+  return { key, name, avatar, country };
+}
+
+function updateHostProfilePreviewUI() {
+  const img = document.getElementById('prev-host-avatar');
+  const ph = document.getElementById('prev-host-placeholder');
+  const st = document.getElementById('host-av-status');
+  const nameInp = document.getElementById('inp-host-name');
+  if (nameInp && document.activeElement !== nameInp) nameInp.value = state.hostName || 'سكندر تشيللو';
+  if (img && ph) {
+    if (state.hostAvatar) {
+      img.src = state.hostAvatar;
+      img.style.display = 'block';
+      ph.style.display = 'none';
+      if (st) { st.textContent = '✅ صورتك محفوظة'; st.className = 'status-pill ok'; }
+    } else {
+      img.removeAttribute('src');
+      img.style.display = 'none';
+      ph.style.display = 'block';
+      if (st) { st.textContent = 'اضغط لرفع صورتك'; st.className = 'status-pill warn'; }
+    }
+  }
+}
+
+function syncHostAvatarEverywhere(spawnIfMissing = true) {
+  const h = getHostIdentity();
+  state.userCountry[h.key] = h.country;
+  if (state.supporters[h.key]) {
+    state.supporters[h.key].name = h.name;
+    state.supporters[h.key].country = h.country;
+    if (h.avatar) {
+      state.supporters[h.key].avatar = h.avatar;
+      state.supporters[h.key].avatarFallbacks = [];
+    }
+  }
+  if (typeof battleState !== 'undefined' && battleState && battleState.spriteCache) {
+    battleState.spriteCache.clear();
+    const f = battleState.fighters.get(h.key);
+    if (f) {
+      f.name = h.name;
+      f.country = h.country;
+      f.avatar = h.avatar;
+      f.avatarFallbacks = [];
+    } else if (spawnIfMissing && state.gameMode === 'battle' && typeof spawnOrPowerBattleFighter === 'function') {
+      spawnOrPowerBattleFighter(h.key, {
+        name: h.name, avatar: h.avatar, country: h.country,
+        hpGain: 45, isBot: false, silentSpawn: true
+      });
+    }
+    const rRec = battleState.roster.get(h.key);
+    if (rRec) {
+      rRec.name = h.name;
+      rRec.country = h.country;
+      rRec.avatar = h.avatar;
+      rRec.avatarFallbacks = [];
+    }
+    if (typeof updateBattleHud === 'function') updateBattleHud();
+  }
+  updateHostProfilePreviewUI();
+  if (typeof renderThrone === 'function') renderThrone();
 }
 
 // =========================================================================
@@ -4427,16 +4520,23 @@ function renderScrollingQuickJoin() {
     card.onclick = () => {
       const code = card.dataset.code;
       if (state.gameMode === 'battle') {
-        const hostKey = String(state.account || 'host').replace(/^@/, '').toLowerCase();
-        state.userCountry[hostKey] = code;
-        spawnOrPowerBattleFighter(hostKey, {
-          name: '@' + hostKey,
+        const h = getHostIdentity();
+        state.hostCountry = code;
+        state.userCountry[h.key] = code;
+        savePrefs();
+        recordContribution(h.key, { name: h.name, avatar: h.avatar, country: code, likes: 4, hostTapImpact: 24 });
+        const grown = spawnOrPowerBattleFighter(h.key, {
+          name: h.name,
+          avatar: h.avatar,
           country: code,
           hpGain: 45,
           tapGrow: true,
+          tapGrowAmt: 3.8,
+          isBot: false,
           popLabel: `🏳️ ${COUNTRY_MAP[code]?.ar || ''}`
         });
-        showToast(`🏳️ تم اختيار علم ${COUNTRY_MAP[code]?.ar || code} وتكبير خانتك!`);
+        if (grown) activateEnergySiphonWeapon(grown, 25, 5);
+        showToast(`🏳️ تم اختيار علم ${COUNTRY_MAP[code]?.ar || code} وتفعيل خيوط الطاقة الذهبية!`);
       } else {
         bringCountryIntoRace(code, 'دخول فوري', '', 0, true);
       }
@@ -5576,6 +5676,24 @@ function seedBattleArena(useDemoBots = false, forceWarmup = false, clearReal = f
     });
   }
 
+  // ضمان وجود دائرة المذيع بصورته واسمه وعلمه جاهزة دائماً في الحلبة!
+  const hostInfo = getHostIdentity();
+  if (!battleState.fighters.has(hostInfo.key)) {
+    spawnOrPowerBattleFighter(hostInfo.key, {
+      name: hostInfo.name,
+      avatar: hostInfo.avatar,
+      country: hostInfo.country,
+      hpGain: 48,
+      isBot: false,
+      silentSpawn: true
+    });
+  } else {
+    const hf = battleState.fighters.get(hostInfo.key);
+    hf.name = hostInfo.name;
+    if (hostInfo.avatar) hf.avatar = hostInfo.avatar;
+    if (hostInfo.country) hf.country = hostInfo.country;
+  }
+
   // دائماً نملأ الشاشة بالكامل بـ 30 مقاتل (صور قطط لطيفة حقيقية للبوتات + اللاعبين الحقيقيين)!
   const currentReal = battleState.fighters.size;
   const botNeed = Math.max(0, TARGET_FULL_ARENA - currentReal);
@@ -6205,19 +6323,32 @@ function drawBattleArena() {
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
 
-  // 0. أشعة سلاح سحب الطاقة المغناطيسي (تمتد من المحيطين إلى صاحب الهدية!)
+  // 0. أشعة وخيوط سحب الطاقة الذهبية المغناطيسية (تمتد من دائرتك إلى المحيطين وتصغّرهم!)
   if (battleState.siphonBeams && battleState.siphonBeams.length) {
     ctx.save();
+    ctx.lineCap = 'round';
     for (const sb of battleState.siphonBeams) {
-      const grad = ctx.createLinearGradient(sb.x1, sb.y1, sb.x2, sb.y2);
-      grad.addColorStop(0, 'rgba(56,189,248,0.18)');
-      grad.addColorStop(0.55, sb.color);
-      grad.addColorStop(1, 'rgba(253,224,71,0.92)');
+      const isGold = sb.color === '#fde047';
+      const glowGrad = ctx.createLinearGradient(sb.x1, sb.y1, sb.x2, sb.y2);
+      glowGrad.addColorStop(0, isGold ? 'rgba(250,204,21,0.10)' : 'rgba(56,189,248,0.10)');
+      glowGrad.addColorStop(0.5, isGold ? 'rgba(253,224,71,0.42)' : 'rgba(56,189,248,0.38)');
+      glowGrad.addColorStop(1, 'rgba(255,251,235,0.68)');
       ctx.beginPath();
       ctx.moveTo(sb.x1, sb.y1);
       ctx.lineTo(sb.x2, sb.y2);
-      ctx.strokeStyle = grad;
-      ctx.lineWidth = 3.2;
+      ctx.strokeStyle = glowGrad;
+      ctx.lineWidth = isGold ? 6.5 : 5.2;
+      ctx.stroke();
+
+      const coreGrad = ctx.createLinearGradient(sb.x1, sb.y1, sb.x2, sb.y2);
+      coreGrad.addColorStop(0, isGold ? 'rgba(253,224,71,0.28)' : 'rgba(56,189,248,0.22)');
+      coreGrad.addColorStop(0.55, sb.color);
+      coreGrad.addColorStop(1, '#fffbeb');
+      ctx.beginPath();
+      ctx.moveTo(sb.x1, sb.y1);
+      ctx.lineTo(sb.x2, sb.y2);
+      ctx.strokeStyle = coreGrad;
+      ctx.lineWidth = isGold ? 2.8 : 2.4;
       ctx.stroke();
     }
     ctx.restore();
@@ -6819,18 +6950,22 @@ function renderThrone() {
   const badgeEl = document.getElementById('throne-monster-badge');
 
   if (!king) {
+    const h = getHostIdentity();
     bgEl.style.backgroundImage = `url("${state.monsters.lion}")`;
-    if (avEl.dataset.avKey !== '__empty__') {
-      avEl.dataset.avKey = '__empty__';
-      avEl.innerHTML = `<img src="${state.monsters.lion}" alt="الأسد">`;
+    const emptyAvKey = '__host_idle__|' + (h.avatar ? h.avatar.slice(0, 48) + ':' + h.avatar.length : 'none');
+    if (avEl.dataset.avKey !== emptyAvKey) {
+      avEl.dataset.avKey = emptyAvKey;
+      avEl.innerHTML = h.avatar
+        ? `<img src="${h.avatar}" alt="${h.name}">`
+        : `<img src="${state.monsters.lion}" alt="الأسد">`;
     }
     if (rfWrap) rfWrap.className = 'rf-wrap rf-t3';
     if (rfSvg && rfSvg.dataset.tier !== '3') { rfSvg.dataset.tier = '3'; rfSvg.innerHTML = getRoyalFrameSvg(3); }
-    nameEl.textContent = 'في انتظار ملك اللايف...';
-    flagEl.src = getFlagUrl(state.lanes[0] ? state.lanes[0].code : 'sy');
-    coinsEl.textContent = '⚡ 0 نقطة';
-    usdEl.textContent = '✨ تنافس على العرش الملكي الآن!';
-    titleEl.textContent = '👑 العرش الملكي فارغ';
+    nameEl.textContent = h.name;
+    flagEl.src = getFlagUrl(h.country || (state.lanes[0] ? state.lanes[0].code : 'sy'));
+    coinsEl.textContent = '⚡ جاهز للانطلاق';
+    usdEl.textContent = '✨ كبّس لتشغيل الخيوط الذهبية!';
+    titleEl.textContent = '👑 قائد الساحة';
     titleEl.className = 'tag-tier t3';
     badgeEl.textContent = '👑';
     return;
@@ -7332,7 +7467,7 @@ function recordContribution(userKey, opts = {}) {
   s.comments += comments;
   s.shares += shares;
   s.follows += follows;
-  s.impact += (coins * 35) + (shares * 18) + (follows * 15) + (comments * 5) + (likes * 1);
+  s.impact += (coins * 35) + (shares * 18) + (follows * 15) + (comments * 5) + (likes * 1) + Number(opts.hostTapImpact || 0);
 
   const newMeta = getFrameMetaForUser(s, s.gifterLevel || 0);
   s.frameTier = newMeta.tier;
@@ -7736,7 +7871,9 @@ function handleTikTokEvent(d) {
   const rawUid = String(d.uniqueId || d.userId || '').trim().toLowerCase();
   const badUid = !rawUid || rawUid === 'viewer' || rawUid === 'مشاهد' || rawUid === 'undefined' || rawUid === 'null' || rawUid === '0';
   const userKey = badUid ? user.toLowerCase() : rawUid;
-  const avatarFallbacks = sanitizeAvatarList(d.avatar || d.profilePictureUrl || '', d.avatarFallbacks || []);
+  const _hostId = getHostIdentity();
+  const _isHostEv = userKey === _hostId.key;
+  const avatarFallbacks = sanitizeAvatarList((_isHostEv && _hostId.avatar) ? _hostId.avatar : (d.avatar || d.profilePictureUrl || ''), d.avatarFallbacks || []);
   const avatar = avatarFallbacks[0] || '';
   const gifterLevel = Number(d.gifterLevel || 0);
 
@@ -8238,7 +8375,7 @@ function oneClickGoLive() {
   }
   state.forceSafePreview = true;
   applyLayoutAndOrientation();
-  if (state.demoMode) {
+  if (state.autoStopDemo && state.demoMode) {
     state.demoMode = false;
     document.getElementById('chk-demo').checked = false;
     initRound(true);
@@ -8490,9 +8627,9 @@ document.getElementById('btn-apply-tiktok-preset').onclick = () => {
   state.safeBottom = 24;
   state.roundDuration = state.gameMode === 'battle' ? 120 : 90;
   state.timeLeft = state.roundDuration;
-  state.autoStopDemo = true;
+  state.autoStopDemo = false;
   document.getElementById('chk-safezone').checked = true;
-  document.getElementById('chk-autostop').checked = true;
+  document.getElementById('chk-autostop').checked = false;
   document.getElementById('rng-safetop').value = state.safeTop;
   document.getElementById('lbl-safetop').textContent = state.safeTop + '%';
   document.getElementById('rng-safebot').value = state.safeBottom;
@@ -8674,48 +8811,76 @@ document.getElementById('btn-battle-start').onclick = () => {
   injectRealisticWarmupPlayers(TARGET_FULL_ARENA, true);
 };
 
+let _hostTapCombo = 0;
+let _hostLastTapMs = 0;
+let _hostLastShowerMs = 0;
+
 document.getElementById('battle-canvas').addEventListener('pointerdown', e => {
   const rect = e.currentTarget.getBoundingClientRect();
   const x = e.clientX - rect.left;
   const y = e.clientY - rect.top;
+  const nowMs = Date.now();
 
-  // Check if user tapped directly on an existing fighter orb first
-  let targetOrb = null;
-  for (const f of battleState.fighters.values()) {
-    if (Math.hypot(f.x - x, f.y - y) <= f.r + 8) {
-      targetOrb = f;
-      break;
-    }
-  }
+  if (nowMs - _hostLastTapMs < 2200) _hostTapCombo = Math.min(999, _hostTapCombo + 1);
+  else _hostTapCombo = 1;
+  _hostLastTapMs = nowMs;
 
-  // Otherwise grow YOUR OWN orb (account orb) slightly on every screen tap!
-  const hostKey = String(state.account && state.account !== '__AUTO__' ? state.account : 'سكندر').replace(/^@/, '').toLowerCase();
-  const growKey = targetOrb ? targetOrb.key : hostKey;
-  const growName = targetOrb ? targetOrb.name : ('@' + hostKey);
-  const existingSup = state.supporters[growKey];
-  const av = (targetOrb && targetOrb.avatar) || (existingSup && existingSup.avatar) || '';
-  const cc = (targetOrb && targetOrb.country) || state.userCountry[growKey] || '';
+  const h = getHostIdentity();
 
-  const grown = spawnOrPowerBattleFighter(growKey, {
-    name: growName,
-    avatar: av,
-    country: cc,
-    hpGain: 24,
-    tapGrow: true,
-    tapGrowAmt: 2.8,
-    isBot: false,
-    popLabel: '✨ +24'
+  // تسجيل النقاط فوراً في العرش العلوي لتظهر صورتك واسمك وإطارك الملكي أعلى الشاشة!
+  recordContribution(h.key, {
+    name: h.name,
+    avatar: h.avatar,
+    country: h.country,
+    likes: 5,
+    hostTapImpact: 32
   });
+
+  // تكبير دائرتك أنت فقط في الحلبة مع ارتجاج تفاعلي حيوي
+  const grown = spawnOrPowerBattleFighter(h.key, {
+    name: h.name,
+    avatar: h.avatar,
+    country: h.country,
+    hpGain: 48,
+    tapGrow: true,
+    tapGrowAmt: 4.0,
+    isBot: false,
+    popLabel: _hostTapCombo >= 5 ? `⚡ ×${_hostTapCombo} +48` : '⚡ +48'
+  });
+
   if (grown) {
-    if (!targetOrb && Math.hypot(grown.x - x, grown.y - y) > 400) {
-      grown.x = Math.max(grown.r + 6, Math.min(battleState.w - grown.r - 6, x));
-      grown.y = Math.max(grown.r + 30, Math.min(battleState.h - grown.r - 24, y));
+    // توجيه لطيف لدائرتك نحو موقع لمسك لتسحب طاقة كل من حولها بفعالية
+    const dx = x - grown.x;
+    const dy = y - grown.y;
+    const dist = Math.hypot(dx, dy);
+    if (dist > 320) {
+      grown.x = Math.max(grown.r + 10, Math.min(battleState.w - grown.r - 10, grown.x + dx * 0.45));
+      grown.y = Math.max(grown.r + 34, Math.min(battleState.h - grown.r - 24, grown.y + dy * 0.45));
+    } else if (dist > 14) {
+      grown.vx = Math.max(-210, Math.min(210, grown.vx * 0.55 + dx * 1.15));
+      grown.vy = Math.max(-210, Math.min(210, grown.vy * 0.55 + dy * 1.15));
     }
-    addBattleRing(grown.x, grown.y, grown.r * 2.1, '#fb7185');
-    addBattleBurst(grown.x, grown.y, '#fde047', 6, 130);
+
+    // تفعيل خيوط سحب الطاقة الذهبية فوراً عند كل تكبيسة فتنتشر للمحيطين وتصغّر حجمهم وتكبّرك أنت!
+    const siphonTier = _hostTapCombo >= 12 ? 6 : (_hostTapCombo >= 5 ? 5 : 4);
+    activateEnergySiphonWeapon(grown, 20 + _hostTapCombo * 3, siphonTier);
+    grown.siphonRadius = Math.max(grown.siphonRadius || 0, Math.max(battleState.w, battleState.h) * 0.68);
+    grown.siphonMaxTargets = Math.max(grown.siphonMaxTargets || 8, Math.min(14, 7 + Math.floor(_hostTapCombo / 3)));
+    grown.siphonRate = Math.max(grown.siphonRate || 30, 28 + Math.min(35, _hostTapCombo * 1.8));
+    grown.siphonTier = Math.max(grown.siphonTier || 4, siphonTier);
+
+    addBattleRing(grown.x, grown.y, grown.r * 2.2, '#fde047');
+    addBattleBurst(grown.x, grown.y, '#fde047', 8, 155);
     sfxBattleCrit(false);
+
+    // عند التكبيس المتواصل (كل 12 تكبيسة) تنطلق زخات النجوم الذهبية تلقائياً مثل الصورة الأولى!
+    if (_hostTapCombo % 12 === 0 && (nowMs - _hostLastShowerMs) > 4500) {
+      _hostLastShowerMs = nowMs;
+      triggerMeteorVortex(grown, 50);
+    }
+    updateBattleHud();
   }
-  addBattleRing(x, y, 42, 'rgba(251,113,133,0.85)');
+  addBattleRing(x, y, 44, 'rgba(253,224,71,0.9)');
 });
 
 
@@ -8768,6 +8933,68 @@ function bindMonsterUpload(inputId, key, imgId) {
 bindMonsterUpload('up-lion', 'lion', 'prev-lion');
 bindMonsterUpload('up-wolf', 'wolf', 'prev-wolf');
 bindMonsterUpload('up-fox', 'fox', 'prev-fox');
+
+// Permanent Host Avatar Upload (Compressed 256x256 JPEG in IndexedDB — instant 60 FPS on Throne & Orb!)
+function compressImageToSquareDataUrl(file, size = 256) {
+  return new Promise((resolve, reject) => {
+    const rd = new FileReader();
+    rd.onerror = reject;
+    rd.onload = () => {
+      const im = new Image();
+      im.onerror = reject;
+      im.onload = () => {
+        const cv = document.createElement('canvas');
+        cv.width = size; cv.height = size;
+        const c = cv.getContext('2d');
+        const iw = im.naturalWidth || im.width || size;
+        const ih = im.naturalHeight || im.height || size;
+        const side = Math.min(iw, ih);
+        const sx = (iw - side) * 0.5;
+        const sy = (ih - side) * 0.5;
+        c.drawImage(im, sx, sy, side, side, 0, 0, size, size);
+        resolve(cv.toDataURL('image/jpeg', 0.88));
+      };
+      im.src = rd.result;
+    };
+    rd.readAsDataURL(file);
+  });
+}
+
+document.getElementById('up-host-avatar').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const dataUrl = await compressImageToSquareDataUrl(f, 256);
+    state.hostAvatar = dataUrl;
+    await dbSet('host_avatar_v1', dataUrl);
+    syncHostAvatarEverywhere(true);
+    showToast('✅ تم حفظ صورتك وتطبيقها على العرش العلوي ودائرتك بالحلبة!');
+  } catch (err) {
+    showToast('⚠️ تعذر قراءة الصورة، جرّب صورة أخرى');
+  }
+  e.target.value = '';
+};
+
+document.getElementById('btn-clear-host-avatar').onclick = async () => {
+  state.hostAvatar = '';
+  await dbSet('host_avatar_v1', '');
+  syncHostAvatarEverywhere(false);
+  showToast('🗑️ تم مسح الصورة الشخصية');
+};
+
+document.getElementById('inp-host-name').oninput = e => {
+  state.hostName = (e.target.value || '').trim() || 'سكندر تشيللو';
+  savePrefs();
+  syncHostAvatarEverywhere(false);
+};
+
+document.getElementById('throne-avatar-wrap').onclick = () => {
+  if (!state.hostAvatar) {
+    openSettings();
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === 't-live'));
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === 't-live'));
+    showToast('📸 اضغط «رفع صورتي» لإظهار صورتك هنا وفي دائرتك!');
+  }
+};
 
 // Permanent BGM Upload (Stored as Binary Blob in IndexedDB — never vanishes on refresh!)
 document.getElementById('up-bgm').onchange = async e => {
@@ -8962,7 +9189,7 @@ async function boot() {
   try {
     const perm = await dbGet('permanent_defaults_v12');
     if (perm && typeof perm === 'object') {
-      ['account','wsUrl','laneCount','roundDuration','autoRoundTiming','safeZone','safeTop','safeBottom','orientMode','sfx','volume','autoEscalate','autoStopDemo','autoDucking','micGain','micEcho','wantFullscreen','showCamDock','gameMode'].forEach(k => {
+      ['account','hostName','hostCountry','wsUrl','laneCount','roundDuration','autoRoundTiming','safeZone','safeTop','safeBottom','orientMode','sfx','volume','autoEscalate','autoStopDemo','autoDucking','micGain','micEcho','wantFullscreen','showCamDock','gameMode'].forEach(k => {
         if (perm[k] !== undefined) state[k] = perm[k];
       });
       state.timeLeft = state.roundDuration;
@@ -8988,6 +9215,27 @@ async function boot() {
   document.getElementById('chk-ducking').checked = state.autoDucking;
 
   document.querySelectorAll('.acc-btn').forEach(b => b.classList.toggle('active', b.dataset.acc === state.account));
+
+  // One-time v21 migration: keep arena blazing hot during Live by default!
+  try {
+    if (!localStorage.getItem('royal_v21_keep_hot_migrated')) {
+      state.autoStopDemo = false;
+      state.demoMode = true;
+      document.getElementById('chk-autostop').checked = false;
+      document.getElementById('chk-demo').checked = true;
+      localStorage.setItem('royal_v21_keep_hot_migrated', '1');
+      savePrefs();
+    }
+  } catch (e) {}
+
+  // Restore permanently saved Host Avatar from IndexedDB
+  try {
+    const savedHostAv = await dbGet('host_avatar_v1');
+    if (savedHostAv && typeof savedHostAv === 'string' && savedHostAv.startsWith('data:image/')) {
+      state.hostAvatar = savedHostAv;
+    }
+  } catch (e) {}
+  updateHostProfilePreviewUI();
 
   // Restore saved monster backgrounds from IndexedDB
   for (const k of ['lion', 'wolf', 'fox']) {
@@ -9017,6 +9265,7 @@ async function boot() {
   initRound(false);
   applyLayoutAndOrientation();
   setGameMode(state.gameMode === 'battle' ? 'battle' : 'race', false);
+  syncHostAvatarEverywhere(true);
   syncButtonStates();
   updateLiveUIState();
   updateMuteQuickUI();
