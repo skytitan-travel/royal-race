@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#070910">
 <meta name="referrer" content="no-referrer">
-<title>مضمار الملوك الدولي — Royal Stars Arcade Pro v15.0 Ultra-Safe Edition (100% آمن لسياسات البث والترويج)</title>
+<title>مضمار الملوك الدولي — Royal Siphon Arcade Pro v16.0 (تصغير تدريجي + ارتجاج تفاعلي + سلاح سحب الطاقة + كاميرا المذيع)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
 <script>
@@ -2394,6 +2394,49 @@ body.beast-horror #horror-vignette{
   border-color:#bae6fd !important;
   box-shadow:0 0 12px rgba(56,189,248,0.55) !important;
 }
+
+/* =========================================================================
+   v16.0 ENERGY SIPHON + REACTIVE SHAKE + FLOATING HOST FACE-CAM (ANTI-BAN SHIELD)
+   ========================================================================= */
+#arena-facecam-pip{
+  position:absolute;
+  bottom:12px;left:12px;
+  width:90px;height:90px;
+  border-radius:50%;
+  z-index:25;
+  display:none;
+  align-items:center;justify-content:center;
+  background:radial-gradient(circle, #1e293b, #070b14);
+  border:2.6px solid #fde047;
+  box-shadow:0 0 18px rgba(250,204,21,0.55), 0 6px 20px rgba(0,0,0,0.85);
+  overflow:visible;
+  cursor:grab;
+  touch-action:none;
+}
+#arena-facecam-pip.active{display:flex;}
+#arena-facecam-pip .pip-ring{
+  position:absolute;inset:-6px;border-radius:50%;
+  border:2px solid rgba(56,189,248,0.78);
+  pointer-events:none;
+  transition:transform 0.08s linear, opacity 0.1s linear;
+}
+#arena-facecam-video{
+  width:100%;height:100%;border-radius:50%;object-fit:cover;transform:scaleX(-1);
+  display:block;
+}
+.pip-live-badge{
+  position:absolute;bottom:-7px;left:50%;transform:translateX(-50%);
+  background:linear-gradient(90deg,#16a34a,#22c55e);
+  color:#fff;font-size:8px;font-weight:900;
+  padding:1px 7px;border-radius:999px;border:1px solid #fff;
+  white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,0.8);
+}
+.pip-close-mini{
+  position:absolute;top:-4px;right:-4px;width:20px;height:20px;border-radius:50%;
+  background:rgba(15,23,42,0.92);border:1px solid rgba(255,255,255,0.4);
+  color:#fff;font-size:11px;font-weight:900;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+}
 </style>
 </head>
 <body>
@@ -2606,6 +2649,12 @@ body.beast-horror #horror-vignette{
               <div class="ba-sub" id="ba-sub">موجة أضواء ذهبية تملأ الساحة الآن ✨</div>
             </div>
             <div id="battle-streak-banner">🌟 تألق ثلاثي ذهبي!</div>
+            <div id="arena-facecam-pip" title="اسحب لتحريك كاميرا المذيع — وجودك المباشر يحمي البث من تقييد الأصالة">
+              <div class="pip-ring" id="pip-voice-ring"></div>
+              <video id="arena-facecam-video" autoplay playsinline muted></video>
+              <span class="pip-live-badge">🎙️ مباشر</span>
+              <button class="pip-close-mini" id="btn-pip-close" title="إخفاء">×</button>
+            </div>
             <div class="battle-bottom-hint" id="battle-bottom-hint" style="display:none !important"></div>
           </div>
         </div>
@@ -2813,8 +2862,8 @@ body.beast-horror #horror-vignette{
             <input type="checkbox" id="chk-safezone" checked>
           </label>
           <div class="slider-row">
-            <span>هامش الشريط العلوي لتيك توك: <b id="lbl-safetop">10%</b></span>
-            <input type="range" id="rng-safetop" min="0" max="18" value="10">
+            <span>هامش الشريط العلوي لتيك توك: <b id="lbl-safetop">14%</b></span>
+            <input type="range" id="rng-safetop" min="0" max="24" value="14">
           </div>
           <div class="slider-row">
             <span>هامش منطقة التعليقات بالأسفل: <b id="lbl-safebot">24%</b></span>
@@ -3911,6 +3960,8 @@ async function scanAndStartAudioInterface(deviceId = '') {
       const rms = Math.sqrt(sum / dataArr.length);
       const pct = Math.min(100, Math.round(rms * 380));
       document.getElementById('mic-meter-fill').style.width = pct + '%';
+  const pipRing = document.getElementById('pip-voice-ring');
+  if (pipRing) pipRing.style.transform = `scale(${(1 + Math.min(0.28, pct / 280)).toFixed(3)})`;
 
       // Auto-Ducking: Smoothly lower BGM when host speaks into mic!
       if (state.autoDucking && bgmPlaying) {
@@ -3963,7 +4014,7 @@ const state = {
   autoDucking: true,
   micMonitor: false,
   safeZone: true,
-  safeTop: 10,
+  safeTop: 14,
   safeBottom: 24,
   orientMode: 'portrait',
   account: 'monsurgani',
@@ -4433,8 +4484,10 @@ const battleState = {
   popups: [],
   bolts: [],
   rings: [],
-  meteors: [],            // Falling burning meteors
-  bombTargets: [],        // Glowing red strike zones
+  meteors: [],            // Falling star showers
+  bombTargets: [],        // Golden festival zones
+  siphonBeams: [],        // Active gift energy-siphon beams
+  siphonOrbs: [],         // Energy droplets flowing from surrounding players into gifter
   spriteCache: new Map(), // Pre-clipped 96x96 offscreen circular canvases (Zero ctx.clip lag!)
   flagCache: new Map(),
   grid: new Map(),        // O(N) Spatial Hash Grid
@@ -4733,12 +4786,13 @@ function getCrowdScaleFactor() {
   return 1.0;
 }
 
-function calcFighterRadius(hp, tapBonusR = 0) {
+function calcFighterRadius(hp, tapBonusR = 0, drainShrink = 0) {
   const sc = getCrowdScaleFactor();
-  // حجم ممتلئ وواضح + نمو فوري ومستمر مع كل كبسة بدون تلاشي!
-  const base = (15.5 + Math.log10(Math.max(10, hp + 10)) * 6.8) * sc + Math.min(44, Math.max(0, tapBonusR)) * sc;
-  const maxR = Math.min(68 * sc + 12, Math.max(38, Math.min(battleState.w, battleState.h) * 0.185));
-  return Math.max(15.5, Math.min(maxR, base));
+  // الحجم الأساسي متوازن + التضخم الحقيقي يأتي من التكبيس وسحب الطاقة (ويصغر تدريجياً عند التوقف أو السحب!)
+  const hpPart = Math.log10(Math.max(10, Math.min(800, hp) + 10)) * 4.4;
+  const raw = (14.5 + hpPart + Math.min(48, Math.max(0, tapBonusR)) - Math.min(18, Math.max(0, drainShrink))) * sc;
+  const maxR = Math.min(72 * sc + 12, Math.max(40, Math.min(battleState.w, battleState.h) * 0.195));
+  return Math.max(11.5, Math.min(maxR, raw));
 }
 
 function getJoinSpotlightRadius() {
@@ -4799,12 +4853,22 @@ function addBattleBolt(x1, y1, x2, y2, color = '#38bdf8') {
 }
 
 function addBattlePopup(x, y, text, color = '#fde047', scale = 1.0) {
-  if (battleState.popups.length >= 24) battleState.popups.shift();
+  // منع تكدس النصوص العائمة فوق بعضها لمظهر احترافي نظيف
+  for (let i = battleState.popups.length - 1; i >= 0; i--) {
+    const p = battleState.popups[i];
+    if (Math.hypot(p.x - x, p.y - y) < 30 && p.life > p.maxLife * 0.45) {
+      if (scale <= p.scale) return;
+      battleState.popups.splice(i, 1);
+      break;
+    }
+  }
+  if (battleState.popups.length >= 9) battleState.popups.shift();
   battleState.popups.push({
-    x: x + (Math.random() - 0.5) * 14,
-    y, text, color, scale,
-    vy: -46 - Math.random() * 18,
-    life: 0.74, maxLife: 0.74
+    x: Math.max(36, Math.min((battleState.w || 360) - 36, x + (Math.random() - 0.5) * 10)),
+    y: Math.max(34, y),
+    text, color, scale,
+    vy: -42 - Math.random() * 14,
+    life: 0.66, maxLife: 0.66
   });
 }
 
@@ -4826,6 +4890,28 @@ function fireBattleBullet(owner, angle, color = '#fde047', dmg = 10, speed = 410
 // =========================================================================
 // 7-TIER ESCALATING WEAPON ARSENAL (Weak -> Light -> Medium -> Strong -> Heavy -> Mega -> Supernova)
 // =========================================================================
+function activateEnergySiphonWeapon(caster, coins = 1, tier = 1) {
+  if (!caster) return;
+  const nowSec = performance.now() / 1000;
+  const dur = Math.min(14, 5.2 + tier * 1.45);
+  const rad = Math.min(Math.max(battleState.w, battleState.h) * 0.72, 118 + tier * 28 + Math.sqrt(Math.max(1, coins)) * 8);
+  const maxTargets = Math.min(14, 2 + tier * 2);
+  const rate = 15 + tier * 7 + Math.min(40, coins * 0.45);
+
+  caster.siphonUntil = Math.max(caster.siphonUntil || 0, nowSec + dur);
+  caster.siphonRadius = Math.max(caster.siphonRadius || 0, rad);
+  caster.siphonMaxTargets = Math.max(caster.siphonMaxTargets || 3, maxTargets);
+  caster.siphonRate = Math.max(caster.siphonRate || 18, rate);
+  caster.siphonTier = Math.max(caster.siphonTier || 1, tier);
+  caster.siphonTick = 0;
+  caster.lastTapAt = nowSec;
+  caster.shakePower = Math.max(caster.shakePower || 0, 9.5 + tier * 1.2);
+  caster.tapBounce = 1.0;
+  caster.tapBonusR = Math.min(48, (caster.tapBonusR || 0) + 4.5 + tier * 1.6);
+  caster.drainShrink = 0;
+  addBattleRing(caster.x, caster.y, rad * 0.75, '#fde047');
+}
+
 function equipBattleWeaponByTier(caster, coins = 1, forcedWeapon = '') {
   if (!caster) return;
   const nowSec = performance.now() / 1000;
@@ -4840,7 +4926,11 @@ function equipBattleWeaponByTier(caster, coins = 1, forcedWeapon = '') {
     else                   w = 'gun';
   }
 
-  caster.powerGlow = 1.8;
+  const tierMap = { gun: 1, tesla: 2, saw: 3, laser: 4, meteor: 5, bombard: 6, supernova: 7 };
+  const tier = tierMap[w] || 1;
+  caster.powerGlow = 1.9;
+  // كل هدية تفعّل فوراً سلاح سحب الطاقة الذي يصغّر المحيطين ويكبّر صاحب الهدية!
+  activateEnergySiphonWeapon(caster, coins, tier);
 
   if (w === 'gun') {
     // TIER 1 (1-4 coins): Rapid-Fire 360 Plasma Blaster Turret
@@ -4848,7 +4938,7 @@ function equipBattleWeaponByTier(caster, coins = 1, forcedWeapon = '') {
     caster.gunTick = 0;
     sfxWeaponGun(3);
     addBattleRing(caster.x, caster.y, caster.r * 2.4, '#fde047');
-    showBattleAlertBanner(`✨ نجوم متلألئة — ${caster.name}!`, 'موجات أضواء سريعة تنير الساحة!', true, 1800);
+    showBattleAlertBanner(`🧲 سلاح سحب الطاقة — ${caster.name}!`, 'يسحب طاقة المحيطين فيكبر هو وهم يصغرون! ✨', true, 2100);
     return;
   }
 
@@ -5173,7 +5263,13 @@ function spawnOrPowerBattleFighter(userKey, opts = {}) {
       country: rRec.country,
       hp: startHp, maxHp: Math.max(startHp, rRec.maxHp),
       tapBonusR: initTapBonus,
-      tapBounce: opts.tapGrow ? 1.0 : 0,
+      drainShrink: 0,
+      tapBounce: (opts.tapGrow || isShareDouble || coins > 0) ? 1.0 : 0,
+      shakePower: coins > 0 ? 11.0 : (isShareDouble ? 8.0 : (opts.tapGrow ? 5.0 : 0)),
+      lastTapAt: nowSec,
+      comboCount: opts.tapGrow ? 1 : 0,
+      comboUntil: opts.tapGrow ? (nowSec + 2.8) : 0,
+      siphonUntil: 0, siphonRadius: 130, siphonMaxTargets: 3, siphonRate: 18, siphonTier: 1, siphonTick: 0,
       r: rad, targetR: rad,
       x: spawnX, y: spawnY,
       vx: Math.cos(angle) * spd, vy: Math.sin(angle) * spd,
@@ -5231,13 +5327,29 @@ function spawnOrPowerBattleFighter(userKey, opts = {}) {
       }
       rRec.hp = f.hp;
       if (f.hp > f.maxHp) { f.maxHp = f.hp; rRec.maxHp = f.hp; }
+      // تحديث آخر وقت تفاعل + الارتجاج التفاعلي الفوري مع التكبيس والمشاركة والهدايا!
+      f.lastTapAt = nowSec;
+      f.drainShrink = Math.max(0, (f.drainShrink || 0) - (coins > 0 ? 18 : isShareDouble ? 10 : 4));
+
       if (opts.tapGrow) {
-        // كل كبسة تزيد حجمه بشكل دائم وملحوظ جداً!
-        f.tapBonusR = Math.min(44, (f.tapBonusR || 0) + Number(opts.tapGrowAmt || 2.8));
+        f.tapBonusR = Math.min(48, (f.tapBonusR || 0) + Number(opts.tapGrowAmt || 2.8));
         f.tapBounce = 1.0;
+        f.shakePower = Math.max(f.shakePower || 0, 5.5);
+        f.comboCount = (f.comboUntil || 0) > nowSec ? Math.min(99, (f.comboCount || 0) + 1) : 1;
+        f.comboUntil = nowSec + 2.6;
       }
-      f.targetR = calcFighterRadius(f.hp, f.tapBonusR || 0);
-      f.powerGlow = isShareDouble ? 1.8 : (opts.tapGrow ? 1.55 : 1.15);
+      if (isShareDouble) {
+        f.tapBonusR = Math.min(48, (f.tapBonusR || 0) + 9.0);
+        f.tapBounce = 1.0;
+        f.shakePower = Math.max(f.shakePower || 0, 9.5);
+      }
+      if (coins > 0) {
+        f.tapBonusR = Math.min(48, (f.tapBonusR || 0) + Math.min(18, 5 + Math.sqrt(coins) * 2.2));
+        f.tapBounce = 1.0;
+        f.shakePower = Math.max(f.shakePower || 0, 12.5);
+      }
+      f.targetR = calcFighterRadius(f.hp, f.tapBonusR || 0, f.drainShrink || 0);
+      f.powerGlow = isShareDouble ? 1.85 : (coins > 0 ? 2.0 : (opts.tapGrow ? 1.55 : 1.15));
       f.coins = rRec.coins;
 
       const boostAngle = Math.atan2(f.vy, f.vx) || (Math.random() * Math.PI * 2);
@@ -5284,15 +5396,17 @@ function handleBattleKnockout(killer, victim) {
     else killer.streak = 1;
     killer.streakAt = nowMs;
 
-    if (killer.streak === 2) {
-      showBattleStreakBanner(`🌟 تألق مزدوج — ${killer.name}!`, false);
-      sfxKillstreak(1);
-    } else if (killer.streak === 3) {
-      showBattleStreakBanner(`✨ ثلاثية ذهبية — ${killer.name}! 🌟`, true);
-      sfxKillstreak(2);
-    } else if (killer.streak === 5 || (killer.streak > 5 && killer.streak % 5 === 0)) {
-      showBattleStreakBanner(`👑 نجم أسطوري (${killer.streak}×) — ${killer.name}!`, true);
-      sfxKillstreak(3);
+    if (!killer.isBot) {
+      if (killer.streak === 2) {
+        showBattleStreakBanner(`🌟 تألق مزدوج — ${killer.name}!`, false);
+        sfxKillstreak(1);
+      } else if (killer.streak === 3) {
+        showBattleStreakBanner(`✨ ثلاثية ذهبية — ${killer.name}! 🌟`, true);
+        sfxKillstreak(2);
+      } else if (killer.streak === 5 || (killer.streak > 5 && killer.streak % 5 === 0)) {
+        showBattleStreakBanner(`👑 نجم أسطوري (${killer.streak}×) — ${killer.name}!`, true);
+        sfxKillstreak(3);
+      }
     }
 
     const kr = battleState.roster.get(killer.key);
@@ -5421,6 +5535,8 @@ function seedBattleArena(useDemoBots = false, forceWarmup = false, clearReal = f
   battleState.rings = [];
   battleState.meteors = [];
   battleState.bombTargets = [];
+  battleState.siphonBeams = [];
+  battleState.siphonOrbs = [];
   battleState.stormRadius = Math.max(battleState.w, battleState.h) * 0.85;
 
   const seenReal = new Set();
@@ -5576,16 +5692,35 @@ function stepBattlePhysics(dt) {
   const cx = W * 0.5, cy = H * 0.52;
   const deadPairs = [];
 
-  // 1. Move fighters + Active Weapons Tick (Gun Bullets, Tesla Zaps, Sawblade Spin, Laser Beams)
+  // 1. Move fighters + Gradual Shrink on Idle + Reactive Shake + Active Energy Siphon Weapon!
+  battleState.siphonBeams = [];
   for (let i = 0; i < count; i++) {
     const f = arr[i];
     const inSpotlight = (f.spotlightUntil || 0) > nowSec;
-    if (f.tapBounce > 0) f.tapBounce = Math.max(0, f.tapBounce - dt * 4.2);
-    // لا يوجد نقصان في tapBonusR — كلما كبّس المشاهد يكبر ويبقى كبيراً!
+    const isSiphoning = (f.siphonUntil || 0) > nowSec;
+    if (f.tapBounce > 0) f.tapBounce = Math.max(0, f.tapBounce - dt * 4.6);
+    if (f.shakePower > 0) f.shakePower = Math.max(0, f.shakePower - dt * 16.5);
+    if ((f.comboUntil || 0) <= nowSec) f.comboCount = 0;
+
+    // 1A. التصغير التدريجي عند التوقف عن التكبيس (بعد ثانيتين من الخمول يصغر بنعومة!)
+    const idleSec = nowSec - (f.lastTapAt || 0);
+    if (!inSpotlight && !isSiphoning && idleSec > 2.0) {
+      if ((f.tapBonusR || 0) > 0) {
+        const shrinkSpeed = Math.min(7.5, 2.6 + (f.tapBonusR * 0.08));
+        f.tapBonusR = Math.max(0, f.tapBonusR - dt * shrinkSpeed);
+      }
+      if (!f.isBot && f.hp > 28 && idleSec > 3.2) {
+        f.hp = Math.max(25, f.hp - Math.max(2.0, (f.hp - 25) * 0.075) * dt);
+      }
+    }
+    // تعافي بطيء من أثر سلاح التصغير بعد انتهاء السحب
+    if ((f.drainShrink || 0) > 0) {
+      f.drainShrink = Math.max(0, f.drainShrink - dt * 1.4);
+    }
+
     if (inSpotlight) {
       f.targetR = getJoinSpotlightRadius();
       f.r += (f.targetR - f.r) * Math.min(1, dt * 8.5);
-      // حركة طفو ناعمة ومميزة في مركز الانتباه
       const wobbleX = Math.sin(nowSec * 3.1 + i) * 5;
       const wobbleY = Math.cos(nowSec * 2.6 + i) * 4;
       f.x += ((f.spotX + wobbleX) - f.x) * Math.min(1, dt * 8);
@@ -5595,8 +5730,72 @@ function stepBattlePhysics(dt) {
       if (f.powerGlow > 0) f.powerGlow = Math.max(0.5, f.powerGlow - dt * 0.4);
       continue;
     }
-    f.targetR = calcFighterRadius(Math.max(12, f.hp), f.tapBonusR || 0);
-    f.r += (f.targetR - f.r) * Math.min(1, dt * 6.5);
+    f.targetR = calcFighterRadius(Math.max(10, f.hp), f.tapBonusR || 0, f.drainShrink || 0);
+    f.r += (f.targetR - f.r) * Math.min(1, dt * 6.8);
+
+    // 1B. سلاح سحب الطاقة المغناطيسي للهدية: يصغّر المحيطين ويسحب طاقتهم ويكبّر صاحب الهدية!
+    if (state.roundActive && isSiphoning) {
+      f.lastTapAt = nowSec;
+      const sRad = Math.max(f.r + 95, f.siphonRadius || 155);
+      const maxT = f.siphonMaxTargets || 4;
+      let drainedCount = 0;
+      let totalStolenHp = 0;
+
+      const nearby = [];
+      for (let k = 0; k < count; k++) {
+        const o = arr[k];
+        if (o.key === f.key || (o.spotlightUntil || 0) > nowSec) continue;
+        const dx = o.x - f.x, dy = o.y - f.y;
+        const d = Math.hypot(dx, dy);
+        if (d < sRad + o.r && d > 1) nearby.push({ o, d, dx, dy });
+      }
+      nearby.sort((a, b) => a.d - b.d);
+
+      for (let n = 0; n < Math.min(maxT, nearby.length); n++) {
+        const { o, d, dx, dy } = nearby[n];
+        const drainHp = (f.siphonRate || 22) * dt;
+        const canTake = Math.max(0, o.hp - 10);
+        const taken = Math.min(canTake, drainHp);
+        if (taken > 0) {
+          o.hp -= taken;
+          totalStolenHp += taken;
+        }
+        // تصغير فوري وواضح للمحيطين!
+        o.tapBonusR = Math.max(0, (o.tapBonusR || 0) - dt * 11.5);
+        o.drainShrink = Math.min(16, (o.drainShrink || 0) + dt * 9.5);
+        o.shakePower = Math.max(o.shakePower || 0, 3.6);
+        o.hitFlash = Math.max(o.hitFlash || 0, 0.35);
+        // جذب مغناطيسي لطيف نحو هالة السحب
+        o.vx -= (dx / d) * 32 * dt;
+        o.vy -= (dy / d) * 32 * dt;
+
+        battleState.siphonBeams.push({
+          x1: o.x, y1: o.y, x2: f.x, y2: f.y,
+          color: (f.siphonTier || 1) >= 4 ? '#fde047' : '#38bdf8'
+        });
+        if (Math.random() < 0.36 && battleState.siphonOrbs.length < 75) {
+          battleState.siphonOrbs.push({
+            x: o.x, y: o.y,
+            tx: f.x, ty: f.y,
+            targetKey: f.key,
+            t: 0,
+            color: Math.random() < 0.5 ? '#fde047' : '#38bdf8'
+          });
+        }
+        drainedCount++;
+      }
+
+      if (drainedCount > 0) {
+        const gainHp = Math.max(drainedCount * 6 * dt, totalStolenHp * 0.95);
+        f.hp += gainHp;
+        if (f.hp > f.maxHp) f.maxHp = f.hp;
+        // صاحب الهدية يكبر بوضوح أثناء سحب الطاقة!
+        f.tapBonusR = Math.min(48, (f.tapBonusR || 0) + dt * (2.8 + drainedCount * 0.65));
+        f.powerGlow = Math.max(f.powerGlow || 0, 1.45);
+        const rRecF = battleState.roster.get(f.key);
+        if (rRecF) { rRecF.hp = f.hp; rRecF.maxHp = Math.max(rRecF.maxHp, f.hp); }
+      }
+    }
     f.weaponAngle = (f.weaponAngle || 0) + dt * 5.8;
     if (f.hitFlash > 0) f.hitFlash = Math.max(0, f.hitFlash - dt * 3.2);
     if (f.powerGlow > 0) f.powerGlow = Math.max(0, f.powerGlow - dt * 1.3);
@@ -5894,6 +6093,16 @@ function stepBattlePhysics(dt) {
     pop.life -= dt;
     if (pop.life <= 0) battleState.popups.splice(i, 1);
   }
+  // تحريك كرات الطاقة المسحوبة من المحيطين إلى داخل صاحب الهدية!
+  for (let i = battleState.siphonOrbs.length - 1; i >= 0; i--) {
+    const so = battleState.siphonOrbs[i];
+    so.t += dt * 3.1;
+    const owner = battleState.fighters.get(so.targetKey);
+    if (owner) { so.tx = owner.x; so.ty = owner.y; }
+    if (so.t >= 1) {
+      battleState.siphonOrbs.splice(i, 1);
+    }
+  }
 }
 
 // Fast Vector Glowing 5-Pointed Golden Star Renderer (100% Family-Friendly Arcade!)
@@ -5994,17 +6203,59 @@ function drawBattleArena() {
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
 
+  // 0. أشعة سلاح سحب الطاقة المغناطيسي (تمتد من المحيطين إلى صاحب الهدية!)
+  if (battleState.siphonBeams && battleState.siphonBeams.length) {
+    ctx.save();
+    for (const sb of battleState.siphonBeams) {
+      const grad = ctx.createLinearGradient(sb.x1, sb.y1, sb.x2, sb.y2);
+      grad.addColorStop(0, 'rgba(56,189,248,0.18)');
+      grad.addColorStop(0.55, sb.color);
+      grad.addColorStop(1, 'rgba(253,224,71,0.92)');
+      ctx.beginPath();
+      ctx.moveTo(sb.x1, sb.y1);
+      ctx.lineTo(sb.x2, sb.y2);
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 3.2;
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
   for (let i = 0; i < drawOrder.length; i++) {
     const f = drawOrder[i];
     const isKing = f.key === leaderKey && f.hp > 0;
     const isQueen = f.key === queenKey && f.hp > 0;
-    const bounceScale = f.tapBounce > 0 ? (1 + Math.sin(f.tapBounce * Math.PI) * 0.18) : 1;
+    const bounceWave = f.tapBounce > 0 ? Math.sin(f.tapBounce * Math.PI) : 0;
+    const bounceScale = 1 + bounceWave * 0.18;
     const r = f.r * bounceScale;
+    // ارتجاج تفاعلي حيوي مع التكبيس والمشاركة والهدايا (أو أثناء سحب الطاقة منه!)
+    const spwr = f.shakePower || 0;
+    const shX = spwr > 0.15 ? Math.cos(nowPerf * 0.095 + i * 2.1) * spwr : 0;
+    const shY = spwr > 0.15 ? Math.sin(nowPerf * 0.115 + i * 1.7) * spwr : 0;
+    const origX = f.x, origY = f.y;
+    f.x = origX + shX;
+    f.y = origY + shY;
+
     const hasSaw = f.sawUntil > nowSec;
     const hasLaser = f.laserUntil > nowSec;
     const hasTesla = f.teslaUntil > nowSec;
     const hasGun = f.gunUntil > nowSec;
     const isSuper = f.supernovaUntil > nowSec;
+    const isSiphoning = (f.siphonUntil || 0) > nowSec;
+
+    // 0B. هالة دوّامة سحب الطاقة حول صاحب الهدية
+    if (isSiphoning) {
+      const sRad = Math.max(r + 40, Math.min(f.siphonRadius || 140, 220));
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, sRad, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(253,224,71,0.45)';
+      ctx.lineWidth = 2.0;
+      ctx.setLineDash([10, 8]);
+      ctx.lineDashOffset = -nowPerf * 0.07;
+      ctx.stroke();
+      ctx.restore();
+    }
 
     // 1. Twin Neon Laser Scythes (rendered behind orb)
     if (hasLaser) {
@@ -6172,6 +6423,38 @@ function drawBattleArena() {
       ctx.fillStyle = '#fda4af';
       ctx.fillText(line2, 0, 10);
       ctx.restore();
+    }
+
+    // شارة كومبو التكبيس المتواصل (تظهر فقط أثناء التفاعل السريع بدون أي نص تحريضي!)
+    if (!inSpotlight && (f.comboCount || 0) >= 3 && (f.comboUntil || 0) > nowSec) {
+      ctx.font = '900 10.5px Cairo, sans-serif';
+      ctx.fillStyle = '#fde047';
+      ctx.strokeStyle = 'rgba(0,0,0,0.92)';
+      ctx.lineWidth = 2.6;
+      const cTxt = `⚡×${f.comboCount}`;
+      ctx.strokeText(cTxt, f.x, f.y - r - 9);
+      ctx.fillText(cTxt, f.x, f.y - r - 9);
+    }
+
+    // استعادة الإحداثي الفيزيائي الحقيقي بعد رسم الارتجاج
+    f.x = origX;
+    f.y = origY;
+  }
+
+  // كرات الطاقة المتدفقة من المحيطين نحو صاحب الهدية!
+  if (battleState.siphonOrbs && battleState.siphonOrbs.length) {
+    for (const so of battleState.siphonOrbs) {
+      const t = Math.min(1, Math.max(0, so.t));
+      const ox = so.x + (so.tx - so.x) * t;
+      const oy = so.y + (so.ty - so.y) * t - Math.sin(t * Math.PI) * 14;
+      ctx.beginPath();
+      ctx.arc(ox, oy, 4.2 * (1 - t * 0.35), 0, Math.PI * 2);
+      ctx.fillStyle = so.color;
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(ox, oy, 2.0, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
     }
   }
 
@@ -8417,9 +8700,9 @@ document.getElementById('battle-canvas').addEventListener('pointerdown', e => {
     country: cc,
     hpGain: 24,
     tapGrow: true,
-    tapGrowAmt: 1.9,
+    tapGrowAmt: 2.8,
     isBot: false,
-    popLabel: '⚡ +24'
+    popLabel: '✨ +24'
   });
   if (grown) {
     if (!targetOrb && Math.hypot(grown.x - x, grown.y - y) > 400) {
@@ -8570,19 +8853,25 @@ function applyCamDockVisibility() {
 }
 async function toggleHostLiveCamera() {
   const video = document.getElementById('host-cam-video');
+  const pipWrap = document.getElementById('arena-facecam-pip');
+  const pipVideo = document.getElementById('arena-facecam-video');
   const frame = document.getElementById('host-cam-frame');
   const btn = document.getElementById('btn-toggle-livecam');
+  const topBtn = document.getElementById('btn-cam-dock');
   if (hostCamStream) {
     hostCamStream.getTracks().forEach(t => t.stop());
     hostCamStream = null;
     if (video) { video.srcObject = null; video.classList.remove('live-on'); }
+    if (pipVideo) pipVideo.srcObject = null;
+    if (pipWrap) pipWrap.classList.remove('active');
     if (frame) frame.classList.remove('has-video');
     if (btn) btn.textContent = 'تشغيل 📷';
+    if (topBtn) topBtn.classList.remove('cam-active');
     showToast('📷 تم إيقاف الكاميرا الأمامية');
     return;
   }
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-    showToast('⚠️ استخدم نافذة الكاميرا كإطار لفقاعة كاميرا تيك توك');
+    showToast('⚠️ فعّل الكاميرا الأمامية من تطبيق تيك توك أثناء البث');
     return;
   }
   try {
@@ -8591,21 +8880,51 @@ async function toggleHostLiveCamera() {
       audio: false
     });
     if (video) { video.srcObject = hostCamStream; video.classList.add('live-on'); video.play().catch(()=>{}); }
+    if (pipVideo && pipWrap) {
+      pipVideo.srcObject = hostCamStream;
+      pipWrap.classList.add('active');
+      pipVideo.play().catch(()=>{});
+    }
     if (frame) frame.classList.add('has-video');
     if (btn) btn.textContent = 'إيقاف 📷';
-    showToast('✅ تم تشغيل الكاميرا المباشرة داخل الإطار الملكي!');
+    if (topBtn) topBtn.classList.add('cam-active');
+    showToast('✅ تم تشغيل كاميرا المذيع العائمة داخل الساحة (درع الأصالة مفعّل!)');
   } catch (err) {
-    showToast('📷 يمكنك وضع فقاعة كاميرا تيك توك فوق هذا الإطار أو منح إذن الكاميرا');
+    showToast('📷 امنح المتصفح إذن الكاميرا أو افتح فقاعة الكاميرا من تيك توك مباشرة');
   }
 }
 
+// سحب نافذة كاميرا المذيع العائمة لأي مكان داخل الساحة
+(function initDraggablePip() {
+  const pip = document.getElementById('arena-facecam-pip');
+  const closeBtn = document.getElementById('btn-pip-close');
+  if (!pip) return;
+  if (closeBtn) closeBtn.onclick = e => { e.stopPropagation(); toggleHostLiveCamera(); };
+  let dragging = false, sx = 0, sy = 0, startL = 0, startT = 0;
+  pip.addEventListener('pointerdown', e => {
+    if (e.target === closeBtn) return;
+    dragging = true;
+    const pr = pip.parentElement.getBoundingClientRect();
+    const r = pip.getBoundingClientRect();
+    sx = e.clientX; sy = e.clientY;
+    startL = r.left - pr.left; startT = r.top - pr.top;
+    pip.style.bottom = 'auto';
+    pip.style.left = startL + 'px';
+    pip.style.top = startT + 'px';
+    pip.setPointerCapture(e.pointerId);
+  });
+  pip.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const pr = pip.parentElement.getBoundingClientRect();
+    pip.style.left = Math.max(6, Math.min(pr.width - pip.offsetWidth - 6, startL + (e.clientX - sx))) + 'px';
+    pip.style.top = Math.max(36, Math.min(pr.height - pip.offsetHeight - 6, startT + (e.clientY - sy))) + 'px';
+  });
+  pip.addEventListener('pointerup', () => { dragging = false; });
+})();
+
 document.getElementById('btn-cam-dock').onclick = () => {
-  const dock = document.getElementById('host-cam-dock');
-  if (state.gameMode === 'battle' && dock) {
-    const on = dock.classList.toggle('force-show-battle');
-    dock.classList.toggle('hidden-dock', !on);
-    requestAnimationFrame(resizeBattleCanvas);
-    showToast(on ? '📷 تم إظهار نافذة الكاميرا' : '🙈 تم إخفاء نافذة الكاميرا لتوسيع الحلبة');
+  if (state.gameMode === 'battle') {
+    toggleHostLiveCamera();
     return;
   }
   state.showCamDock = !state.showCamDock;
