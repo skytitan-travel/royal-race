@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#070910">
 <meta name="referrer" content="no-referrer">
-<title>ساحة الأبطال الملكية Pro v24.0 — 3 ألعاب (سباق الخيول + ساحة المصارعة + سلايم بو الملكي)</title>
+<title>ساحة الأبطال الملكية Pro v25.0 — 3 ألعاب (سباق الخيول + ساحة المصارعة + سلايم بو + دليل آمن)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
 <script>
@@ -2808,6 +2808,31 @@ body.game-slime #slime-stage{display:block;}
   padding:3px 8px;border-radius:999px;cursor:pointer;white-space:nowrap;
 }
 .slime-mini-btn:active{transform:scale(0.92);}
+
+/* TIKTOK-SAFE COMPACT FREE-INTERACTION GUIDE INSIDE SLIME BOTTOM HUD (ZERO ENGAGEMENT-BAIT TEXT!) */
+.slime-safe-guide{
+  display:grid;grid-template-columns:repeat(3, minmax(0,1fr));gap:4px;
+  padding-top:3px;
+  border-top:1px solid rgba(255,255,255,0.10);
+  transition:all .2s ease;
+}
+.slime-safe-guide.hidden-guide{display:none !important;}
+.ssg-item{
+  background:rgba(255,255,255,0.055);
+  border:1px solid rgba(255,255,255,0.13);
+  border-radius:8px;padding:2.5px 4px;
+  display:flex;align-items:center;justify-content:center;gap:3px;
+  font-size:9px;font-weight:900;color:#f8fafc;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  text-shadow:0 1px 3px #000;
+}
+.ssg-item b{color:#fde047;font-weight:900;}
+.ssg-item.c-color{border-color:rgba(244,114,182,0.42);}
+.ssg-item.c-tap{border-color:rgba(251,113,133,0.42);}
+.ssg-item.c-share{border-color:rgba(56,189,248,0.42);}
+.slime-chat-tip{
+  transition:opacity .25s ease;
+}
 </style>
 </head>
 <body>
@@ -3078,9 +3103,15 @@ body.game-slime #slime-stage{display:block;}
                     <div class="slime-bar-fill" id="slime-weight-bar" style="width:28%;background:linear-gradient(90deg,#38bdf8,#a855f7,#ec4899);color:#ec4899"></div>
                   </div>
                 </div>
+                <div class="slime-safe-guide" id="slime-safe-guide">
+                  <div class="ssg-item c-color">🎨 <b>اسم لون</b> ← تلوين</div>
+                  <div class="ssg-item c-tap">❤️ <b>لمسة</b> ← عجن بو</div>
+                  <div class="ssg-item c-share">↗️ <b>دعوة</b> ← درع 10ث</div>
+                </div>
               </div>
               <div class="slime-color-hint">
-                <div class="slime-chat-tip">🎨 اكتب اسم لون بالتعليقات (وردي، أزرق، ذهبي، أخضر، بنفسجي...) لتلوين بو فوراً!</div>
+                <div class="slime-chat-tip" id="slime-chat-tip">🎨 اكتب اسم لون (وردي، أزرق، ذهبي، أخضر...) لتغيير لون بو!</div>
+                <button class="slime-mini-btn" id="btn-slime-guide-toggle" title="إخفاء / إظهار دليل اللعب">📋</button>
                 <button class="slime-mini-btn" id="btn-slime-knead" title="دغدغة وعجن بو">🖐️ عجن</button>
                 <button class="slime-mini-btn" id="btn-slime-reset" title="جولة بو جديدة">🔄 جديد</button>
               </div>
@@ -10919,6 +10950,33 @@ if (_slimeReset) _slimeReset.onclick = () => {
   updateTimerUI();
   showToast('🫧 تم تجهيز سلايم بو جديد!');
 };
+
+// Safe Guide Toggle + Smooth Rotating Game-Native Tips (No Static Engagement-Bait Text!)
+const _slimeGuideBtn = document.getElementById('btn-slime-guide-toggle');
+if (_slimeGuideBtn) _slimeGuideBtn.onclick = () => {
+  const g = document.getElementById('slime-safe-guide');
+  if (!g) return;
+  const hidden = g.classList.toggle('hidden-guide');
+  showToast(hidden ? '🙈 تم إخفاء دليل اللعب السريع' : '📋 تم إظهار دليل اللعب الآمن');
+};
+const SLIME_SAFE_TIPS = [
+  '🎨 اكتب اسم لون (وردي، أزرق، ذهبي، أخضر...) لتلوين بو فوراً!',
+  '❤️ اللمسات المتواصلة تعجن بو وتزيد تماسكه وحجمه!',
+  '🛡️ دعوة الأصدقاء تفعّل درعاً ذهبياً يحمي بو 10 ثوانٍ!',
+  '👑 كلما زاد وزن بو يتطور مستواه ويلبس نظارة ثم التاج الذهبي!'
+];
+let _slimeTipIdx = 0;
+setInterval(() => {
+  if (state.gameMode !== 'slime') return;
+  const el = document.getElementById('slime-chat-tip');
+  if (!el) return;
+  _slimeTipIdx = (_slimeTipIdx + 1) % SLIME_SAFE_TIPS.length;
+  el.style.opacity = '0.25';
+  setTimeout(() => {
+    el.textContent = SLIME_SAFE_TIPS[_slimeTipIdx];
+    el.style.opacity = '1';
+  }, 200);
+}, 5500);
 
 // Pou-Slime Test Buttons in Settings (blocked during real Live so real stats stay 100% pure!)
 const _bindSlimeTest = (id, act, coins) => {
