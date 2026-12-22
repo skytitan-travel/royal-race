@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#070910">
 <meta name="referrer" content="no-referrer">
-<title>ساحة الأبطال الملكية Pro v25.0 — 3 ألعاب (سباق الخيول + ساحة المصارعة + سلايم بو + دليل آمن)</title>
+<title>ساحة الأبطال الملكية Pro v26.0 — 4 ألعاب + المحرك النفسي (خيول + مصارعة + سلايم بو + المكبس الهيدروليكي)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
 <script>
@@ -2833,6 +2833,252 @@ body.game-slime #slime-stage{display:block;}
 .slime-chat-tip{
   transition:opacity .25s ease;
 }
+
+/* =========================================================================
+   v26.0 PSYCHOLOGICAL RETENTION ENGINE (GLOBAL FEVER x2 + NEAR-MISS + SHAKE)
+   + GAME 4: HYDRAULIC PRESS & ROYAL DIAMOND VAULT (FULL-SCREEN, TIKTOK-SAFE)
+   ========================================================================= */
+
+.track-shell{
+  will-change:transform;
+  transition:box-shadow .28s ease, border-color .28s ease;
+}
+.track-shell.psych-fever-on{
+  border-color:#fde047 !important;
+  box-shadow:0 0 0 2px rgba(253,224,71,0.9), 0 0 34px rgba(250,204,21,0.72), inset 0 0 28px rgba(245,158,11,0.34) !important;
+  animation:feverBorderPulse 0.85s ease-in-out infinite alternate;
+}
+.track-shell.psych-nearmiss-on:not(.psych-fever-on){
+  border-color:#fb923c !important;
+  box-shadow:0 0 0 1.8px rgba(251,146,60,0.85), 0 0 28px rgba(249,115,22,0.58), inset 0 0 26px rgba(234,88,12,0.28) !important;
+}
+@keyframes feverBorderPulse{
+  from{box-shadow:0 0 0 1.6px rgba(253,224,71,0.78), 0 0 22px rgba(250,204,21,0.52), inset 0 0 18px rgba(245,158,11,0.25);}
+  to{box-shadow:0 0 0 2.4px rgba(255,251,235,0.98), 0 0 40px rgba(250,204,21,0.92), inset 0 0 32px rgba(245,158,11,0.45);}
+}
+
+#psych-fever-strip{
+  position:absolute;top:0;left:0;right:0;height:5px;z-index:34;
+  background:rgba(6,9,18,0.68);pointer-events:none;overflow:hidden;
+}
+#psych-fever-fill{
+  height:100%;width:0%;
+  background:linear-gradient(90deg, #38bdf8, #a855f7, #f59e0b, #fef08a);
+  box-shadow:0 0 12px rgba(250,204,21,0.85);
+  transition:width .24s ease;
+}
+.track-shell.psych-fever-on #psych-fever-fill{
+  background:linear-gradient(90deg, #fde047, #fffbeb, #f97316, #fde047);
+  background-size:200% 100%;
+  animation:feverShimmer 0.7s linear infinite;
+}
+@keyframes feverShimmer{0%{background-position:0 0;}100%{background-position:200% 0;}}
+
+#psych-status-pill{
+  position:absolute;top:9px;left:50%;transform:translateX(-50%) translateY(-10px) scale(0.92);
+  z-index:35;pointer-events:none;opacity:0;
+  padding:2.5px 11px;border-radius:999px;
+  font-size:10px;font-weight:900;color:#fffbeb;white-space:nowrap;
+  max-width:74%;overflow:hidden;text-overflow:ellipsis;
+  background:linear-gradient(90deg, rgba(15,23,42,0.92), rgba(180,83,9,0.94), rgba(15,23,42,0.92));
+  border:1.4px solid #fde047;
+  box-shadow:0 4px 18px rgba(0,0,0,0.7), 0 0 18px rgba(250,204,21,0.55);
+  transition:opacity .22s ease, transform .25s cubic-bezier(0.22,1,0.36,1);
+}
+#psych-status-pill.show{
+  opacity:1;transform:translateX(-50%) translateY(0) scale(1);
+}
+#psych-status-pill.is-fever{
+  background:linear-gradient(90deg, rgba(161,98,7,0.96), rgba(234,88,12,0.96), rgba(202,138,4,0.96));
+  border-color:#fffbeb;
+  box-shadow:0 0 24px rgba(250,204,21,0.92);
+}
+#psych-status-pill.is-nearmiss{
+  background:linear-gradient(90deg, rgba(124,45,18,0.95), rgba(194,65,12,0.95), rgba(124,45,18,0.95));
+  border-color:#fdba74;
+  box-shadow:0 0 22px rgba(249,115,22,0.8);
+}
+#psych-status-pill.is-dethrone{
+  background:linear-gradient(90deg, rgba(88,28,135,0.96), rgba(217,119,6,0.96), rgba(88,28,135,0.96));
+  border-color:#fef08a;
+  box-shadow:0 0 26px rgba(250,204,21,0.95);
+}
+
+/* ===== GAME 4: HYDRAULIC PRESS & ROYAL DIAMOND VAULT (FULL-SCREEN MODE) ===== */
+body.game-vault .hook-banner,
+body.game-vault .engage-row,
+body.game-vault .qjoin-row,
+body.game-vault .podium-card,
+body.game-vault .live-ticker,
+body.game-vault .arena-row,
+body.game-vault #battle-country-bar,
+body.game-vault .finish-line,
+body.game-vault #lanes-stage,
+body.game-vault #battle-stage,
+body.game-vault #slime-stage,
+body.game-vault .auto-esc-btn,
+body.game-vault .manual-mode-btn,
+body.game-vault .transfer-race-btn,
+body.game-vault #blood-drips-top{
+  display:none !important;
+}
+body.game-vault #host-cam-dock:not(.force-show-battle){
+  display:none !important;
+}
+body.game-vault #app{
+  padding:calc(2px + var(--safe-top)) 3px calc(2px + var(--safe-bottom)) 3px !important;
+  gap:2px !important;
+}
+body.game-vault #studio-grid{
+  padding:3px !important;
+  gap:2px !important;
+  border-radius:14px !important;
+}
+body.game-vault #hud-col{
+  gap:2px !important;
+}
+body.game-vault .top-ctrl-bar{
+  min-height:30px !important;
+  padding:1.5px 5px !important;
+  background:linear-gradient(180deg, rgba(16,22,38,0.94), rgba(8,11,20,0.97)) !important;
+}
+body.game-vault .timer-box{
+  font-size:15px !important;
+  min-width:58px !important;
+  padding:0.5px 6px !important;
+  border:1.6px solid #fde047 !important;
+}
+body.game-vault .game-switch-btn{
+  background:linear-gradient(135deg, #0ea5e9, #f59e0b) !important;
+  border-color:#fef08a !important;
+  color:#060912 !important;
+  box-shadow:0 0 14px rgba(56,189,248,0.65) !important;
+}
+
+#vault-stage{
+  display:none;
+  position:absolute;inset:0;
+  overflow:hidden;
+  background:radial-gradient(circle at 50% 42%, #1d2438 0%, #0b0f1c 62%, #04060c 100%);
+}
+body.game-vault #vault-stage{display:block;}
+#vault-canvas{
+  position:absolute;inset:0;width:100%;height:100%;display:block;
+  touch-action:none;cursor:pointer;
+}
+
+.vault-top-right{
+  position:absolute;top:12px;right:7px;z-index:16;
+  max-width:56%;
+  display:flex;flex-direction:column;align-items:flex-end;gap:4px;
+  pointer-events:none;direction:rtl;
+}
+.vault-layer-pill{
+  display:inline-flex;align-items:center;gap:5px;
+  background:rgba(10,14,26,0.82);
+  border:1.3px solid rgba(56,189,248,0.7);
+  border-radius:999px;padding:3px 10px;
+  font-size:10.5px;font-weight:900;color:#fffbeb;
+  backdrop-filter:blur(8px);
+  box-shadow:0 4px 14px rgba(0,0,0,0.52);
+  max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.vault-heat-chip{
+  background:rgba(15,23,42,0.82);
+  border:1px solid rgba(251,146,60,0.55);
+  border-radius:999px;padding:1.5px 8px;
+  font-size:9.2px;font-weight:900;color:#fed7aa;
+  backdrop-filter:blur(6px);white-space:nowrap;
+}
+.vault-heat-chip.is-frozen{
+  border-color:#7dd3fc;color:#bae6fd;background:rgba(12,74,110,0.82);
+}
+.vault-heat-chip.is-molten{
+  border-color:#fde047;color:#fef08a;background:rgba(154,52,18,0.88);
+  box-shadow:0 0 12px rgba(249,115,22,0.75);
+}
+.vault-heroes-strip{
+  display:flex;align-items:center;gap:3px;flex-wrap:wrap;justify-content:flex-end;
+}
+.vault-hero-chip{
+  background:rgba(11,15,28,0.8);
+  border:1px solid rgba(250,204,21,0.52);
+  border-radius:999px;padding:1.5px 7px;
+  font-size:8.6px;font-weight:900;color:#fef08a;
+  backdrop-filter:blur(6px);white-space:nowrap;
+  max-width:118px;overflow:hidden;text-overflow:ellipsis;
+}
+
+#vault-welcome-toast{
+  position:absolute;top:82px;right:8px;z-index:22;
+  max-width:58%;
+  pointer-events:none;opacity:0;
+  transform:translateY(-10px) scale(0.94);
+  transition:opacity .25s ease, transform .28s cubic-bezier(0.22,1,0.36,1);
+  display:flex;align-items:center;gap:6px;direction:rtl;
+  background:linear-gradient(90deg, rgba(15,23,42,0.94), rgba(14,116,144,0.88));
+  border:1.4px solid #38bdf8;border-radius:999px;
+  padding:3.5px 9px 3.5px 7px;
+  box-shadow:0 6px 20px rgba(0,0,0,0.68), 0 0 14px rgba(56,189,248,0.45);
+}
+#vault-welcome-toast.show{
+  opacity:1;transform:translateY(0) scale(1);
+}
+
+#vault-action-banner{
+  position:absolute;top:29%;left:50%;transform:translate(-50%,-50%) scale(0.86);
+  z-index:23;pointer-events:none;opacity:0;
+  max-width:90%;padding:5px 14px;border-radius:999px;
+  background:rgba(15,23,42,0.92);
+  border:1.8px solid #fde047;
+  font-size:12px;font-weight:900;color:#fffbeb;
+  text-shadow:0 2px 6px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  box-shadow:0 0 24px rgba(250,204,21,0.65);
+  transition:opacity .2s ease, transform .24s cubic-bezier(0.22,1,0.36,1);
+}
+#vault-action-banner.show{opacity:1;transform:translate(-50%,-50%) scale(1);}
+#vault-action-banner.is-cryo{
+  background:linear-gradient(90deg, rgba(12,74,110,0.96), rgba(2,132,199,0.96));
+  border-color:#7dd3fc;box-shadow:0 0 26px rgba(56,189,248,0.9);
+}
+#vault-action-banner.is-mega{
+  background:linear-gradient(90deg, rgba(154,52,18,0.96), rgba(217,119,6,0.96));
+  border-color:#fef08a;box-shadow:0 0 28px rgba(250,204,21,0.95);
+}
+
+.vault-bottom-hud{
+  position:absolute;bottom:8px;left:8px;right:8px;z-index:18;
+  display:flex;flex-direction:column;gap:5px;
+  pointer-events:none;direction:rtl;
+}
+.vault-meters-card{
+  background:rgba(10,14,25,0.82);
+  backdrop-filter:blur(9px);
+  border:1.2px solid rgba(255,255,255,0.16);
+  border-radius:13px;
+  padding:6px 10px;
+  display:flex;flex-direction:column;gap:5px;
+  box-shadow:0 6px 22px rgba(0,0,0,0.62);
+}
+.vault-safe-guide{
+  display:grid;grid-template-columns:repeat(3, minmax(0,1fr));gap:4px;
+  padding-top:3px;
+  border-top:1px solid rgba(255,255,255,0.10);
+}
+.vault-safe-guide.hidden-guide{display:none !important;}
+.vault-controls-row{
+  display:flex;align-items:center;justify-content:space-between;gap:5px;
+  pointer-events:auto;
+}
+.vault-chat-tip{
+  flex:1;min-width:0;
+  background:rgba(15,23,42,0.8);
+  border:1px solid rgba(56,189,248,0.45);
+  border-radius:999px;padding:3px 9px;
+  font-size:9.3px;font-weight:900;color:#bae6fd;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  text-align:center;transition:opacity .25s ease;
+}
 </style>
 </head>
 <body>
@@ -3032,7 +3278,9 @@ body.game-slime #slime-stage{display:block;}
 
       <!-- ===== RACE TRACK COLUMN (FINISH LINE LEFT, HORSES GALLOP RIGHT -> LEFT, GIFTS RIGHT) ===== -->
       <div id="track-col">
-        <div class="track-shell">
+        <div class="track-shell" id="track-shell">
+          <div id="psych-fever-strip"><div id="psych-fever-fill"></div></div>
+          <div id="psych-status-pill">🔥 وضع الذروة الذهبية x2!</div>
           <div class="finish-line"></div>
           <div id="lanes-stage"></div>
           <div id="battle-stage">
@@ -3118,7 +3366,67 @@ body.game-slime #slime-stage{display:block;}
             </div>
           </div>
 
-          <!-- Shared Draggable Live Host Face-Cam (Works in BOTH Battle Arena AND Pou-Slime!) -->
+          <!-- ===== GAME 4: HYDRAULIC PRESS & ROYAL DIAMOND VAULT (CLEAN UPPER-LEFT FOR TIKTOK GOAL) ===== -->
+          <div id="vault-stage">
+            <canvas id="vault-canvas"></canvas>
+
+            <div class="vault-top-right">
+              <div class="vault-layer-pill">
+                <span id="vault-layer-icon">🪵</span>
+                <span id="vault-layer-lbl">الطبقة 1/4 — سنديان مدرّع</span>
+              </div>
+              <div class="vault-heat-chip" id="vault-heat-chip">🔥 ضغط 120 طن • الحرارة 18%</div>
+              <div class="vault-heroes-strip" id="vault-heroes-strip">
+                <span class="vault-hero-chip">💎 من سيكسر خزنة الألماس؟</span>
+              </div>
+            </div>
+
+            <div id="vault-welcome-toast">
+              <div class="sw-av" id="vw-av">💎</div>
+              <div class="sw-txt">
+                <div class="sw-nm" id="vw-nm">أهلاً بالبطل!</div>
+                <div class="sw-msg" id="vw-msg">اكتب «كسر» أو «تجميد» واختر فريقك!</div>
+              </div>
+            </div>
+
+            <div id="vault-action-banner">🔥 ضربة مكبس ساحقة!</div>
+
+            <div class="vault-bottom-hud">
+              <div class="vault-meters-card">
+                <div class="slime-meter-row">
+                  <div class="slime-meter-head">
+                    <span>🛡️ متانة الطبقة الحالية: <b id="vault-mat-state">سليمة</b></span>
+                    <b id="vault-hp-pct">100%</b>
+                  </div>
+                  <div class="slime-bar-track">
+                    <div class="slime-bar-fill" id="vault-hp-bar" style="width:100%;background:linear-gradient(90deg,#ef4444,#f59e0b,#22c55e);color:#22c55e"></div>
+                  </div>
+                </div>
+                <div class="slime-meter-row">
+                  <div class="slime-meter-head">
+                    <span>💎 التقدم نحو قلب الألماس <b id="vault-stage-txt">(الطبقة 1 من 4)</b></span>
+                    <b id="vault-pressure-txt">120 طن</b>
+                  </div>
+                  <div class="slime-bar-track">
+                    <div class="slime-bar-fill" id="vault-prog-bar" style="width:0%;background:linear-gradient(90deg,#38bdf8,#a855f7,#fde047);color:#fde047"></div>
+                  </div>
+                </div>
+                <div class="vault-safe-guide" id="vault-safe-guide">
+                  <div class="ssg-item c-color">💬 <b>كسر / تجميد</b></div>
+                  <div class="ssg-item c-tap">❤️ <b>لمسة</b> ← ضغط</div>
+                  <div class="ssg-item c-share">↗️ <b>دعوة</b> ← حرارة 10ث</div>
+                </div>
+              </div>
+              <div class="vault-controls-row">
+                <div class="vault-chat-tip" id="vault-chat-tip">💬 اكتب «كسر» لزيادة الضغط أو «تجميد» لتبريد المكبس وتدعيم الخزنة!</div>
+                <button class="slime-mini-btn" id="btn-vault-guide-toggle" title="إخفاء / إظهار دليل اللعب">📋</button>
+                <button class="slime-mini-btn" id="btn-vault-press" title="ضغطة مكبس فورية">🔨 اضغط</button>
+                <button class="slime-mini-btn" id="btn-vault-reset" title="خزنة جديدة">🔄 جديد</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Shared Draggable Live Host Face-Cam (Works in Battle, Pou-Slime & Hydraulic Press!) -->
           <div id="arena-facecam-pip" title="اسحب لتحريك كاميرا المذيع — وجودك المباشر يحمي البث من تقييد الأصالة">
             <div class="pip-ring" id="pip-voice-ring"></div>
             <video id="arena-facecam-video" autoplay playsinline muted></video>
@@ -3333,13 +3641,14 @@ body.game-slime #slime-stage{display:block;}
           </div>
         </div>
         <div class="card-sec">
-          <h3>🎮 اختيار اللعبة النشطة (3 ألعاب احترافية في نظام واحد)</h3>
-          <div class="btn-row">
+          <h3>🎮 اختيار اللعبة النشطة (4 ألعاب احترافية + المحرك النفسي)</h3>
+          <div class="btn-row" style="flex-wrap:wrap">
             <button class="btn-dark" id="set-game-race">🐎 خيول</button>
             <button class="btn-dark" id="set-game-battle">🌟 مصارعة</button>
             <button class="btn-dark" id="set-game-slime">🫧 سلايم بو</button>
+            <button class="btn-dark" id="set-game-vault">💎 المكبس الهيدروليكي</button>
           </div>
-          <div style="font-size:10.5px;color:#94a3b8">تستفيد الألعاب الثلاث من نفس ربط تيك توك وكاميرا الوجه العائمة والصوت والمؤقت بضغطة واحدة!</div>
+          <div style="font-size:10.5px;color:#94a3b8">تستفيد الألعاب الأربع من نفس ربط تيك توك وكاميرا الوجه العائمة ومحرك الذروة الذهبية x2 وتوتر الحافة!</div>
           <h3 style="margin-top:4px">وضع البث (عمودي / أفقي) وعدد المسارات</h3>
           <div class="btn-row">
             <button class="btn-dark" id="set-portrait">📱 عمودي (9:16)</button>
@@ -3501,6 +3810,15 @@ body.game-slime #slime-stage{display:block;}
             <button class="btn-dark" id="btn-test-slime-water">💧 تخريب ماء</button>
             <button class="btn-dark" id="btn-test-slime-powder">🫰 بودرة وخرز</button>
             <button class="btn-dark" id="btn-test-slime-glue">🍩 غراء ومحلول</button>
+          </div>
+          <div class="btn-row" style="flex-wrap:wrap">
+            <button class="btn-dark" id="btn-test-vault-crush">🌹 ضغط مكبس</button>
+            <button class="btn-dark" id="btn-test-vault-cryo">🧊 تجميد/تدعيم</button>
+            <button class="btn-dark" id="btn-test-vault-heat">🫰 تسخين x3</button>
+            <button class="btn-dark" id="btn-test-vault-mega">🍩 مطرقة ملكية</button>
+          </div>
+          <div class="btn-row">
+            <button class="btn-gold" id="btn-test-fever">🔥 تفعيل وضع الذروة الذهبية x2</button>
           </div>
           <div class="btn-row">
             <button class="btn-gold" id="btn-transfer-from-set">🐎 تحويل نتائج الحلبة للخيول</button>
@@ -7806,10 +8124,13 @@ function triggerSlimeAction(actionType, actor = {}) {
   const { cx, cy, pouR } = getSlimeBowlGeom();
   slimeState.lastInteractAt = nowSec;
 
+  const feverMult = (typeof getPsychFeverMult === 'function') ? getPsychFeverMult() : 1;
+  if (typeof chargePsychFever === 'function') chargePsychFever(Math.min(35, 9 + Math.sqrt(coins) * 4.5));
+  if (typeof triggerStageShake === 'function') triggerStageShake(actionType === 'glue' ? 9 : (actionType === 'water' ? 6 : 4), actionType === 'glue' ? 280 : 160);
   if (actionType === 'protect') {
     // 🌹 وردة (Rose - 1 coin) -> حماية ماء + درع ذهبي
     slimeState.counts.protect++;
-    const boost = Math.min(24, 10 + Math.sqrt(coins) * 3.5);
+    const boost = Math.min(32, (10 + Math.sqrt(coins) * 3.5) * feverMult);
     slimeState.consistency = Math.min(100, slimeState.consistency + boost);
     slimeState.weight = Math.min(slimeState.targetWeight, slimeState.weight + Math.round(15 + coins * 4));
     slimeState.shieldUntil = Math.max(slimeState.shieldUntil, nowSec + 8.0);
@@ -7847,7 +8168,7 @@ function triggerSlimeAction(actionType, actor = {}) {
     // 🫰 قلب أصابع (5 عملات) أو 🌷 روزا (10 عملات) -> بودرة وخرز لامع
     slimeState.counts.powder++;
     const addCons = Math.min(26, 15 + Math.sqrt(coins) * 2.6);
-    const addW = Math.round(50 + coins * 6);
+    const addW = Math.round((50 + coins * 6) * feverMult);
     slimeState.consistency = Math.min(100, slimeState.consistency + addCons);
     slimeState.weight = Math.min(slimeState.targetWeight, slimeState.weight + addW);
     slimeState.happyUntil = nowSec + 4.0;
@@ -7875,7 +8196,7 @@ function triggerSlimeAction(actionType, actor = {}) {
     slimeState.counts.glue++;
     const isMega = coins >= 99;
     const addCons = Math.min(40, 26 + Math.sqrt(coins) * 3);
-    const addW = Math.round(110 + coins * 5.5);
+    const addW = Math.round((110 + coins * 5.5) * feverMult);
     slimeState.consistency = Math.min(100, slimeState.consistency + addCons);
     slimeState.weight = Math.min(slimeState.targetWeight, slimeState.weight + addW);
     slimeState.shieldUntil = Math.max(slimeState.shieldUntil, nowSec + (isMega ? 18.0 : 14.0));
@@ -7893,6 +8214,11 @@ function triggerSlimeAction(actionType, actor = {}) {
     if (coins >= 30) speakArabicAI(`غراء ومحلول ملكي من البطل ${user}!`);
   }
 
+  if (slimeState.consistency <= 24 && typeof triggerPsychNearMiss === 'function') {
+    triggerPsychNearMiss('🚨 خطر الذوبان! بو على وشك التحول لماء — أنقذوه!');
+  } else if (slimeState.weight >= slimeState.targetWeight * 0.85 && typeof triggerPsychNearMiss === 'function') {
+    triggerPsychNearMiss('👑 لحظة التتويج! سلايم بو يقترب من 1000 جم والتاج الملكي!');
+  }
   updateSlimeUI();
   checkSlimeEndCondition();
 }
@@ -8763,14 +9089,15 @@ function stopSlimeLoop() {
 })();
 
 function setGameMode(mode, announce = true) {
-  const target = mode === 'slime' ? 'slime' : (mode === 'battle' ? 'battle' : 'race');
+  const target = mode === 'vault' ? 'vault' : (mode === 'slime' ? 'slime' : (mode === 'battle' ? 'battle' : 'race'));
   state.gameMode = target;
   document.body.classList.toggle('game-battle', target === 'battle');
   document.body.classList.toggle('game-slime', target === 'slime');
+  document.body.classList.toggle('game-vault', target === 'vault');
 
   const swBtn = document.getElementById('btn-switch-game');
   if (swBtn) {
-    swBtn.textContent = target === 'slime' ? '🐎 خيول' : (target === 'battle' ? '🫧 سلايم' : '🌟 ساحة');
+    swBtn.textContent = target === 'vault' ? '🐎 خيول' : (target === 'slime' ? '💎 مكبس' : (target === 'battle' ? '🫧 سلايم' : '🌟 ساحة'));
   }
 
   const ctaPill = document.getElementById('cta-hero-pill');
@@ -8784,7 +9111,7 @@ function setGameMode(mode, announce = true) {
   if (typeof syncButtonStates === 'function') syncButtonStates();
 
   if (state.autoRoundTiming) {
-    const autoSec = target === 'battle' ? 900 : (target === 'slime' ? 300 : 90);
+    const autoSec = target === 'battle' ? 900 : ((target === 'slime' || target === 'vault') ? 300 : 90);
     state.roundDuration = autoSec;
     if (!state.roundActive || state.timeLeft > autoSec || state.timeLeft <= 5) state.timeLeft = autoSec;
     const rngR = document.getElementById('rng-roundsec');
@@ -8794,8 +9121,18 @@ function setGameMode(mode, announce = true) {
     updateTimerUI();
   }
 
-  if (target === 'slime') {
+  if (target === 'vault') {
     stopBattleLoop();
+    stopSlimeLoop();
+    requestAnimationFrame(() => {
+      if (typeof resizeVaultCanvas === 'function') resizeVaultCanvas();
+      if (typeof startVaultLoop === 'function') startVaultLoop();
+      if (typeof updateVaultUI === 'function') updateVaultUI();
+    });
+    if (announce) showToast('💎 تم التبديل إلى: المكبس الهيدروليكي وخزنة الألماس!');
+  } else if (target === 'slime') {
+    stopBattleLoop();
+    if (typeof stopVaultLoop === 'function') stopVaultLoop();
     requestAnimationFrame(() => {
       resizeSlimeCanvas();
       if (!slimeState.nodes.length) resetSlimeBowl(false);
@@ -8805,6 +9142,7 @@ function setGameMode(mode, announce = true) {
     if (announce) showToast('🫧 تم التبديل إلى: سلايم بو الملكي التفاعلي!');
   } else if (target === 'battle') {
     stopSlimeLoop();
+    if (typeof stopVaultLoop === 'function') stopVaultLoop();
     renderScrollingQuickJoin();
     requestAnimationFrame(() => {
       resizeBattleCanvas();
@@ -8818,6 +9156,7 @@ function setGameMode(mode, announce = true) {
   } else {
     stopBattleLoop();
     stopSlimeLoop();
+    if (typeof stopVaultLoop === 'function') stopVaultLoop();
     renderAllLanes();
     renderScrollingQuickJoin();
     renderTop3Podium();
@@ -9487,9 +9826,23 @@ function boostCountry(code, deltaProgress, userName = 'مشاهد', avatar = '',
   let lane = state.lanes.find(l => l.code === code);
   if (!lane) { bringCountryIntoRace(code, userName, avatar, coins, skipRecord, uKey, avatarFallbacks); return; }
 
-  const addScore = coins > 0 ? coins * 15 : Math.max(1, Math.round(deltaProgress));
+  const feverMult = (typeof getPsychFeverMult === 'function') ? getPsychFeverMult() : 1;
+  const addScore = Math.round((coins > 0 ? coins * 15 : Math.max(1, Math.round(deltaProgress))) * feverMult);
+  const prevTopCode = state.lanes.length ? [...state.lanes].sort((a, b) => (b.score - a.score) || (b.progress - a.progress))[0].code : '';
   lane.score += addScore;
+  if (typeof chargePsychFever === 'function') chargePsychFever(coins > 0 ? Math.min(34, 8 + Math.sqrt(coins) * 4.5) : 3.2);
   recomputeProportionalPositions();
+  if (prevTopCode && state.lanes.length > 1) {
+    const newTop = [...state.lanes].sort((a, b) => (b.score - a.score) || (b.progress - a.progress))[0];
+    if (newTop && newTop.code !== prevTopCode && newTop.score >= 15 && typeof triggerPsychDethrone === 'function') {
+      const cName = (COUNTRY_MAP[newTop.code] && COUNTRY_MAP[newTop.code].ar) || newTop.code;
+      triggerPsychDethrone(`👑 انقلاب الصدارة! ${cName} خطفت المركز الأول الآن!`);
+    }
+    if (newTop && newTop.progress >= 78 && typeof triggerPsychNearMiss === 'function') {
+      const cName = (COUNTRY_MAP[newTop.code] && COUNTRY_MAP[newTop.code].ar) || newTop.code;
+      triggerPsychNearMiss(`💓 لحظة الحسم! ${cName} على أعتاب خط النهاية!`);
+    }
+  }
 
   if (uKey && userName !== 'المذيع' && userName !== 'تجربة') {
     if (!state.userRoundContrib[uKey] || state.userRoundContrib[uKey].code !== code) {
@@ -9662,6 +10015,10 @@ function finishRound(winnerCode) {
   document.body.classList.remove('final-10');
   hideHologram();
 
+  if (state.gameMode === 'vault') {
+    if (typeof finishVaultRound === 'function') finishVaultRound(null);
+    return;
+  }
   if (state.gameMode === 'slime') {
     finishSlimeRound(null);
     return;
@@ -10098,6 +10455,10 @@ function handleTikTokEvent(d) {
       if (avatarFallbacks.length) state.supporters[userKey].avatarFallbacks = avatarFallbacks;
     }
 
+    if (state.gameMode === 'vault' && typeof showVaultWelcomeViewer === 'function') {
+      showVaultWelcomeViewer(user, bestAv);
+      sfxVipArrive();
+    }
     if (state.gameMode === 'slime') {
       showSlimeWelcomeViewer(user, bestAv);
       sfxVipArrive();
@@ -10158,6 +10519,12 @@ function handleTikTokEvent(d) {
     }
     scheduleUI('engage');
 
+    if (typeof chargePsychFever === 'function') chargePsychFever(4.5);
+    if (state.gameMode === 'vault' && typeof handleVaultCommentEvent === 'function') {
+      const avBest = (sc && sc.avatar) ? sc.avatar : avatar;
+      handleVaultCommentEvent(userKey, user, avBest, text);
+      return;
+    }
     if (state.gameMode === 'slime') {
       const avBest = (sc && sc.avatar) ? sc.avatar : avatar;
       handleSlimeCommentEvent(userKey, user, avBest, text);
@@ -10198,6 +10565,15 @@ function handleTikTokEvent(d) {
     const rawName = d.giftName || 'تيربو';
     const giftName = localizeGiftName(giftId, rawName);
 
+    if (typeof chargePsychFever === 'function') chargePsychFever(Math.min(42, 10 + Math.sqrt(coins) * 5.2));
+    if (state.gameMode === 'vault' && typeof handleVaultGiftEvent === 'function') {
+      const vCountry = state.userCountry[userKey] || 'sy';
+      recordContribution(userKey, { name: user, avatar, avatarFallbacks, country: vCountry, coins, gifterLevel });
+      const sb = state.supporters[userKey];
+      const avBest = (sb && sb.avatar) ? sb.avatar : avatar;
+      handleVaultGiftEvent(userKey, user, avBest, giftId, rawName || giftName, coins);
+      return;
+    }
     if (state.gameMode === 'slime') {
       const sCountry = state.userCountry[userKey] || 'sy';
       recordContribution(userKey, { name: user, avatar, avatarFallbacks, country: sCountry, coins, gifterLevel });
@@ -10211,7 +10587,9 @@ function handleTikTokEvent(d) {
       recordContribution(userKey, { name: user, avatar, avatarFallbacks, country: bCountry || 'sy', coins, gifterLevel });
       const sb = state.supporters[userKey];
       const avBest = (sb && sb.avatar) ? sb.avatar : avatar;
-      const gain = Math.round(90 + coins * 70);
+      const bFever = (typeof getPsychFeverMult === 'function') ? getPsychFeverMult() : 1;
+      const gain = Math.round((90 + coins * 70) * bFever);
+      if (typeof triggerStageShake === 'function') triggerStageShake(coins >= 30 ? 10 : 5, coins >= 30 ? 280 : 150);
       const popTag = coins >= 100 ? `⚡🔴 عاصفة حمراء +${fmtCompactHp(gain)}`
                    : coins >= 20  ? `⚡🔴 برق ساحق +${fmtCompactHp(gain)}`
                    : coins >= 5   ? `⚡🔴 برق مدمر +${fmtCompactHp(gain)}`
@@ -10278,6 +10656,12 @@ function handleTikTokEvent(d) {
     }
     scheduleUI('engage');
 
+    if (typeof chargePsychFever === 'function') chargePsychFever(Math.min(8, 1.5 + cnt * 0.22));
+    if (state.gameMode === 'vault' && typeof handleVaultTapEvent === 'function') {
+      const avBest = (sl && sl.avatar) ? sl.avatar : avatar;
+      handleVaultTapEvent(userKey, user, avBest, cnt);
+      return;
+    }
     if (state.gameMode === 'slime') {
       const avBest = (sl && sl.avatar) ? sl.avatar : avatar;
       handleSlimeTapEvent(userKey, user, avBest, cnt);
@@ -10326,6 +10710,12 @@ function handleTikTokEvent(d) {
     }
     scheduleUI('engage');
 
+    if (typeof chargePsychFever === 'function') chargePsychFever(14);
+    if (state.gameMode === 'vault' && typeof handleVaultShareEvent === 'function') {
+      const avBest = (ss && ss.avatar) ? ss.avatar : avatar;
+      handleVaultShareEvent(userKey, user, avBest);
+      return;
+    }
     if (state.gameMode === 'slime') {
       const avBest = (ss && ss.avatar) ? ss.avatar : avatar;
       handleSlimeShareEvent(userKey, user, avBest);
@@ -10365,6 +10755,17 @@ function handleTikTokEvent(d) {
     }
     scheduleUI('engage');
 
+    if (typeof chargePsychFever === 'function') chargePsychFever(10);
+    if (state.gameMode === 'vault' && typeof triggerVaultAction === 'function') {
+      const avBest = (sf && sf.avatar) ? sf.avatar : avatar;
+      triggerVaultAction('crush', { key: userKey, name: user, avatar: avBest, coins: 2, label: '⭐ ضغطة متابع' });
+      return;
+    }
+    if (state.gameMode === 'slime') {
+      const avBest = (sf && sf.avatar) ? sf.avatar : avatar;
+      triggerSlimeAction('protect', { key: userKey, name: user, avatar: avBest, coins: 2 });
+      return;
+    }
     if (state.gameMode === 'battle') {
       const avBest = (sf && sf.avatar) ? sf.avatar : avatar;
       spawnOrPowerBattleFighter(userKey, { name: user, avatar: avBest, avatarFallbacks: (sf && sf.avatarFallbacks) || avatarFallbacks, country: state.userCountry[userKey] || '', hpGain: 95, popLabel: '⭐ +95' });
@@ -10576,7 +10977,7 @@ function oneClickGoLive() {
 const DEMO_USERS = ['فهد العتيبي','نور الشام','سارة الملكية','أبو كرم','شيركو','يحيى مراد','أمير الخليج','ريماس'];
 setInterval(() => {
   if (!state.demoMode || !state.roundActive) return;
-  if (state.gameMode === 'battle' || state.gameMode === 'slime') return;
+  if (state.gameMode === 'battle' || state.gameMode === 'slime' || state.gameMode === 'vault') return;
   const u = DEMO_USERS[Math.floor(Math.random() * DEMO_USERS.length)];
   const lane = state.lanes[Math.floor(Math.random() * state.lanes.length)];
   if (!lane) return;
@@ -10628,6 +11029,7 @@ function syncButtonStates() {
   setAct('set-game-race', state.gameMode === 'race');
   setAct('set-game-battle', state.gameMode === 'battle');
   setAct('set-game-slime', state.gameMode === 'slime');
+  setAct('set-game-vault', state.gameMode === 'vault');
   document.querySelectorAll('[data-tier]').forEach(b => {
     b.classList.toggle('active', Number(b.dataset.tier) === state.tierIndex);
   });
@@ -10920,7 +11322,9 @@ document.getElementById('set-6-lanes').onclick = () => { state.laneCount = 6; sa
 document.getElementById('set-8-lanes').onclick = () => { state.laneCount = 8; savePrefs(); initRound(false); applyLayoutAndOrientation(); syncButtonStates(); showToast('✅ تم تفعيل 8 مسارات كاملة'); };
 
 document.getElementById('btn-switch-game').onclick = () => {
-  const next = state.gameMode === 'battle' ? 'slime' : (state.gameMode === 'slime' ? 'race' : 'battle');
+  const order = ['race', 'battle', 'slime', 'vault'];
+  const idx = order.indexOf(state.gameMode);
+  const next = order[(idx + 1) % order.length];
   setGameMode(next, true);
 };
 document.getElementById('set-game-race').onclick = () => {
@@ -11410,7 +11814,7 @@ async function toggleHostLiveCamera() {
 })();
 
 document.getElementById('btn-cam-dock').onclick = () => {
-  if (state.gameMode === 'battle') {
+  if (state.gameMode === 'battle' || state.gameMode === 'slime' || state.gameMode === 'vault') {
     toggleHostLiveCamera();
     return;
   }
@@ -11476,6 +11880,16 @@ async function boot() {
 
   // One-time v21 migration: retained only for older race display preferences.
   try {
+    if (!localStorage.getItem('royal_v26_vault_psych_migrated')) {
+      state.gameMode = 'vault';
+      state.roundDuration = 300;
+      state.timeLeft = 300;
+      document.getElementById('rng-roundsec').value = 300;
+      document.getElementById('lbl-roundsec').textContent = '05:00';
+      localStorage.setItem('royal_v26_vault_psych_migrated', '1');
+      localStorage.setItem('royal_v24_slime_pou_migrated', '1');
+      savePrefs();
+    }
     if (!localStorage.getItem('royal_v24_slime_pou_migrated')) {
       state.gameMode = 'slime';
       state.roundDuration = 300;
@@ -11541,13 +11955,1321 @@ async function boot() {
   applyCamDockVisibility();
   initRound(false);
   applyLayoutAndOrientation();
-  setGameMode(state.gameMode === 'slime' ? 'slime' : (state.gameMode === 'battle' ? 'battle' : 'race'), false);
+  setGameMode(['race','battle','slime','vault'].includes(state.gameMode) ? state.gameMode : 'vault', false);
   syncHostAvatarEverywhere(true);
   syncButtonStates();
   updateLiveUIState();
   updateMuteQuickUI();
   connectBridge(false);
 }
+
+// =========================================================================
+// 14. v26.0 GLOBAL PSYCHOLOGICAL RETENTION ENGINE (FEVER x2 + NEAR-MISS + SHAKE + ASMR AUDIO)
+//     + GAME 4: REALISTIC HYDRAULIC PRESS & 24K DIAMOND VAULT
+// =========================================================================
+const psychState = {
+  fever: 0,
+  feverUntil: 0,
+  nearMissAt: 0,
+  lastHeartbeatAt: 0,
+  pillTimer: null,
+  lastDethroneAt: 0,
+};
+
+function getPsychFeverMult() {
+  return (performance.now() / 1000) < psychState.feverUntil ? 2 : 1;
+}
+
+function triggerStageShake(px = 6, ms = 180) {
+  const shell = document.getElementById('track-shell') || document.querySelector('.track-shell');
+  if (!shell) return;
+  const start = performance.now();
+  const mag = Math.min(14, Math.max(2, px));
+  cancelAnimationFrame(shell._shakeRaf || 0);
+  function shakeTick(now) {
+    const t = (now - start) / ms;
+    if (t >= 1) {
+      shell.style.transform = '';
+      return;
+    }
+    const damp = 1 - t;
+    const dx = (Math.random() - 0.5) * 2 * mag * damp;
+    const dy = (Math.random() - 0.5) * 2 * mag * damp;
+    shell.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+    shell._shakeRaf = requestAnimationFrame(shakeTick);
+  }
+  shell._shakeRaf = requestAnimationFrame(shakeTick);
+}
+
+function showPsychPill(text, mode = 'fever', durationMs = 2600) {
+  const el = document.getElementById('psych-status-pill');
+  if (!el) return;
+  el.textContent = text;
+  el.className = 'show ' + (mode === 'nearmiss' ? 'is-nearmiss' : (mode === 'dethrone' ? 'is-dethrone' : 'is-fever'));
+  clearTimeout(psychState.pillTimer);
+  psychState.pillTimer = setTimeout(() => {
+    if ((performance.now() / 1000) < psychState.feverUntil) return;
+    el.classList.remove('show');
+  }, durationMs);
+}
+
+function sfxFeverIgnite() {
+  const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+  notes.forEach((f, i) => playTone(f, 0.24, 'triangle', 0.16, f * 1.03, i * 0.055, true));
+}
+
+function sfxHeartbeatTension() {
+  const now = performance.now();
+  if (now - psychState.lastHeartbeatAt < 950) return;
+  psychState.lastHeartbeatAt = now;
+  playTone(72, 0.12, 'sine', 0.20, 44, 0);
+  playTone(64, 0.14, 'sine', 0.16, 38, 0.17);
+}
+
+function sfxHydraulicPress(intensity = 1, heat = 0) {
+  playTone(115 + heat * 0.7, 0.18, 'sawtooth', Math.min(0.24, 0.11 * intensity), 48, 0);
+  playTone(62, 0.22, 'triangle', Math.min(0.28, 0.15 * intensity), 30, 0.03);
+  if (heat >= 45) playTone(460 + heat * 3, 0.14, 'sine', 0.08, 190, 0.02);
+}
+
+function sfxGlassCrack(severity = 1) {
+  const base = 1480 + Math.random() * 520;
+  playTone(base, 0.075, 'triangle', Math.min(0.20, 0.11 * severity), base * 1.35, 0);
+  playTone(base * 1.48, 0.055, 'sine', Math.min(0.16, 0.09 * severity), base * 0.9, 0.025);
+  if (severity >= 1.5) playTone(base * 2.05, 0.08, 'sine', 0.10, base * 1.6, 0.045);
+}
+
+function sfxCryoFreeze() {
+  playTone(1850, 0.22, 'sine', 0.09, 2650, 0);
+  playTone(1240, 0.28, 'triangle', 0.10, 1680, 0.06);
+  playTone(880, 0.18, 'sine', 0.08, 1320, 0.12);
+}
+
+function sfxLayerShatter(matType = 'glass') {
+  if (matType === 'wood') {
+    playTone(150, 0.22, 'sawtooth', 0.22, 46, 0);
+    playTone(340, 0.12, 'square', 0.12, 95, 0.04);
+    playTone(220, 0.16, 'triangle', 0.14, 72, 0.08);
+  } else if (matType === 'glass') {
+    [1760, 2217, 2637, 3136, 1975, 2489].forEach((f, i) => {
+      playTone(f, 0.16, 'sine', 0.13, f * 0.85, i * 0.028, true);
+    });
+    playTone(110, 0.26, 'sine', 0.18, 42, 0);
+  } else if (matType === 'steel') {
+    playTone(185, 0.45, 'sawtooth', 0.22, 62, 0);
+    playTone(540, 0.36, 'triangle', 0.16, 260, 0.02, true);
+    playTone(880, 0.24, 'sine', 0.11, 610, 0.05, true);
+  } else {
+    [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98, 2093].forEach((f, i) => {
+      playTone(f, 0.38, 'triangle', 0.16, f * 1.02, i * 0.045, true);
+    });
+    playTone(76, 0.55, 'sine', 0.26, 32, 0);
+  }
+}
+
+function chargePsychFever(amount = 4) {
+  const nowSec = performance.now() / 1000;
+  if (nowSec < psychState.feverUntil) {
+    psychState.feverUntil = Math.min(nowSec + 18, psychState.feverUntil + amount * 0.06);
+    updatePsychHUD();
+    return;
+  }
+  psychState.fever = Math.min(100, psychState.fever + amount);
+  if (psychState.fever >= 100) {
+    activatePsychFever(18);
+  } else {
+    updatePsychHUD();
+  }
+}
+
+function activatePsychFever(seconds = 18) {
+  const nowSec = performance.now() / 1000;
+  psychState.fever = 100;
+  psychState.feverUntil = nowSec + seconds;
+  sfxFeverIgnite();
+  triggerStageShake(7, 260);
+  showPsychPill(`🔥 وضع الذروة الذهبية x2 — مضاعفة القوة لمدة ${seconds}ث!`, 'fever', 3200);
+  updatePsychHUD();
+}
+
+function triggerPsychNearMiss(label) {
+  const now = performance.now();
+  const shell = document.getElementById('track-shell') || document.querySelector('.track-shell');
+  if (shell) shell.classList.add('psych-nearmiss-on');
+  sfxHeartbeatTension();
+  if (now - psychState.nearMissAt > 4200 && (now / 1000) >= psychState.feverUntil) {
+    psychState.nearMissAt = now;
+    showPsychPill(label, 'nearmiss', 2600);
+  }
+}
+
+function triggerPsychDethrone(label) {
+  const now = performance.now();
+  if (now - psychState.lastDethroneAt < 3500) return;
+  psychState.lastDethroneAt = now;
+  triggerStageShake(6, 220);
+  playTone(620, 0.14, 'triangle', 0.16, 980, 0, true);
+  playTone(980, 0.22, 'sine', 0.14, 1320, 0.08, true);
+  showPsychPill(label, 'dethrone', 2800);
+}
+
+function updatePsychHUD() {
+  const fill = document.getElementById('psych-fever-fill');
+  const shell = document.getElementById('track-shell') || document.querySelector('.track-shell');
+  const pill = document.getElementById('psych-status-pill');
+  const nowSec = performance.now() / 1000;
+  const inFever = nowSec < psychState.feverUntil;
+
+  if (shell) {
+    shell.classList.toggle('psych-fever-on', inFever);
+    if (!inFever && (performance.now() - psychState.nearMissAt) > 3400) {
+      shell.classList.remove('psych-nearmiss-on');
+    }
+  }
+  if (fill) {
+    const pct = inFever ? Math.max(0, ((psychState.feverUntil - nowSec) / 18) * 100) : psychState.fever;
+    fill.style.width = `${Math.max(0, Math.min(100, pct)).toFixed(1)}%`;
+  }
+  if (inFever && pill) {
+    const rem = Math.ceil(psychState.feverUntil - nowSec);
+    pill.textContent = `🔥 وضع الذروة الذهبية x2 — متبقي ${rem}ث!`;
+    pill.className = 'show is-fever';
+  }
+}
+
+setInterval(() => {
+  const nowSec = performance.now() / 1000;
+  if (nowSec >= psychState.feverUntil) {
+    if (psychState.fever > 0) {
+      psychState.fever = Math.max(0, psychState.fever - 1.6);
+    }
+    const pill = document.getElementById('psych-status-pill');
+    if (pill && pill.classList.contains('is-fever')) pill.classList.remove('show');
+  }
+  updatePsychHUD();
+}, 300);
+
+// =========================================================================
+// 15. GAME 4 ENGINE: REALISTIC HYDRAULIC PRESS & 24K DIAMOND VAULT
+// =========================================================================
+const VAULT_LAYERS = [
+  {
+    id: 'wood', name: 'سنديان مدرّع', icon: '🪵', maxHp: 320,
+    baseCol: '#78350f', midCol: '#b45309', hiCol: '#fde68a', rimCol: '#92400e',
+    shardCols: ['#b45309', '#d97706', '#78350f', '#fde68a']
+  },
+  {
+    id: 'glass', name: 'زجاج مقسّى كريستالي', icon: '🧊', maxHp: 460,
+    baseCol: '#0369a1', midCol: '#38bdf8', hiCol: '#f0f9ff', rimCol: '#7dd3fc',
+    shardCols: ['#e0f2fe', '#7dd3fc', '#38bdf8', '#ffffff']
+  },
+  {
+    id: 'steel', name: 'درع التيتانيوم المصهور', icon: '🛡️', maxHp: 640,
+    baseCol: '#1e293b', midCol: '#64748b', hiCol: '#f1f5f9', rimCol: '#cbd5e1',
+    shardCols: ['#94a3b8', '#e2e8f0', '#fb923c', '#fde047']
+  },
+  {
+    id: 'diamond', name: 'قلب الألماس الملكي 24K', icon: '💎', maxHp: 880,
+    baseCol: '#1d4ed8', midCol: '#38bdf8', hiCol: '#ffffff', rimCol: '#fde047',
+    shardCols: ['#fef08a', '#38bdf8', '#f472b6', '#ffffff']
+  }
+];
+
+const vaultAvatarCache = new Map();
+function getVaultAvatarImg(url) {
+  if (!url) return null;
+  let rec = vaultAvatarCache.get(url);
+  if (rec) return rec.ok ? rec.img : null;
+  const img = new Image();
+  img.crossOrigin = 'anonymous';
+  rec = { img, ok: false };
+  img.onload = () => { rec.ok = true; };
+  img.onerror = () => { rec.ok = false; };
+  img.src = url;
+  vaultAvatarCache.set(url, rec);
+  return null;
+}
+
+const vaultState = {
+  rafId: 0,
+  lastTs: 0,
+  w: 360,
+  h: 520,
+  layerIdx: 0,
+  hp: 320,
+  maxHp: 320,
+  heat: 16,
+  pressureTons: 120,
+  ramY: 0.22,
+  ramVel: 0,
+  ramTarget: 0.34,
+  blockSquash: 0,
+  shieldUntil: 0,
+  overheatUntil: 0,
+  flashAlpha: 0,
+  flashColor: '#fde047',
+  cracks: [],
+  shards: [],
+  sparks: [],
+  mist: [],
+  popups: [],
+  kingCrusher: null,
+  breakers: [],
+  wonTriggered: false,
+  bannerTimer: null,
+  welcomeTimer: null,
+  totalCrushHits: 0,
+  totalCryoSaves: 0,
+};
+
+function generateCrackBranch(blockW, blockH, severity = 1) {
+  const cx = (Math.random() - 0.5) * blockW * 0.72;
+  const cy = -blockH * 0.44 + Math.random() * blockH * 0.32;
+  const pts = [{ x: cx, y: cy }];
+  const segs = 3 + Math.floor(Math.random() * 4);
+  let x = cx, y = cy;
+  let ang = Math.PI * 0.5 + (Math.random() - 0.5) * 1.3;
+  for (let i = 0; i < segs; i++) {
+    const len = (10 + Math.random() * 18) * (0.7 + severity * 0.35);
+    ang += (Math.random() - 0.5) * 0.85;
+    x = Math.max(-blockW * 0.47, Math.min(blockW * 0.47, x + Math.cos(ang) * len));
+    y = Math.max(-blockH * 0.47, Math.min(blockH * 0.47, y + Math.sin(ang) * len));
+    pts.push({ x, y });
+  }
+  return { pts, glow: severity > 1.2 };
+}
+
+function resetVaultRound(full = true) {
+  vaultState.layerIdx = 0;
+  vaultState.hp = VAULT_LAYERS[0].maxHp;
+  vaultState.maxHp = VAULT_LAYERS[0].maxHp;
+  vaultState.heat = 16;
+  vaultState.pressureTons = 120;
+  vaultState.ramY = 0.22;
+  vaultState.ramTarget = 0.34;
+  vaultState.ramVel = 0;
+  vaultState.blockSquash = 0;
+  vaultState.shieldUntil = 0;
+  vaultState.overheatUntil = 0;
+  vaultState.cracks = [];
+  vaultState.shards = [];
+  vaultState.sparks = [];
+  vaultState.mist = [];
+  vaultState.popups = [];
+  vaultState.wonTriggered = false;
+  if (full) {
+    vaultState.kingCrusher = null;
+    vaultState.breakers = [];
+    vaultState.totalCrushHits = 0;
+    vaultState.totalCryoSaves = 0;
+  }
+  updateVaultUI();
+}
+
+function getVaultGeom() {
+  const w = vaultState.w || 360;
+  const h = vaultState.h || 520;
+  const cx = w * 0.50;
+  const anvilY = h * 0.72;
+  const blockW = Math.min(w * 0.56, 204);
+  const blockH = Math.min(h * 0.21, 108);
+  const ramRestY = h * 0.16;
+  const ramContactY = anvilY - blockH;
+  return { w, h, cx, anvilY, blockW, blockH, ramRestY, ramContactY };
+}
+
+function resizeVaultCanvas() {
+  const cv = document.getElementById('vault-canvas');
+  const stage = document.getElementById('vault-stage');
+  if (!cv || !stage) return;
+  const rect = stage.getBoundingClientRect();
+  if (rect.width < 10 || rect.height < 10) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  cv.width = Math.round(rect.width * dpr);
+  cv.height = Math.round(rect.height * dpr);
+  const ctx = cv.getContext('2d');
+  if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  vaultState.w = rect.width;
+  vaultState.h = rect.height;
+}
+
+function addVaultPopup(x, y, text, color = '#fef08a', scale = 1) {
+  vaultState.popups.push({ x, y, text, color, scale, life: 1.25, maxLife: 1.25, vy: -46 });
+  if (vaultState.popups.length > 18) vaultState.popups.shift();
+}
+
+function spawnVaultDebris(cx, cy, colors, count = 16, speed = 240, isDiamond = false) {
+  for (let i = 0; i < count; i++) {
+    const ang = -Math.PI * 0.12 - Math.random() * Math.PI * 0.76;
+    const sp = speed * (0.35 + Math.random() * 0.85);
+    vaultState.shards.push({
+      x: cx + (Math.random() - 0.5) * 80,
+      y: cy + (Math.random() - 0.5) * 26,
+      vx: Math.cos(ang) * sp * (Math.random() < 0.5 ? 1 : -1) * 0.9,
+      vy: Math.sin(ang) * sp - 60,
+      size: 4 + Math.random() * (isDiamond ? 9 : 7),
+      rot: Math.random() * Math.PI * 2,
+      vrot: (Math.random() - 0.5) * 14,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      life: 1.15 + Math.random() * 0.55,
+      maxLife: 1.7,
+      tri: Math.random() > 0.3
+    });
+  }
+  if (vaultState.shards.length > 90) vaultState.shards.splice(0, vaultState.shards.length - 90);
+}
+
+function spawnVaultSparks(cx, cy, count = 18, color = '#fde047') {
+  for (let i = 0; i < count; i++) {
+    const dir = Math.random() < 0.5 ? -1 : 1;
+    vaultState.sparks.push({
+      x: cx + (Math.random() - 0.5) * 90,
+      y: cy + (Math.random() - 0.5) * 10,
+      vx: dir * (70 + Math.random() * 230),
+      vy: -60 - Math.random() * 190,
+      color: Math.random() < 0.35 ? '#ffffff' : color,
+      life: 0.45 + Math.random() * 0.45,
+      maxLife: 0.9
+    });
+  }
+  if (vaultState.sparks.length > 85) vaultState.sparks.splice(0, vaultState.sparks.length - 85);
+}
+
+function spawnVaultMist(cx, cy, color = 'rgba(226,232,240,0.45)', count = 10, spread = 85) {
+  for (let i = 0; i < count; i++) {
+    vaultState.mist.push({
+      x: cx + (Math.random() - 0.5) * spread,
+      y: cy + (Math.random() - 0.5) * 18,
+      vx: (Math.random() - 0.5) * 75,
+      vy: -28 - Math.random() * 55,
+      r: 12 + Math.random() * 18,
+      color,
+      life: 0.75 + Math.random() * 0.5,
+      maxLife: 1.25
+    });
+  }
+  if (vaultState.mist.length > 50) vaultState.mist.splice(0, vaultState.mist.length - 50);
+}
+
+function showVaultActionBanner(text, tone = '') {
+  const el = document.getElementById('vault-action-banner');
+  if (!el) return;
+  el.textContent = text;
+  el.className = 'show' + (tone ? ' is-' + tone : '');
+  clearTimeout(vaultState.bannerTimer);
+  vaultState.bannerTimer = setTimeout(() => el.classList.remove('show'), 2300);
+}
+
+function showVaultWelcomeViewer(name, avatar) {
+  const t = document.getElementById('vault-welcome-toast');
+  if (!t) return;
+  const avEl = document.getElementById('vw-av');
+  const nmEl = document.getElementById('vw-nm');
+  const msgEl = document.getElementById('vw-msg');
+  if (avEl) avEl.innerHTML = avatar ? `<img src="${avatar}" referrerpolicy="no-referrer" alt="">` : '💎';
+  if (nmEl) nmEl.textContent = `أهلاً ${String(name || 'بطل').slice(0, 14)}!`;
+  if (msgEl) msgEl.textContent = 'اكتب «كسر» 🔥 أو «تجميد» 🧊 واختر فريقك!';
+  t.classList.add('show');
+  clearTimeout(vaultState.welcomeTimer);
+  vaultState.welcomeTimer = setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+function updateVaultUI() {
+  const mat = VAULT_LAYERS[vaultState.layerIdx] || VAULT_LAYERS[0];
+  const hpPct = Math.max(0, Math.min(100, Math.round((vaultState.hp / Math.max(1, vaultState.maxHp)) * 100)));
+  const totalProg = Math.min(100, Math.round(((vaultState.layerIdx + (1 - vaultState.hp / Math.max(1, vaultState.maxHp))) / VAULT_LAYERS.length) * 100));
+  const nowSec = performance.now() / 1000;
+  const isCryo = vaultState.shieldUntil > nowSec;
+  const isHot = vaultState.heat >= 65 || vaultState.overheatUntil > nowSec;
+
+  const ic = document.getElementById('vault-layer-icon');
+  const lb = document.getElementById('vault-layer-lbl');
+  if (ic) ic.textContent = mat.icon;
+  if (lb) lb.textContent = `الطبقة ${vaultState.layerIdx + 1}/4 — ${mat.name}`;
+
+  const hc = document.getElementById('vault-heat-chip');
+  if (hc) {
+    hc.className = 'vault-heat-chip' + (isCryo ? ' is-frozen' : (isHot ? ' is-molten' : ''));
+    hc.textContent = isCryo
+      ? `🧊 درع تجميد (${Math.ceil(vaultState.shieldUntil - nowSec)}ث) • ${Math.round(vaultState.pressureTons)} طن`
+      : `🔥 ضغط ${Math.round(vaultState.pressureTons)} طن • الحرارة ${Math.round(vaultState.heat)}%`;
+  }
+
+  const hs = document.getElementById('vault-heroes-strip');
+  if (hs) {
+    const chips = [];
+    if (vaultState.kingCrusher) {
+      chips.push(`<span class="vault-hero-chip">👑 ملك المكبس: ${escapeHtml(vaultState.kingCrusher.name.slice(0, 12))}</span>`);
+    }
+    if (vaultState.breakers.length) {
+      const lastB = vaultState.breakers[vaultState.breakers.length - 1];
+      chips.push(`<span class="vault-hero-chip">💥 كاسر الطبقة: ${escapeHtml(lastB.name.slice(0, 11))}</span>`);
+    }
+    if (!chips.length) chips.push('<span class="vault-hero-chip">💎 من سيكسر خزنة الألماس؟</span>');
+    hs.innerHTML = chips.join('');
+  }
+
+  const ms = document.getElementById('vault-mat-state');
+  const hpEl = document.getElementById('vault-hp-pct');
+  const hpBar = document.getElementById('vault-hp-bar');
+  if (ms) {
+    ms.textContent = hpPct <= 18 ? 'على وشك الانفجار! 💥' : (hpPct <= 45 ? 'متشققة بشدة ⚡' : (hpPct <= 75 ? 'تتصدع...' : 'صلبة جداً'));
+  }
+  if (hpEl) hpEl.textContent = `${hpPct}%`;
+  if (hpBar) {
+    hpBar.style.width = `${hpPct}%`;
+    hpBar.style.background = hpPct <= 22
+      ? 'linear-gradient(90deg,#dc2626,#f97316,#fde047)'
+      : (isCryo ? 'linear-gradient(90deg,#0284c7,#38bdf8,#e0f2fe)' : 'linear-gradient(90deg,#f59e0b,#22c55e,#38bdf8)');
+  }
+
+  const st = document.getElementById('vault-stage-txt');
+  const pr = document.getElementById('vault-pressure-txt');
+  const pb = document.getElementById('vault-prog-bar');
+  if (st) st.textContent = `(الطبقة ${vaultState.layerIdx + 1} من ${VAULT_LAYERS.length})`;
+  if (pr) pr.textContent = `${Math.round(vaultState.pressureTons)} طن • ${totalProg}%`;
+  if (pb) pb.style.width = `${totalProg}%`;
+}
+
+function triggerVaultAction(actionType, actor = {}) {
+  if (!state.roundActive && state.gameMode === 'vault') state.roundActive = true;
+  const user = actor.name || 'بطل';
+  const userKey = actor.key || user.toLowerCase();
+  const avatar = actor.avatar || '';
+  const coins = Math.max(1, Number(actor.coins || 1));
+  const nowSec = performance.now() / 1000;
+  const feverMult = getPsychFeverMult();
+  const { cx, anvilY, blockW, blockH } = getVaultGeom();
+  const contactY = anvilY - blockH;
+  const mat = VAULT_LAYERS[vaultState.layerIdx] || VAULT_LAYERS[0];
+  const isCryoShield = vaultState.shieldUntil > nowSec;
+  const isOverheat = vaultState.overheatUntil > nowSec;
+
+  if (actionType === 'cryo') {
+    vaultState.totalCryoSaves++;
+    const heal = Math.round((26 + Math.sqrt(coins) * 14) * (feverMult > 1 ? 1.35 : 1));
+    vaultState.hp = Math.min(vaultState.maxHp, vaultState.hp + heal);
+    vaultState.heat = Math.max(0, vaultState.heat - (20 + Math.min(25, coins * 3)));
+    vaultState.pressureTons = Math.max(95, vaultState.pressureTons - 28);
+    vaultState.shieldUntil = Math.max(vaultState.shieldUntil, nowSec + 7.5);
+    vaultState.ramTarget = 0.24;
+    vaultState.ramVel = -4.5;
+    if (vaultState.cracks.length > 2) vaultState.cracks.splice(0, 2);
+    sfxCryoFreeze();
+    triggerStageShake(3.5, 140);
+    spawnVaultMist(cx, contactY + 20, 'rgba(125,211,252,0.58)', 16, blockW * 1.15);
+    spawnVaultSparks(cx, contactY + 12, 12, '#7dd3fc');
+    addVaultPopup(cx, contactY - 18, `🧊 تجميد وتدعيم +${heal} — ${user.slice(0, 10)}`, '#7dd3fc', 1.12);
+    showVaultActionBanner(`🧊 ${user} جمّد المكبس ودعّم الخزنة بدرع جليدي!`, 'cryo');
+    updateVaultUI();
+    return;
+  }
+
+  vaultState.totalCrushHits++;
+  let baseDmg = 28 + Math.sqrt(coins) * 14;
+  let heatGain = 9 + Math.sqrt(coins) * 4;
+  let shakePx = 4.5;
+
+  if (actionType === 'heat') {
+    vaultState.shieldUntil = 0;
+    baseDmg = 72 + coins * 6.5;
+    heatGain = 28 + Math.min(30, coins * 1.5);
+    vaultState.overheatUntil = Math.max(vaultState.overheatUntil, nowSec + 9.0);
+    shakePx = 7.5;
+  } else if (actionType === 'mega') {
+    vaultState.shieldUntil = 0;
+    const isNuclear = coins >= 99;
+    baseDmg = isNuclear ? (vaultState.maxHp * 0.92) : (185 + coins * 5.2);
+    heatGain = 45;
+    vaultState.overheatUntil = Math.max(vaultState.overheatUntil, nowSec + 14.0);
+    shakePx = isNuclear ? 13 : 10;
+  }
+
+  const heatMult = 1 + (vaultState.heat / 140) + (isOverheat ? 0.35 : 0);
+  const shieldFactor = (actionType === 'crush' && isCryoShield) ? 0.45 : 1.0;
+  const finalDmg = Math.max(6, Math.round(baseDmg * heatMult * feverMult * shieldFactor));
+
+  vaultState.hp = Math.max(0, vaultState.hp - finalDmg);
+  vaultState.heat = Math.min(100, vaultState.heat + heatGain);
+  vaultState.pressureTons = Math.min(999, vaultState.pressureTons + Math.round(14 + Math.sqrt(coins) * 12));
+  vaultState.ramY = 1.06;
+  vaultState.ramVel = 6.5;
+  vaultState.ramTarget = 0.72 + (1 - vaultState.hp / Math.max(1, vaultState.maxHp)) * 0.28;
+  vaultState.blockSquash = Math.min(0.24, 0.08 + (actionType === 'mega' ? 0.14 : 0.05));
+  vaultState.flashAlpha = actionType === 'mega' ? 0.42 : 0.18;
+  vaultState.flashColor = actionType === 'mega' ? '#fde047' : '#fb923c';
+
+  const prevKingKey = vaultState.kingCrusher ? vaultState.kingCrusher.key : '';
+  const impactScore = coins * 20 + finalDmg;
+  if (!vaultState.kingCrusher || impactScore >= vaultState.kingCrusher.power || actionType === 'mega' || vaultState.kingCrusher.key === userKey) {
+    vaultState.kingCrusher = {
+      key: userKey,
+      name: user,
+      avatar: avatar || (vaultState.kingCrusher && vaultState.kingCrusher.key === userKey ? vaultState.kingCrusher.avatar : ''),
+      power: Math.max(impactScore, (vaultState.kingCrusher && vaultState.kingCrusher.key === userKey ? vaultState.kingCrusher.power + impactScore : impactScore))
+    };
+    if (prevKingKey && prevKingKey !== userKey && coins >= 5) {
+      triggerPsychDethrone(`👑 ${user} سيطر على المكبس الهيدروليكي بصورته!`);
+    }
+  }
+
+  const crackCount = actionType === 'mega' ? 4 : (actionType === 'heat' ? 3 : 1);
+  for (let i = 0; i < crackCount; i++) {
+    if (vaultState.cracks.length < 34) {
+      vaultState.cracks.push(generateCrackBranch(blockW, blockH, actionType === 'mega' ? 1.8 : (actionType === 'heat' ? 1.4 : 1.0)));
+    }
+  }
+
+  sfxHydraulicPress(actionType === 'mega' ? 1.8 : 1.0, vaultState.heat);
+  sfxGlassCrack(actionType === 'mega' ? 1.8 : (mat.id === 'glass' || mat.id === 'diamond' ? 1.4 : 0.9));
+  triggerStageShake(shakePx, actionType === 'mega' ? 320 : 175);
+  spawnVaultSparks(cx, contactY + 4, actionType === 'mega' ? 34 : (actionType === 'heat' ? 24 : 12), actionType === 'mega' ? '#fef08a' : '#fb923c');
+  spawnVaultDebris(cx, contactY + 14, mat.shardCols, actionType === 'mega' ? 18 : 7, actionType === 'mega' ? 280 : 170, mat.id === 'diamond');
+  spawnVaultMist(cx, contactY - 8, 'rgba(248,250,252,0.34)', actionType === 'mega' ? 12 : 5, blockW * 0.9);
+
+  if (actionType === 'mega') {
+    const isNuc = coins >= 99;
+    addVaultPopup(cx, contactY - 30, isNuc ? `👑 سحق أسطوري -${finalDmg}!` : `💎 مطرقة ملكية -${finalDmg}!`, '#fde047', 1.28);
+    showVaultActionBanner(`💎 ${user} أطلق ضربة المكبس الملكية (-${finalDmg})!`, 'mega');
+    if (coins >= 30) speakArabicAI(`ضربة المكبس الملكية من البطل ${user}!`);
+  } else if (actionType === 'heat') {
+    addVaultPopup(cx, contactY - 22, `⚡ تسخين ليزري -${finalDmg} — ${user.slice(0, 10)}`, '#fdba74', 1.16);
+    showVaultActionBanner(`⚡ ${user} أشعل حرارة المكبس وأذاب الدرع!`, 'mega');
+  } else {
+    const lbl = actor.label || (isCryoShield ? `🧊 الدرع خفف الضغط -${finalDmg}` : `🔥 ضغط -${finalDmg} — ${user.slice(0, 10)}`);
+    addVaultPopup(cx + (Math.random() - 0.5) * 34, contactY - 16, lbl, feverMult > 1 ? '#fde047' : '#fed7aa', 1.05);
+  }
+
+  const hpRatio = vaultState.hp / Math.max(1, vaultState.maxHp);
+  if (vaultState.hp > 0 && hpRatio <= 0.24) {
+    triggerPsychNearMiss(
+      vaultState.layerIdx === VAULT_LAYERS.length - 1
+        ? '💎 لحظة الحسم الكبرى! قلب الألماس على وشك التحطم!'
+        : `💓 لحظة الانكسار! ${mat.name} عند ${Math.max(1, Math.round(hpRatio * 100))}% فقط!`
+    );
+  }
+
+  if (vaultState.hp <= 0) {
+    handleVaultLayerBreak(userKey, user, avatar);
+  }
+
+  updateVaultUI();
+}
+
+function handleVaultLayerBreak(userKey, user, avatar) {
+  const mat = VAULT_LAYERS[vaultState.layerIdx] || VAULT_LAYERS[0];
+  const { cx, anvilY, blockH } = getVaultGeom();
+  const midY = anvilY - blockH * 0.5;
+
+  sfxLayerShatter(mat.id);
+  triggerStageShake(13, 380);
+  spawnVaultDebris(cx, midY, mat.shardCols, 38, 340, mat.id === 'diamond');
+  spawnVaultSparks(cx, midY, 34, '#fef08a');
+  spawnVaultMist(cx, midY, 'rgba(255,251,235,0.5)', 14, 150);
+  vaultState.flashAlpha = 0.65;
+  vaultState.flashColor = '#ffffff';
+  vaultState.breakers.push({ key: userKey, name: user, avatar, layer: mat.name });
+
+  if (vaultState.layerIdx < VAULT_LAYERS.length - 1) {
+    vaultState.layerIdx++;
+    const nextMat = VAULT_LAYERS[vaultState.layerIdx];
+    vaultState.maxHp = nextMat.maxHp;
+    vaultState.hp = nextMat.maxHp;
+    vaultState.cracks = [];
+    vaultState.ramY = 0.16;
+    vaultState.ramTarget = 0.36;
+    vaultState.ramVel = -5;
+    showVaultActionBanner(`💥 ${user} حطّم ${mat.name}! الطبقة التالية: ${nextMat.icon} ${nextMat.name}`, 'mega');
+    addVaultPopup(cx, midY - 40, `💥 تحطمت الطبقة! — ${user.slice(0, 12)}`, '#fde047', 1.32);
+    speakArabicAI(`يا سلام! ${user} حطّم ${mat.name}!`);
+    chargePsychFever(22);
+  } else if (!vaultState.wonTriggered) {
+    vaultState.wonTriggered = true;
+    showVaultActionBanner(`👑💎 ${user} فجّر قلب الألماس الملكي وخطف التاج!`, 'mega');
+    finishVaultRound(true, { key: userKey, name: user, avatar });
+  }
+}
+
+function handleVaultTapEvent(userKey, user, avatar, cnt = 1) {
+  const dmg = Math.min(18, 2 + Math.round(cnt * 0.65)) * getPsychFeverMult();
+  const { cx, anvilY, blockW, blockH } = getVaultGeom();
+  const contactY = anvilY - blockH;
+  const mat = VAULT_LAYERS[vaultState.layerIdx] || VAULT_LAYERS[0];
+  vaultState.hp = Math.max(0, vaultState.hp - dmg);
+  vaultState.heat = Math.min(100, vaultState.heat + Math.min(4.5, 0.8 + cnt * 0.12));
+  vaultState.pressureTons = Math.min(999, vaultState.pressureTons + Math.min(6, Math.ceil(cnt * 0.3)));
+  vaultState.ramY = Math.max(vaultState.ramY, 0.96);
+  vaultState.blockSquash = 0.06;
+  sfxGlassCrack(0.55);
+  spawnVaultSparks(cx + (Math.random() - 0.5) * 60, contactY + 4, 5, '#fde047');
+  if (Math.random() < 0.35 && vaultState.cracks.length < 30) {
+    vaultState.cracks.push(generateCrackBranch(blockW, blockH, 0.7));
+  }
+  addVaultPopup(cx + (Math.random() - 0.5) * 65, contactY - 12, `🔨 ضغط +${cnt}`, '#fde68a', 0.94);
+  if (vaultState.hp <= 0) handleVaultLayerBreak(userKey, user, avatar);
+  else if ((vaultState.hp / Math.max(1, vaultState.maxHp)) <= 0.22) {
+    triggerPsychNearMiss(`💓 ${mat.name} عند ${Math.max(1, Math.round((vaultState.hp / vaultState.maxHp) * 100))}% — ضغطة واحدة للحسم!`);
+  }
+  updateVaultUI();
+}
+
+function handleVaultCommentEvent(userKey, user, avatar, text = '') {
+  const t = normalizeArabic(text || '');
+  const wantsFreeze = /(تجميد|جمد|برد|تبريد|ثلج|درع|حماي|دعم|قفل|وقف|اصمد|freeze|ice|cool|shield|save)/i.test(t);
+  if (wantsFreeze) {
+    triggerVaultAction('cryo', { key: userKey, name: user, avatar, coins: 1 });
+  } else {
+    triggerVaultAction('crush', { key: userKey, name: user, avatar, coins: 1, label: `💬🔥 كسر — ${user.slice(0, 10)}` });
+  }
+}
+
+function handleVaultShareEvent(userKey, user, avatar) {
+  const nowSec = performance.now() / 1000;
+  vaultState.overheatUntil = Math.max(vaultState.overheatUntil, nowSec + 10.0);
+  vaultState.heat = Math.min(100, vaultState.heat + 26);
+  sfxShareDouble();
+  triggerStageShake(5.5, 190);
+  const { cx, anvilY, blockH } = getVaultGeom();
+  spawnVaultSparks(cx, anvilY - blockH, 22, '#fde047');
+  addVaultPopup(cx, anvilY - blockH - 22, `🔥 طاقة حرارية 10ث — ${user.slice(0, 10)}!`, '#fde047', 1.15);
+  showVaultActionBanner(`🔥 ${user} أشعل طاقة حرارية مضاعفة للمكبس (10 ثوانٍ)!`, 'mega');
+  updateVaultUI();
+}
+
+function handleVaultGiftEvent(userKey, user, avatar, giftId, giftName, coins) {
+  const raw = String(giftName || '').toLowerCase();
+  if (giftId === 5879 || coins >= 30 || raw.includes('doughnut') || raw.includes('donut') || raw.includes('دونات') || raw.includes('hat') || raw.includes('lion') || raw.includes('galaxy')) {
+    triggerVaultAction('mega', { key: userKey, name: user, avatar, coins });
+  } else if (giftId === 5487 || giftId === 8913 || giftId === 5658 || coins >= 5 || raw.includes('finger') || raw.includes('rosa') || raw.includes('perfume') || raw.includes('روزا') || raw.includes('عطر')) {
+    triggerVaultAction('heat', { key: userKey, name: user, avatar, coins });
+  } else if (giftId === 5269 || giftId === 6064 || raw.includes('tiktok') || raw.includes('تيك توك') || raw.includes('gg') || raw.includes('ice') || raw.includes('freeze')) {
+    triggerVaultAction('cryo', { key: userKey, name: user, avatar, coins });
+  } else {
+    triggerVaultAction('crush', { key: userKey, name: user, avatar, coins });
+  }
+}
+
+function finishVaultRound(shattered = null, breakerActor = null) {
+  if (!state.roundActive) return;
+  state.roundActive = false;
+  document.body.classList.remove('final-10');
+  hideHologram();
+
+  const didShatter = shattered !== null ? shattered : (vaultState.wonTriggered || (vaultState.layerIdx === VAULT_LAYERS.length - 1 && vaultState.hp <= 0));
+  const realAll = getSortedContributors(true);
+  const realSupporters = realAll.filter(s => (s.coins || 0) > 0).sort((a, b) => (b.coins - a.coins) || (b.impact - a.impact));
+  const topSup = realSupporters[0] || null;
+  const engScore = s => (s.likes || 0) * 2 + (s.comments || 0) * 16 + (s.shares || 0) * 32 + (s.follows || 0) * 20;
+  const realEngagers = realAll.filter(s => (!topSup || s.key !== topSup.key) && engScore(s) > 0).sort((a, b) => engScore(b) - engScore(a));
+  const hero = (didShatter && breakerActor) ? breakerActor : (topSup || realEngagers[0] || vaultState.kingCrusher || null);
+
+  if (didShatter) {
+    sfxWin();
+    speakArabicAI(`انفجرت خزنة الألماس الملكي! مبروك للبطل ${hero ? hero.name : 'الأسطوري'}!`);
+  } else {
+    sfxCryoFreeze();
+    speakArabicAI('صمدت خزنة الألماس الملكي حتى اللحظة الأخيرة! جولة جديدة الآن!');
+  }
+
+  setTimeout(() => {
+    const vf = document.getElementById('vic-flag');
+    const champC = hero ? (state.userCountry[hero.key] || 'sy') : 'sy';
+    if (vf) { vf.src = getFlagUrl(champC); vf.alt = ''; }
+    document.getElementById('vic-title').textContent = didShatter
+      ? `💎 انفجرت خزنة الألماس! البطل: ${hero ? hero.name : 'بطل المكبس'}`
+      : '🛡️ صمدت خزنة الألماس! انتصر فريق التجميد!';
+    document.getElementById('vic-tag').textContent = `@${state.account === '__AUTO__' ? 'skndar_tshello7' : state.account} • المكبس الهيدروليكي الملكي 💎`;
+
+    const mvpBox = document.getElementById('vic-mvp');
+    if (hero) {
+      mvpBox.style.display = 'flex';
+      const bestMeta = state.supporters[hero.key] || hero;
+      const mTier = getAnimalTierForImpact(bestMeta.impact || 200);
+      const rMeta = getFrameMetaForUser(bestMeta);
+      document.getElementById('vic-mvp-bg').style.backgroundImage = `url('${state.monsters[mTier.key]}')`;
+      document.getElementById('vic-mvp-badge').textContent = didShatter
+        ? `💎 كاسر خزنة الألماس • ${rMeta.badge}`
+        : `🛡️ حارس خزنة الألماس • ${rMeta.badge}`;
+      const mvpRf = document.getElementById('vic-mvp-rf-wrap');
+      const mvpSvg = document.getElementById('vic-mvp-rf-svg');
+      if (mvpRf) mvpRf.className = `rf-wrap ${rMeta.cls}`;
+      if (mvpSvg) mvpSvg.innerHTML = getRoyalFrameSvg(rMeta.tier, 'vicmvp');
+      const coreEl = document.getElementById('vic-mvp-av-core');
+      if (coreEl) coreEl.innerHTML = buildAvatarImgHtml(bestMeta.avatar || hero.avatar || '', bestMeta.avatarFallbacks || [], hero.name, '💎');
+      const mf = document.getElementById('vic-mvp-flag');
+      if (mf) mf.src = getFlagUrl(champC);
+      document.getElementById('vic-mvp-name').textContent = hero.name;
+      document.getElementById('vic-mvp-stats').textContent = `💥 ${vaultState.totalCrushHits} ضغطة • 🧊 ${vaultState.totalCryoSaves} تجميد`;
+    } else {
+      mvpBox.style.display = 'none';
+    }
+
+    const heroesEl = document.getElementById('vic-heroes');
+    if (heroesEl) {
+      const topEng = realEngagers.slice(0, 3);
+      if (topEng.length) {
+        heroesEl.innerHTML = '<div class="vic-section-lbl" style="width:100%;text-align:center;margin-bottom:4px">🔥 أبطال التفاعل في الورشة</div>' +
+          topEng.map((h, i) => {
+            const cls = i === 0 ? 'h1' : (i === 1 ? 'h2' : 'h3');
+            const med = i === 0 ? '🥇' : (i === 1 ? '🥈' : '🥉');
+            const fm = getFrameMetaForUser(h);
+            return `<div class="vic-hero-frame ${cls}">
+              <div class="vic-hero-avbox">
+                <div class="rf-wrap ${fm.cls}"><div class="rf-aura"></div><div class="rf-core">${buildAvatarImgHtml(h.avatar, h.avatarFallbacks, h.name, '⚡')}</div><div class="rf-svg">${getRoyalFrameSvg(fm.tier, 'vh'+i)}</div></div>
+                <img class="vic-hero-fl" src="${getFlagUrl(state.userCountry[h.key] || 'sy')}" alt="">
+              </div>
+              <div class="vic-hero-txt">
+                <div class="vic-hero-nm">${med} ${escapeHtml(h.name)}</div>
+                <div class="vic-hero-pt">⚡ ${fmtCompactHp(engScore(h))}</div>
+              </div>
+            </div>`;
+          }).join('');
+      } else {
+        heroesEl.innerHTML = '';
+      }
+    }
+    const vt3 = document.getElementById('vic-top3');
+    if (vt3) vt3.innerHTML = '';
+
+    const ov = document.getElementById('victory-overlay');
+    ov.classList.add('show');
+    if (didShatter) launchConfetti();
+
+    let wait = 9;
+    document.getElementById('vic-next').textContent = `خزنة ألماس جديدة خلال ${wait} ثوانٍ...`;
+    const iv = setInterval(() => {
+      wait--;
+      document.getElementById('vic-next').textContent = `خزنة ألماس جديدة خلال ${wait} ثوانٍ...`;
+      if (wait <= 0) {
+        clearInterval(iv);
+        ov.classList.remove('show');
+        resetVaultRound(true);
+        state.roundActive = true;
+        state.timeLeft = state.roundDuration;
+        updateTimerUI();
+      }
+    }, 1000);
+  }, 550);
+}
+
+function drawVaultCanvas(nowMs) {
+  const cv = document.getElementById('vault-canvas');
+  if (!cv) return;
+  const ctx = cv.getContext('2d');
+  if (!ctx) return;
+
+  const dt = Math.min(0.05, Math.max(0.008, (nowMs - (vaultState.lastTs || nowMs)) / 1000));
+  vaultState.lastTs = nowMs;
+  const nowSec = nowMs / 1000;
+  const { w, h, cx, anvilY, blockW, blockH, ramRestY, ramContactY } = getVaultGeom();
+  const mat = VAULT_LAYERS[vaultState.layerIdx] || VAULT_LAYERS[0];
+  const hpRatio = Math.max(0, Math.min(1, vaultState.hp / Math.max(1, vaultState.maxHp)));
+  const isCryo = vaultState.shieldUntil > nowSec;
+  const isFever = nowSec < psychState.feverUntil;
+  const isNearMiss = hpRatio <= 0.24 && vaultState.hp > 0;
+
+  vaultState.heat = Math.max(12, vaultState.heat - dt * (isCryo ? 8.5 : 1.6));
+  const springF = (vaultState.ramTarget - vaultState.ramY) * 28;
+  vaultState.ramVel = (vaultState.ramVel + springF * dt) * Math.pow(0.06, dt);
+  vaultState.ramY = Math.max(0.08, Math.min(1.12, vaultState.ramY + vaultState.ramVel * dt));
+  if (vaultState.ramTarget > 0.42) vaultState.ramTarget = Math.max(0.42, vaultState.ramTarget - dt * 0.22);
+  vaultState.blockSquash = Math.max(0, vaultState.blockSquash - dt * 0.9);
+  vaultState.flashAlpha = Math.max(0, vaultState.flashAlpha - dt * 2.4);
+
+  ctx.clearRect(0, 0, w, h);
+  const bg = ctx.createRadialGradient(cx, anvilY - blockH * 0.6, 20, cx, h * 0.46, Math.max(w, h) * 0.78);
+  bg.addColorStop(0, isFever ? '#3b2408' : (isCryo ? '#0b2b42' : (isNearMiss ? '#34140d' : '#1b2236')));
+  bg.addColorStop(0.62, '#0a0e1a');
+  bg.addColorStop(1, '#04060c');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  const spot = ctx.createLinearGradient(cx, 0, cx, anvilY);
+  spot.addColorStop(0, isFever ? 'rgba(253,224,71,0.22)' : (isCryo ? 'rgba(56,189,248,0.18)' : 'rgba(255,255,255,0.10)'));
+  spot.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = spot;
+  ctx.beginPath();
+  ctx.moveTo(cx - 54, 0);
+  ctx.lineTo(cx + 54, 0);
+  ctx.lineTo(cx + blockW * 0.95, anvilY);
+  ctx.lineTo(cx - blockW * 0.95, anvilY);
+  ctx.closePath();
+  ctx.fill();
+
+  const railOffset = Math.min(w * 0.39, blockW * 0.74);
+  [-1, 1].forEach(side => {
+    const rx = cx + side * railOffset;
+    const rg = ctx.createLinearGradient(rx - 8, 0, rx + 8, 0);
+    rg.addColorStop(0, '#1e293b');
+    rg.addColorStop(0.45, '#94a3b8');
+    rg.addColorStop(0.7, '#334155');
+    rg.addColorStop(1, '#0f172a');
+    ctx.fillStyle = rg;
+    ctx.fillRect(rx - 7, 18, 14, anvilY + 26);
+    ctx.fillStyle = 'rgba(253,224,71,0.45)';
+    for (let by = 48; by < anvilY; by += 56) {
+      ctx.beginPath();
+      ctx.arc(rx, by, 2.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  });
+
+  const anvilW = blockW * 1.38;
+  const anvG = ctx.createLinearGradient(cx - anvilW / 2, anvilY, cx + anvilW / 2, anvilY + 46);
+  anvG.addColorStop(0, '#1e293b');
+  anvG.addColorStop(0.35, '#475569');
+  anvG.addColorStop(0.65, '#334155');
+  anvG.addColorStop(1, '#0f172a');
+  ctx.fillStyle = anvG;
+  ctx.beginPath();
+  ctx.roundRect(cx - anvilW / 2, anvilY, anvilW, 34, 8);
+  ctx.fill();
+  ctx.strokeStyle = isFever ? '#fde047' : 'rgba(148,163,184,0.55)';
+  ctx.lineWidth = 1.8;
+  ctx.stroke();
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.roundRect(cx - anvilW / 2 + 6, anvilY + 22, anvilW - 12, 7, 3);
+  ctx.clip();
+  ctx.fillStyle = '#0f172a';
+  ctx.fillRect(cx - anvilW / 2, anvilY + 22, anvilW, 8);
+  ctx.fillStyle = '#eab308';
+  for (let sx = cx - anvilW / 2 - 20; sx < cx + anvilW / 2 + 20; sx += 18) {
+    ctx.beginPath();
+    ctx.moveTo(sx, anvilY + 29);
+    ctx.lineTo(sx + 8, anvilY + 29);
+    ctx.lineTo(sx + 14, anvilY + 22);
+    ctx.lineTo(sx + 6, anvilY + 22);
+    ctx.closePath();
+    ctx.fill();
+  }
+  ctx.restore();
+
+  const trembleX = isNearMiss ? (Math.sin(nowMs * 0.085) * 3.2) : 0;
+  const sqX = 1 + vaultState.blockSquash * 0.55;
+  const sqY = 1 - vaultState.blockSquash;
+  const drawW = blockW * sqX;
+  const drawH = blockH * sqY;
+  const by = anvilY - drawH;
+
+  if (hpRatio < 0.72) {
+    const leakAlpha = (1 - hpRatio) * (isNearMiss ? 0.65 + Math.sin(nowMs * 0.018) * 0.25 : 0.35);
+    const leakG = ctx.createRadialGradient(cx + trembleX, by + drawH * 0.5, 10, cx + trembleX, by + drawH * 0.5, drawW * 0.85);
+    leakG.addColorStop(0, `rgba(254, 240, 138, ${leakAlpha.toFixed(2)})`);
+    leakG.addColorStop(0.5, `rgba(56, 189, 248, ${(leakAlpha * 0.55).toFixed(2)})`);
+    leakG.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = leakG;
+    ctx.beginPath();
+    ctx.arc(cx + trembleX, by + drawH * 0.5, drawW * 0.85, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  ctx.save();
+  ctx.translate(cx + trembleX, by + drawH * 0.5);
+
+  if (mat.id === 'diamond') {
+    const pulse = 1 + Math.sin(nowMs * 0.008) * (isNearMiss ? 0.05 : 0.02);
+    ctx.scale(pulse, pulse);
+    const dW = drawW * 0.48;
+    const dH = drawH * 0.52;
+    if (hpRatio < 0.65) {
+      ctx.save();
+      ctx.rotate(nowSec * 0.55);
+      for (let r = 0; r < 8; r++) {
+        ctx.rotate(Math.PI / 4);
+        const rayG = ctx.createLinearGradient(0, 0, dW * 2.1, 0);
+        rayG.addColorStop(0, `rgba(255,251,235,${((1 - hpRatio) * 0.55).toFixed(2)})`);
+        rayG.addColorStop(1, 'rgba(56,189,248,0)');
+        ctx.fillStyle = rayG;
+        ctx.beginPath();
+        ctx.moveTo(0, -4);
+        ctx.lineTo(dW * 2.1, -14);
+        ctx.lineTo(dW * 2.1, 14);
+        ctx.lineTo(0, 4);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+    const dg = ctx.createLinearGradient(-dW, -dH, dW, dH);
+    dg.addColorStop(0, '#ffffff');
+    dg.addColorStop(0.28, '#7dd3fc');
+    dg.addColorStop(0.55, '#38bdf8');
+    dg.addColorStop(0.82, '#a855f7');
+    dg.addColorStop(1, '#fde047');
+    ctx.fillStyle = dg;
+    ctx.beginPath();
+    ctx.moveTo(-dW * 0.65, -dH);
+    ctx.lineTo(dW * 0.65, -dH);
+    ctx.lineTo(dW, -dH * 0.25);
+    ctx.lineTo(0, dH);
+    ctx.lineTo(-dW, -dH * 0.25);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = '#fffbeb';
+    ctx.lineWidth = 2.4;
+    ctx.stroke();
+
+    ctx.strokeStyle = 'rgba(255,255,255,0.68)';
+    ctx.lineWidth = 1.3;
+    ctx.beginPath();
+    ctx.moveTo(-dW, -dH * 0.25); ctx.lineTo(dW, -dH * 0.25);
+    ctx.moveTo(-dW * 0.65, -dH); ctx.lineTo(-dW * 0.35, -dH * 0.25); ctx.lineTo(0, dH);
+    ctx.moveTo(dW * 0.65, -dH); ctx.lineTo(dW * 0.35, -dH * 0.25); ctx.lineTo(0, dH);
+    ctx.moveTo(0, -dH); ctx.lineTo(-dW * 0.35, -dH * 0.25);
+    ctx.moveTo(0, -dH); ctx.lineTo(dW * 0.35, -dH * 0.25);
+    ctx.stroke();
+  } else {
+    const mg = ctx.createLinearGradient(-drawW / 2, -drawH / 2, drawW / 2, drawH / 2);
+    mg.addColorStop(0, mat.hiCol);
+    mg.addColorStop(0.25, mat.midCol);
+    mg.addColorStop(0.78, mat.baseCol);
+    mg.addColorStop(1, '#090d16');
+    ctx.fillStyle = mg;
+    ctx.globalAlpha = mat.id === 'glass' ? 0.76 : 1;
+    ctx.beginPath();
+    ctx.roundRect(-drawW / 2, -drawH / 2, drawW, drawH, 10);
+    ctx.fill();
+    ctx.globalAlpha = 1;
+
+    if (mat.id === 'wood') {
+      ctx.strokeStyle = 'rgba(69,26,3,0.42)';
+      ctx.lineWidth = 2;
+      for (let ly = -drawH * 0.34; ly <= drawH * 0.34; ly += drawH * 0.22) {
+        ctx.beginPath(); ctx.moveTo(-drawW / 2 + 8, ly); ctx.lineTo(drawW / 2 - 8, ly); ctx.stroke();
+      }
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 3.2;
+      ctx.strokeRect(-drawW / 2 + 3, -drawH / 2 + 3, drawW - 6, drawH - 6);
+    } else if (mat.id === 'glass') {
+      ctx.fillStyle = 'rgba(255,255,255,0.22)';
+      ctx.beginPath();
+      ctx.moveTo(-drawW * 0.36, -drawH / 2);
+      ctx.lineTo(-drawW * 0.14, -drawH / 2);
+      ctx.lineTo(-drawW * 0.34, drawH / 2);
+      ctx.lineTo(-drawW * 0.46, drawH / 2);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = 'rgba(254,240,138,0.24)';
+      ctx.beginPath();
+      ctx.moveTo(0, -24); ctx.lineTo(22, 0); ctx.lineTo(0, 24); ctx.lineTo(-22, 0);
+      ctx.closePath(); ctx.fill();
+    } else if (mat.id === 'steel') {
+      ctx.strokeStyle = 'rgba(241,245,249,0.26)';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(-drawW / 2 + 8, -drawH / 2 + 8, drawW - 16, drawH - 16);
+      ctx.fillStyle = '#e2e8f0';
+      const rx = drawW / 2 - 14, ry = drawH / 2 - 14;
+      [[-rx,-ry],[rx,-ry],[-rx,ry],[rx,ry],[0,-ry],[0,ry]].forEach(([px, py]) => {
+        ctx.beginPath(); ctx.arc(px, py, 3.2, 0, Math.PI * 2); ctx.fill();
+      });
+    }
+
+    ctx.strokeStyle = isCryo ? '#bae6fd' : mat.rimCol;
+    ctx.lineWidth = isCryo ? 3 : 2;
+    ctx.beginPath();
+    ctx.roundRect(-drawW / 2, -drawH / 2, drawW, drawH, 10);
+    ctx.stroke();
+  }
+
+  if (vaultState.cracks.length) {
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    for (const cr of vaultState.cracks) {
+      ctx.beginPath();
+      cr.pts.forEach((p, idx) => {
+        if (idx === 0) ctx.moveTo(p.x * sqX, p.y * sqY);
+        else ctx.lineTo(p.x * sqX, p.y * sqY);
+      });
+      ctx.strokeStyle = isNearMiss ? '#fef08a' : (mat.id === 'glass' || mat.id === 'diamond' ? 'rgba(255,255,255,0.92)' : (cr.glow ? '#fb923c' : 'rgba(15,23,42,0.88)'));
+      ctx.lineWidth = isNearMiss ? 2.6 : 1.9;
+      ctx.stroke();
+    }
+  }
+
+  if (isCryo) {
+    ctx.strokeStyle = '#7dd3fc';
+    ctx.lineWidth = 3.5;
+    ctx.shadowColor = '#38bdf8';
+    ctx.shadowBlur = 16;
+    ctx.beginPath();
+    ctx.roundRect(-drawW / 2 - 6, -drawH / 2 - 6, drawW + 12, drawH + 12, 13);
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+  }
+
+  ctx.font = '900 18px Cairo, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = 'rgba(0,0,0,0.68)';
+  ctx.fillText(`${Math.round(hpRatio * 100)}%`, 1, 2);
+  ctx.fillStyle = isNearMiss ? '#fde047' : '#ffffff';
+  ctx.fillText(`${Math.round(hpRatio * 100)}%`, 0, 0);
+  ctx.restore();
+
+  const ramBottomY = ramRestY + (ramContactY - ramRestY) * vaultState.ramY + (vaultState.blockSquash * blockH * 0.85);
+  const headH = 54;
+  const headW = blockW * 1.12;
+  const headTopY = ramBottomY - headH;
+
+  const shaftW = headW * 0.34;
+  const shaftG = ctx.createLinearGradient(cx - shaftW / 2, 0, cx + shaftW / 2, 0);
+  shaftG.addColorStop(0, '#334155');
+  shaftG.addColorStop(0.32, '#f8fafc');
+  shaftG.addColorStop(0.58, '#94a3b8');
+  shaftG.addColorStop(1, '#1e293b');
+  ctx.fillStyle = shaftG;
+  ctx.fillRect(cx - shaftW / 2, 0, shaftW, Math.max(0, headTopY + 4));
+
+  const heatFactor = Math.min(1, vaultState.heat / 100);
+  const headG = ctx.createLinearGradient(cx - headW / 2, headTopY, cx + headW / 2, ramBottomY);
+  if (heatFactor > 0.55 || isFever) {
+    headG.addColorStop(0, '#7c2d12');
+    headG.addColorStop(0.45, '#f97316');
+    headG.addColorStop(0.8, '#fde047');
+    headG.addColorStop(1, '#ea580c');
+  } else {
+    headG.addColorStop(0, '#1e293b');
+    headG.addColorStop(0.42, '#64748b');
+    headG.addColorStop(0.75, '#334155');
+    headG.addColorStop(1, '#0f172a');
+  }
+  ctx.save();
+  if (heatFactor > 0.5 || isFever) {
+    ctx.shadowColor = isFever ? '#fde047' : '#f97316';
+    ctx.shadowBlur = 14 + heatFactor * 16;
+  }
+  ctx.fillStyle = headG;
+  ctx.beginPath();
+  ctx.roundRect(cx - headW / 2, headTopY, headW, headH, [10, 10, 4, 4]);
+  ctx.fill();
+  ctx.strokeStyle = heatFactor > 0.55 ? '#fef08a' : 'rgba(226,232,240,0.65)';
+  ctx.lineWidth = 2.2;
+  ctx.stroke();
+  ctx.restore();
+
+  ctx.fillStyle = isCryo ? '#7dd3fc' : (heatFactor > 0.45 ? '#fef08a' : '#f59e0b');
+  ctx.fillRect(cx - headW / 2 + 8, ramBottomY - 5, headW - 16, 4.5);
+
+  const king = vaultState.kingCrusher;
+  if (king) {
+    const avR = 17;
+    const avY = headTopY + headH * 0.5;
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, avY, avR + 2.5, 0, Math.PI * 2);
+    ctx.fillStyle = '#fde047';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(cx, avY, avR, 0, Math.PI * 2);
+    ctx.clip();
+    const avImg = getVaultAvatarImg(king.avatar);
+    if (avImg) {
+      ctx.drawImage(avImg, cx - avR, avY - avR, avR * 2, avR * 2);
+    } else {
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(cx - avR, avY - avR, avR * 2, avR * 2);
+      ctx.fillStyle = '#fef08a';
+      ctx.font = '900 15px Cairo, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('👑', cx, avY + 1);
+    }
+    ctx.restore();
+    ctx.font = '900 10.5px Cairo, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#fef08a';
+    ctx.shadowColor = '#000';
+    ctx.shadowBlur = 5;
+    ctx.fillText(`👑 ${king.name.slice(0, 14)}`, cx, headTopY - 8);
+    ctx.shadowBlur = 0;
+  } else {
+    ctx.font = '900 11px Cairo, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#fef08a';
+    ctx.fillText(`${Math.round(vaultState.pressureTons)} TON PRESS`, cx, headTopY + headH * 0.5);
+  }
+
+  for (let i = vaultState.mist.length - 1; i >= 0; i--) {
+    const m = vaultState.mist[i];
+    m.life -= dt;
+    if (m.life <= 0) { vaultState.mist.splice(i, 1); continue; }
+    m.x += m.vx * dt;
+    m.y += m.vy * dt;
+    m.r += dt * 18;
+    const al = Math.max(0, m.life / m.maxLife);
+    ctx.save();
+    ctx.globalAlpha = al * 0.65;
+    ctx.fillStyle = m.color;
+    ctx.beginPath();
+    ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  for (let i = vaultState.shards.length - 1; i >= 0; i--) {
+    const s = vaultState.shards[i];
+    s.life -= dt;
+    if (s.life <= 0) { vaultState.shards.splice(i, 1); continue; }
+    s.vy += 680 * dt;
+    s.x += s.vx * dt;
+    s.y += s.vy * dt;
+    s.rot += s.vrot * dt;
+    if (s.y > anvilY - 2 && s.vy > 0) {
+      s.y = anvilY - 2;
+      s.vy *= -0.44;
+      s.vx *= 0.78;
+    }
+    ctx.save();
+    ctx.globalAlpha = Math.min(1, s.life * 1.4);
+    ctx.translate(s.x, s.y);
+    ctx.rotate(s.rot);
+    ctx.fillStyle = s.color;
+    if (s.tri) {
+      ctx.beginPath();
+      ctx.moveTo(0, -s.size);
+      ctx.lineTo(s.size * 0.85, s.size * 0.7);
+      ctx.lineTo(-s.size * 0.75, s.size * 0.5);
+      ctx.closePath();
+      ctx.fill();
+    } else {
+      ctx.fillRect(-s.size * 0.6, -s.size * 0.35, s.size * 1.2, s.size * 0.7);
+    }
+    ctx.restore();
+  }
+
+  for (let i = vaultState.sparks.length - 1; i >= 0; i--) {
+    const sp = vaultState.sparks[i];
+    sp.life -= dt;
+    if (sp.life <= 0) { vaultState.sparks.splice(i, 1); continue; }
+    sp.vy += 520 * dt;
+    const ox = sp.x, oy = sp.y;
+    sp.x += sp.vx * dt;
+    sp.y += sp.vy * dt;
+    if (sp.y > anvilY) { sp.y = anvilY; sp.vy *= -0.45; }
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, sp.life / sp.maxLife);
+    ctx.strokeStyle = sp.color;
+    ctx.lineWidth = 2.1;
+    ctx.beginPath();
+    ctx.moveTo(ox, oy);
+    ctx.lineTo(sp.x, sp.y);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  if (vaultState.flashAlpha > 0.01) {
+    ctx.save();
+    ctx.globalAlpha = vaultState.flashAlpha;
+    ctx.fillStyle = vaultState.flashColor;
+    ctx.fillRect(0, 0, w, h);
+    ctx.restore();
+  }
+
+  for (let i = vaultState.popups.length - 1; i >= 0; i--) {
+    const p = vaultState.popups[i];
+    p.life -= dt;
+    if (p.life <= 0) { vaultState.popups.splice(i, 1); continue; }
+    p.y += p.vy * dt;
+    const al = Math.min(1, (p.life / p.maxLife) * 1.6);
+    ctx.save();
+    ctx.globalAlpha = al;
+    ctx.font = `900 ${Math.round(12.5 * p.scale)}px Cairo, sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#000';
+    ctx.fillText(p.text, p.x + 1, p.y + 1.5);
+    ctx.fillStyle = p.color;
+    ctx.fillText(p.text, p.x, p.y);
+    ctx.restore();
+  }
+
+  vaultState.rafId = requestAnimationFrame(drawVaultCanvas);
+}
+
+function startVaultLoop() {
+  stopVaultLoop();
+  vaultState.lastTs = performance.now();
+  vaultState.rafId = requestAnimationFrame(drawVaultCanvas);
+}
+
+function stopVaultLoop() {
+  if (vaultState.rafId) {
+    cancelAnimationFrame(vaultState.rafId);
+    vaultState.rafId = 0;
+  }
+}
+
+(function bindVaultCanvasInteract() {
+  const cv = document.getElementById('vault-canvas');
+  if (!cv) return;
+  cv.addEventListener('pointerdown', () => {
+    if (state.gameMode !== 'vault') return;
+    const h = getHostIdentity();
+    handleVaultTapEvent(h.key, h.name, h.avatar, 5);
+  });
+})();
+
+window.addEventListener('resize', () => {
+  if (state.gameMode === 'vault') requestAnimationFrame(resizeVaultCanvas);
+});
+
+const _setVaultBtn = document.getElementById('set-game-vault');
+if (_setVaultBtn) _setVaultBtn.onclick = () => setGameMode('vault', true);
+
+const _vPress = document.getElementById('btn-vault-press');
+if (_vPress) _vPress.onclick = () => {
+  const h = getHostIdentity();
+  triggerVaultAction('crush', { key: h.key, name: h.name, avatar: h.avatar, coins: 1 });
+};
+const _vReset = document.getElementById('btn-vault-reset');
+if (_vReset) _vReset.onclick = () => {
+  resetVaultRound(true);
+  state.roundActive = true;
+  state.timeLeft = state.roundDuration;
+  updateTimerUI();
+  showToast('💎 تم تجهيز خزنة ألماس جديدة!');
+};
+const _vGuideBtn = document.getElementById('btn-vault-guide-toggle');
+if (_vGuideBtn) _vGuideBtn.onclick = () => {
+  const g = document.getElementById('vault-safe-guide');
+  if (!g) return;
+  const hidden = g.classList.toggle('hidden-guide');
+  showToast(hidden ? '🙈 تم إخفاء دليل الورشة' : '📋 تم إظهار دليل الورشة الآمن');
+};
+
+const VAULT_SAFE_TIPS = [
+  '💬 اكتب «كسر» لزيادة الضغط أو «تجميد» لتبريد المكبس وتدعيم الخزنة!',
+  '👑 أقوى ضغطة تثبّت صورتك واسمك مباشرة على رأس المكبس العملاق!',
+  '🔥 التفاعل المتواصل يشحن شريط الذروة الذهبية x2 لمضاعفة كل ضربة!',
+  '💎 4 طبقات حقيقية: سنديان ◀ زجاج مقسّى ◀ تيتانيوم ◀ قلب الألماس 24K!'
+];
+let _vaultTipIdx = 0;
+setInterval(() => {
+  if (state.gameMode !== 'vault') return;
+  const el = document.getElementById('vault-chat-tip');
+  if (!el) return;
+  _vaultTipIdx = (_vaultTipIdx + 1) % VAULT_SAFE_TIPS.length;
+  el.style.opacity = '0.25';
+  setTimeout(() => {
+    el.textContent = VAULT_SAFE_TIPS[_vaultTipIdx];
+    el.style.opacity = '1';
+  }, 200);
+}, 5500);
+
+const _tVCrush = document.getElementById('btn-test-vault-crush');
+if (_tVCrush) _tVCrush.onclick = () => { setGameMode('vault', false); triggerVaultAction('crush', { key: 'demo_c', name: 'بطل الضغط', avatar: '', coins: 1 }); };
+const _tVCryo = document.getElementById('btn-test-vault-cryo');
+if (_tVCryo) _tVCryo.onclick = () => { setGameMode('vault', false); triggerVaultAction('cryo', { key: 'demo_i', name: 'حارس الجليد', avatar: '', coins: 1 }); };
+const _tVHeat = document.getElementById('btn-test-vault-heat');
+if (_tVHeat) _tVHeat.onclick = () => { setGameMode('vault', false); triggerVaultAction('heat', { key: 'demo_h', name: 'شرارة الليزر', avatar: '', coins: 10 }); };
+const _tVMega = document.getElementById('btn-test-vault-mega');
+if (_tVMega) _tVMega.onclick = () => { setGameMode('vault', false); const h = getHostIdentity(); triggerVaultAction('mega', { key: h.key, name: h.name, avatar: h.avatar, coins: 30 }); };
+const _tFever = document.getElementById('btn-test-fever');
+if (_tFever) _tFever.onclick = () => { activatePsychFever(18); closeSettings(); };
+
+
 boot();
 </script>
 </body>
