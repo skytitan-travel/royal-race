@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#070910">
 <meta name="referrer" content="no-referrer">
-<title>ساحة الأبطال الملكية Pro v26.0 — 4 ألعاب + المحرك النفسي (خيول + مصارعة + سلايم بو + المكبس الهيدروليكي)</title>
+<title>ساحة الأبطال الملكية Pro v28.0 — دائرة القائد الكبيرة + إصلاح الكاميرا الأمامية البطيئة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
 <script>
@@ -3079,6 +3079,57 @@ body.game-vault #vault-stage{display:block;}
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   text-align:center;transition:opacity .25s ease;
 }
+
+/* =========================================================================
+   v27.0 ULTRA-CLEAN TIKTOK-SAFE EDITION + FRONT-CAM-IN-CIRCLE WARM-UP
+   ========================================================================= */
+body.game-battle #battle-country-bar,
+#btn-battle-addbots{
+  display:none !important;
+}
+
+#arena-facecam-pip{
+  overflow:hidden;
+}
+#pip-fallback-avatar{
+  position:absolute;inset:0;width:100%;height:100%;
+  border-radius:50%;object-fit:cover;
+  z-index:1;display:block;
+  transition:opacity .45s ease;
+}
+#arena-facecam-video{
+  position:relative;z-index:2;
+  opacity:0;transition:opacity .45s ease;
+}
+#arena-facecam-pip.cam-ready #arena-facecam-video{
+  opacity:1;
+}
+#arena-facecam-pip.cam-ready #pip-fallback-avatar{
+  opacity:0;
+}
+#arena-facecam-pip.cam-warming{
+  border-color:#38bdf8 !important;
+  box-shadow:0 0 18px rgba(56,189,248,0.72), 0 6px 18px rgba(0,0,0,0.85) !important;
+}
+#arena-facecam-pip.cam-warming .pip-ring{
+  border-color:#38bdf8;
+  animation:camWarmPulse 1.4s ease-in-out infinite;
+}
+@keyframes camWarmPulse{
+  0%,100%{transform:scale(0.96);opacity:0.45;}
+  50%{transform:scale(1.09);opacity:0.95;}
+}
+/* In Battle Mode, Host's OWN Orb IS the Live Front Camera — Hide Duplicate Floating PiP! */
+body.game-battle #arena-facecam-pip{
+  display:none !important;
+}
+.icon-btn.cam-warming{
+  background:rgba(56,189,248,0.22) !important;
+  border-color:#38bdf8 !important;
+  color:#bae6fd !important;
+  animation:camWarmBtn 1.3s ease-in-out infinite;
+}
+@keyframes camWarmBtn{0%,100%{opacity:0.75;}50%{opacity:1;}}
 </style>
 </head>
 <body>
@@ -3252,7 +3303,7 @@ body.game-vault #vault-stage{display:block;}
         </div>
 
         <!-- 4C. Battle Mode Slim Country Prompt (Replaces Flags Bar in Battle Mode) -->
-        <div id="battle-country-bar">🌍 شاركنا من أين تتابع البث — اكتب اسم بلدك في التعليقات ✨</div>
+        <div id="battle-country-bar">🌟 ساحة التحدي المباشر ✨</div>
 
         <!-- 5. Continuous Scrolling Quick Join Strip (Arab Flags First + Fast Glide) -->
         <div class="qjoin-row">
@@ -3323,7 +3374,7 @@ body.game-vault #vault-stage{display:block;}
               <div class="sw-av" id="sw-av">🫧</div>
               <div class="sw-txt">
                 <div class="sw-nm" id="sw-nm">أهلاً بالبطل!</div>
-                <div class="sw-msg" id="sw-msg">اكتب اسم لون بالتعليقات لتلوين بو! 🎨</div>
+                <div class="sw-msg" id="sw-msg">أهلاً بك في معمل سلايم بو! 🫧</div>
               </div>
             </div>
 
@@ -3352,13 +3403,13 @@ body.game-vault #vault-stage{display:block;}
                   </div>
                 </div>
                 <div class="slime-safe-guide" id="slime-safe-guide">
-                  <div class="ssg-item c-color">🎨 <b>اسم لون</b> ← تلوين</div>
-                  <div class="ssg-item c-tap">❤️ <b>لمسة</b> ← عجن بو</div>
-                  <div class="ssg-item c-share">↗️ <b>دعوة</b> ← درع 10ث</div>
+                  <div class="ssg-item c-color">🎨 <b>الألوان</b> ← قوس قزح</div>
+                  <div class="ssg-item c-tap">🫧 <b>القوام</b> ← مطاطي حي</div>
+                  <div class="ssg-item c-share">🛡️ <b>الدرع</b> ← حماية 10ث</div>
                 </div>
               </div>
               <div class="slime-color-hint">
-                <div class="slime-chat-tip" id="slime-chat-tip">🎨 اكتب اسم لون (وردي، أزرق، ذهبي، أخضر...) لتغيير لون بو!</div>
+                <div class="slime-chat-tip" id="slime-chat-tip">🫧 معمل سلايم بو التفاعلي — ألوان ومؤثرات حيّة!</div>
                 <button class="slime-mini-btn" id="btn-slime-guide-toggle" title="إخفاء / إظهار دليل اللعب">📋</button>
                 <button class="slime-mini-btn" id="btn-slime-knead" title="دغدغة وعجن بو">🖐️ عجن</button>
                 <button class="slime-mini-btn" id="btn-slime-reset" title="جولة بو جديدة">🔄 جديد</button>
@@ -3385,7 +3436,7 @@ body.game-vault #vault-stage{display:block;}
               <div class="sw-av" id="vw-av">💎</div>
               <div class="sw-txt">
                 <div class="sw-nm" id="vw-nm">أهلاً بالبطل!</div>
-                <div class="sw-msg" id="vw-msg">اكتب «كسر» أو «تجميد» واختر فريقك!</div>
+                <div class="sw-msg" id="vw-msg">أهلاً بك في ورشة الألماس! 💎</div>
               </div>
             </div>
 
@@ -3412,13 +3463,13 @@ body.game-vault #vault-stage{display:block;}
                   </div>
                 </div>
                 <div class="vault-safe-guide" id="vault-safe-guide">
-                  <div class="ssg-item c-color">💬 <b>كسر / تجميد</b></div>
-                  <div class="ssg-item c-tap">❤️ <b>لمسة</b> ← ضغط</div>
-                  <div class="ssg-item c-share">↗️ <b>دعوة</b> ← حرارة 10ث</div>
+                  <div class="ssg-item c-color">🔥 <b>الضغط</b> ← 4 طبقات</div>
+                  <div class="ssg-item c-tap">🧊 <b>التجميد</b> ← درع جليدي</div>
+                  <div class="ssg-item c-share">💎 <b>الهدف</b> ← قلب الألماس</div>
                 </div>
               </div>
               <div class="vault-controls-row">
-                <div class="vault-chat-tip" id="vault-chat-tip">💬 اكتب «كسر» لزيادة الضغط أو «تجميد» لتبريد المكبس وتدعيم الخزنة!</div>
+                <div class="vault-chat-tip" id="vault-chat-tip">💎 ورشة المكبس الهيدروليكي — 4 طبقات حتى قلب الألماس 24K</div>
                 <button class="slime-mini-btn" id="btn-vault-guide-toggle" title="إخفاء / إظهار دليل اللعب">📋</button>
                 <button class="slime-mini-btn" id="btn-vault-press" title="ضغطة مكبس فورية">🔨 اضغط</button>
                 <button class="slime-mini-btn" id="btn-vault-reset" title="خزنة جديدة">🔄 جديد</button>
@@ -3427,12 +3478,14 @@ body.game-vault #vault-stage{display:block;}
           </div>
 
           <!-- Shared Draggable Live Host Face-Cam (Works in Battle, Pou-Slime & Hydraulic Press!) -->
-          <div id="arena-facecam-pip" title="اسحب لتحريك كاميرا المذيع — وجودك المباشر يحمي البث من تقييد الأصالة">
+          <div id="arena-facecam-pip" title="اسحب لتحريك دائرة المذيع (الكاميرا الأمامية المباشرة)">
             <div class="pip-ring" id="pip-voice-ring"></div>
+            <img id="pip-fallback-avatar" alt="صورة المذيع">
             <video id="arena-facecam-video" autoplay playsinline muted></video>
-            <span class="pip-live-badge">🎙️ مباشر</span>
+            <span class="pip-live-badge" id="pip-live-badge">🎙️ مباشر</span>
             <button class="pip-close-mini" id="btn-pip-close" title="إخفاء">×</button>
           </div>
+          <video id="host-front-cam-source" autoplay playsinline muted style="position:fixed;width:128px;height:128px;opacity:0.015;pointer-events:none;top:0;left:0;z-index:0;object-fit:cover"></video>
         </div>
       </div>
     </div>
@@ -3616,7 +3669,7 @@ body.game-vault #vault-stage{display:block;}
           </div>
           <label class="chk-row">
             <span>إيقاف التفاعل التلقائي عند اتصال البث (اتركه مغلقاً لتبقى الحلبة مشتعلة)</span>
-            <input type="checkbox" id="chk-autostop">
+            <input type="checkbox" id="chk-autostop" checked>
           </label>
           <div style="font-size:10.5px;color:#94a3b8;background:#0a0d16;padding:7px;border-radius:8px;border:1px solid rgba(245,200,76,0.2)">
             🛡️ <b>لتحكم كامل بدون فتح الإعدادات أثناء البث:</b> افتح بوابة الإدارة <b>admin.html</b> من هاتف ثانٍ على نفس الواي فاي.
@@ -3787,7 +3840,7 @@ body.game-vault #vault-stage{display:block;}
           <h3>التحكم بالمحاكي والاختبار</h3>
           <label class="chk-row">
             <span>تشغيل المحاكاة التجريبية (Demo)</span>
-            <input type="checkbox" id="chk-demo" checked>
+            <input type="checkbox" id="chk-demo">
           </label>
           <div class="btn-row" style="flex-wrap:wrap">
             <button class="btn-dark" id="btn-test-gun">✨ نجوم</button>
@@ -4315,7 +4368,7 @@ function getStrongestFemaleSupporter() {
 }
 
 const HOST_COACH_CUES = [
-  '🎙️ حيّ المتابعين الجدد واطلب منهم التعليق بعلم بلدهم!',
+  '🎙️ رحّب بالأبطال الجدد بالاسم وحافظ على حماس الساحة!',
   '🔥 الصراع مشتعل! اقرأ اسم المتصدر وحمّس منافسيه الآن!',
   '💬 اسأل الجمهور: أي دولة ستقطع الخط الأحمر اليوم؟',
   '🦄 شجّع أقوى ملكة بالبث لتظهر الفرس البيضاء الملكية ببلدها!',
@@ -4823,7 +4876,7 @@ const state = {
   roundActive: true,
   tierIndex: 0,
   autoEscalate: true,
-  demoMode: true,
+  demoMode: false,
   sfx: true,
   muted: false,
   volume: 55,
@@ -4842,7 +4895,7 @@ const state = {
   hostCountry: 'sy',
   wsUrl: 'ws://127.0.0.1:8081',
   roomId: '',
-  autoStopDemo: false,
+  autoStopDemo: true,
   privacyLocked: true,
   bridgeOpen: false,
   tiktokLive: false,
@@ -4974,6 +5027,7 @@ function syncHostAvatarEverywhere(spawnIfMissing = true) {
     if (typeof updateBattleHud === 'function') updateBattleHud();
   }
   updateHostProfilePreviewUI();
+  if (typeof syncPipFallbackAvatar === 'function') syncPipFallbackAvatar();
   if (typeof renderThrone === 'function') renderThrone();
 }
 
@@ -5673,8 +5727,8 @@ function showBattleStreakBanner(text, isMega = false) {
   battleState.streakHideTimer = setTimeout(() => el.classList.remove('show'), 2100);
 }
 
-const MIN_ARENA_POPULATION = 28; // الحلبة تبقى ممتلئة دائماً بـ 28+ مقاتل على الأقل!
-const TARGET_FULL_ARENA    = 32; // العدد المثالي لملء الشاشة بشكل جذاب بدون فراغ
+const MIN_ARENA_POPULATION = 14; // 14 كرة زينة محيطية حيوية (بلا أسماء بشرية ولا أرقام ولا تُحسب بالعدّاد!)
+const TARGET_FULL_ARENA    = 14; // حلبة ممتلئة وحيوية دائماً بدون تفاعل مزيف
 
 function getCrowdScaleFactor() {
   const n = battleState.fighters.size;
@@ -5685,20 +5739,26 @@ function getCrowdScaleFactor() {
   return 1.0;
 }
 
-function calcFighterRadius(hp, tapBonusR = 0, drainShrink = 0, supporterFloorR = 0, isBot = false) {
+function calcFighterRadius(hp, tapBonusR = 0, drainShrink = 0, supporterFloorR = 0, isBot = false, isHost = false) {
   const sc = getCrowdScaleFactor();
   if (isBot) {
-    const botRaw = (14 + Math.min(7, Math.sqrt(Math.max(0, hp)) * 0.7) - Math.min(5, Math.max(0, drainShrink) * 0.4)) * sc;
-    return Math.max(11.5, Math.min(23, botRaw));
+    const botRaw = (14 + Math.min(6, Math.sqrt(Math.max(0, hp)) * 0.65)) * sc;
+    return Math.max(13, Math.min(20, botRaw));
+  }
+  if (isHost) {
+    const hostFloor = Math.max(54, Math.min(66, Math.min(battleState.w || 360, battleState.h || 540) * 0.165));
+    const hostMax = Math.max(76, Math.min(92, Math.min(battleState.w || 360, battleState.h || 540) * 0.235));
+    const grow = Math.min(24, Math.max(0, tapBonusR) * 0.65);
+    return Math.max(hostFloor, Math.min(hostMax, hostFloor + grow - Math.min(8, Math.max(0, drainShrink) * 0.4)));
   }
   const hpPart = Math.log10(Math.max(1, Math.min(900, Math.max(0, hp)) + 10)) * 4.2;
-  let raw = (13.5 + hpPart + Math.min(48, Math.max(0, tapBonusR)) - Math.min(16, Math.max(0, drainShrink))) * sc;
+  let raw = (14 + hpPart + Math.min(48, Math.max(0, tapBonusR)) - Math.min(16, Math.max(0, drainShrink))) * sc;
   if (supporterFloorR > 0) {
-    const supMin = Math.max(30, (supporterFloorR - Math.min(7.5, Math.max(0, drainShrink) * 0.75)) * sc);
+    const supMin = Math.max(32, (supporterFloorR - Math.min(7.5, Math.max(0, drainShrink) * 0.75)) * sc);
     raw = Math.max(raw, supMin);
   }
-  const maxR = Math.min(70 * sc + 10, Math.max(40, Math.min(battleState.w, battleState.h) * 0.19));
-  return Math.max(11.5, Math.min(maxR, raw));
+  const maxR = Math.min(74 * sc + 10, Math.max(44, Math.min(battleState.w, battleState.h) * 0.20));
+  return Math.max(12, Math.min(maxR, raw));
 }
 
 function getJoinSpotlightRadius() {
@@ -5915,7 +5975,7 @@ function triggerCommentShareLightning(attacker, isShare = false) {
   }
 
   showBattleAlertBanner(
-    isShare ? `⚡ برق مشاركة مدمر من ${attacker.name}!` : `⚡ برق تعليق قوي من ${attacker.name}!`,
+    isShare ? `⚡ صاعقة ذهبية من ${attacker.name}!` : `⚡ شرارة برق من ${attacker.name}!`,
     'صاعقة كهربائية تضرب الوحش والداعم معاً! 🔥',
     true,
     isShare ? 2200 : 1600
@@ -6017,7 +6077,7 @@ function triggerSupporterRedLightning(supporter, coins = 1) {
     : powerTier >= 2
       ? `⚡🔴 برق أحمر مدمر من الداعم ${supporter.name}!`
       : `⚡🔴 برق أحمر من ${supporter.name}!`;
-  const subTxt = 'تصفير الوحش والمكبسين بالكامل — ابدأوا التكبيس من جديد! 🔥';
+  const subTxt = '⚡ موجة البرق الأحمر تشعل أجواء الساحة الآن! 🔥';
   showBattleAlertBanner(titleTxt, subTxt, false, 2400 + powerTier * 300);
   setTimeout(() => { if (banner) banner.classList.remove('is-red-storm'); }, 2600 + powerTier * 300);
 
@@ -6520,19 +6580,20 @@ function handleBattleKnockout(killer, victim) {
   sfxBattleKO();
 
   if (killer && killer.key !== victim.key) {
-    killer.kills = (killer.kills || 0) + 1;
-    const loot = Math.max(10, Math.round((victim.maxHp || 30) * 0.18));
-    killer.hp += loot;
-    killer.maxHp = Math.max(killer.maxHp, killer.hp);
-    killer.targetR = calcFighterRadius(killer.hp, killer.tapBonusR || 0);
-    killer.powerGlow = 1.05;
+    const isRealDuel = !killer.isBot && !victim.isBot;
+    if (isRealDuel) {
+      killer.kills = (killer.kills || 0) + 1;
+      const loot = Math.max(10, Math.round((victim.maxHp || 30) * 0.18));
+      killer.hp += loot;
+      killer.maxHp = Math.max(killer.maxHp, killer.hp);
+      killer.targetR = calcFighterRadius(killer.hp, killer.tapBonusR || 0);
+      killer.powerGlow = 1.05;
 
-    const nowMs = performance.now();
-    if (nowMs - (killer.streakAt || 0) < 5500) killer.streak = (killer.streak || 0) + 1;
-    else killer.streak = 1;
-    killer.streakAt = nowMs;
+      const nowMs = performance.now();
+      if (nowMs - (killer.streakAt || 0) < 5500) killer.streak = (killer.streak || 0) + 1;
+      else killer.streak = 1;
+      killer.streakAt = nowMs;
 
-    if (!killer.isBot) {
       if (killer.streak === 2) {
         showBattleStreakBanner(`🌟 تألق مزدوج — ${killer.name}!`, false);
         sfxKillstreak(1);
@@ -6540,14 +6601,17 @@ function handleBattleKnockout(killer, victim) {
         showBattleStreakBanner(`✨ ثلاثية ذهبية — ${killer.name}! 🌟`, true);
         sfxKillstreak(2);
       } else if (killer.streak === 5 || (killer.streak > 5 && killer.streak % 5 === 0)) {
-        showBattleStreakBanner(`👑 نجم أسطوري (${killer.streak}×) — ${killer.name}!`, true);
+        showBattleStreakBanner(`👑 نجم الساحة (${killer.streak}×) — ${killer.name}!`, true);
         sfxKillstreak(3);
       }
-    }
 
-    const kr = battleState.roster.get(killer.key);
-    if (kr) { kr.hp = killer.hp; kr.maxHp = killer.maxHp; kr.kills = killer.kills; }
-    addBattlePopup(killer.x, killer.y - killer.r - 6, `+${fmtCompactHp(loot)} ⚡`, '#4ade80', 1.02);
+      const kr = battleState.roster.get(killer.key);
+      if (kr) { kr.hp = killer.hp; kr.maxHp = killer.maxHp; kr.kills = killer.kills; }
+      addBattlePopup(killer.x, killer.y - killer.r - 6, `+${fmtCompactHp(loot)} ⚡`, '#4ade80', 1.02);
+    } else {
+      // Gentle bounce on decorative ambient orbs — NEVER inflate fake HP or fake x375 streaks!
+      killer.powerGlow = Math.min(1.05, (killer.powerGlow || 0) + 0.3);
+    }
 
     // دفع المرتد بعيداً بدرع حماية مؤقت بدلاً من حذفه!
     const dx = victim.x - killer.x, dy = victim.y - killer.y;
@@ -6625,25 +6689,23 @@ function addCuteDummyWave(addCount = 4) {
   showToast(`⚔️ تم استدعاء ${allow} خصوم جدد. اضغط مجدداً لاستدعاء المزيد.`);
 }
 
-function injectRealisticWarmupPlayers(count = TARGET_FULL_ARENA, announce = false) {
-  // لا ننشئ جمهوراً أو حسابات بشرية وهمية أثناء البث الحقيقي.
-  // الحيوانات الكرتونية اختيارية للزينة فقط، ولا تدخل في نقاط أو ترتيب المشاهدين.
+function injectRealisticWarmupPlayers(count = 14, announce = false) {
+  // 14 كائن زينة محيطي حيوي (بلا أسماء بشرية، بلا أرقام مزيفة، ولا يدخل في عدّاد اللاعبين الحقيقيين).
   for (const [fk, fv] of [...battleState.fighters.entries()]) {
     if (fv.isBot) battleState.fighters.delete(fk);
   }
   for (const [rk, rv] of [...battleState.roster.entries()]) {
     if (rv.isBot) battleState.roster.delete(rk);
   }
-  if (state.demoMode && !state.tiktokLive) {
-    const decorativeCount = Math.min(6, Math.max(0, Number(count) || 0));
-    for (let i = 0; i < decorativeCount; i++) spawnOneCuteCatBot(i);
-  }
+  const realCount = [...battleState.fighters.values()].filter(f => !f.isBot && !isHostFighterKey(f.key)).length;
+  const decorativeCount = realCount >= 18 ? 0 : Math.min(14, Math.max(6, 14 - Math.floor(realCount * 0.7)));
+  for (let i = 0; i < decorativeCount; i++) spawnOneCuteCatBot(i);
   updateBattleHud();
   if (announce) {
     state.roundActive = true;
     state.timeLeft = state.roundDuration;
     updateTimerUI();
-    showBattleAlertBanner('🌟 بدأت جولة التحدي!', 'الأبطال الحقيقيون يصنعون النتيجة — الحيوانات للزينة فقط ✨', true, 2200);
+    showBattleAlertBanner('🌟 بدأت جولة جديدة!', 'أهلاً بجميع الأبطال في الساحة المباشرة ✨', true, 2200);
   }
 }
 
@@ -6733,10 +6795,16 @@ function seedBattleArena(useDemoBots = false, forceWarmup = false, clearReal = f
     if (hostInfo.country) hf.country = hostInfo.country;
   }
 
-  // دائماً نملأ الشاشة بالكامل بـ 30 مقاتل (صور قطط لطيفة حقيقية للبوتات + اللاعبين الحقيقيين)!
-  const currentReal = battleState.fighters.size;
-  const botNeed = Math.max(0, TARGET_FULL_ARENA - currentReal);
-  if (botNeed > 0) injectRealisticWarmupPlayers(botNeed, false);
+  // إبقاء 14 كائن زينة محيطي حيوي مع دائرة المذيع الكبيرة في قلب الساحة!
+  injectRealisticWarmupPlayers(14, false);
+  const hfNow = battleState.fighters.get(hostInfo.key);
+  if (hfNow) {
+    const bigR = calcFighterRadius(120, 10, 0, 0, false, true);
+    hfNow.r = bigR;
+    hfNow.targetR = bigR;
+    hfNow.x = (battleState.w || 360) * 0.5;
+    hfNow.y = (battleState.h || 520) * 0.48;
+  }
   updateBattleHud();
 }
 
@@ -6783,8 +6851,8 @@ function updateBattleHud() {
   const pill = document.getElementById('battle-count-pill');
   const top3Box = document.getElementById('battle-top3-mini');
   if (!pill || !top3Box) return;
-  const totalCount = battleState.fighters.size;
-  pill.textContent = `🌟 ${totalCount.toLocaleString('en-US')}`;
+  const realActiveCount = [...battleState.fighters.values()].filter(f => !f.isBot && !isHostFighterKey(f.key)).length;
+  pill.textContent = realActiveCount > 0 ? `🌟 ${realActiveCount.toLocaleString('en-US')} بطل` : '🌟 الساحة جاهزة';
   const realRanked = getSortedContributors(true);
   const medals = ['👑', '🥈', '🥉'];
   if (realRanked.length > 0) {
@@ -6906,7 +6974,8 @@ function stepBattlePhysics(dt) {
       if (f.powerGlow > 0) f.powerGlow = Math.max(0.5, f.powerGlow - dt * 0.4);
       continue;
     }
-    f.targetR = calcFighterRadius(Math.max(0, f.hp), f.tapBonusR || 0, f.drainShrink || 0, isRealSupporter ? (f.supporterFloorR || 36) : 0, f.isBot);
+    const _isHostStep = isHostFighterKey(f.key);
+    f.targetR = calcFighterRadius(Math.max(0, f.hp), f.tapBonusR || 0, f.drainShrink || 0, isRealSupporter ? (f.supporterFloorR || 36) : 0, f.isBot, _isHostStep);
     f.r += (f.targetR - f.r) * Math.min(1, dt * 6.8);
 
     // 1B. سلاح سحب الطاقة المغناطيسي للهدية: يصغّر المحيطين ويسحب طاقتهم ويكبّر صاحب الهدية!
@@ -7495,17 +7564,46 @@ function drawBattleArena() {
       ctx.fill();
     }
 
-    // 3. Pre-clipped circular avatar draw (مع سلاسل الصور الاحتياطية لقطط كيوت وصور تيك توك)
-    const sp = getCircularAvatarSprite(f.avatar, f.name, f.avatarFallbacks);
-    if (sp && sp.ready && !sp.failed) {
-      ctx.drawImage(sp.canvas, f.x - r, f.y - r, r * 2, r * 2);
-    } else {
-      const fb = getCircularAvatarSprite(f.fallbackAvatar, f.name);
-      if (fb && fb.ready) ctx.drawImage(fb.canvas, f.x - r, f.y - r, r * 2, r * 2);
-      else {
-        ctx.beginPath(); ctx.arc(f.x, f.y, r, 0, Math.PI * 2);
-        ctx.fillStyle = '#1e293b'; ctx.fill();
+    // 3. Pre-clipped circular avatar draw OR LIVE FRONT CAMERA directly inside Host's Circle!
+    const _isHostOrbDraw = isHostFighterKey(f.key);
+    let _drewLiveCamInOrb = false;
+    if (_isHostOrbDraw && typeof drawHostFrontCamInCircle === 'function') {
+      _drewLiveCamInOrb = drawHostFrontCamInCircle(ctx, f.x, f.y, r);
+    }
+    if (!_drewLiveCamInOrb) {
+      const sp = getCircularAvatarSprite(f.avatar, f.name, f.avatarFallbacks);
+      if (sp && sp.ready && !sp.failed) {
+        ctx.drawImage(sp.canvas, f.x - r, f.y - r, r * 2, r * 2);
+      } else {
+        const fb = getCircularAvatarSprite(f.fallbackAvatar, f.name);
+        if (fb && fb.ready) ctx.drawImage(fb.canvas, f.x - r, f.y - r, r * 2, r * 2);
+        else {
+          ctx.beginPath(); ctx.arc(f.x, f.y, r, 0, Math.PI * 2);
+          ctx.fillStyle = '#1e293b'; ctx.fill();
+        }
       }
+      // Soft breathing cyan ring while slow front camera is warming up (shows saved photo, NEVER black!)
+      if (_isHostOrbDraw && typeof hostCamState !== 'undefined' && hostCamState === 'warming') {
+        const wPulse = 0.55 + Math.sin(nowPerf * 0.006) * 0.35;
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, r + 4.5, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(56, 189, 248, ${wPulse.toFixed(2)})`;
+        ctx.lineWidth = 2.6;
+        ctx.stroke();
+        ctx.restore();
+      }
+    } else {
+      // Rich glowing live green-gold studio rim when front camera is live inside the host's orb!
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, r + 3, 0, Math.PI * 2);
+      ctx.strokeStyle = '#4ade80';
+      ctx.lineWidth = 3.0;
+      ctx.shadowColor = '#22c55e';
+      ctx.shadowBlur = 12;
+      ctx.stroke();
+      ctx.restore();
     }
 
     if (inShield) {
@@ -7574,19 +7672,23 @@ function drawBattleArena() {
       }
     }
 
-    // 9. Ultra-Legible High-Contrast HP Pill
-    const hpStr = fmtCompactHp(f.hp);
-    const fontSize = Math.max(9.5, Math.min(14.5, r * 0.46));
-    ctx.font = `900 ${fontSize}px Cairo, sans-serif`;
-    const py = f.y + r * 0.42;
-    const textW = hpStr.length * fontSize * 0.62 + 8;
-    const pillH = fontSize + 3;
-    ctx.fillStyle = isKing ? 'rgba(161,72,6,0.94)' : 'rgba(4,7,14,0.88)';
-    ctx.fillRect(f.x - textW * 0.5, py - pillH * 0.5, textW, pillH);
-    ctx.fillStyle = isKing ? '#fef08a' : '#ffffff';
-    ctx.fillText(hpStr, f.x, py + 0.5);
-
     const isBossOrb = isHostFighterKey(f.key);
+    // 9. Ultra-Legible HP Pill (ONLY for Real Players — NEVER fake numbers on decorative ambient orbs!)
+    if (!f.isBot) {
+      const realNowCnt = [...battleState.fighters.values()].filter(x => !x.isBot && !isHostFighterKey(x.key)).length;
+      if (!isBossOrb || realNowCnt > 0) {
+        const hpStr = fmtCompactHp(f.hp);
+        const fontSize = Math.max(9.5, Math.min(14.5, r * 0.46));
+        ctx.font = `900 ${fontSize}px Cairo, sans-serif`;
+        const py = f.y + r * 0.42;
+        const textW = hpStr.length * fontSize * 0.62 + 8;
+        const pillH = fontSize + 3;
+        ctx.fillStyle = isKing ? 'rgba(161,72,6,0.94)' : 'rgba(4,7,14,0.88)';
+        ctx.fillRect(f.x - textW * 0.5, py - pillH * 0.5, textW, pillH);
+        ctx.fillStyle = isKing ? '#fef08a' : '#ffffff';
+        ctx.fillText(hpStr, f.x, py + 0.5);
+      }
+    }
     const isSupOrb = !f.isBot && !isBossOrb && (f.coins || 0) > 0;
     if (isBossOrb) {
       ctx.save();
@@ -7600,7 +7702,12 @@ function drawBattleArena() {
       else ctx.rect(f.x - bw * 0.5, f.y - r - 18, bw, bh);
       ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#fffbeb';
-      ctx.fillText('🦁 الوحش', f.x, f.y - r - 9.5);
+      const _camLbl = (typeof isHostCamLiveReady === 'function' && isHostCamLiveReady())
+        ? '🎥 مباشر'
+        : ((typeof hostCamState !== 'undefined' && hostCamState === 'warming')
+            ? `📷 ${Math.max(1, Math.floor((Date.now() - (hostCamStartedAt || Date.now())) / 1000))}ث`
+            : '👑 القائد');
+      ctx.fillText(_camLbl, f.x, f.y - r - 9.5);
       ctx.restore();
     } else if (isSupOrb) {
       ctx.save();
@@ -7633,7 +7740,7 @@ function drawBattleArena() {
       const beat = 1 + Math.sin(nowPerf * 0.014) * 0.06;
       const shortNm = String(f.name || 'بطل').slice(0, 14);
       const line1 = `⚔️ أهلاً ${shortNm}!`;
-      const line2 = `ساعدنا نتغلب على الوحش! 🦁`;
+      const line2 = `مرحباً بك في ساحة الأبطال! ✨`;
 
       ctx.save();
       ctx.translate(f.x, f.y + r + 22);
@@ -8098,8 +8205,8 @@ function showSlimeWelcomeViewer(user, avatar) {
   if (nmEl) nmEl.textContent = `🫧 أهلاً ${String(user || 'بطل').slice(0, 14)}!`;
   if (msgEl) {
     msgEl.textContent = slimeState.consistency < 40
-      ? 'لحق بو قبل ما يذوب! أو اكتب لوناً 🎨'
-      : 'اكتب لوناً بالتعليقات لتلوين بو! 🎨';
+      ? 'بو يحتاج عناية سريعة! 🫧'
+      : 'أهلاً بك في معمل سلايم بو! ✨';
   }
   box.classList.add('show');
   clearTimeout(slimeState.welcomeTimer);
@@ -8281,7 +8388,7 @@ function handleSlimeShareEvent(userKey, user, avatar) {
   triggerPouHop(190);
   pokeSlimeAt(cx, cy, -20, 6);
   addSlimeSplash(cx, cy - pouR * 0.2, '#fde047', 14, 185, 5.2, 'star');
-  addSlimePopup(cx, cy - pouR * 0.75, `✨ درع مشاركة 10ث — ${user.slice(0, 10)}!`, '#fde047', 1.14);
+  addSlimePopup(cx, cy - pouR * 0.75, `🛡️ درع ذهبي 10ث — ${user.slice(0, 10)}!`, '#fde047', 1.14);
   showSlimeActionBanner(`✨ ${user} فعّل درع اللمعة الذهبي لبو (10 ثوانٍ)!`, 'mega');
   updateSlimeUI();
   checkSlimeEndCondition();
@@ -8365,9 +8472,9 @@ function finishSlimeRound(success = null) {
       mvpBadge.textContent = topSup ? '👑 الداعم الأول لسلايم بو' : '🫧 بطل التفاعل الأول';
       mvpName.textContent = champ.name;
       const st = [];
-      if (champ.coins > 0) st.push(`🌹 دعم ${champ.coins}`);
+      if (champ.coins > 0) st.push(`🌟 نجوم ${champ.coins}`);
       if (champ.likes > 0) st.push(`🖐️ ${champ.likes} عجن`);
-      if (champ.comments > 0) st.push(`🎨 ${champ.comments} لون/تعليق`);
+      if (champ.comments > 0) st.push(`🎨 ${champ.comments} لون`);
       if (champ.shares > 0) st.push(`✨ ${champ.shares} درع`);
       mvpStats.textContent = st.join(' • ') || '🫧 نجم السلايم!';
     } else {
@@ -9109,6 +9216,7 @@ function setGameMode(mode, announce = true) {
 
   savePrefs();
   if (typeof syncButtonStates === 'function') syncButtonStates();
+  if (typeof updateHostCamUIState === 'function') updateHostCamUIState();
 
   if (state.autoRoundTiming) {
     const autoSec = target === 'battle' ? 900 : ((target === 'slime' || target === 'vault') ? 300 : 90);
@@ -9405,7 +9513,7 @@ function renderThrone() {
     nameEl.textContent = h.name;
     flagEl.src = getFlagUrl(h.country || (state.lanes[0] ? state.lanes[0].code : 'sy'));
     coinsEl.textContent = '⚡ جاهز للانطلاق';
-    usdEl.textContent = '✨ كبّس لتشغيل الخيوط الذهبية!';
+    usdEl.textContent = '✨ ساحة التحدي المباشر';
     titleEl.textContent = '👑 قائد الساحة';
     titleEl.className = 'tag-tier t3';
     badgeEl.textContent = '👑';
@@ -10214,10 +10322,10 @@ function finishBattleRound() {
       mvpBadge.textContent = topSupporter ? '👑 الصدارة المطلقة — داعم الجولة' : '🏆 المركز الأول — بطل التفاعل';
       mvpName.textContent = champ.name;
       const st = [];
-      if (champ.coins > 0) st.push(`🌹 دعم ${champ.coins}`);
-      if (champ.likes > 0) st.push(`❤️ ${champ.likes} تكبيس`);
-      if (champ.shares > 0) st.push(`🔥 ${champ.shares} مشاركة`);
-      if (champ.comments > 0) st.push(`💬 ${champ.comments} تعليق`);
+      if (champ.coins > 0) st.push(`🌟 نجوم ${champ.coins}`);
+      if (champ.likes > 0) st.push(`⚡ ${champ.likes} طاقة`);
+      if (champ.shares > 0) st.push(`✨ ${champ.shares} وميض`);
+      if (champ.comments > 0) st.push(`🌟 ${champ.comments} شرارة`);
       mvpStats.textContent = st.length ? st.join(' • ') : `⚡ ${fmtCompactHp(champ.impact)} نقطة`;
     } else {
       mvpBg.style.backgroundImage = `url("${state.monsters.lion}")`;
@@ -10227,13 +10335,13 @@ function finishBattleRound() {
       mvpFlag.src = getFlagUrl('sy');
       mvpBadge.textContent = '🦁 ساحة تحدي الوحش';
       mvpName.textContent = 'العرش بانتظار بطل حقيقي!';
-      mvpStats.textContent = 'شاركنا من أين تتابع البث وابدأ التحدي الآن!';
+      mvpStats.textContent = 'جولة جديدة جاهزة للانطلاق الآن! ✨';
     }
 
     const heroesBox = document.getElementById('vic-heroes');
     const rankLabels = ['🥇 الأول', '🥈 الثاني', '🥉 الثالث'];
     if (engTop3.length > 0) {
-      heroesBox.innerHTML = `<div style="width:100%;text-align:center;margin-bottom:2px"><span class="vic-section-lbl">⚔️ أبطال التكبيس والمشاركة والتعليق</span></div>` +
+      heroesBox.innerHTML = `<div style="width:100%;text-align:center;margin-bottom:2px"><span class="vic-section-lbl">🌟 أبطال الساحة والتحدي</span></div>` +
         engTop3.map((h, i) => {
           const fm = getFrameMetaForUser(h, h.gifterLevel || 0);
           const avHtml = buildAvatarImgHtml(h.name, h.avatar, h.avatarFallbacks || []);
@@ -10543,11 +10651,11 @@ function handleTikTokEvent(d) {
       });
       if (attacker) triggerCommentShareLightning(attacker, false);
       const sn = text.trim() ? `: «${text.trim().slice(0, 24)}»` : '';
-      setTicker(`⚡ ${user} أطلق برق التعليق ضد الوحش والداعم${sn}!`);
+      setTicker(`⚡ ${user} أطلق شرارة البرق داخل الساحة${sn}!`);
       return;
     }
     if (code) {
-      if (!didSwitch) setTicker(`💬 ${user} أشعل مضمار ${COUNTRY_MAP[code].ar} بتعليقه! 🔥`);
+      if (!didSwitch) setTicker(`⚡ ${user} أشعل مضمار ${COUNTRY_MAP[code].ar}! 🔥`);
       boostCountry(code, 10, user, avatar, 0, '', true, `💬⚡ +10`, userKey, avatarFallbacks);
     } else if (lockedCode && COUNTRY_MAP[lockedCode]) {
       const snippet = text.trim() ? ` («${text.trim().slice(0, 22)}»)` : '';
@@ -10685,7 +10793,7 @@ function handleTikTokEvent(d) {
         addBattleRing(f.x, f.y, f.r * 2.1, '#f472b6');
         triggerTapperAttackOnTargets(f, cnt);
       }
-      setTicker(`⚔️ ${user} هاجم الوحش والداعم بتكبيسه (+${cnt})!`);
+      setTicker(`⚡ ${user} أطلق موجة طاقة (+${cnt}) في الساحة!`);
       return;
     }
     const delta = Math.min(7.5, 2.0 + cnt * 0.22);
@@ -10728,10 +10836,10 @@ function handleTikTokEvent(d) {
         country: state.userCountry[userKey] || '',
         hpGain: 140, shareDouble: true, tapGrow: true, tapGrowAmt: 6.0,
         isBot: false,
-        popLabel: '⚡ برق مشاركة!'
+        popLabel: '⚡ صاعقة ذهبية!'
       });
       if (attacker) triggerCommentShareLightning(attacker, true);
-      setTicker(`⚡ ${user} دمّر الوحش والداعم ببرق المشاركة! 🔥`);
+      setTicker(`⚡ ${user} أطلق الصاعقة الذهبية في الساحة! 🔥`);
       return;
     }
     setTicker(`🔥 ${user} أطلق دفعة اندفاع سرّعت حصان ${COUNTRY_MAP[code].ar}!`);
@@ -10758,7 +10866,7 @@ function handleTikTokEvent(d) {
     if (typeof chargePsychFever === 'function') chargePsychFever(10);
     if (state.gameMode === 'vault' && typeof triggerVaultAction === 'function') {
       const avBest = (sf && sf.avatar) ? sf.avatar : avatar;
-      triggerVaultAction('crush', { key: userKey, name: user, avatar: avBest, coins: 2, label: '⭐ ضغطة متابع' });
+      triggerVaultAction('crush', { key: userKey, name: user, avatar: avBest, coins: 2, label: '⭐ ضغطة بطل' });
       return;
     }
     if (state.gameMode === 'slime') {
@@ -10773,7 +10881,7 @@ function handleTikTokEvent(d) {
       return;
     }
     setTicker(`⭐ ${user} تابع الحساب وسرّع حصان ${COUNTRY_MAP[code].ar}!`);
-    boostCountry(code, 7.0, user, avatar, 0, '', true, `⭐ متابعة +7`, userKey, avatarFallbacks);
+    boostCountry(code, 7.0, user, avatar, 0, '', true, `⭐ طاقة +7`, userKey, avatarFallbacks);
   }
 }
 
@@ -11364,10 +11472,10 @@ if (_slimeGuideBtn) _slimeGuideBtn.onclick = () => {
   showToast(hidden ? '🙈 تم إخفاء دليل اللعب السريع' : '📋 تم إظهار دليل اللعب الآمن');
 };
 const SLIME_SAFE_TIPS = [
-  '🎨 اكتب اسم لون (وردي، أزرق، ذهبي، أخضر...) لتلوين بو فوراً!',
-  '❤️ اللمسات المتواصلة تعجن بو وتزيد تماسكه وحجمه!',
-  '🛡️ دعوة الأصدقاء تفعّل درعاً ذهبياً يحمي بو 10 ثوانٍ!',
-  '👑 كلما زاد وزن بو يتطور مستواه ويلبس نظارة ثم التاج الذهبي!'
+  '🫧 معمل سلايم بو الحي — قوام مطاطي وألوان متجددة!',
+  '✨ كلما ازداد وزن بو يرتقي مستواه ويلبس النظارة والتاج!',
+  '🛡️ الدرع الذهبي يحافظ على تماسك بو ضد الماء لمدة 10 ثوانٍ!',
+  '👑 التفاعل المتواصل يشحن وضع الذروة الذهبية x2!'
 ];
 let _slimeTipIdx = 0;
 setInterval(() => {
@@ -11496,20 +11604,27 @@ document.getElementById('battle-canvas').addEventListener('pointerdown', e => {
 
   // المذيع هو «الوحش» داخل الحلبة — ينافس الجمهور دون أن يسرق صدارة المتابعين الحقيقيين!
 
-  // تكبير دائرتك أنت فقط في الحلبة مع ارتجاج تفاعلي حيوي
+  const realInArena = [...battleState.fighters.values()].filter(f => !f.isBot && !isHostFighterKey(f.key)).length;
+  const hostExisting = battleState.fighters.get(h.key);
+  const hpGainNow = realInArena > 0 ? 36 : (hostExisting && hostExisting.hp >= 180 ? 0 : 14);
+
+  // تحريك وتكبير دائرتك + خيوط الطاقة الذهبية الرائعة مع بقاء الأرقام نظيفة وبدون تضخيم وهمي!
   const grown = spawnOrPowerBattleFighter(h.key, {
     name: h.name,
     avatar: h.avatar,
     country: h.country,
-    hpGain: 48,
+    hpGain: hpGainNow,
     tapGrow: true,
-    tapGrowAmt: 4.0,
+    tapGrowAmt: 4.5,
     isBot: false,
-    popLabel: _hostTapCombo >= 5 ? `⚡ ×${_hostTapCombo} +48` : '⚡ +48'
+    popLabel: realInArena > 0 ? '⚡ +36' : ''
   });
 
   if (grown) {
-    // توجيه لطيف لدائرتك نحو موقع لمسك لتسحب طاقة كل من حولها بفعالية
+    if (realInArena === 0) {
+      grown.hp = Math.min(180, Math.max(60, grown.hp));
+    }
+    grown.targetR = calcFighterRadius(grown.hp, grown.tapBonusR || 0, 0, 0, false, true);
     const dx = x - grown.x;
     const dy = y - grown.y;
     const dist = Math.hypot(dx, dy);
@@ -11521,22 +11636,21 @@ document.getElementById('battle-canvas').addEventListener('pointerdown', e => {
       grown.vy = Math.max(-210, Math.min(210, grown.vy * 0.55 + dy * 1.15));
     }
 
-    // تفعيل خيوط سحب الطاقة الذهبية فوراً عند كل تكبيسة فتنتشر للمحيطين وتصغّر حجمهم وتكبّرك أنت!
-    const siphonTier = _hostTapCombo >= 12 ? 6 : (_hostTapCombo >= 5 ? 5 : 4);
-    activateEnergySiphonWeapon(grown, 20 + _hostTapCombo * 3, siphonTier);
-    grown.siphonRadius = Math.max(grown.siphonRadius || 0, Math.max(battleState.w, battleState.h) * 0.68);
-    grown.siphonMaxTargets = Math.max(grown.siphonMaxTargets || 8, Math.min(14, 7 + Math.floor(_hostTapCombo / 3)));
-    grown.siphonRate = Math.max(grown.siphonRate || 30, 28 + Math.min(35, _hostTapCombo * 1.8));
+    // تفعيل خيوط الطاقة الذهبية الجميلة مع كل لمسة لإبقاء الساحة مشتعلة وملفتة للعين!
+    const siphonTier = _hostTapCombo >= 10 ? 6 : (_hostTapCombo >= 4 ? 5 : 4);
+    activateEnergySiphonWeapon(grown, 20 + _hostTapCombo * 2.5, siphonTier);
+    grown.siphonRadius = Math.max(grown.siphonRadius || 0, Math.max(battleState.w, battleState.h) * 0.65);
+    grown.siphonMaxTargets = Math.max(grown.siphonMaxTargets || 8, 10);
+    grown.siphonRate = realInArena > 0 ? Math.max(grown.siphonRate || 28, 30) : 14;
     grown.siphonTier = Math.max(grown.siphonTier || 4, siphonTier);
 
-    addBattleRing(grown.x, grown.y, grown.r * 2.2, '#fde047');
-    addBattleBurst(grown.x, grown.y, '#fde047', 8, 155);
+    addBattleRing(grown.x, grown.y, grown.r * 2.0, '#fde047');
+    addBattleBurst(grown.x, grown.y, '#fde047', 9, 155);
     sfxBattleCrit(false);
 
-    // عند التكبيس المتواصل (كل 12 تكبيسة) تنطلق زخات النجوم الذهبية تلقائياً مثل الصورة الأولى!
     if (_hostTapCombo % 12 === 0 && (nowMs - _hostLastShowerMs) > 4500) {
       _hostLastShowerMs = nowMs;
-      triggerMeteorVortex(grown, 50);
+      triggerMeteorVortex(grown, 40);
     }
     updateBattleHud();
   }
@@ -11736,53 +11850,307 @@ document.getElementById('btn-reset-round').onclick = () => { initRound(true); sh
 // 12B. TOGGLEABLE HOST LIVE CAMERA DOCK & HUMAN ENGAGEMENT COACH
 // =========================================================================
 let hostCamStream = null;
+let hostCamState = 'idle'; // 'idle' | 'warming' | 'ready' | 'error'
+let hostCamRetryTimer = null;
+let hostCamLivenessTimer = null;
+let hostCamRetryCount = 0;
+let hostCamWanted = false;
+let hostCamStartedAt = 0;
+const _camProbeCanvas = document.createElement('canvas');
+_camProbeCanvas.width = 16;
+_camProbeCanvas.height = 16;
+const _camProbeCtx = _camProbeCanvas.getContext('2d', { willReadFrequently: true });
+
+function getActiveCamVideoEl() {
+  const srcV = document.getElementById('host-front-cam-source');
+  const pipV = document.getElementById('arena-facecam-video');
+  const dockV = document.getElementById('host-cam-video');
+  for (const v of [srcV, pipV, dockV]) {
+    if (v && v.srcObject && v.readyState >= 2 && v.videoWidth > 16 && v.videoHeight > 16) return v;
+  }
+  return srcV || pipV || dockV;
+}
+
+function isHostCamLiveReady() {
+  const v = getActiveCamVideoEl();
+  return hostCamState === 'ready' && !!hostCamStream && !!v && v.readyState >= 2 && v.videoWidth > 16 && v.videoHeight > 16;
+}
+
+function drawHostFrontCamInCircle(ctx, cx, cy, r) {
+  if (!isHostCamLiveReady()) return false;
+  const v = getActiveCamVideoEl();
+  if (!v || !v.videoWidth || !v.videoHeight) return false;
+  const vw = v.videoWidth, vh = v.videoHeight;
+  const side = Math.min(vw, vh);
+  const sx = (vw - side) * 0.5;
+  const sy = (vh - side) * 0.5;
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, 0, Math.PI * 2);
+  ctx.closePath();
+  ctx.clip();
+  ctx.translate(cx, cy);
+  ctx.scale(-1, 1);
+  ctx.drawImage(v, sx, sy, side, side, -r, -r, r * 2, r * 2);
+  ctx.restore();
+  return true;
+}
+
+function syncPipFallbackAvatar() {
+  const img = document.getElementById('pip-fallback-avatar');
+  if (!img) return;
+  const h = getHostIdentity();
+  img.src = h.avatar || state.monsters.lion;
+}
+
+function updateHostCamUIState() {
+  const pipWrap = document.getElementById('arena-facecam-pip');
+  const frame = document.getElementById('host-cam-frame');
+  const btn = document.getElementById('btn-toggle-livecam');
+  const topBtn = document.getElementById('btn-cam-dock');
+  const badge = document.getElementById('pip-live-badge');
+
+  syncPipFallbackAvatar();
+
+  if (pipWrap) {
+    pipWrap.classList.toggle('active', hostCamWanted && state.gameMode !== 'battle');
+    pipWrap.classList.toggle('cam-warming', hostCamState === 'warming');
+    pipWrap.classList.toggle('cam-ready', hostCamState === 'ready');
+  }
+  if (badge) {
+    const sec = hostCamStartedAt ? Math.max(1, Math.floor((Date.now() - hostCamStartedAt) / 1000)) : 1;
+    badge.textContent = hostCamState === 'ready' ? '🎥 مباشر' : (hostCamState === 'warming' ? `📷 ${sec}ث...` : '👑 المذيع');
+  }
+  if (frame) frame.classList.toggle('has-video', hostCamState === 'ready');
+  if (btn) btn.textContent = hostCamWanted ? (hostCamState === 'ready' ? 'إيقاف 📷' : 'جاري التشغيل...') : 'تشغيل 📷';
+  if (topBtn) {
+    topBtn.classList.toggle('cam-active', hostCamState === 'ready');
+    topBtn.classList.toggle('cam-warming', hostCamState === 'warming');
+  }
+}
+
 function applyCamDockVisibility() {
   const dock = document.getElementById('host-cam-dock');
   const btn = document.getElementById('btn-cam-dock');
   if (dock) dock.classList.toggle('hidden-dock', !state.showCamDock);
-  if (btn) btn.classList.toggle('cam-active', !!state.showCamDock);
+  if (btn) btn.classList.toggle('cam-active', hostCamState === 'ready' || !!state.showCamDock);
+  updateHostCamUIState();
 }
-async function toggleHostLiveCamera() {
-  const video = document.getElementById('host-cam-video');
-  const pipWrap = document.getElementById('arena-facecam-pip');
-  const pipVideo = document.getElementById('arena-facecam-video');
-  const frame = document.getElementById('host-cam-frame');
-  const btn = document.getElementById('btn-toggle-livecam');
-  const topBtn = document.getElementById('btn-cam-dock');
+
+function stopHostLiveCamera(announce = true) {
+  hostCamWanted = false;
+  hostCamState = 'idle';
+  hostCamRetryCount = 0;
+  hostCamStartedAt = 0;
+  clearTimeout(hostCamRetryTimer);
+  clearInterval(hostCamLivenessTimer);
+  hostCamRetryTimer = null;
+  hostCamLivenessTimer = null;
   if (hostCamStream) {
-    hostCamStream.getTracks().forEach(t => t.stop());
+    try { hostCamStream.getTracks().forEach(t => t.stop()); } catch (e) {}
     hostCamStream = null;
-    if (video) { video.srcObject = null; video.classList.remove('live-on'); }
-    if (pipVideo) pipVideo.srcObject = null;
-    if (pipWrap) pipWrap.classList.remove('active');
-    if (frame) frame.classList.remove('has-video');
-    if (btn) btn.textContent = 'تشغيل 📷';
-    if (topBtn) topBtn.classList.remove('cam-active');
-    showToast('📷 تم إيقاف الكاميرا الأمامية');
-    return;
   }
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-    showToast('⚠️ فعّل الكاميرا الأمامية من تطبيق تيك توك أثناء البث');
-    return;
-  }
-  try {
-    hostCamStream = await navigator.mediaDevices.getUserMedia({
-      video: { facingMode: 'user', width: { ideal: 320 }, height: { ideal: 320 } },
-      audio: false
-    });
-    if (video) { video.srcObject = hostCamStream; video.classList.add('live-on'); video.play().catch(()=>{}); }
-    if (pipVideo && pipWrap) {
-      pipVideo.srcObject = hostCamStream;
-      pipWrap.classList.add('active');
-      pipVideo.play().catch(()=>{});
+  ['host-front-cam-source', 'host-cam-video', 'arena-facecam-video'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.srcObject = null;
+      el.classList.remove('live-on');
     }
-    if (frame) frame.classList.add('has-video');
-    if (btn) btn.textContent = 'إيقاف 📷';
-    if (topBtn) topBtn.classList.add('cam-active');
-    showToast('✅ تم تشغيل كاميرا المذيع العائمة داخل الساحة (درع الأصالة مفعّل!)');
-  } catch (err) {
-    showToast('📷 امنح المتصفح إذن الكاميرا أو افتح فقاعة الكاميرا من تيك توك مباشرة');
+  });
+  updateHostCamUIState();
+  if (announce) showToast('📷 تم إيقاف الكاميرا الأمامية (عادت صورتك المحفوظة)');
+}
+
+async function buildFrontCameraConstraintList() {
+  const list = [];
+  // 1. If device labels are available, prefer explicitly labeled FRONT / USER camera ID first
+  try {
+    if (navigator.mediaDevices && navigator.mediaDevices.enumerateDevices) {
+      const devs = await navigator.mediaDevices.enumerateDevices();
+      const vids = devs.filter(d => d.kind === 'videoinput');
+      const frontDev = vids.find(d =>
+        (/(front|user|selfie|facetime|facing front|أمام)/i.test(d.label || '') && !/(back|rear|environment|خلف)/i.test(d.label || ''))
+      );
+      if (frontDev && frontDev.deviceId) {
+        list.push({ video: { deviceId: { ideal: frontDev.deviceId }, width: { ideal: 360 }, height: { ideal: 360 } }, audio: false });
+      }
+      // On many Android phones, camera2 1 is front and camera2 0 is back
+      const cam1 = vids.find(d => /camera2\s*1/i.test(d.label || '') || (vids.length === 2 && d === vids[1] && !/(back|rear)/i.test(d.label || '')));
+      if (cam1 && cam1.deviceId && (!frontDev || cam1.deviceId !== frontDev.deviceId)) {
+        list.push({ video: { deviceId: { ideal: cam1.deviceId }, width: { ideal: 360 }, height: { ideal: 360 } }, audio: false });
+      }
+    }
+  } catch (e) {}
+  // 2. Standard facingMode: 'user' (ideal, NOT brittle exact!)
+  list.push({ video: { facingMode: 'user', width: { ideal: 360 }, height: { ideal: 360 } }, audio: false });
+  // 3. Minimal facingMode: 'user' with zero resolution constraints (best for slow Android sensors!)
+  list.push({ video: { facingMode: 'user' }, audio: false });
+  return list;
+}
+
+function probeVideoHasRealFrame(v) {
+  if (!v || v.readyState < 2 || v.videoWidth < 16 || v.videoHeight < 16) return false;
+  if (!_camProbeCtx) return true;
+  try {
+    _camProbeCtx.drawImage(v, 0, 0, 16, 16);
+    const data = _camProbeCtx.getImageData(0, 0, 16, 16).data;
+    let sum = 0;
+    for (let i = 0; i < data.length; i += 4) {
+      sum += (data[i] + data[i + 1] + data[i + 2]);
+    }
+    const avgLuma = sum / (16 * 16 * 3);
+    return avgLuma > 2.5; // Accept even dim indoor rooms; reject only pure #000000 frames!
+  } catch (e) {
+    return true;
   }
+}
+
+async function attemptFrontCameraWarmup() {
+  if (!hostCamWanted) return;
+
+  // Clear diagnosis if opened over insecure file:// or non-localhost HTTP
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    hostCamState = 'error';
+    hostCamWanted = false;
+    updateHostCamUIState();
+    const isFile = location.protocol === 'file:' || location.protocol === 'content:';
+    showToast(isFile
+      ? '⚠️ كروم يمنع الكاميرا على الملف المحلي (file://)! افتح اللعبة عبر رابط Termux (http://127.0.0.1) أو HTTPS'
+      : '⚠️ المتصفح يمنع فتح الكاميرا على هذا الرابط — افتحها عبر HTTPS أو 127.0.0.1');
+    return;
+  }
+
+  hostCamState = 'warming';
+  updateHostCamUIState();
+
+  const attachStream = (stream) => {
+    const track = stream.getVideoTracks()[0];
+    if (track) {
+      const settings = track.getSettings ? track.getSettings() : {};
+      const lbl = String(track.label || '');
+      if (settings.facingMode === 'environment' || /(back|rear|environment|camera2\s*0)/i.test(lbl)) {
+        try { stream.getTracks().forEach(t => t.stop()); } catch (e) {}
+        throw new Error('REAR_CAMERA_BLOCKED');
+      }
+      track.onended = () => {
+        if (hostCamWanted) {
+          hostCamState = 'warming';
+          updateHostCamUIState();
+          clearTimeout(hostCamRetryTimer);
+          hostCamRetryTimer = setTimeout(attemptFrontCameraWarmup, 4000);
+        }
+      };
+    }
+
+    hostCamStream = stream;
+    const srcVid = document.getElementById('host-front-cam-source');
+    const dockVid = document.getElementById('host-cam-video');
+    const pipVid = document.getElementById('arena-facecam-video');
+
+    const markReadyIfDecoded = () => {
+      if (!hostCamWanted || hostCamState === 'ready') return;
+      const v = getActiveCamVideoEl();
+      if (!v || v.readyState < 2 || v.videoWidth < 16) return;
+      const elapsedSec = (Date.now() - hostCamStartedAt) / 1000;
+      if (probeVideoHasRealFrame(v) || (v.currentTime > 0.3 && elapsedSec >= 4)) {
+        clearInterval(hostCamLivenessTimer);
+        hostCamState = 'ready';
+        if (dockVid) dockVid.classList.add('live-on');
+        updateHostCamUIState();
+        showToast('✅ الكاميرا الأمامية تعمل الآن مباشرة داخل دائرتك! 🎥');
+      }
+    };
+
+    [srcVid, dockVid, pipVid].forEach(v => {
+      if (!v) return;
+      v.muted = true;
+      v.playsInline = true;
+      v.setAttribute('playsinline', '');
+      v.setAttribute('autoplay', '');
+      v.setAttribute('muted', '');
+      v.srcObject = stream;
+      v.onloadeddata = markReadyIfDecoded;
+      v.onplaying = markReadyIfDecoded;
+      v.play().catch(() => {});
+    });
+
+    // Patiently wait up to 120 FULL SECONDS (2 minutes) without killing the warming front camera!
+    clearInterval(hostCamLivenessTimer);
+    hostCamLivenessTimer = setInterval(() => {
+      if (!hostCamWanted || !hostCamStream) {
+        clearInterval(hostCamLivenessTimer);
+        return;
+      }
+      updateHostCamUIState();
+      markReadyIfDecoded();
+      const elapsedSec = (Date.now() - hostCamStartedAt) / 1000;
+      if (elapsedSec >= 120 && hostCamState !== 'ready') {
+        clearInterval(hostCamLivenessTimer);
+        showToast('📷 استغرقت الكاميرا أكثر من دقيقتين — تأكد ألا تطبيقاً آخر (مثل تيك توك) يحتكر الكاميرا الآن');
+      }
+    }, 500);
+  };
+
+  const constraintsList = await buildFrontCameraConstraintList();
+  let lastErr = null;
+  for (const c of constraintsList) {
+    if (!hostCamWanted) return;
+    try {
+      const s = await navigator.mediaDevices.getUserMedia(c);
+      attachStream(s);
+      return;
+    } catch (e) {
+      lastErr = e;
+      if (e && (e.name === 'NotAllowedError' || e.name === 'PermissionDeniedError')) break;
+    }
+  }
+
+  if (!hostCamWanted) return;
+  const errName = (lastErr && lastErr.name) ? String(lastErr.name) : '';
+  const errMsg = (lastErr && lastErr.message) ? String(lastErr.message) : '';
+
+  if (errName === 'NotAllowedError' || errName === 'PermissionDeniedError') {
+    hostCamWanted = false;
+    hostCamState = 'error';
+    updateHostCamUIState();
+    showToast('🔒 تم رفض إذن الكاميرا — اضغط أيقونة القفل بجانب رابط المتصفح واسمح بالكاميرا');
+    return;
+  }
+
+  // Hardware still waking up or briefly busy: retry calmly every 4s up to ~100s!
+  const elapsedSec = (Date.now() - hostCamStartedAt) / 1000;
+  if (elapsedSec < 100 && hostCamRetryCount < 24) {
+    hostCamRetryCount++;
+    if (hostCamRetryCount === 2) {
+      const reasonAr = errName === 'NotReadableError'
+        ? 'الكاميرا مشغولة بتطبيق آخر أو ما زالت تقلع...'
+        : (errMsg === 'REAR_CAMERA_BLOCKED' ? 'تجاوز الكاميرا الخلفية والبحث عن الأمامية...' : 'انتظار إقلاع الكاميرا الأمامية...');
+      showToast(`📷 ${reasonAr}`);
+    }
+    hostCamState = 'warming';
+    updateHostCamUIState();
+    clearTimeout(hostCamRetryTimer);
+    hostCamRetryTimer = setTimeout(attemptFrontCameraWarmup, 4000);
+  } else {
+    hostCamWanted = false;
+    hostCamState = 'error';
+    updateHostCamUIState();
+    showToast(`📷 لم تستجب الكاميرا الأمامية (${errName || 'Busy'}) — إذا كان تيك توك يستخدم الكاميرا فأغلق كاميرا تيك توك أولاً`);
+  }
+}
+
+async function toggleHostLiveCamera() {
+  if (hostCamWanted || hostCamStream) {
+    stopHostLiveCamera(true);
+    return;
+  }
+  hostCamWanted = true;
+  hostCamRetryCount = 0;
+  hostCamStartedAt = Date.now();
+  hostCamState = 'warming';
+  updateHostCamUIState();
+  showToast('📷 جاري فتح الكاميرا الأمامية (حتى دقيقة) — تبقى صورتك ظاهرة حتى تعمل...');
+  attemptFrontCameraWarmup();
 }
 
 // سحب نافذة كاميرا المذيع العائمة لأي مكان داخل الساحة
@@ -11860,6 +12228,8 @@ async function boot() {
   document.getElementById('inp-ws').value = state.wsUrl;
   document.getElementById('inp-user').value = state.account === '__AUTO__' ? 'skndar_tshello7' : state.account;
   document.getElementById('chk-autostop').checked = state.autoStopDemo;
+  const _chkDemoBoot = document.getElementById('chk-demo');
+  if (_chkDemoBoot) _chkDemoBoot.checked = !!state.demoMode;
   document.getElementById('chk-safezone').checked = state.safeZone;
   document.getElementById('rng-safetop').value = state.safeTop;
   document.getElementById('lbl-safetop').textContent = state.safeTop + '%';
@@ -11880,6 +12250,17 @@ async function boot() {
 
   // One-time v21 migration: retained only for older race display preferences.
   try {
+    if (!localStorage.getItem('royal_v27_ultra_clean_migrated')) {
+      state.demoMode = false;
+      state.autoStopDemo = true;
+      const dChk = document.getElementById('chk-demo');
+      const aChk = document.getElementById('chk-autostop');
+      if (dChk) dChk.checked = false;
+      if (aChk) aChk.checked = true;
+      localStorage.setItem('royal_v27_ultra_clean_migrated', '1');
+      localStorage.setItem('royal_v21_keep_hot_migrated', '1');
+      savePrefs();
+    }
     if (!localStorage.getItem('royal_v26_vault_psych_migrated')) {
       state.gameMode = 'vault';
       state.roundDuration = 300;
@@ -12368,7 +12749,7 @@ function showVaultWelcomeViewer(name, avatar) {
   const msgEl = document.getElementById('vw-msg');
   if (avEl) avEl.innerHTML = avatar ? `<img src="${avatar}" referrerpolicy="no-referrer" alt="">` : '💎';
   if (nmEl) nmEl.textContent = `أهلاً ${String(name || 'بطل').slice(0, 14)}!`;
-  if (msgEl) msgEl.textContent = 'اكتب «كسر» 🔥 أو «تجميد» 🧊 واختر فريقك!';
+  if (msgEl) msgEl.textContent = 'أهلاً بك في ورشة الألماس الملكية! 💎';
   t.classList.add('show');
   clearTimeout(vaultState.welcomeTimer);
   vaultState.welcomeTimer = setTimeout(() => t.classList.remove('show'), 3200);
@@ -12772,7 +13153,9 @@ function drawVaultCanvas(nowMs) {
   const springF = (vaultState.ramTarget - vaultState.ramY) * 28;
   vaultState.ramVel = (vaultState.ramVel + springF * dt) * Math.pow(0.06, dt);
   vaultState.ramY = Math.max(0.08, Math.min(1.12, vaultState.ramY + vaultState.ramVel * dt));
-  if (vaultState.ramTarget > 0.42) vaultState.ramTarget = Math.max(0.42, vaultState.ramTarget - dt * 0.22);
+  const idleBreathTarget = 0.34 + Math.sin(nowSec * 1.35) * 0.045;
+  if (vaultState.ramTarget > 0.42) vaultState.ramTarget = Math.max(idleBreathTarget, vaultState.ramTarget - dt * 0.22);
+  else vaultState.ramTarget = idleBreathTarget;
   vaultState.blockSquash = Math.max(0, vaultState.blockSquash - dt * 0.9);
   vaultState.flashAlpha = Math.max(0, vaultState.flashAlpha - dt * 2.4);
 
@@ -13240,10 +13623,10 @@ if (_vGuideBtn) _vGuideBtn.onclick = () => {
 };
 
 const VAULT_SAFE_TIPS = [
-  '💬 اكتب «كسر» لزيادة الضغط أو «تجميد» لتبريد المكبس وتدعيم الخزنة!',
-  '👑 أقوى ضغطة تثبّت صورتك واسمك مباشرة على رأس المكبس العملاق!',
-  '🔥 التفاعل المتواصل يشحن شريط الذروة الذهبية x2 لمضاعفة كل ضربة!',
-  '💎 4 طبقات حقيقية: سنديان ◀ زجاج مقسّى ◀ تيتانيوم ◀ قلب الألماس 24K!'
+  '💎 4 طبقات فيزيائية: سنديان ◀ زجاج مقسّى ◀ تيتانيوم ◀ قلب الألماس 24K!',
+  '🔥 حرارة المكبس ترفع قوة الضغط وتُذيب الدروع الجليدية!',
+  '👑 صورة بطل الجولة تُنقش مباشرة فوق رأس المكبس الهيدروليكي!',
+  '⚡ شريط الذروة الذهبية x2 يضاعف قوة الضغط عند اكتماله!'
 ];
 let _vaultTipIdx = 0;
 setInterval(() => {
