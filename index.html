@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#070910">
 <meta name="referrer" content="no-referrer">
-<title>ساحة الأبطال الملكية — Royal Arena Pro v22.0 (شاشة كاملة + معركة الوحش + برق أحمر للداعم + 15 دقيقة + أداء 60 FPS)</title>
+<title>ساحة الأبطال الملكية — Royal Arena Pro v23.0 (شاشة كاملة + معركة الوحش + برق أحمر للداعم + 15 دقيقة + أداء محسّن)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
 <script>
@@ -2461,7 +2461,19 @@ body.game-battle .qjoin-row{
 }
 body.game-battle #battle-country-bar{
   display:flex !important;
+  min-height:22px !important;
+  font-size:10px !important;
+  letter-spacing:0 !important;
+  background:rgba(8,12,22,.82) !important;
+  border-color:rgba(250,204,21,.28) !important;
 }
+body.game-battle #hud-col .hook-banner{display:none !important;}
+body.game-battle #studio-grid{min-height:0 !important;}
+body.game-battle #track-col, body.game-battle .track-shell, body.game-battle #battle-stage{
+  min-height:0 !important; height:100% !important;
+}
+body.game-battle #battle-canvas{touch-action:manipulation;}
+
 
 /* Ultra-Compact Full-Screen Battle Top HUD (Gives ~88% screen height to Arena!) */
 body.game-battle #app{
@@ -2570,9 +2582,21 @@ body.game-battle .ls-row em{
   background:rgba(245,200,76,0.14);border:1px solid rgba(245,200,76,0.45);
   padding:2px 12px;border-radius:999px;
 }
+
+#privacy-floating-toggle{
+  position:fixed; top:calc(env(safe-area-inset-top, 0px) + 12px); right:12px;
+  z-index:2147483647; display:none; border:2px solid #f5c84c;
+  border-radius:999px; padding:11px 15px; background:#111827; color:#fff;
+  font:900 14px/1.2 system-ui,sans-serif; box-shadow:0 4px 18px #000b;
+  touch-action:manipulation; cursor:pointer;
+}
+#settings-modal.open ~ #privacy-floating-toggle{display:block}
+.privacy-banner{position:relative;z-index:3;flex-wrap:wrap}
+#btn-toggle-privacy{display:inline-flex!important;visibility:visible!important;opacity:1!important;
+  position:relative;z-index:5;flex:0 0 auto;min-width:76px;min-height:34px;align-items:center;justify-content:center}
 </style>
 </head>
-<body>
+<body>\n<button id="privacy-floating-toggle" type="button">👁️ إظهار الحقول</button>\n
 <div id="viewport-root">
   <div id="safe-top-bed"></div>
   <div id="safe-bottom-bed"></div>
@@ -2741,7 +2765,7 @@ body.game-battle .ls-row em{
         </div>
 
         <!-- 4C. Battle Mode Slim Country Prompt (Replaces Flags Bar in Battle Mode) -->
-        <div id="battle-country-bar">🌍 شاركنا من أين تتابع البث في التعليقات ليظهر علم بلدك على صورتك! ✨</div>
+        <div id="battle-country-bar">🌍 شاركنا من أين تتابع البث — اكتب اسم بلدك في التعليقات ✨</div>
 
         <!-- 5. Continuous Scrolling Quick Join Strip (Arab Flags First + Fast Glide) -->
         <div class="qjoin-row">
@@ -2776,7 +2800,7 @@ body.game-battle .ls-row em{
               <span class="battle-stat-chip" id="battle-count-pill">🌟 0 نجم</span>
               <div class="battle-top3-mini" id="battle-top3-mini"></div>
               <div class="battle-hud-actions">
-                <button class="battle-bot-btn" id="btn-battle-addbots" title="إضافة لاعبين وهميين بحيوانات كيوت لإشعال الحلبة">🐾 +وهمي</button>
+                <button class="battle-bot-btn" id="btn-battle-addbots" title="استدعاء خصوم آليين داخل اللعبة — ليسوا مشاهدين حقيقيين">⚔️ استدعاء خصوم</button>
                 <button class="battle-start-btn" id="btn-battle-start" title="بدء جولة جديدة">🚀 جولة</button>
                 <button class="battle-shock-btn" id="btn-battle-shock" title="إطلاق موجة نجوم وسط الساحة">✨ موجة</button>
               </div>
@@ -3162,7 +3186,7 @@ body.game-battle .ls-row em{
           </div>
           <div class="btn-row">
             <button class="btn-dark" id="btn-test-join">👋 تجربة دخول مكبّر</button>
-            <button class="btn-dark" id="btn-test-crowd">👥 حشد ضخم (+300)</button>
+            <button class="btn-dark" id="btn-test-crowd">👥 اختبار 40 حيواناً</button>
           </div>
           <div class="btn-row">
             <button class="btn-gold" id="btn-transfer-from-set">🐎 تحويل نتائج الحلبة للخيول</button>
@@ -5188,6 +5212,30 @@ function triggerTapperAttackOnTargets(tapper, tapCount = 1) {
     if (battleState.bolts.length < 28) addBattleBolt(tapper.x, tapper.y, boss.x, boss.y, '#38bdf8');
     addBattlePopup(boss.x, boss.y - boss.r - 4, `⚔️ -${fmtCompactHp(dmgToBoss)}`, '#7dd3fc', 0.98);
   }
+
+  // التكبيس الحقيقي يضرب أقرب خصم آلي أيضاً؛ الخصم المهزوم يخرج من الحلبة.
+  const npcTarget = [...battleState.fighters.values()]
+    .filter(f => f.isBot)
+    .sort((a,b) => Math.hypot(a.x-tapper.x,a.y-tapper.y) - Math.hypot(b.x-tapper.x,b.y-tapper.y))[0];
+  if (npcTarget) {
+    const npcDamage = Math.min(90, 8 + Math.max(1, tapCount) * 2.8);
+    npcTarget.hp -= npcDamage;
+    npcTarget.hitFlash = 1;
+    npcTarget.shakePower = Math.max(npcTarget.shakePower || 0, 7);
+    addBattleBolt(tapper.x, tapper.y, npcTarget.x, npcTarget.y, '#facc15');
+    addBattlePopup(npcTarget.x, npcTarget.y - npcTarget.r - 5, `⚔️ -${Math.round(npcDamage)}`, '#fde047', 1);
+    const npcRoster = battleState.roster.get(npcTarget.key);
+    if (npcRoster) npcRoster.hp = npcTarget.hp;
+    if (npcTarget.hp <= 0) {
+      addBattleBurst(npcTarget.x, npcTarget.y, '#fde047', 16, 220);
+      addBattleRing(npcTarget.x, npcTarget.y, npcTarget.r * 2.8, '#fde047');
+      battleState.fighters.delete(npcTarget.key);
+      battleState.roster.delete(npcTarget.key);
+      tapper.kills = (tapper.kills || 0) + 1;
+      addBattlePopup(tapper.x, tapper.y - tapper.r - 8, '🏆 خصم مهزوم!', '#fde047', 1.1);
+    }
+    updateBattleHud();
+  }
 }
 
 // [2] التعليق أو المشاركة يُطلق برقاً قوياً يضرب ويدمر الداعم والوحش (المذيع)!
@@ -5277,6 +5325,26 @@ function triggerSupporterRedLightning(supporter, coins = 1) {
         o.hitFlash = 1.0;
         o.shakePower = 8;
         if (boltCount < maxBolts) { addBattleBolt(supporter.x, supporter.y, o.x, o.y, '#ff1e38'); boltCount++; }
+      }
+      continue;
+    }
+
+    // الخصوم الآليون يتلقون ضرراً مباشراً من هدية الداعم؛ قوة الهدية تزيد الضرر.
+    if (o.isBot) {
+      const npcGiftDamage = 22 + powerTier * 24 + Math.min(120, coins * 0.35);
+      o.hp -= npcGiftDamage;
+      o.hitFlash = 1;
+      o.shakePower = 12 + powerTier * 2;
+      if (boltCount < maxBolts) {
+        addBattleBolt(supporter.x, supporter.y, o.x, o.y, '#ff1e38');
+        boltCount++;
+      }
+      addBattlePopup(o.x, o.y - o.r - 6, `⚡ -${Math.round(npcGiftDamage)}`, '#ff7185', 1.1);
+      if (o.hp <= 0) {
+        addBattleBurst(o.x, o.y, '#ff1e38', 18 + powerTier * 3, 240);
+        addBattleRing(o.x, o.y, o.r * 3, '#ff1e38');
+        battleState.fighters.delete(o.key);
+        battleState.roster.delete(o.key);
       }
       continue;
     }
@@ -5882,23 +5950,14 @@ function triggerBattleArenaShockwave(cx, cy) {
 }
 
 const BATTLE_BOT_PROFILES = [
-  { n: 'فهد العتيبي', c: 'sa', f: false }, { n: 'سارة الشمري', c: 'sa', f: true },
-  { n: 'ابو_كرم99', c: 'sy', f: false },  { n: 'نور الهدى', c: 'sy', f: true },
-  { n: 'ياسر العراقي', c: 'iq', f: false },{ n: 'مريم البصراوي', c: 'iq', f: true },
-  { n: 'حمزة الاردني', c: 'jo', f: false },{ n: 'لينا الشام', c: 'lb', f: true },
-  { n: 'كريم بيروت', c: 'lb', f: false },  { n: 'عمر القاهري', c: 'eg', f: false },
-  { n: 'شهد 👑', c: 'eg', f: true },       { n: 'مريم المغربية', c: 'ma', f: true },
-  { n: 'سلطان نجد', c: 'sa', f: false },   { n: 'راشد الامارات', c: 'ae', f: false },
-  { n: 'امير الكويت', c: 'kw', f: false }, { n: 'ديمة قطر', c: 'qa', f: true },
-  { n: 'طارق التونسي', c: 'tn', f: false },{ n: 'آية القدس', c: 'ps', f: true },
-  { n: 'بشار الحلبي', c: 'sy', f: false }, { n: 'ريماس ✨', c: 'ae', f: true },
-  { n: 'شيركو', c: 'iq-kr', f: false },    { n: 'تالا 🌸', c: 'jo', f: true },
-  { n: 'مازن الجزائري', c: 'dz', f: false },{ n: 'فارس اليمن', c: 'ye', f: false },
-  { n: 'يزن الدمشقي', c: 'sy', f: false }, { n: 'روان الخليج', c: 'kw', f: true },
-  { n: 'حسين البغدادي', c: 'iq', f: false },{ n: 'جود العمانية', c: 'om', f: true },
-  { n: 'ميشو 🐱', c: 'lb', f: true },      { n: 'لولو كيوت', c: 'sa', f: true },
-  { n: 'سمسم 🐾', c: 'sy', f: false },     { n: 'كوكي 😻', c: 'ae', f: true },
-  { n: 'ميمو البطل', c: 'iq', f: false },  { n: 'توتو 🐱', c: 'eg', f: true }
+  { n: 'لولو القطة', c: '', f: true }, { n: 'بندق الأرنب', c: '', f: false },
+  { n: 'كوكو الباندا', c: '', f: false }, { n: 'توتو الثعلب', c: '', f: false },
+  { n: 'ميمو البطريق', c: '', f: false }, { n: 'فلفل الكلب', c: '', f: false },
+  { n: 'سوسو الهامستر', c: '', f: true }, { n: 'زوزو البومة', c: '', f: true },
+  { n: 'بيبو الدب', c: '', f: false }, { n: 'مشمش الغزال', c: '', f: false },
+  { n: 'نونو الكوالا', c: '', f: false }, { n: 'ريكو الراكون', c: '', f: false },
+  { n: 'فوفو السلحفاة', c: '', f: true }, { n: 'دودو البطّة', c: '', f: true },
+  { n: 'بسبوس القنفذ', c: '', f: false }, { n: 'كراميل الخروف', c: '', f: false }
 ];
 const BATTLE_BOT_NAMES = BATTLE_BOT_PROFILES.map(p => p.n);
 
@@ -5917,41 +5976,40 @@ function spawnOneCuteCatBot(idx) {
   });
 }
 
-function addCuteDummyWave(addCount = 10) {
+function addCuteDummyWave(addCount = 4) {
   const currentBots = [...battleState.fighters.values()].filter(f => f.isBot).length;
-  const maxBots = 55;
+  const maxBots = 16;
   const allow = Math.max(0, Math.min(addCount, maxBots - currentBots));
   if (allow <= 0) {
-    showToast('🐾 الحلبة ممتلئة بالحيوانات الكيوت للحفاظ على سلاسة 60 FPS!');
+    showToast('⚔️ وصلت الحلبة إلى الحد الأقصى للخصوم الآليين (16).');
     return;
   }
   for (let i = 0; i < allow; i++) {
-    spawnOneCuteCatBot(Math.floor(Math.random() * 1000) + i);
+    spawnOneCuteCatBot(Math.floor(Math.random() * 100000) + i);
   }
   updateBattleHud();
-  showToast(`🐾 تم إضافة +${allow} لاعب وهمي (حيوانات كيوت متنوعة)!`);
+  showToast(`⚔️ تم استدعاء ${allow} خصوم جدد. اضغط مجدداً لاستدعاء المزيد.`);
 }
 
 function injectRealisticWarmupPlayers(count = TARGET_FULL_ARENA, announce = false) {
+  // لا ننشئ جمهوراً أو حسابات بشرية وهمية أثناء البث الحقيقي.
+  // الحيوانات الكرتونية اختيارية للزينة فقط، ولا تدخل في نقاط أو ترتيب المشاهدين.
   for (const [fk, fv] of [...battleState.fighters.entries()]) {
     if (fv.isBot) battleState.fighters.delete(fk);
   }
   for (const [rk, rv] of [...battleState.roster.entries()]) {
     if (rv.isBot) battleState.roster.delete(rk);
   }
-  const realCount = [...battleState.fighters.values()].filter(v => !v.isBot).length;
-  const need = Math.max(0, Math.min(BATTLE_BOT_PROFILES.length, Math.max(count, MIN_ARENA_POPULATION - realCount)));
-  const indices = BATTLE_BOT_PROFILES.map((_, idx) => idx).sort(() => Math.random() - 0.5);
-  for (let i = 0; i < need; i++) {
-    spawnOneCuteCatBot(indices[i]);
+  if (state.demoMode && !state.tiktokLive) {
+    const decorativeCount = Math.min(6, Math.max(0, Number(count) || 0));
+    for (let i = 0; i < decorativeCount; i++) spawnOneCuteCatBot(i);
   }
   updateBattleHud();
   if (announce) {
     state.roundActive = true;
     state.timeLeft = state.roundDuration;
     updateTimerUI();
-    sfxShareDouble();
-    showBattleAlertBanner('🌟 انطلقت جولة جديدة في ساحة النجوم!', 'أهلاً بجميع الضيوف والأبطال ✨', true, 2000);
+    showBattleAlertBanner('🌟 بدأت جولة التحدي!', 'الأبطال الحقيقيون يصنعون النتيجة — الحيوانات للزينة فقط ✨', true, 2200);
   }
 }
 
@@ -6048,7 +6106,8 @@ function seedBattleArena(useDemoBots = false, forceWarmup = false, clearReal = f
   updateBattleHud();
 }
 
-function simulateMassiveBattleCrowd(count = 300) {
+function simulateMassiveBattleCrowd(count = 40) {
+  count = Math.max(0, Math.min(40, Number(count) || 0));
   for (let i = 0; i < count; i++) {
     const nm = BATTLE_BOT_NAMES[i % BATTLE_BOT_NAMES.length] + ' ' + (i + 1);
     const cc = DEFAULT_START_CODES[i % 16];
@@ -6537,9 +6596,28 @@ function stepBattlePhysics(dt) {
     }
   }
 
-  // ضمان بقاء الشاشة ممتلئة دائماً بحيوانات كيوت متنوعة بقوة خفيفة لإشعال الجو فقط!
-  if (battleState.fighters.size < MIN_ARENA_POPULATION) {
-    spawnOneCuteCatBot(Math.floor(Math.random() * 1000) + battleState.fighters.size);
+  // لا يتم إنشاء خصوم آليين تلقائياً؛ الاستدعاء يدوي بزر «استدعاء خصوم».
+  // خصوم اللعبة يهاجمون الوحش (المذيع) بشكل متدرج؛ تأثير محدود لتجنب الإقصاء الفوري.
+  const hostFighter = getHostBossFighter();
+  if (hostFighter && state.gameMode === 'battle') {
+    const nowNpc = performance.now();
+    let attackers = 0;
+    for (const npc of battleState.fighters.values()) {
+      if (!npc.isBot || attackers >= 3) continue;
+      attackers++;
+      if (!npc.npcAttackAt) npc.npcAttackAt = nowNpc + 1800 + Math.random() * 900;
+      if (nowNpc >= npc.npcAttackAt && hostFighter.hp > 20) {
+        npc.npcAttackAt = nowNpc + 2100;
+        const hit = 1.5 + Math.min(2, attackers * 0.35);
+        hostFighter.hp = Math.max(0, hostFighter.hp - hit);
+        hostFighter.hitFlash = 0.45;
+        hostFighter.shakePower = Math.max(hostFighter.shakePower || 0, 3.5);
+        addBattleBolt(npc.x, npc.y, hostFighter.x, hostFighter.y, '#fb7185');
+        const hr = battleState.roster.get(hostFighter.key);
+        if (hr) hr.hp = hostFighter.hp;
+        if (hostFighter.hp <= 0) handleBattleKnockout(npc, hostFighter);
+      }
+    }
   }
 
   for (let i = battleState.bombTargets.length - 1; i >= 0; i--) {
@@ -6921,7 +6999,7 @@ function drawBattleArena() {
       const beat = 1 + Math.sin(nowPerf * 0.014) * 0.06;
       const shortNm = String(f.name || 'بطل').slice(0, 14);
       const line1 = `⚔️ أهلاً ${shortNm}!`;
-      const line2 = `ساعدنا بالقضاء على الوحش! 🦁`;
+      const line2 = `ساعدنا نتغلب على الوحش! 🦁`;
 
       ctx.save();
       ctx.translate(f.x, f.y + r + 22);
@@ -8342,7 +8420,7 @@ function handleTikTokEvent(d) {
     state.tiktokLive = true;
     if (d.username) state.account = d.username;
     updateLiveUIState();
-    if (state.autoStopDemo && state.demoMode) {
+    if (state.demoMode) {
       state.demoMode = false;
       document.getElementById('chk-demo').checked = false;
       state.tierIndex = 0;
@@ -8401,16 +8479,20 @@ function handleTikTokEvent(d) {
 
     // أي شخص يدخل اللايف تنزل صورته مباشرة كبيرة في الحلبة حتى يلاحظ دخوله ثم تصغر وتبقى!
     if (state.gameMode === 'battle') {
-      spawnOrPowerBattleFighter(userKey, {
+      const existing = battleState.fighters.get(userKey);
+      const recentlyWelcomed = existing && (performance.now() / 1000 - (existing.lastJoinWelcomeAt || 0)) < 20;
+      const fighter = spawnOrPowerBattleFighter(userKey, {
         name: user,
         avatar: bestAv,
         avatarFallbacks,
         country: state.userCountry[userKey] || '',
         hpGain: 25,
         isBot: false,
-        isJoinSpotlight: true
+        isJoinSpotlight: !recentlyWelcomed,
+        silentSpawn: recentlyWelcomed
       });
-      sfxVipArrive();
+      if (fighter) fighter.lastJoinWelcomeAt = performance.now() / 1000;
+      if (!recentlyWelcomed) sfxVipArrive();
       updateBattleHud();
     }
 
@@ -8826,7 +8908,7 @@ function oneClickGoLive() {
   }
   state.forceSafePreview = true;
   applyLayoutAndOrientation();
-  if (state.autoStopDemo && state.demoMode) {
+  if (state.demoMode) {
     state.demoMode = false;
     document.getElementById('chk-demo').checked = false;
     initRound(true);
@@ -8884,6 +8966,8 @@ function setPrivacyLock(locked) {
     ? '🔒 حماية الخصوصية مفعّلة (البيانات مخفية عن المشاهدين)'
     : '🔓 وضع التعديل مفتوح — لا تنسَ قفل الخصوصية أثناء البث';
   document.getElementById('btn-toggle-privacy').textContent = locked ? '👁️ إظهار' : '🔒 إخفاء';
+  const floatingPrivacyBtn = document.getElementById('privacy-floating-toggle');
+  if (floatingPrivacyBtn) floatingPrivacyBtn.textContent = locked ? '👁️ إظهار الحقول' : '🔒 إخفاء الحقول';
 }
 
 function syncButtonStates() {
@@ -8917,12 +9001,14 @@ document.addEventListener('pointerdown', e => {
 });
 
 function openSettings() {
+  const privacyFloat = document.getElementById('privacy-floating-toggle');
+  if (privacyFloat) privacyFloat.style.display = 'block';
   setPrivacyLock(true); // Always open with privacy locked!
   syncButtonStates();
   document.getElementById('settings-modal').classList.add('open');
   renderGiftPreviewGrid();
 }
-function closeSettings() { document.getElementById('settings-modal').classList.remove('open'); }
+function closeSettings() { document.getElementById('settings-modal').classList.remove('open'); const privacyFloat = document.getElementById('privacy-floating-toggle'); if (privacyFloat) privacyFloat.style.display = 'none'; }
 
 let tapCnt = 0, tapTm = null;
 document.getElementById('hook-banner').onclick = () => {
@@ -8933,6 +9019,7 @@ document.getElementById('hook-banner').onclick = () => {
 document.getElementById('btn-settings').onclick = openSettings;
 document.getElementById('btn-close-settings').onclick = closeSettings;
 document.getElementById('btn-toggle-privacy').onclick = () => setPrivacyLock(!state.privacyLocked);
+document.getElementById('privacy-floating-toggle').onclick = () => setPrivacyLock(!state.privacyLocked);
 document.getElementById('btn-oneclick-live').onclick = oneClickGoLive;
 
 document.getElementById('btn-mute-quick').onclick = () => {
@@ -9079,9 +9166,9 @@ document.getElementById('btn-apply-tiktok-preset').onclick = () => {
   state.safeBottom = 24;
   state.roundDuration = state.gameMode === 'battle' ? 900 : 90;
   state.timeLeft = state.roundDuration;
-  state.autoStopDemo = false;
+  state.autoStopDemo = true;
   document.getElementById('chk-safezone').checked = true;
-  document.getElementById('chk-autostop').checked = false;
+  document.getElementById('chk-autostop').checked = true;
   document.getElementById('rng-safetop').value = state.safeTop;
   document.getElementById('lbl-safetop').textContent = state.safeTop + '%';
   document.getElementById('rng-safebot').value = state.safeBottom;
@@ -9112,11 +9199,13 @@ document.getElementById('btn-toggle-beast').onclick = () => {
   showToast(state.beastMode ? '👹 تم تفعيل مود الوحش المرعب!' : '✨ تم العودة للوضع الملكي العادي');
 };
 document.getElementById('btn-test-holo').onclick = () => {
+  if (state.tiktokLive) { showToast('🛡️ الاختبارات التجريبية متاحة خارج البث فقط حتى لا تختلط النتائج الحقيقية بالاختبار.'); return; }
   closeSettings();
   triggerHologram('queen', '🦄 الفرس البيضاء الملكية 8D — إطلالة ملكة المضمار!', 2600, true);
   setTimeout(() => triggerHologram('phoenix', '🔥 عنقاء البركان 8D — اشتعال المضمار!', 2600, true), 2900);
 };
 document.getElementById('btn-test-vip').onclick = () => {
+  if (state.tiktokLive) { showToast('🛡️ الاختبارات التجريبية متاحة خارج البث فقط حتى لا تختلط النتائج الحقيقية بالاختبار.'); return; }
   closeSettings();
   delete _vipLastSeenAt['vip_demo'];
   enqueueVipEntrance({ key: 'vip_demo', name: 'الملك الأسطوري', avatar: '', avatarFallbacks: [], gifterLevel: 34, pastCoins: 250 });
@@ -9203,6 +9292,7 @@ document.getElementById('btn-transfer-from-set').onclick = () => {
   transferBattleResultsToRace();
 };
 document.getElementById('btn-test-bomb').onclick = () => {
+  if (state.tiktokLive) { showToast('🛡️ الاختبارات التجريبية متاحة خارج البث فقط حتى لا تختلط النتائج الحقيقية بالاختبار.'); return; }
   closeSettings();
   if (state.gameMode !== 'battle') setGameMode('battle', false);
   setTimeout(() => {
@@ -9217,27 +9307,32 @@ document.getElementById('chk-arena-beat').onchange = e => {
   showToast(battleState.arenaBeatEnabled ? '🎵 تم تشغيل إيقاع الحلبة الخالي من حقوق النشر' : '🔇 تم إيقاف إيقاع الحلبة');
 };
 document.getElementById('btn-test-gun').onclick = () => {
+  if (state.tiktokLive) { showToast('🛡️ الاختبارات التجريبية متاحة خارج البث فقط حتى لا تختلط النتائج الحقيقية بالاختبار.'); return; }
   closeSettings();
   if (state.gameMode !== 'battle') setGameMode('battle', false);
   setTimeout(() => handleTikTokEvent({ type: 'gift', user: 'بلازما الاختبار', giftId: 5655, giftName: 'بلازما', coins: 2 }), 120);
 };
 document.getElementById('btn-test-saw').onclick = () => {
+  if (state.tiktokLive) { showToast('🛡️ الاختبارات التجريبية متاحة خارج البث فقط حتى لا تختلط النتائج الحقيقية بالاختبار.'); return; }
   closeSettings();
   if (state.gameMode !== 'battle') setGameMode('battle', false);
   setTimeout(() => handleTikTokEvent({ type: 'gift', user: 'دوامة الاختبار', giftId: 5655, giftName: 'دوامة', coins: 12 }), 120);
 };
 document.getElementById('btn-test-laser').onclick = () => {
+  if (state.tiktokLive) { showToast('🛡️ الاختبارات التجريبية متاحة خارج البث فقط حتى لا تختلط النتائج الحقيقية بالاختبار.'); return; }
   closeSettings();
   if (state.gameMode !== 'battle') setGameMode('battle', false);
   setTimeout(() => handleTikTokEvent({ type: 'gift', user: 'ليزر الاختبار', giftId: 5655, giftName: 'ليزر', coins: 30 }), 120);
 };
 document.getElementById('btn-test-supernova').onclick = () => {
+  if (state.tiktokLive) { showToast('🛡️ الاختبارات التجريبية متاحة خارج البث فقط حتى لا تختلط النتائج الحقيقية بالاختبار.'); return; }
   closeSettings();
   if (state.gameMode !== 'battle') setGameMode('battle', false);
   setTimeout(() => handleTikTokEvent({ type: 'gift', user: 'إمبراطور الاختبار', giftId: 5655, giftName: 'سوبرنوفا', coins: 350 }), 120);
 };
 
 document.getElementById('btn-test-join').onclick = () => {
+  if (state.tiktokLive) { showToast('🛡️ الاختبارات التجريبية متاحة خارج البث فقط حتى لا تختلط النتائج الحقيقية بالاختبار.'); return; }
   closeSettings();
   if (state.gameMode !== 'battle') setGameMode('battle', false);
   const idx = Math.floor(Math.random() * BATTLE_BOT_PROFILES.length);
@@ -9254,16 +9349,17 @@ document.getElementById('btn-test-join').onclick = () => {
   }, 160);
 };
 document.getElementById('btn-test-crowd').onclick = () => {
+  if (state.tiktokLive) { showToast('🛡️ الاختبارات التجريبية متاحة خارج البث فقط حتى لا تختلط النتائج الحقيقية بالاختبار.'); return; }
   closeSettings();
   if (state.gameMode !== 'battle') setGameMode('battle', false);
-  setTimeout(() => simulateMassiveBattleCrowd(300), 150);
+  setTimeout(() => simulateMassiveBattleCrowd(40), 150);
 };
 
 document.getElementById('btn-battle-start').onclick = () => {
   injectRealisticWarmupPlayers(TARGET_FULL_ARENA, true);
 };
 const _addBotsBtn = document.getElementById('btn-battle-addbots');
-if (_addBotsBtn) _addBotsBtn.onclick = () => addCuteDummyWave(10);
+if (_addBotsBtn) _addBotsBtn.onclick = () => addCuteDummyWave(4);
 
 let _hostTapCombo = 0;
 let _hostLastTapMs = 0;
@@ -9505,6 +9601,7 @@ document.getElementById('chk-monitor').onchange = e => {
 
 document.getElementById('chk-demo').onchange = e => { state.demoMode = e.target.checked; updateLiveUIState(); if (state.gameMode === 'battle') seedBattleArena(state.demoMode); };
 document.getElementById('btn-test-gift').onclick = () => {
+  if (state.tiktokLive) { showToast('🛡️ الاختبارات التجريبية متاحة خارج البث فقط حتى لا تختلط النتائج الحقيقية بالاختبار.'); return; }
   closeSettings();
   if (state.gameMode === 'battle') {
     handleTikTokEvent({ type: 'gift', user: 'برق الاختبار', giftId: 5655, giftName: 'طاقة برق', coins: 5 });
@@ -9513,7 +9610,8 @@ document.getElementById('btn-test-gift').onclick = () => {
   const l = state.lanes[0];
   if (l) handleTikTokEvent({ type: 'gift', user: 'أسد الاختبار', giftId: l.gift.id, giftName: l.gift.name, coins: Math.max(30, l.gift.coins) });
 };
-document.getElementById('btn-test-win').onclick = () => { closeSettings(); finishRound(state.lanes[0].code); };
+document.getElementById('btn-test-win').onclick = () => {
+  if (state.tiktokLive) { showToast('🛡️ الاختبارات التجريبية متاحة خارج البث فقط حتى لا تختلط النتائج الحقيقية بالاختبار.'); return; } closeSettings(); finishRound(state.lanes[0].code); };
 document.getElementById('btn-reset-round').onclick = () => { initRound(true); showToast('تم تصفير السباق'); };
 
 
@@ -9663,7 +9761,7 @@ async function boot() {
 
   document.querySelectorAll('.acc-btn').forEach(b => b.classList.toggle('active', b.dataset.acc === state.account));
 
-  // One-time v21 migration: keep arena blazing hot during Live by default!
+  // One-time v21 migration: retained only for older race display preferences.
   try {
     if (!localStorage.getItem('royal_v22_arena_pro_migrated')) {
       state.roundDuration = 900;
