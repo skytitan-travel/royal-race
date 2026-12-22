@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#070910">
 <meta name="referrer" content="no-referrer">
-<title>ساحة الأبطال الملكية Pro v28.0 — دائرة القائد الكبيرة + إصلاح الكاميرا الأمامية البطيئة</title>
+<title>ساحة الأبطال الملكية Pro v29.0 — محرك الكاميرا الأمامية بنمط واتساب وإنستغرام</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
 <script>
@@ -3130,6 +3130,44 @@ body.game-battle #arena-facecam-pip{
   animation:camWarmBtn 1.3s ease-in-out infinite;
 }
 @keyframes camWarmBtn{0%,100%{opacity:0.75;}50%{opacity:1;}}
+
+/* =========================================================================
+   v29.0 WHATSAPP / INSTAGRAM STYLE FRONT-CAMERA GPU VIDEO OVERLAY
+   ========================================================================= */
+#host-orb-live-video{
+  position:absolute;
+  top:0;left:0;
+  width:110px;height:110px;
+  border-radius:50%;
+  object-fit:cover;
+  transform:translate3d(-9999px,-9999px,0) scaleX(-1);
+  pointer-events:none;
+  z-index:8;
+  opacity:0;
+  border:3px solid #4ade80;
+  box-shadow:0 0 18px rgba(34,197,94,0.85), inset 0 0 12px rgba(0,0,0,0.45);
+  transition:opacity .35s ease;
+  will-change:transform, width, height, opacity;
+}
+#host-orb-live-video.is-live-visible{
+  opacity:1;
+}
+body:not(.game-battle) #host-orb-live-video{
+  opacity:0 !important;
+  pointer-events:none !important;
+}
+.cam-diag-box{
+  background:rgba(8,12,22,0.86);
+  border:1px solid rgba(56,189,248,0.42);
+  border-radius:9px;
+  padding:7px 9px;
+  display:flex;flex-direction:column;gap:5px;
+  font-size:10.5px;color:#cbd5e1;
+}
+.cam-diag-status{
+  font-size:10.5px;font-weight:900;color:#7dd3fc;
+  word-break:break-word;
+}
 </style>
 </head>
 <body>
@@ -3336,6 +3374,7 @@ body.game-battle #arena-facecam-pip{
           <div id="lanes-stage"></div>
           <div id="battle-stage">
             <canvas id="battle-canvas"></canvas>
+            <video id="host-orb-live-video" autoplay playsinline muted></video>
             <div class="battle-hud-bar">
               <span class="battle-stat-chip" id="battle-count-pill">🌟 0 نجم</span>
               <div class="battle-top3-mini" id="battle-top3-mini"></div>
@@ -3635,7 +3674,17 @@ body.game-battle #arena-facecam-pip{
               </div>
             </div>
           </div>
-          <div style="font-size:10.5px;color:#fde68a">✨ تُحفظ صورتك واسمك دائماً في المتصفح وتظهر فوراً على العرش العلوي وعلى دائرتك، وكل تكبيسة على الشاشة تطلق خيوط سحب الطاقة الذهبية من دائرتك!</div>
+          <div style="font-size:10.5px;color:#fde68a">✨ تُحفظ صورتك واسمك دائماً في المتصفح وتظهر فوراً على العرش العلوي وعلى دائرتك.</div>
+          <div class="cam-diag-box">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px">
+              <strong style="color:#fde047">🎥 محرك الكاميرا الأمامية (نمط واتساب/إنستغرام)</strong>
+              <button class="auto-esc-btn" id="btn-scan-cams" type="button">🔍 فحص العدسات</button>
+            </div>
+            <select class="sel" id="sel-front-cam" style="padding:5px 8px;font-size:11px">
+              <option value="auto">تلقائي — الكاميرا الأمامية فقط (تجاهل الخلفية المعطّلة)</option>
+            </select>
+            <div class="cam-diag-status" id="cam-diag-status">الحالة: جاهز — اضغط 📷 بالأعلى للتشغيل (ينتظر حتى 90 ثانية بنمط مكالمة واتساب)</div>
+          </div>
         </div>
 
         <div class="privacy-banner">
@@ -7566,6 +7615,9 @@ function drawBattleArena() {
 
     // 3. Pre-clipped circular avatar draw OR LIVE FRONT CAMERA directly inside Host's Circle!
     const _isHostOrbDraw = isHostFighterKey(f.key);
+    if (_isHostOrbDraw && typeof syncHostOrbVideoOverlay === 'function') {
+      syncHostOrbVideoOverlay(f.x, f.y, r);
+    }
     let _drewLiveCamInOrb = false;
     if (_isHostOrbDraw && typeof drawHostFrontCamInCircle === 'function') {
       _drewLiveCamInOrb = drawHostFrontCamInCircle(ctx, f.x, f.y, r);
@@ -11855,25 +11907,50 @@ let hostCamRetryTimer = null;
 let hostCamLivenessTimer = null;
 let hostCamRetryCount = 0;
 let hostCamWanted = false;
+let hostCamInFlight = false;
 let hostCamStartedAt = 0;
-const _camProbeCanvas = document.createElement('canvas');
-_camProbeCanvas.width = 16;
-_camProbeCanvas.height = 16;
-const _camProbeCtx = _camProbeCanvas.getContext('2d', { willReadFrequently: true });
+let hostCamActiveLabel = '';
+let hostCamDecodedFrames = 0;
+let hostCamPreferredDeviceId = localStorage.getItem('royal_front_cam_devid') || 'auto';
+
+function setCamDiagStatus(msg) {
+  const el = document.getElementById('cam-diag-status');
+  if (el) el.textContent = 'الحالة: ' + msg;
+}
+
+function getAllCamVideoEls() {
+  return [
+    document.getElementById('host-orb-live-video'),
+    document.getElementById('arena-facecam-video'),
+    document.getElementById('host-cam-video'),
+    document.getElementById('host-front-cam-source')
+  ].filter(Boolean);
+}
 
 function getActiveCamVideoEl() {
-  const srcV = document.getElementById('host-front-cam-source');
-  const pipV = document.getElementById('arena-facecam-video');
-  const dockV = document.getElementById('host-cam-video');
-  for (const v of [srcV, pipV, dockV]) {
-    if (v && v.srcObject && v.readyState >= 2 && v.videoWidth > 16 && v.videoHeight > 16) return v;
+  for (const v of getAllCamVideoEls()) {
+    if (v.srcObject && v.readyState >= 2 && v.videoWidth > 16 && v.videoHeight > 16) return v;
   }
-  return srcV || pipV || dockV;
+  return document.getElementById('host-orb-live-video') || document.getElementById('host-front-cam-source');
 }
 
 function isHostCamLiveReady() {
   const v = getActiveCamVideoEl();
   return hostCamState === 'ready' && !!hostCamStream && !!v && v.readyState >= 2 && v.videoWidth > 16 && v.videoHeight > 16;
+}
+
+function syncHostOrbVideoOverlay(cx, cy, r) {
+  const ov = document.getElementById('host-orb-live-video');
+  if (!ov) return;
+  const show = state.gameMode === 'battle' && isHostCamLiveReady();
+  ov.classList.toggle('is-live-visible', show);
+  if (!show) return;
+  const dia = Math.max(40, Math.round(r * 2));
+  const left = Math.round(cx - r);
+  const top = Math.round(cy - r);
+  ov.style.width = dia + 'px';
+  ov.style.height = dia + 'px';
+  ov.style.transform = `translate3d(${left}px, ${top}px, 0) scaleX(-1)`;
 }
 
 function drawHostFrontCamInCircle(ctx, cx, cy, r) {
@@ -11905,6 +11982,7 @@ function syncPipFallbackAvatar() {
 
 function updateHostCamUIState() {
   const pipWrap = document.getElementById('arena-facecam-pip');
+  const orbVid = document.getElementById('host-orb-live-video');
   const frame = document.getElementById('host-cam-frame');
   const btn = document.getElementById('btn-toggle-livecam');
   const topBtn = document.getElementById('btn-cam-dock');
@@ -11912,6 +11990,9 @@ function updateHostCamUIState() {
 
   syncPipFallbackAvatar();
 
+  if (orbVid && (state.gameMode !== 'battle' || hostCamState !== 'ready')) {
+    orbVid.classList.remove('is-live-visible');
+  }
   if (pipWrap) {
     pipWrap.classList.toggle('active', hostCamWanted && state.gameMode !== 'battle');
     pipWrap.classList.toggle('cam-warming', hostCamState === 'warming');
@@ -11939,9 +12020,11 @@ function applyCamDockVisibility() {
 
 function stopHostLiveCamera(announce = true) {
   hostCamWanted = false;
+  hostCamInFlight = false;
   hostCamState = 'idle';
   hostCamRetryCount = 0;
   hostCamStartedAt = 0;
+  hostCamDecodedFrames = 0;
   clearTimeout(hostCamRetryTimer);
   clearInterval(hostCamLivenessTimer);
   hostCamRetryTimer = null;
@@ -11950,192 +12033,284 @@ function stopHostLiveCamera(announce = true) {
     try { hostCamStream.getTracks().forEach(t => t.stop()); } catch (e) {}
     hostCamStream = null;
   }
-  ['host-front-cam-source', 'host-cam-video', 'arena-facecam-video'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) {
+  getAllCamVideoEls().forEach(el => {
+    try {
+      el.pause();
       el.srcObject = null;
-      el.classList.remove('live-on');
-    }
+      el.classList.remove('live-on', 'is-live-visible');
+    } catch (e) {}
   });
   updateHostCamUIState();
+  setCamDiagStatus('متوقفة (صورتك المحفوظة ظاهرة داخل الدائرة)');
   if (announce) showToast('📷 تم إيقاف الكاميرا الأمامية (عادت صورتك المحفوظة)');
 }
 
-async function buildFrontCameraConstraintList() {
-  const list = [];
-  // 1. If device labels are available, prefer explicitly labeled FRONT / USER camera ID first
+async function populateFrontCameraDropdown() {
+  const sel = document.getElementById('sel-front-cam');
+  if (!sel || !navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return [];
   try {
-    if (navigator.mediaDevices && navigator.mediaDevices.enumerateDevices) {
-      const devs = await navigator.mediaDevices.enumerateDevices();
-      const vids = devs.filter(d => d.kind === 'videoinput');
-      const frontDev = vids.find(d =>
-        (/(front|user|selfie|facetime|facing front|أمام)/i.test(d.label || '') && !/(back|rear|environment|خلف)/i.test(d.label || ''))
-      );
-      if (frontDev && frontDev.deviceId) {
-        list.push({ video: { deviceId: { ideal: frontDev.deviceId }, width: { ideal: 360 }, height: { ideal: 360 } }, audio: false });
-      }
-      // On many Android phones, camera2 1 is front and camera2 0 is back
-      const cam1 = vids.find(d => /camera2\s*1/i.test(d.label || '') || (vids.length === 2 && d === vids[1] && !/(back|rear)/i.test(d.label || '')));
-      if (cam1 && cam1.deviceId && (!frontDev || cam1.deviceId !== frontDev.deviceId)) {
-        list.push({ video: { deviceId: { ideal: cam1.deviceId }, width: { ideal: 360 }, height: { ideal: 360 } }, audio: false });
-      }
-    }
-  } catch (e) {}
-  // 2. Standard facingMode: 'user' (ideal, NOT brittle exact!)
-  list.push({ video: { facingMode: 'user', width: { ideal: 360 }, height: { ideal: 360 } }, audio: false });
-  // 3. Minimal facingMode: 'user' with zero resolution constraints (best for slow Android sensors!)
-  list.push({ video: { facingMode: 'user' }, audio: false });
-  return list;
-}
-
-function probeVideoHasRealFrame(v) {
-  if (!v || v.readyState < 2 || v.videoWidth < 16 || v.videoHeight < 16) return false;
-  if (!_camProbeCtx) return true;
-  try {
-    _camProbeCtx.drawImage(v, 0, 0, 16, 16);
-    const data = _camProbeCtx.getImageData(0, 0, 16, 16).data;
-    let sum = 0;
-    for (let i = 0; i < data.length; i += 4) {
-      sum += (data[i] + data[i + 1] + data[i + 2]);
-    }
-    const avgLuma = sum / (16 * 16 * 3);
-    return avgLuma > 2.5; // Accept even dim indoor rooms; reject only pure #000000 frames!
+    const devs = await navigator.mediaDevices.enumerateDevices();
+    const vids = devs.filter(d => d.kind === 'videoinput');
+    const prev = hostCamPreferredDeviceId || 'auto';
+    sel.innerHTML = '<option value="auto">تلقائي — الكاميرا الأمامية فقط (نمط واتساب/إنستغرام)</option>';
+    vids.forEach((d, idx) => {
+      const lbl = d.label || `كاميرا رقم ${idx + 1}`;
+      const isBack = /(back|rear|environment|camera2\s*0|خلف)/i.test(lbl);
+      const isFront = /(front|user|selfie|facetime|camera2\s*1|أمام)/i.test(lbl);
+      const tag = isFront ? '✅ أمامية — ' : (isBack ? '⛔ خلفية (تجنبها) — ' : '📷 ');
+      const opt = document.createElement('option');
+      opt.value = d.deviceId;
+      opt.textContent = `${tag}${lbl}`;
+      sel.appendChild(opt);
+    });
+    if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
+    else sel.value = 'auto';
+    return vids;
   } catch (e) {
-    return true;
+    return [];
   }
 }
 
-async function attemptFrontCameraWarmup() {
-  if (!hostCamWanted) return;
+async function buildWhatsAppFrontConstraints() {
+  // Exact WhatsApp / Instagram Android Video-Call Strategy:
+  // 1. Standard 4:3 low-power WebRTC resolution (640x480 / 480x640, 15fps) — NEVER non-standard 1:1!
+  // 2. Strict front lens lock so Android Camera2 HAL NEVER wakes the water-damaged rear camera!
+  const list = [];
+  const vids = await populateFrontCameraDropdown();
 
-  // Clear diagnosis if opened over insecure file:// or non-localhost HTTP
+  if (hostCamPreferredDeviceId && hostCamPreferredDeviceId !== 'auto') {
+    list.push({
+      tag: 'عدسة مختارة (480p)',
+      c: { video: { deviceId: { exact: hostCamPreferredDeviceId }, width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: 15, max: 24 } }, audio: false }
+    });
+    list.push({
+      tag: 'عدسة مختارة (خفيف)',
+      c: { video: { deviceId: { exact: hostCamPreferredDeviceId } }, audio: false }
+    });
+    return list;
+  }
+
+  // Locate explicit front camera deviceId (Samsung Note 10+ usually labels it "camera2 1, facing front")
+  const explicitFront = vids.find(d =>
+    /(front|user|selfie|facing front|أمام)/i.test(d.label || '') && !/(back|rear|environment|خلف)/i.test(d.label || '')
+  );
+  const cam2One = vids.find(d => /camera2\s*1\b/i.test(d.label || ''));
+  const targetFront = explicitFront || cam2One;
+
+  if (targetFront && targetFront.deviceId) {
+    list.push({
+      tag: `أمامية مباشرة (${targetFront.label || 'Front'})`,
+      c: { video: { deviceId: { exact: targetFront.deviceId }, width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: 15, max: 24 } }, audio: false }
+    });
+    list.push({
+      tag: `أمامية خفيفة (${targetFront.label || 'Front'})`,
+      c: { video: { deviceId: { exact: targetFront.deviceId }, width: { ideal: 320 }, height: { ideal: 240 }, frameRate: { ideal: 15 } }, audio: false }
+    });
+  }
+
+  // WhatsApp/Instagram strict front-only fallback (NEVER falls back to broken rear camera!)
+  list.push({
+    tag: 'واتساب 480p (أمامية صارمة)',
+    c: { video: { facingMode: { exact: 'user' }, width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: 15, max: 24 } }, audio: false }
+  });
+  list.push({
+    tag: 'واتساب 240p (أمامية خفيفة)',
+    c: { video: { facingMode: { exact: 'user' }, width: { ideal: 320 }, height: { ideal: 240 }, frameRate: { ideal: 15 } }, audio: false }
+  });
+  list.push({
+    tag: 'أمامية قياسية بدون قيود',
+    c: { video: { facingMode: { exact: 'user' } }, audio: false }
+  });
+  return list;
+}
+
+function isTrackLikelyBrokenRear(track) {
+  if (!track) return false;
+  // If user explicitly chose a lens in settings, trust their choice
+  if (hostCamPreferredDeviceId && hostCamPreferredDeviceId !== 'auto') return false;
+  const settings = track.getSettings ? track.getSettings() : {};
+  const lbl = String(track.label || '');
+  if (settings.facingMode === 'environment') return true;
+  if (/(back|rear|environment|خلف)/i.test(lbl) && !/(front|user|أمام)/i.test(lbl)) return true;
+  return false;
+}
+
+async function attemptFrontCameraWarmup() {
+  if (!hostCamWanted || hostCamInFlight) return;
+
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
     hostCamState = 'error';
     hostCamWanted = false;
     updateHostCamUIState();
     const isFile = location.protocol === 'file:' || location.protocol === 'content:';
-    showToast(isFile
-      ? '⚠️ كروم يمنع الكاميرا على الملف المحلي (file://)! افتح اللعبة عبر رابط Termux (http://127.0.0.1) أو HTTPS'
-      : '⚠️ المتصفح يمنع فتح الكاميرا على هذا الرابط — افتحها عبر HTTPS أو 127.0.0.1');
+    const msg = isFile
+      ? '⚠️ افتح اللعبة عبر http://localhost:8080 أو HTTPS لتسمح Chrome بالكاميرا'
+      : '⚠️ المتصفح يمنع فتح الكاميرا على هذا الرابط';
+    setCamDiagStatus(msg);
+    showToast(msg);
     return;
   }
 
+  hostCamInFlight = true;
   hostCamState = 'warming';
   updateHostCamUIState();
 
-  const attachStream = (stream) => {
+  const attachStream = (stream, chosenTag) => {
     const track = stream.getVideoTracks()[0];
-    if (track) {
-      const settings = track.getSettings ? track.getSettings() : {};
-      const lbl = String(track.label || '');
-      if (settings.facingMode === 'environment' || /(back|rear|environment|camera2\s*0)/i.test(lbl)) {
-        try { stream.getTracks().forEach(t => t.stop()); } catch (e) {}
-        throw new Error('REAR_CAMERA_BLOCKED');
-      }
-      track.onended = () => {
-        if (hostCamWanted) {
-          hostCamState = 'warming';
-          updateHostCamUIState();
-          clearTimeout(hostCamRetryTimer);
-          hostCamRetryTimer = setTimeout(attemptFrontCameraWarmup, 4000);
-        }
-      };
+    if (!track) {
+      try { stream.getTracks().forEach(t => t.stop()); } catch (e) {}
+      throw new Error('NO_VIDEO_TRACK');
+    }
+    if (isTrackLikelyBrokenRear(track)) {
+      const badLbl = track.label || 'rear';
+      try { stream.getTracks().forEach(t => t.stop()); } catch (e) {}
+      throw new Error('REAR_BLOCKED:' + badLbl);
     }
 
     hostCamStream = stream;
-    const srcVid = document.getElementById('host-front-cam-source');
-    const dockVid = document.getElementById('host-cam-video');
-    const pipVid = document.getElementById('arena-facecam-video');
+    hostCamDecodedFrames = 0;
+    hostCamActiveLabel = track.label || chosenTag || 'الكاميرا الأمامية';
+    populateFrontCameraDropdown(); // Now labels are unlocked!
 
-    const markReadyIfDecoded = () => {
-      if (!hostCamWanted || hostCamState === 'ready') return;
-      const v = getActiveCamVideoEl();
-      if (!v || v.readyState < 2 || v.videoWidth < 16) return;
-      const elapsedSec = (Date.now() - hostCamStartedAt) / 1000;
-      if (probeVideoHasRealFrame(v) || (v.currentTime > 0.3 && elapsedSec >= 4)) {
-        clearInterval(hostCamLivenessTimer);
-        hostCamState = 'ready';
-        if (dockVid) dockVid.classList.add('live-on');
-        updateHostCamUIState();
-        showToast('✅ الكاميرا الأمامية تعمل الآن مباشرة داخل دائرتك! 🎥');
-      }
+    const settings = track.getSettings ? track.getSettings() : {};
+    setCamDiagStatus(`تم فتح ${hostCamActiveLabel} (${settings.width || '?'}×${settings.height || '?'}) — بانتظار أول إطار...`);
+
+    track.onended = () => {
+      if (!hostCamWanted) return;
+      hostCamStream = null;
+      hostCamInFlight = false;
+      hostCamState = 'warming';
+      setCamDiagStatus('أعاد النظام تشغيل حساس الكاميرا — إعادة المحاولة الهادئة (نمط مكالمة واتساب)...');
+      updateHostCamUIState();
+      clearTimeout(hostCamRetryTimer);
+      hostCamRetryTimer = setTimeout(attemptFrontCameraWarmup, 2500);
     };
 
-    [srcVid, dockVid, pipVid].forEach(v => {
-      if (!v) return;
+    const promoteToLiveReady = (v) => {
+      if (!hostCamWanted || hostCamState === 'ready') return;
+      if (!v || v.readyState < 2 || v.videoWidth < 16 || v.videoHeight < 16) return;
+      clearInterval(hostCamLivenessTimer);
+      hostCamState = 'ready';
+      hostCamInFlight = false;
+      const dockVid = document.getElementById('host-cam-video');
+      if (dockVid) dockVid.classList.add('live-on');
+      setCamDiagStatus(`✅ تعمل الآن: ${hostCamActiveLabel} (${v.videoWidth}×${v.videoHeight})`);
+      updateHostCamUIState();
+      showToast(`🎥 الكاميرا الأمامية تعمل الآن مباشرة داخل دائرتك! (${v.videoWidth}×${v.videoHeight})`);
+    };
+
+    const videos = getAllCamVideoEls();
+    videos.forEach(v => {
       v.muted = true;
       v.playsInline = true;
       v.setAttribute('playsinline', '');
       v.setAttribute('autoplay', '');
       v.setAttribute('muted', '');
       v.srcObject = stream;
-      v.onloadeddata = markReadyIfDecoded;
-      v.onplaying = markReadyIfDecoded;
+
+      // Primary Android Chrome Hardware-Decoded Frame Callback (exact proof real frames arrived!)
+      if (typeof v.requestVideoFrameCallback === 'function') {
+        const onFrame = () => {
+          if (!hostCamWanted || !hostCamStream) return;
+          hostCamDecodedFrames++;
+          if (hostCamDecodedFrames >= 2 && v.videoWidth > 16) {
+            promoteToLiveReady(v);
+            return;
+          }
+          if (hostCamState !== 'ready') v.requestVideoFrameCallback(onFrame);
+        };
+        v.requestVideoFrameCallback(onFrame);
+      }
+
+      v.onplaying = () => {
+        if (v.videoWidth > 16 && v.currentTime > 0.15) promoteToLiveReady(v);
+      };
       v.play().catch(() => {});
     });
 
-    // Patiently wait up to 120 FULL SECONDS (2 minutes) without killing the warming front camera!
+    // Patient Watchdog (Up to 150 seconds — NEVER kills a warming front sensor prematurely!)
     clearInterval(hostCamLivenessTimer);
     hostCamLivenessTimer = setInterval(() => {
-      if (!hostCamWanted || !hostCamStream) {
+      if (!hostCamWanted) {
         clearInterval(hostCamLivenessTimer);
         return;
       }
       updateHostCamUIState();
-      markReadyIfDecoded();
-      const elapsedSec = (Date.now() - hostCamStartedAt) / 1000;
-      if (elapsedSec >= 120 && hostCamState !== 'ready') {
-        clearInterval(hostCamLivenessTimer);
-        showToast('📷 استغرقت الكاميرا أكثر من دقيقتين — تأكد ألا تطبيقاً آخر (مثل تيك توك) يحتكر الكاميرا الآن');
+      const v = getActiveCamVideoEl();
+      if (v && v.readyState >= 2 && v.videoWidth > 16 && (v.currentTime > 0.25 || hostCamDecodedFrames >= 1)) {
+        promoteToLiveReady(v);
+        return;
       }
-    }, 500);
+      const elapsedSec = Math.floor((Date.now() - hostCamStartedAt) / 1000);
+      if (v && hostCamStream) {
+        setCamDiagStatus(`تسخين ${hostCamActiveLabel} (${elapsedSec}ث • الإطارات: ${hostCamDecodedFrames} • ${v.videoWidth || 0}×${v.videoHeight || 0})`);
+      }
+      // If stream track died silently without firing onended, reconnect cleanly!
+      if (!hostCamStream || hostCamStream.getVideoTracks().every(t => t.readyState === 'ended')) {
+        clearInterval(hostCamLivenessTimer);
+        hostCamStream = null;
+        hostCamInFlight = false;
+        hostCamRetryTimer = setTimeout(attemptFrontCameraWarmup, 2000);
+      }
+    }, 600);
   };
 
-  const constraintsList = await buildFrontCameraConstraintList();
-  let lastErr = null;
-  for (const c of constraintsList) {
+  try {
+    const profileList = await buildWhatsAppFrontConstraints();
+    let lastErr = null;
+    for (const item of profileList) {
+      if (!hostCamWanted) { hostCamInFlight = false; return; }
+      try {
+        setCamDiagStatus(`محاولة فتح: ${item.tag}...`);
+        const s = await navigator.mediaDevices.getUserMedia(item.c);
+        if (!hostCamWanted) {
+          try { s.getTracks().forEach(t => t.stop()); } catch (e) {}
+          hostCamInFlight = false;
+          return;
+        }
+        attachStream(s, item.tag);
+        // Keep hostCamInFlight = true while this live stream is active/warming so NO overlapping retries run!
+        return;
+      } catch (e) {
+        lastErr = e;
+        if (e && (e.name === 'NotAllowedError' || e.name === 'PermissionDeniedError')) break;
+      }
+    }
+
+    hostCamInFlight = false;
     if (!hostCamWanted) return;
-    try {
-      const s = await navigator.mediaDevices.getUserMedia(c);
-      attachStream(s);
+
+    const errName = (lastErr && lastErr.name) ? String(lastErr.name) : 'Error';
+    const errMsg = (lastErr && lastErr.message) ? String(lastErr.message) : '';
+
+    if (errName === 'NotAllowedError' || errName === 'PermissionDeniedError') {
+      hostCamWanted = false;
+      hostCamState = 'error';
+      updateHostCamUIState();
+      setCamDiagStatus('🔒 تم رفض الإذن — اسمح بالكاميرا من أيقونة القفل في Chrome');
+      showToast('🔒 تم رفض إذن الكاميرا — فعّله من إعدادات الموقع في Chrome');
       return;
-    } catch (e) {
-      lastErr = e;
-      if (e && (e.name === 'NotAllowedError' || e.name === 'PermissionDeniedError')) break;
     }
-  }
 
-  if (!hostCamWanted) return;
-  const errName = (lastErr && lastErr.name) ? String(lastErr.name) : '';
-  const errMsg = (lastErr && lastErr.message) ? String(lastErr.message) : '';
-
-  if (errName === 'NotAllowedError' || errName === 'PermissionDeniedError') {
-    hostCamWanted = false;
-    hostCamState = 'error';
-    updateHostCamUIState();
-    showToast('🔒 تم رفض إذن الكاميرا — اضغط أيقونة القفل بجانب رابط المتصفح واسمح بالكاميرا');
-    return;
-  }
-
-  // Hardware still waking up or briefly busy: retry calmly every 4s up to ~100s!
-  const elapsedSec = (Date.now() - hostCamStartedAt) / 1000;
-  if (elapsedSec < 100 && hostCamRetryCount < 24) {
-    hostCamRetryCount++;
-    if (hostCamRetryCount === 2) {
-      const reasonAr = errName === 'NotReadableError'
-        ? 'الكاميرا مشغولة بتطبيق آخر أو ما زالت تقلع...'
-        : (errMsg === 'REAR_CAMERA_BLOCKED' ? 'تجاوز الكاميرا الخلفية والبحث عن الأمامية...' : 'انتظار إقلاع الكاميرا الأمامية...');
-      showToast(`📷 ${reasonAr}`);
+    // Exactly like WhatsApp/Instagram video call: keep retrying front lens calmly for up to 120s!
+    const elapsedSec = Math.floor((Date.now() - hostCamStartedAt) / 1000);
+    if (elapsedSec < 120 && hostCamRetryCount < 30) {
+      hostCamRetryCount++;
+      setCamDiagStatus(`بانتظار استجابة الكاميرا الأمامية (${elapsedSec}ث • محاولة #${hostCamRetryCount} • ${errName})`);
+      hostCamState = 'warming';
+      updateHostCamUIState();
+      clearTimeout(hostCamRetryTimer);
+      hostCamRetryTimer = setTimeout(attemptFrontCameraWarmup, 3000);
+    } else {
+      hostCamWanted = false;
+      hostCamState = 'error';
+      updateHostCamUIState();
+      setCamDiagStatus(`تعذر الفتح (${errName}: ${errMsg.slice(0, 40)}) — جرّب اختيار العدسة يدوياً من القائمة أعلاه`);
+      showToast(`📷 تعذر فتح الكاميرا (${errName}) — افتح ⚙️ واختر العدسة الأمامية يدوياً`);
     }
-    hostCamState = 'warming';
-    updateHostCamUIState();
-    clearTimeout(hostCamRetryTimer);
-    hostCamRetryTimer = setTimeout(attemptFrontCameraWarmup, 4000);
-  } else {
-    hostCamWanted = false;
-    hostCamState = 'error';
-    updateHostCamUIState();
-    showToast(`📷 لم تستجب الكاميرا الأمامية (${errName || 'Busy'}) — إذا كان تيك توك يستخدم الكاميرا فأغلق كاميرا تيك توك أولاً`);
+  } catch (outerErr) {
+    hostCamInFlight = false;
+    setCamDiagStatus('خطأ غير متوقع: ' + String(outerErr && outerErr.message || outerErr));
   }
 }
 
@@ -12145,13 +12320,40 @@ async function toggleHostLiveCamera() {
     return;
   }
   hostCamWanted = true;
+  hostCamInFlight = false;
   hostCamRetryCount = 0;
   hostCamStartedAt = Date.now();
   hostCamState = 'warming';
   updateHostCamUIState();
-  showToast('📷 جاري فتح الكاميرا الأمامية (حتى دقيقة) — تبقى صورتك ظاهرة حتى تعمل...');
+  setCamDiagStatus('بدء تشغيل الكاميرا الأمامية بنمط مكالمة واتساب (قد يستغرق حتى دقيقة)...');
+  showToast('📷 تشغيل الكاميرا الأمامية بنمط مكالمة واتساب (انتظر حتى دقيقة)...');
   attemptFrontCameraWarmup();
 }
+
+// Wire Settings Front-Camera Lens Picker & Scan Button
+(function bindCamSettingsUI() {
+  const sel = document.getElementById('sel-front-cam');
+  const scanBtn = document.getElementById('btn-scan-cams');
+  if (sel) {
+    sel.onchange = () => {
+      hostCamPreferredDeviceId = sel.value || 'auto';
+      try { localStorage.setItem('royal_front_cam_devid', hostCamPreferredDeviceId); } catch (e) {}
+      if (hostCamWanted) {
+        stopHostLiveCamera(false);
+        setTimeout(toggleHostLiveCamera, 250);
+      } else {
+        showToast('✅ تم حفظ اختيار العدسة — اضغط 📷 بالأعلى للتشغيل');
+      }
+    };
+  }
+  if (scanBtn) {
+    scanBtn.onclick = async () => {
+      const vids = await populateFrontCameraDropdown();
+      setCamDiagStatus(`تم العثور على ${vids.length} عدسة — اختر «✅ أمامية» ثم اضغط 📷`);
+      showToast(`🔍 تم اكتشاف ${vids.length} كاميرا على الهاتف`);
+    };
+  }
+})();
 
 // سحب نافذة كاميرا المذيع العائمة لأي مكان داخل الساحة
 (function initDraggablePip() {
