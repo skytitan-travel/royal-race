@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#070910">
 <meta name="referrer" content="no-referrer">
-<title>ساحة الأبطال الملكية — Royal Arena Pro v23.0 (شاشة كاملة + معركة الوحش + برق أحمر للداعم + 15 دقيقة + أداء محسّن)</title>
+<title>ساحة الأبطال الملكية Pro v24.0 — 3 ألعاب (سباق الخيول + ساحة المصارعة + سلايم بو الملكي)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
 <script>
@@ -2594,9 +2594,225 @@ body.game-battle .ls-row em{
 .privacy-banner{position:relative;z-index:3;flex-wrap:wrap}
 #btn-toggle-privacy{display:inline-flex!important;visibility:visible!important;opacity:1!important;
   position:relative;z-index:5;flex:0 0 auto;min-width:76px;min-height:34px;align-items:center;justify-content:center}
+
+/* =========================================================================
+   v24.0 GAME 3 — ROYAL POU-SLIME INTERACTIVE STUDIO (FULL-SCREEN, NO IN-GAME GIFT BOX!)
+   Upper-Left Zone (left:0..148px, top:0..250px) stays 100% CLEAR for TikTok's native Goal List!
+   ========================================================================= */
+body.game-slime .hook-banner,
+body.game-slime .engage-row,
+body.game-slime .qjoin-row,
+body.game-slime .podium-card,
+body.game-slime .live-ticker,
+body.game-slime .arena-row,
+body.game-slime #battle-country-bar,
+body.game-slime .finish-line,
+body.game-slime #lanes-stage,
+body.game-slime #battle-stage,
+body.game-slime .auto-esc-btn,
+body.game-slime .manual-mode-btn,
+body.game-slime .transfer-race-btn,
+body.game-slime #blood-drips-top{
+  display:none !important;
+}
+body.game-slime #host-cam-dock:not(.force-show-battle){
+  display:none !important;
+}
+body.game-slime #app{
+  padding:calc(2px + var(--safe-top)) 3px calc(2px + var(--safe-bottom)) 3px !important;
+  gap:2px !important;
+}
+body.game-slime #studio-grid{
+  padding:3px !important;
+  gap:2px !important;
+  border-radius:14px !important;
+}
+body.game-slime #hud-col{
+  gap:2px !important;
+}
+body.game-slime .top-ctrl-bar{
+  min-height:30px !important;
+  padding:1.5px 5px !important;
+  background:linear-gradient(180deg, rgba(16,22,38,0.92), rgba(8,11,20,0.96)) !important;
+}
+body.game-slime .timer-box{
+  font-size:15px !important;
+  min-width:58px !important;
+  padding:0.5px 6px !important;
+  border:1.6px solid #fde047 !important;
+}
+body.game-slime .game-switch-btn{
+  background:linear-gradient(135deg, #ec4899, #8b5cf6) !important;
+  border-color:#f5d0fe !important;
+  color:#fff !important;
+  box-shadow:0 0 12px rgba(236,72,153,0.6) !important;
+}
+
+/* Full-Screen Pou-Slime Stage inside .track-shell */
+#slime-stage{
+  display:none;
+  position:absolute;inset:0;
+  overflow:hidden;
+  background:radial-gradient(circle at 50% 44%, #1e1838 0%, #0c0f1f 64%, #050710 100%);
+}
+body.game-slime #slime-stage{display:block;}
+#slime-canvas{
+  position:absolute;inset:0;width:100%;height:100%;display:block;
+  touch-action:none;cursor:grab;
+}
+#slime-canvas:active{cursor:grabbing;}
+
+/* TOP-RIGHT COMPACT POU STATUS & HEROES (Leaves Upper-Left 100% OPEN for TikTok Native Gift List!) */
+.slime-top-right{
+  position:absolute;top:7px;right:7px;z-index:16;
+  max-width:56%;
+  display:flex;flex-direction:column;align-items:flex-end;gap:4px;
+  pointer-events:none;direction:rtl;
+}
+.slime-title-pill{
+  display:inline-flex;align-items:center;gap:5px;
+  background:rgba(10,14,26,0.78);
+  border:1.3px solid rgba(244,114,182,0.65);
+  border-radius:999px;padding:3px 10px;
+  font-size:10.5px;font-weight:900;color:#fffbeb;
+  backdrop-filter:blur(8px);
+  box-shadow:0 4px 14px rgba(0,0,0,0.45);
+  max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.slime-color-dot{
+  width:10px;height:10px;border-radius:50%;
+  border:1.3px solid #fff;flex-shrink:0;
+  box-shadow:0 0 8px currentColor;
+}
+.slime-mood-chip{
+  background:rgba(15,23,42,0.78);
+  border:1px solid rgba(56,189,248,0.48);
+  border-radius:999px;padding:1.5px 8px;
+  font-size:9.2px;font-weight:900;color:#bae6fd;
+  backdrop-filter:blur(6px);white-space:nowrap;
+}
+.slime-heroes-strip{
+  display:flex;align-items:center;gap:3px;flex-wrap:wrap;justify-content:flex-end;
+}
+.slime-hero-chip{
+  background:rgba(11,15,28,0.76);
+  border:1px solid rgba(250,204,21,0.48);
+  border-radius:999px;padding:1.5px 7px;
+  font-size:8.6px;font-weight:900;color:#fef08a;
+  backdrop-filter:blur(6px);white-space:nowrap;
+  max-width:106px;overflow:hidden;text-overflow:ellipsis;
+}
+
+/* COMPACT 3-SECOND REAL VIEWER WELCOME TOAST (Top-Right, Never Hits TikTok Left List!) */
+#slime-welcome-toast{
+  position:absolute;top:76px;right:8px;z-index:22;
+  max-width:58%;
+  pointer-events:none;opacity:0;
+  transform:translateY(-10px) scale(0.94);
+  transition:opacity .25s ease, transform .28s cubic-bezier(0.22,1,0.36,1);
+  display:flex;align-items:center;gap:6px;direction:rtl;
+  background:linear-gradient(90deg, rgba(15,23,42,0.92), rgba(88,28,135,0.88));
+  border:1.4px solid #f472b6;border-radius:999px;
+  padding:3.5px 9px 3.5px 7px;
+  box-shadow:0 6px 20px rgba(0,0,0,0.65), 0 0 14px rgba(244,114,182,0.45);
+}
+#slime-welcome-toast.show{
+  opacity:1;transform:translateY(0) scale(1);
+}
+.sw-av{
+  width:26px;height:26px;border-radius:50%;overflow:hidden;
+  border:1.5px solid #fde047;flex-shrink:0;background:#1e293b;
+  display:flex;align-items:center;justify-content:center;font-size:12px;
+}
+.sw-av img{width:100%;height:100%;object-fit:cover;}
+.sw-txt{flex:1;min-width:0;line-height:1.15;text-align:right;}
+.sw-nm{font-size:9.6px;font-weight:900;color:#fef08a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sw-msg{font-size:8.4px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+/* DRAMATIC ACTION BANNER ABOVE POU-SLIME */
+#slime-action-banner{
+  position:absolute;top:27%;left:50%;transform:translate(-50%,-50%) scale(0.86);
+  z-index:23;pointer-events:none;opacity:0;
+  max-width:90%;padding:5px 14px;border-radius:999px;
+  background:rgba(15,23,42,0.92);
+  border:1.8px solid #fde047;
+  font-size:12px;font-weight:900;color:#fffbeb;
+  text-shadow:0 2px 6px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  box-shadow:0 0 24px rgba(250,204,21,0.65);
+  transition:opacity .2s ease, transform .24s cubic-bezier(0.22,1,0.36,1);
+}
+#slime-action-banner.show{
+  opacity:1;transform:translate(-50%,-50%) scale(1);
+}
+#slime-action-banner.is-danger{
+  background:linear-gradient(90deg, rgba(12,74,110,0.96), rgba(2,132,199,0.96));
+  border-color:#7dd3fc;box-shadow:0 0 26px rgba(56,189,248,0.88);
+}
+#slime-action-banner.is-mega{
+  background:linear-gradient(90deg, rgba(157,23,77,0.96), rgba(217,119,6,0.96));
+  border-color:#fef08a;box-shadow:0 0 28px rgba(244,114,182,0.92);
+}
+
+/* BOTTOM POU-STYLE CARE & GROWTH METERS + QUICK HOST ACTIONS */
+.slime-bottom-hud{
+  position:absolute;bottom:8px;left:8px;right:8px;z-index:18;
+  display:flex;flex-direction:column;gap:5px;
+  pointer-events:none;direction:rtl;
+}
+.slime-meters-card{
+  background:rgba(10,14,25,0.78);
+  backdrop-filter:blur(9px);
+  border:1.2px solid rgba(255,255,255,0.16);
+  border-radius:13px;
+  padding:6px 10px;
+  display:flex;flex-direction:column;gap:5px;
+  box-shadow:0 6px 22px rgba(0,0,0,0.58);
+}
+.slime-meter-row{
+  display:flex;flex-direction:column;gap:2px;
+}
+.slime-meter-head{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  font-size:10px;font-weight:900;color:#fff;
+  text-shadow:0 1px 3px #000;
+}
+.slime-meter-head b{color:#fde047;}
+.slime-bar-track{
+  width:100%;height:10px;border-radius:999px;overflow:hidden;
+  background:rgba(255,255,255,0.10);
+  border:1px solid rgba(255,255,255,0.18);
+  position:relative;
+}
+.slime-bar-fill{
+  height:100%;width:68%;border-radius:999px;
+  transition:width .22s ease, background .25s ease;
+  box-shadow:0 0 12px currentColor;
+}
+.slime-color-hint{
+  display:flex;align-items:center;justify-content:space-between;gap:5px;
+  pointer-events:auto;
+}
+.slime-chat-tip{
+  flex:1;min-width:0;
+  background:rgba(15,23,42,0.76);
+  border:1px solid rgba(244,114,182,0.45);
+  border-radius:999px;padding:3px 9px;
+  font-size:9.4px;font-weight:900;color:#fbcfe8;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  text-align:center;
+}
+.slime-mini-btn{
+  background:rgba(30,41,59,0.9);
+  border:1px solid rgba(250,204,21,0.52);
+  color:#fef08a;font-family:inherit;font-size:9px;font-weight:900;
+  padding:3px 8px;border-radius:999px;cursor:pointer;white-space:nowrap;
+}
+.slime-mini-btn:active{transform:scale(0.92);}
 </style>
 </head>
-<body>\n<button id="privacy-floating-toggle" type="button">👁️ إظهار الحقول</button>\n
+<body>
+<button id="privacy-floating-toggle" type="button">👁️ إظهار الحقول</button>
+
 <div id="viewport-root">
   <div id="safe-top-bed"></div>
   <div id="safe-bottom-bed"></div>
@@ -2810,13 +3026,73 @@ body.game-battle .ls-row em{
               <div class="ba-sub" id="ba-sub">موجة أضواء ذهبية تملأ الساحة الآن ✨</div>
             </div>
             <div id="battle-streak-banner">🌟 تألق ثلاثي ذهبي!</div>
-            <div id="arena-facecam-pip" title="اسحب لتحريك كاميرا المذيع — وجودك المباشر يحمي البث من تقييد الأصالة">
-              <div class="pip-ring" id="pip-voice-ring"></div>
-              <video id="arena-facecam-video" autoplay playsinline muted></video>
-              <span class="pip-live-badge">🎙️ مباشر</span>
-              <button class="pip-close-mini" id="btn-pip-close" title="إخفاء">×</button>
-            </div>
             <div class="battle-bottom-hint" id="battle-bottom-hint" style="display:none !important"></div>
+          </div>
+
+          <!-- ===== GAME 3: ROYAL POU-SLIME INTERACTIVE STUDIO (CLEAN UPPER-LEFT FOR TIKTOK GOAL LIST) ===== -->
+          <div id="slime-stage">
+            <canvas id="slime-canvas"></canvas>
+
+            <!-- Top-Right Pou Status & Real Heroes (Upper-Left left 100% OPEN for TikTok's native Live Goal!) -->
+            <div class="slime-top-right">
+              <div class="slime-title-pill">
+                <span class="slime-color-dot" id="slime-color-dot" style="background:#f472b6;color:#f472b6"></span>
+                <span id="slime-state-lbl">🫧 سلايم بو — وردي لامع</span>
+              </div>
+              <div class="slime-mood-chip" id="slime-mood-chip">😊 المزاج: سعيد ومطاطي • المستوى 1</div>
+              <div class="slime-heroes-strip" id="slime-heroes-strip">
+                <span class="slime-hero-chip">🖐️ المس بو للدغدغة!</span>
+              </div>
+            </div>
+
+            <!-- 3-Second Real Viewer Welcome Toast (Top-Right) -->
+            <div id="slime-welcome-toast">
+              <div class="sw-av" id="sw-av">🫧</div>
+              <div class="sw-txt">
+                <div class="sw-nm" id="sw-nm">أهلاً بالبطل!</div>
+                <div class="sw-msg" id="sw-msg">اكتب اسم لون بالتعليقات لتلوين بو! 🎨</div>
+              </div>
+            </div>
+
+            <!-- Dramatic Action Banner over Pou-Slime -->
+            <div id="slime-action-banner">🛡️ درع الحماية ضد الماء مفعّل!</div>
+
+            <!-- Bottom Pou-Style Care & Growth Gauges -->
+            <div class="slime-bottom-hud">
+              <div class="slime-meters-card">
+                <div class="slime-meter-row">
+                  <div class="slime-meter-head">
+                    <span>🧪 التماسك والقوام: <b id="slime-texture-txt">مطاطي ممتاز</b></span>
+                    <b id="slime-cons-pct">70%</b>
+                  </div>
+                  <div class="slime-bar-track">
+                    <div class="slime-bar-fill" id="slime-cons-bar" style="width:70%;background:linear-gradient(90deg,#ec4899,#facc15,#22c55e);color:#22c55e"></div>
+                  </div>
+                </div>
+                <div class="slime-meter-row">
+                  <div class="slime-meter-head">
+                    <span>👑 نمو سلايم بو <b id="slime-level-txt">(المستوى 1)</b></span>
+                    <b id="slime-weight-txt">280 / 1000 جم</b>
+                  </div>
+                  <div class="slime-bar-track">
+                    <div class="slime-bar-fill" id="slime-weight-bar" style="width:28%;background:linear-gradient(90deg,#38bdf8,#a855f7,#ec4899);color:#ec4899"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="slime-color-hint">
+                <div class="slime-chat-tip">🎨 اكتب اسم لون بالتعليقات (وردي، أزرق، ذهبي، أخضر، بنفسجي...) لتلوين بو فوراً!</div>
+                <button class="slime-mini-btn" id="btn-slime-knead" title="دغدغة وعجن بو">🖐️ عجن</button>
+                <button class="slime-mini-btn" id="btn-slime-reset" title="جولة بو جديدة">🔄 جديد</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Shared Draggable Live Host Face-Cam (Works in BOTH Battle Arena AND Pou-Slime!) -->
+          <div id="arena-facecam-pip" title="اسحب لتحريك كاميرا المذيع — وجودك المباشر يحمي البث من تقييد الأصالة">
+            <div class="pip-ring" id="pip-voice-ring"></div>
+            <video id="arena-facecam-video" autoplay playsinline muted></video>
+            <span class="pip-live-badge">🎙️ مباشر</span>
+            <button class="pip-close-mini" id="btn-pip-close" title="إخفاء">×</button>
           </div>
         </div>
       </div>
@@ -3026,12 +3302,13 @@ body.game-battle .ls-row em{
           </div>
         </div>
         <div class="card-sec">
-          <h3>🎮 اختيار اللعبة النشطة (لعبتين في نظام واحد)</h3>
+          <h3>🎮 اختيار اللعبة النشطة (3 ألعاب احترافية في نظام واحد)</h3>
           <div class="btn-row">
-            <button class="btn-dark" id="set-game-race">🐎 سباق الخيول العربي</button>
-            <button class="btn-dark" id="set-game-battle">🌟 ساحة النجوم التفاعلية</button>
+            <button class="btn-dark" id="set-game-race">🐎 خيول</button>
+            <button class="btn-dark" id="set-game-battle">🌟 مصارعة</button>
+            <button class="btn-dark" id="set-game-slime">🫧 سلايم بو</button>
           </div>
-          <div style="font-size:10.5px;color:#94a3b8">تستفيد اللعبتان من نفس ربط تيك توك والعرش والهولوغرام والكاميرا والصوت والمؤقت بضغطة واحدة!</div>
+          <div style="font-size:10.5px;color:#94a3b8">تستفيد الألعاب الثلاث من نفس ربط تيك توك وكاميرا الوجه العائمة والصوت والمؤقت بضغطة واحدة!</div>
           <h3 style="margin-top:4px">وضع البث (عمودي / أفقي) وعدد المسارات</h3>
           <div class="btn-row">
             <button class="btn-dark" id="set-portrait">📱 عمودي (9:16)</button>
@@ -3187,6 +3464,12 @@ body.game-battle .ls-row em{
           <div class="btn-row">
             <button class="btn-dark" id="btn-test-join">👋 تجربة دخول مكبّر</button>
             <button class="btn-dark" id="btn-test-crowd">👥 اختبار 40 حيواناً</button>
+          </div>
+          <div class="btn-row" style="flex-wrap:wrap">
+            <button class="btn-dark" id="btn-test-slime-protect">🌹 حماية ماء</button>
+            <button class="btn-dark" id="btn-test-slime-water">💧 تخريب ماء</button>
+            <button class="btn-dark" id="btn-test-slime-powder">🫰 بودرة وخرز</button>
+            <button class="btn-dark" id="btn-test-slime-glue">🍩 غراء ومحلول</button>
           </div>
           <div class="btn-row">
             <button class="btn-gold" id="btn-transfer-from-set">🐎 تحويل نتائج الحلبة للخيول</button>
@@ -4366,7 +4649,8 @@ function applyLayoutAndOrientation() {
   document.documentElement.style.setProperty('--safe-bottom', applySafe ? state.safeBottom + 'vh' : '0vh');
   document.documentElement.style.setProperty('--lanes', String(state.laneCount));
   document.getElementById('btn-orient').textContent = useLandscape ? '📱' : '🖥️';
-  if (state.gameMode === 'battle') requestAnimationFrame(resizeBattleCanvas);
+  if (state.gameMode === 'slime') requestAnimationFrame(resizeSlimeCanvas);
+  else if (state.gameMode === 'battle') requestAnimationFrame(resizeBattleCanvas);
   else updateLanePositions();
 }
 window.addEventListener('resize', applyLayoutAndOrientation);
@@ -4406,7 +4690,8 @@ function initRound(resetWins = false) {
   renderAllLanes();
   renderScrollingQuickJoin();
   renderTop3Podium();
-  if (state.gameMode === 'battle') { requestAnimationFrame(() => { resizeBattleCanvas(); seedBattleArena(state.demoMode, true, resetWins); startBattleLoop(); }); }
+  if (state.gameMode === 'slime') { requestAnimationFrame(() => { resizeSlimeCanvas(); resetSlimeBowl(resetWins); startSlimeLoop(); }); }
+  else if (state.gameMode === 'battle') { requestAnimationFrame(() => { resizeBattleCanvas(); seedBattleArena(state.demoMode, true, resetWins); startBattleLoop(); }); }
   renderThrone();
   renderEngagement();
   renderModeBar();
@@ -7159,13 +7444,1303 @@ function stopBattleLoop() {
   updateArenaSynthBeat();
 }
 
+
+// =========================================================================
+// 8C. GAME 3 — ROYAL POU-SLIME INTERACTIVE STUDIO (SOFT-BODY POU PHYSICS + EYE TRACKING + ASMR)
+// =========================================================================
+const SLIME_COLORS = [
+  { names: ['وردي','زهري','بمبي','فوشي','pink','rose'], r: 244, g: 114, b: 182, ar: 'وردي لامع' },
+  { names: ['أزرق','ازرق','سماوي','كحلي','blue','cyan'], r: 56, g: 189, b: 248, ar: 'أزرق كريستالي' },
+  { names: ['أحمر','احمر','عنابي','red','crimson'], r: 244, g: 63, b: 94, ar: 'أحمر ياقوتي' },
+  { names: ['أخضر','اخضر','زمردي','فستقي','green','mint'], r: 52, g: 211, b: 153, ar: 'أخضر زمردي' },
+  { names: ['بنفسجي','موف','أرجواني','purple','violet'], r: 168, g: 85, b: 247, ar: 'بنفسجي ملكي' },
+  { names: ['ذهبي','أصفر','اصفر','ليموني','gold','yellow'], r: 250, g: 204, b: 21, ar: 'ذهبي فاخر' },
+  { names: ['برتقالي','خوخي','مشمشي','orange','peach'], r: 251, g: 146, b: 60, ar: 'خوخي لامع' },
+  { names: ['أبيض','ابيض','لؤلؤي','ثلجي','white','pearl'], r: 226, g: 232, b: 240, ar: 'لؤلؤي ناصع' },
+  { names: ['أسود','اسود','فحمي','رمادي','black','dark'], r: 71, g: 85, b: 105, ar: 'مخملي داكن' },
+  { names: ['فيروزي','تركواز','تيفاني','teal','turquoise'], r: 45, g: 212, b: 191, ar: 'تيفاني لامع' }
+];
+
+const slimeState = {
+  w: 360, h: 640, dpr: 1,
+  rafId: 0, lastTs: 0,
+  consistency: 70,        // 0 = ذاب وصار ماء! | 100 = قوام مطاطي ملكي مثالي
+  weight: 280,            // 120..1000 جم
+  targetWeight: 1000,
+  shieldUntil: 0,
+  happyUntil: 0,
+  scaredUntil: 0,
+  lastInteractAt: 0,
+  jumpY: 0, jumpVel: 0,   // Pou vertical happy hop physics!
+  squashX: 1, squashY: 1, // Pou elastic squash & stretch!
+  blinkState: 0,          // 0 = open, 1 = closed
+  nextBlinkAt: 3.0,
+  lookX: 0, lookY: 0,     // Eye pupil tracking target (-1..1)
+  lookTargetX: 0, lookTargetY: 0,
+  color: { r: 244, g: 114, b: 182 },
+  targetColor: { r: 244, g: 114, b: 182 },
+  colorName: 'وردي لامع',
+  counts: { protect: 0, water: 0, powder: 0, glue: 0 },
+  nodes: [],
+  nodeCount: 36,
+  beads: [],              // Glossy colorful foam beads inside Pou-Slime
+  glitters: [],           // Sparkling star glitters inside Pou-Slime
+  streams: [],            // Overhead pouring streams (water / glue / powder / shield)
+  splashes: [],           // Flying droplets, hearts, stars & powder puffs
+  ripples: [],            // Surface rings
+  popups: [],             // Floating crisp labels
+  swirls: [],             // Color swirl ribbons from viewer comments
+  pointerDown: false,
+  lastTapTime: 0,
+  lastPointerX: 0, lastPointerY: 0,
+  ruinedTriggered: false,
+  wonTriggered: false,
+  hudTimer: 0,
+  welcomeTimer: null,
+  bannerTimer: null
+};
+
+function getSlimeLevel() {
+  const w = slimeState.weight;
+  if (w >= 900) return { lv: 4, title: '👑 الملك الأسطوري', hat: 'crown' };
+  if (w >= 650) return { lv: 3, title: '😎 النجم الفاخر', hat: 'shades' };
+  if (w >= 380) return { lv: 2, title: '✨ المتألق', hat: 'bow' };
+  return { lv: 1, title: '🫧 الصغير الكيوت', hat: 'none' };
+}
+
+function initSlimeNodes() {
+  slimeState.nodes = [];
+  for (let i = 0; i < slimeState.nodeCount; i++) {
+    slimeState.nodes.push({
+      angle: (i / slimeState.nodeCount) * Math.PI * 2,
+      disp: 0,
+      vel: 0
+    });
+  }
+  slimeState.beads = [];
+  for (let i = 0; i < 22; i++) {
+    slimeState.beads.push({
+      ang: Math.random() * Math.PI * 2,
+      dist: 0.18 + Math.random() * 0.62,
+      r: 3.0 + Math.random() * 4.0,
+      color: ['#fffbeb','#fde047','#bae6fd','#fbcfe8','#bbf7d0','#ddd6fe'][i % 6],
+      phase: Math.random() * Math.PI * 2
+    });
+  }
+  slimeState.glitters = [];
+  for (let i = 0; i < 34; i++) {
+    slimeState.glitters.push({
+      ang: Math.random() * Math.PI * 2,
+      dist: 0.14 + Math.random() * 0.74,
+      size: 1.5 + Math.random() * 2.5,
+      twinkle: Math.random() * Math.PI * 2
+    });
+  }
+}
+
+function resetSlimeBowl(resetCounters = false) {
+  slimeState.consistency = 70;
+  slimeState.weight = 280;
+  slimeState.shieldUntil = 0;
+  slimeState.happyUntil = 0;
+  slimeState.scaredUntil = 0;
+  slimeState.lastInteractAt = performance.now() / 1000;
+  slimeState.jumpY = 0; slimeState.jumpVel = 0;
+  slimeState.squashX = 1; slimeState.squashY = 1;
+  slimeState.ruinedTriggered = false;
+  slimeState.wonTriggered = false;
+  slimeState.streams = [];
+  slimeState.splashes = [];
+  slimeState.ripples = [];
+  slimeState.popups = [];
+  slimeState.swirls = [];
+  if (resetCounters) {
+    slimeState.counts = { protect: 0, water: 0, powder: 0, glue: 0 };
+  }
+  const pick = SLIME_COLORS[Math.floor(Math.random() * 6)];
+  slimeState.color = { r: pick.r, g: pick.g, b: pick.b };
+  slimeState.targetColor = { r: pick.r, g: pick.g, b: pick.b };
+  slimeState.colorName = pick.ar;
+  initSlimeNodes();
+  updateSlimeUI();
+}
+
+function resizeSlimeCanvas() {
+  const stage = document.getElementById('slime-stage');
+  const cv = document.getElementById('slime-canvas');
+  if (!stage || !cv) return;
+  const r = stage.getBoundingClientRect();
+  if (r.width < 10 || r.height < 10) return;
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  slimeState.w = r.width;
+  slimeState.h = r.height;
+  slimeState.dpr = dpr;
+  cv.width = Math.round(r.width * dpr);
+  cv.height = Math.round(r.height * dpr);
+}
+
+// Positioned slightly lower-center (54% height) so TikTok's top-left native Goal List NEVER overlaps Pou-Slime!
+function getSlimeBowlGeom() {
+  const cx = slimeState.w * 0.5;
+  const cy = slimeState.h * 0.54;
+  const dishRx = Math.min(slimeState.w * 0.44, slimeState.h * 0.30);
+  const dishRy = dishRx * 0.42;
+  const growth = Math.min(1, Math.max(0.15, slimeState.weight / 1000));
+  const pouR = Math.min(slimeState.w * 0.34, slimeState.h * 0.23) * (0.72 + growth * 0.36);
+  return { cx, cy, dishRx, dishRy, pouR };
+}
+
+// Iconic Pou-like Rounded-Dome Silhouette radius modifier per angle!
+function getPouShapeRadius(angle, baseR, watery) {
+  // angle: -PI/2 is TOP, +PI/2 is BOTTOM
+  const s = Math.sin(angle); // -1 at top, +1 at bottom
+  const c = Math.cos(angle);
+  // Pou body: wider comfy base, slightly narrower cute rounded head dome
+  let factor = 1.0;
+  if (s < 0) {
+    // Upper dome (cute slightly tapered head like Pou)
+    factor = 0.90 + 0.10 * (1 + s) - 0.06 * Math.abs(c) * (-s);
+  } else {
+    // Lower plump base (wider & rounder)
+    factor = 1.02 + 0.14 * s * (1 - 0.35 * s);
+  }
+  // When watery, Pou flattens horizontally and melts shorter vertically!
+  const meltX = 1 + watery * 0.28 * Math.abs(c);
+  const meltY = 1 - watery * 0.26 * Math.max(0, -s);
+  return baseR * factor * meltX * meltY;
+}
+
+// 100% Copyright-Free ASMR Pou-Slime Sounds
+function sfxSlimeSquish(pitch = 290) {
+  if (!state.sfx || state.muted) return;
+  try {
+    ensureAudioCtx();
+    const t = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(pitch, t);
+    osc.frequency.exponentialRampToValueAtTime(pitch * 1.85, t + 0.055);
+    osc.frequency.exponentialRampToValueAtTime(pitch * 0.68, t + 0.14);
+    g.gain.setValueAtTime(0.001, t);
+    g.gain.linearRampToValueAtTime(0.095 * state.volume, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.15);
+    osc.connect(g); g.connect(audioCtx.destination);
+    osc.start(t); osc.stop(t + 0.16);
+  } catch (e) {}
+}
+
+function sfxPouGiggle() {
+  if (!state.sfx || state.muted) return;
+  playTone(520, 0.07, 'sine', 0.075);
+  setTimeout(() => playTone(680, 0.07, 'sine', 0.075), 65);
+  setTimeout(() => playTone(820, 0.09, 'triangle', 0.07), 130);
+}
+
+function sfxSlimeWaterSplash() {
+  if (!state.sfx || state.muted) return;
+  try {
+    ensureAudioCtx();
+    const t = audioCtx.currentTime;
+    const len = Math.floor(audioCtx.sampleRate * 0.26);
+    const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.36));
+    const noise = audioCtx.createBufferSource();
+    noise.buffer = buf;
+    const filt = audioCtx.createBiquadFilter();
+    filt.type = 'bandpass';
+    filt.frequency.setValueAtTime(1250, t);
+    filt.frequency.exponentialRampToValueAtTime(380, t + 0.24);
+    filt.Q.value = 1.5;
+    const g = audioCtx.createGain();
+    g.gain.setValueAtTime(0.17 * state.volume, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
+    noise.connect(filt); filt.connect(g); g.connect(audioCtx.destination);
+    noise.start(t);
+    playTone(360, 0.1, 'sawtooth', 0.045);
+  } catch (e) {}
+}
+
+function sfxSlimeGluePour() {
+  if (!state.sfx || state.muted) return;
+  playTone(340, 0.13, 'triangle', 0.085);
+  setTimeout(() => playTone(510, 0.15, 'sine', 0.09), 70);
+  setTimeout(() => playTone(720, 0.18, 'sine', 0.085), 145);
+}
+
+function sfxSlimePowderPuff() {
+  if (!state.sfx || state.muted) return;
+  playTone(760, 0.08, 'sine', 0.075);
+  setTimeout(() => playTone(1080, 0.11, 'triangle', 0.075), 55);
+}
+
+function pokeSlimeAt(x, y, force = 18, spread = 3.2) {
+  const { cx, cy } = getSlimeBowlGeom();
+  const ang = Math.atan2(y - cy, x - cx);
+  const N = slimeState.nodes.length;
+  for (let i = 0; i < N; i++) {
+    let diff = Math.abs(slimeState.nodes[i].angle - ang);
+    if (diff > Math.PI) diff = Math.PI * 2 - diff;
+    const w = Math.exp(-(diff * diff) / (0.11 * spread));
+    slimeState.nodes[i].vel += force * w;
+  }
+  slimeState.lookTargetX = Math.max(-1, Math.min(1, (x - cx) / 110));
+  slimeState.lookTargetY = Math.max(-1, Math.min(1, (y - cy) / 110));
+  slimeState.lastInteractAt = performance.now() / 1000;
+  slimeState.ripples.push({ x, y, r: 6, maxR: 46 + Math.abs(force) * 1.4, color: 'rgba(255,255,255,0.65)', life: 0.45, maxLife: 0.45 });
+  if (slimeState.ripples.length > 24) slimeState.ripples.shift();
+}
+
+function triggerPouHop(power = 210) {
+  if (slimeState.jumpY > -4) {
+    slimeState.jumpVel = -power;
+    slimeState.squashX = 0.84;
+    slimeState.squashY = 1.22;
+  }
+}
+
+function addSlimeSplash(x, y, color, count = 10, spd = 155, size = 4, shape = 'dot') {
+  for (let i = 0; i < count; i++) {
+    if (slimeState.splashes.length > 140) break;
+    const a = Math.random() * Math.PI * 2;
+    const v = spd * (0.35 + Math.random() * 0.85);
+    slimeState.splashes.push({
+      x, y,
+      vx: Math.cos(a) * v,
+      vy: Math.sin(a) * v - 55,
+      r: size * (0.6 + Math.random() * 0.7),
+      color,
+      shape,
+      life: 0.48 + Math.random() * 0.42,
+      maxLife: 0.9
+    });
+  }
+}
+
+function addSlimePopup(x, y, text, color = '#fef08a', scale = 1.0) {
+  slimeState.popups.push({ x, y, text, color, scale, vy: -48, life: 1.3, maxLife: 1.3 });
+  if (slimeState.popups.length > 26) slimeState.popups.shift();
+}
+
+function showSlimeActionBanner(text, mode = '') {
+  const el = document.getElementById('slime-action-banner');
+  if (!el) return;
+  el.textContent = text;
+  el.classList.remove('is-danger', 'is-mega');
+  if (mode === 'danger') el.classList.add('is-danger');
+  else if (mode === 'mega') el.classList.add('is-mega');
+  el.classList.add('show');
+  clearTimeout(slimeState.bannerTimer);
+  slimeState.bannerTimer = setTimeout(() => el.classList.remove('show'), 2300);
+}
+
+function showSlimeWelcomeViewer(user, avatar) {
+  const box = document.getElementById('slime-welcome-toast');
+  const avEl = document.getElementById('sw-av');
+  const nmEl = document.getElementById('sw-nm');
+  const msgEl = document.getElementById('sw-msg');
+  if (!box) return;
+  if (avEl) {
+    avEl.innerHTML = avatar
+      ? `<img src="${avatar}" referrerpolicy="no-referrer" onerror="this.remove()">`
+      : '🫧';
+  }
+  if (nmEl) nmEl.textContent = `🫧 أهلاً ${String(user || 'بطل').slice(0, 14)}!`;
+  if (msgEl) {
+    msgEl.textContent = slimeState.consistency < 40
+      ? 'لحق بو قبل ما يذوب! أو اكتب لوناً 🎨'
+      : 'اكتب لوناً بالتعليقات لتلوين بو! 🎨';
+  }
+  box.classList.add('show');
+  clearTimeout(slimeState.welcomeTimer);
+  slimeState.welcomeTimer = setTimeout(() => box.classList.remove('show'), 3400);
+}
+
+function findSlimeColorInText(text = '') {
+  const low = String(text || '').toLowerCase();
+  for (const c of SLIME_COLORS) {
+    for (const kw of c.names) {
+      if (low.includes(kw)) return c;
+    }
+  }
+  return null;
+}
+
+// ===== CORE POU-SLIME INTERACTION ENGINE (MATCHES RECOMMENDED 4 TIKTOK LIVE GOAL GIFTS!) =====
+function triggerSlimeAction(actionType, actor = {}) {
+  const user = actor.name || 'بطل';
+  const coins = Math.max(1, Number(actor.coins || 1));
+  const nowSec = performance.now() / 1000;
+  const { cx, cy, pouR } = getSlimeBowlGeom();
+  slimeState.lastInteractAt = nowSec;
+
+  if (actionType === 'protect') {
+    // 🌹 وردة (Rose - 1 coin) -> حماية ماء + درع ذهبي
+    slimeState.counts.protect++;
+    const boost = Math.min(24, 10 + Math.sqrt(coins) * 3.5);
+    slimeState.consistency = Math.min(100, slimeState.consistency + boost);
+    slimeState.weight = Math.min(slimeState.targetWeight, slimeState.weight + Math.round(15 + coins * 4));
+    slimeState.shieldUntil = Math.max(slimeState.shieldUntil, nowSec + 8.0);
+    slimeState.happyUntil = nowSec + 3.2;
+    sfxSlimeSquish(410);
+    triggerPouHop(165);
+    pokeSlimeAt(cx, cy - pouR * 0.45, -18, 5);
+    slimeState.streams.push({ x: cx - 14, color: '#fde047', width: 10, life: 0.72, maxLife: 0.72 });
+    addSlimeSplash(cx, cy - pouR * 0.3, '#fde047', 12, 165, 5, 'heart');
+    addSlimePopup(cx, cy - pouR * 0.75, `🛡️ حماية ماء — ${user.slice(0, 11)} (+${Math.round(boost)}%)`, '#fef08a', 1.08);
+    showSlimeActionBanner(`🛡️ ${user} حمى سلايم بو وفعّل الدرع الذهبي!`);
+  } else if (actionType === 'water') {
+    // 🎵 تيك توك (TikTok - 1 coin) -> تخريب ماء!
+    slimeState.counts.water++;
+    const shielded = slimeState.shieldUntil > nowSec;
+    const drop = shielded ? 4 : Math.min(28, 12 + Math.sqrt(coins) * 4);
+    slimeState.consistency = Math.max(0, slimeState.consistency - drop);
+    slimeState.weight = Math.max(120, slimeState.weight - (shielded ? 4 : 18));
+    slimeState.scaredUntil = nowSec + 3.5;
+    slimeState.squashX = 1.24; slimeState.squashY = 0.78;
+    slimeState.lookTargetX = 0; slimeState.lookTargetY = -1;
+    sfxSlimeWaterSplash();
+    pokeSlimeAt(cx + (Math.random() - 0.5) * 42, cy - pouR * 0.3, 30, 6);
+    slimeState.streams.push({ x: cx + (Math.random() - 0.5) * 24, color: '#38bdf8', width: 16, life: 0.98, maxLife: 0.98 });
+    addSlimeSplash(cx, cy - pouR * 0.1, '#38bdf8', 22, 225, 5.2, 'dot');
+    slimeState.ripples.push({ x: cx, y: cy + pouR * 0.2, r: 10, maxR: pouR * 1.35, color: 'rgba(56,189,248,0.88)', life: 0.75, maxLife: 0.75 });
+    addSlimePopup(cx, cy - pouR * 0.65, shielded ? `🛡️ الدرع صد الماء -${Math.round(drop)}%` : `💧 تخريب ماء! -${Math.round(drop)}% — ${user.slice(0, 10)}`, '#7dd3fc', 1.12);
+    showSlimeActionBanner(
+      slimeState.consistency <= 25
+        ? `🚨 خطر! ${user} غرّق بو بالماء — لحقوه قبل ما يذوب!`
+        : `💧 ${user} سكب ماء تخريب على سلايم بو!`,
+      'danger'
+    );
+  } else if (actionType === 'powder') {
+    // 🫰 قلب أصابع (5 عملات) أو 🌷 روزا (10 عملات) -> بودرة وخرز لامع
+    slimeState.counts.powder++;
+    const addCons = Math.min(26, 15 + Math.sqrt(coins) * 2.6);
+    const addW = Math.round(50 + coins * 6);
+    slimeState.consistency = Math.min(100, slimeState.consistency + addCons);
+    slimeState.weight = Math.min(slimeState.targetWeight, slimeState.weight + addW);
+    slimeState.happyUntil = nowSec + 4.0;
+    sfxSlimePowderPuff();
+    triggerPouHop(220);
+    pokeSlimeAt(cx, cy - pouR * 0.2, -24, 7);
+    slimeState.streams.push({ x: cx, color: '#f8fafc', width: 18, life: 0.9, maxLife: 0.9 });
+    addSlimeSplash(cx, cy - 22, '#ffffff', 18, 175, 5.5, 'dot');
+    addSlimeSplash(cx, cy - pouR * 0.3, '#fde047', 10, 185, 5.2, 'star');
+    for (let i = 0; i < 6; i++) {
+      if (slimeState.beads.length < 52) {
+        slimeState.beads.push({
+          ang: Math.random() * Math.PI * 2,
+          dist: 0.16 + Math.random() * 0.68,
+          r: 3.4 + Math.random() * 4.4,
+          color: ['#fff','#fde047','#f472b6','#38bdf8','#4ade80','#c084fc'][Math.floor(Math.random() * 6)],
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+    }
+    addSlimePopup(cx, cy - pouR * 0.72, `✨ بودرة وخرز +${addW}جم — ${user.slice(0, 10)}`, '#f5d0fe', 1.14);
+    showSlimeActionBanner(`✨ ${user} أضاف بودرة وخرز لامع لسلايم بو!`, 'mega');
+  } else if (actionType === 'glue') {
+    // 🍩 دونات (30 عملة) أو أعلى -> غراء ومحلول ملكي عملاق!
+    slimeState.counts.glue++;
+    const isMega = coins >= 99;
+    const addCons = Math.min(40, 26 + Math.sqrt(coins) * 3);
+    const addW = Math.round(110 + coins * 5.5);
+    slimeState.consistency = Math.min(100, slimeState.consistency + addCons);
+    slimeState.weight = Math.min(slimeState.targetWeight, slimeState.weight + addW);
+    slimeState.shieldUntil = Math.max(slimeState.shieldUntil, nowSec + (isMega ? 18.0 : 14.0));
+    slimeState.happyUntil = nowSec + 5.5;
+    sfxSlimeGluePour();
+    sfxPouGiggle();
+    triggerPouHop(275);
+    pokeSlimeAt(cx, cy, -32, 9);
+    slimeState.streams.push({ x: cx - 15, color: '#f472b6', width: 22, life: 1.3, maxLife: 1.3 });
+    slimeState.streams.push({ x: cx + 15, color: '#fde047', width: 17, life: 1.3, maxLife: 1.3 });
+    addSlimeSplash(cx, cy - pouR * 0.25, '#fde047', 18, 220, 6, 'star');
+    addSlimeSplash(cx, cy - pouR * 0.25, '#f472b6', 14, 195, 5.5, 'heart');
+    addSlimePopup(cx, cy - pouR * 0.85, isMega ? `👑 عاصفة غراء أسطورية +${addW}جم!` : `🧪 غراء ومحلول ملكي +${addW}جم!`, '#fde047', 1.24);
+    showSlimeActionBanner(`👑 ${user} صبّ غراء ومحلول ملكي ضخم على بو! (+${addW} جم)`, 'mega');
+    if (coins >= 30) speakArabicAI(`غراء ومحلول ملكي من البطل ${user}!`);
+  }
+
+  updateSlimeUI();
+  checkSlimeEndCondition();
+}
+
+function handleSlimeTapEvent(userKey, user, avatar, cnt = 1) {
+  const { cx, cy, pouR } = getSlimeBowlGeom();
+  const ang = Math.random() * Math.PI * 2;
+  const dist = Math.random() * pouR * 0.52;
+  const px = cx + Math.cos(ang) * dist;
+  const py = cy + Math.sin(ang) * dist;
+  pokeSlimeAt(px, py, 12 + Math.min(12, cnt * 1.2), 3.6);
+  sfxSlimeSquish(270 + Math.random() * 140);
+  const consGain = Math.min(5.5, 0.9 + cnt * 0.24);
+  const wGain = Math.min(14, 2 + Math.round(cnt * 0.55));
+  slimeState.consistency = Math.min(100, slimeState.consistency + consGain);
+  slimeState.weight = Math.min(slimeState.targetWeight, slimeState.weight + wGain);
+  slimeState.happyUntil = Math.max(slimeState.happyUntil, performance.now() / 1000 + 1.4);
+  addSlimeSplash(px, py, '#f472b6', 4, 120, 4.2, 'heart');
+  addSlimePopup(px, py - 14, `🖐️ عجن +${cnt}`, '#fbcfe8', 0.96);
+  updateSlimeUI();
+  checkSlimeEndCondition();
+}
+
+function handleSlimeCommentEvent(userKey, user, avatar, text = '') {
+  const { cx, cy, pouR } = getSlimeBowlGeom();
+  const col = findSlimeColorInText(text);
+  slimeState.lastInteractAt = performance.now() / 1000;
+  if (col) {
+    slimeState.targetColor = { r: col.r, g: col.g, b: col.b };
+    slimeState.colorName = col.ar;
+    slimeState.swirls.push({ color: `rgb(${col.r},${col.g},${col.b})`, angle: Math.random() * Math.PI * 2, life: 2.3, maxLife: 2.3 });
+    if (slimeState.swirls.length > 8) slimeState.swirls.shift();
+    slimeState.streams.push({ x: cx, color: `rgb(${col.r},${col.g},${col.b})`, width: 12, life: 0.65, maxLife: 0.65 });
+    slimeState.happyUntil = performance.now() / 1000 + 2.5;
+    triggerPouHop(150);
+    addSlimeSplash(cx, cy - pouR * 0.2, `rgb(${col.r},${col.g},${col.b})`, 14, 160, 4.6, 'dot');
+    addSlimePopup(cx, cy - pouR * 0.72, `🎨 ${user.slice(0, 10)} لوّن بو: ${col.ar}!`, '#fff', 1.1);
+    showSlimeActionBanner(`🎨 ${user} غيّر لون سلايم بو إلى ${col.ar}!`);
+  } else {
+    const randCol = SLIME_COLORS[Math.floor(Math.random() * SLIME_COLORS.length)];
+    slimeState.swirls.push({ color: `rgb(${randCol.r},${randCol.g},${randCol.b})`, angle: Math.random() * Math.PI * 2, life: 1.5, maxLife: 1.5 });
+    addSlimePopup(cx + (Math.random() - 0.5) * 60, cy - pouR * 0.4, `💬 ${user.slice(0, 11)} +12جم`, '#bae6fd', 0.96);
+  }
+  pokeSlimeAt(cx, cy - pouR * 0.2, -15, 4);
+  sfxSlimeSquish(330);
+  slimeState.consistency = Math.min(100, slimeState.consistency + 2.5);
+  slimeState.weight = Math.min(slimeState.targetWeight, slimeState.weight + 12);
+  updateSlimeUI();
+  checkSlimeEndCondition();
+}
+
+function handleSlimeShareEvent(userKey, user, avatar) {
+  const nowSec = performance.now() / 1000;
+  const { cx, cy, pouR } = getSlimeBowlGeom();
+  slimeState.shieldUntil = Math.max(slimeState.shieldUntil, nowSec + 10.0);
+  slimeState.happyUntil = nowSec + 3.5;
+  slimeState.consistency = Math.min(100, slimeState.consistency + 8);
+  slimeState.weight = Math.min(slimeState.targetWeight, slimeState.weight + 28);
+  sfxShareDouble();
+  triggerPouHop(190);
+  pokeSlimeAt(cx, cy, -20, 6);
+  addSlimeSplash(cx, cy - pouR * 0.2, '#fde047', 14, 185, 5.2, 'star');
+  addSlimePopup(cx, cy - pouR * 0.75, `✨ درع مشاركة 10ث — ${user.slice(0, 10)}!`, '#fde047', 1.14);
+  showSlimeActionBanner(`✨ ${user} فعّل درع اللمعة الذهبي لبو (10 ثوانٍ)!`, 'mega');
+  updateSlimeUI();
+  checkSlimeEndCondition();
+}
+
+function handleSlimeGiftEvent(userKey, user, avatar, giftId, giftName, coins) {
+  const raw = String(giftName || '').toLowerCase();
+  // Exact mapping for the Top 4 Recommended TikTok Native Goal Gifts + Universal Fallbacks:
+  // - Rose (5655, 1c) -> حماية ماء
+  // - TikTok (5269, 1c) / GG (6064, 1c) -> تخريب ماء
+  // - Finger Heart (5487, 5c) / Rosa (8913, 10c) / Perfume (5658, 20c) -> بودرة وسائـل
+  // - Doughnut (5879, 30c) / 30+ coins -> غراء ومحلول ملكي
+  if (giftId === 5879 || coins >= 30 || raw.includes('doughnut') || raw.includes('donut') || raw.includes('دونات') || raw.includes('hat') || raw.includes('lion') || raw.includes('galaxy') || raw.includes('قبعة') || raw.includes('أسد')) {
+    triggerSlimeAction('glue', { key: userKey, name: user, avatar, coins });
+  } else if (giftId === 5487 || giftId === 8913 || giftId === 5658 || coins >= 5 || raw.includes('finger') || raw.includes('rosa') || raw.includes('perfume') || raw.includes('قلب أصابع') || raw.includes('روزا') || raw.includes('عطر')) {
+    triggerSlimeAction('powder', { key: userKey, name: user, avatar, coins });
+  } else if (giftId === 5269 || giftId === 6064 || raw.includes('tiktok') || raw.includes('تيك توك') || raw.includes('gg') || raw.includes('water') || raw.includes('ماء')) {
+    triggerSlimeAction('water', { key: userKey, name: user, avatar, coins });
+  } else {
+    triggerSlimeAction('protect', { key: userKey, name: user, avatar, coins });
+  }
+}
+
+function checkSlimeEndCondition() {
+  if (!state.roundActive || state.gameMode !== 'slime') return;
+  if (slimeState.consistency <= 0 && !slimeState.ruinedTriggered) {
+    slimeState.ruinedTriggered = true;
+    finishSlimeRound(false);
+  } else if (slimeState.weight >= slimeState.targetWeight && slimeState.consistency >= 45 && !slimeState.wonTriggered) {
+    slimeState.wonTriggered = true;
+    finishSlimeRound(true);
+  }
+}
+
+function finishSlimeRound(success = null) {
+  if (!state.roundActive) return;
+  state.roundActive = false;
+  document.body.classList.remove('final-10');
+  hideHologram();
+
+  const didWin = success !== null ? success : (slimeState.consistency >= 45);
+  const realAll = getSortedContributors(true);
+  const realSupporters = realAll.filter(s => (s.coins || 0) > 0).sort((a, b) => (b.coins - a.coins) || (b.impact - a.impact));
+  const topSup = realSupporters[0] || null;
+  const engScore = s => (s.likes || 0) * 2 + (s.comments || 0) * 16 + (s.shares || 0) * 32 + (s.follows || 0) * 20;
+  const realEngagers = realAll.filter(s => (!topSup || s.key !== topSup.key) && engScore(s) > 0).sort((a, b) => engScore(b) - engScore(a));
+  const champ = topSup || realEngagers[0] || null;
+
+  if (didWin) {
+    sfxWin();
+    speakArabicAI('مبروك! نجح سلايم بو الملكي وكبر بالكامل!');
+  } else {
+    sfxSlimeWaterSplash();
+    speakArabicAI('يا ساتر! ذاب سلايم بو وصار ماء! جولة جديدة الآن!');
+  }
+
+  setTimeout(() => {
+    const vf = document.getElementById('vic-flag');
+    const champC = champ ? (state.userCountry[champ.key] || 'sy') : 'sy';
+    if (vf) { vf.src = getFlagUrl(champC); vf.alt = ''; }
+    document.getElementById('vic-title').textContent = didWin
+      ? `👑 فاز سلايم بو الملكي! (${Math.round(slimeState.weight)} جم)`
+      : `💧 ذاب بو وصار ماء! فاز فريق التخريب!`;
+
+    const mvpBg = document.getElementById('vic-mvp-bg');
+    const mvpFlag = document.getElementById('vic-mvp-flag');
+    const mvpBadge = document.getElementById('vic-mvp-badge');
+    const mvpName = document.getElementById('vic-mvp-name');
+    const mvpStats = document.getElementById('vic-mvp-stats');
+    const mvpRfWrap = document.getElementById('vic-mvp-rf-wrap');
+    const mvpRfSvg = document.getElementById('vic-mvp-rf-svg');
+    const mvpCore = document.getElementById('vic-mvp-av-core');
+
+    mvpBg.style.backgroundImage = `url("${state.monsters.lion}")`;
+    if (champ) {
+      const fm = topSup ? { tier: 4, cls: 'rf-t4' } : getFrameMetaForUser(champ, champ.gifterLevel || 0);
+      if (mvpRfWrap) mvpRfWrap.className = 'rf-wrap ' + fm.cls;
+      if (mvpRfSvg) mvpRfSvg.innerHTML = getRoyalFrameSvg(fm.tier);
+      if (mvpCore) mvpCore.innerHTML = buildAvatarImgHtml(champ.name, champ.avatar, champ.avatarFallbacks || []);
+      mvpFlag.src = getFlagUrl(champC);
+      mvpBadge.textContent = topSup ? '👑 الداعم الأول لسلايم بو' : '🫧 بطل التفاعل الأول';
+      mvpName.textContent = champ.name;
+      const st = [];
+      if (champ.coins > 0) st.push(`🌹 دعم ${champ.coins}`);
+      if (champ.likes > 0) st.push(`🖐️ ${champ.likes} عجن`);
+      if (champ.comments > 0) st.push(`🎨 ${champ.comments} لون/تعليق`);
+      if (champ.shares > 0) st.push(`✨ ${champ.shares} درع`);
+      mvpStats.textContent = st.join(' • ') || '🫧 نجم السلايم!';
+    } else {
+      if (mvpRfWrap) mvpRfWrap.className = 'rf-wrap rf-t3';
+      if (mvpRfSvg) mvpRfSvg.innerHTML = getRoyalFrameSvg(3);
+      if (mvpCore) mvpCore.innerHTML = `<img src="${state.monsters.lion}" alt="سلايم بو">`;
+      mvpFlag.src = getFlagUrl('sy');
+      mvpBadge.textContent = '🫧 معمل سلايم بو الملكي';
+      mvpName.textContent = 'سلايم بو جديد جاهز الآن!';
+      mvpStats.textContent = `حماية ${slimeState.counts.protect} • تخريب ${slimeState.counts.water}`;
+    }
+
+    const heroesBox = document.getElementById('vic-heroes');
+    const rankLabels = ['🥇 الأول', '🥈 الثاني', '🥉 الثالث'];
+    heroesBox.innerHTML = realEngagers.length > 0
+      ? `<div style="width:100%;text-align:center;margin-bottom:2px"><span class="vic-section-lbl">🫧 أبطال عجن وتلوين سلايم بو</span></div>` +
+        realEngagers.slice(0, 3).map((h, i) => {
+          const fm = getFrameMetaForUser(h, h.gifterLevel || 0);
+          const avHtml = buildAvatarImgHtml(h.name, h.avatar, h.avatarFallbacks || []);
+          const hc = state.userCountry[h.key] || 'sy';
+          return `<div class="vic-hero-frame h${i+1}">
+            <div class="vic-hero-avbox">
+              <div class="rf-wrap ${fm.cls}"><div class="rf-aura"></div><div class="rf-core">${avHtml}</div><div class="rf-svg">${getRoyalFrameSvg(fm.tier)}</div></div>
+              <img class="vic-hero-fl" src="${getFlagUrl(hc)}" alt="">
+            </div>
+            <div class="vic-hero-txt">
+              <div class="vic-hero-nm">${rankLabels[i]}: ${h.name}</div>
+              <div class="vic-hero-pt">🖐️${h.likes || 0} • 🎨${h.comments || 0} • ✨${h.shares || 0}</div>
+            </div>
+          </div>`;
+        }).join('')
+      : '';
+
+    document.getElementById('vic-top3').innerHTML = `
+      <div class="vic-p-card"><span>🛡️ حماية: ${slimeState.counts.protect}</span></div>
+      <div class="vic-p-card"><span>💧 تخريب: ${slimeState.counts.water}</span></div>
+      <div class="vic-p-card"><span>🧪 غراء/بودرة: ${slimeState.counts.glue + slimeState.counts.powder}</span></div>`;
+    document.getElementById('vic-tag').textContent = `@${state.account === '__AUTO__' ? 'skndar_tshello7' : state.account} • سلايم بو الملكي`;
+
+    const ov = document.getElementById('victory-overlay');
+    ov.classList.add('show');
+    if (didWin) launchConfetti();
+
+    let sec = 7;
+    document.getElementById('vic-next').textContent = `جولة سلايم بو الجديدة خلال ${sec} ثوانٍ...`;
+    clearInterval(state._vicTimer);
+    state._vicTimer = setInterval(() => {
+      sec--;
+      if (sec <= 0) {
+        clearInterval(state._vicTimer);
+        ov.classList.remove('show');
+        initRound(false);
+      } else {
+        document.getElementById('vic-next').textContent = `جولة سلايم بو الجديدة خلال ${sec} ثوانٍ...`;
+      }
+    }, 1000);
+  }, 600);
+}
+
+function updateSlimeUI() {
+  const c = Math.round(slimeState.consistency);
+  const w = Math.round(slimeState.weight);
+  const lv = getSlimeLevel();
+  const nowSec = performance.now() / 1000;
+  const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+
+  setTxt('slime-cons-pct', c + '%');
+  setTxt('slime-weight-txt', `${w} / ${slimeState.targetWeight} جم`);
+  setTxt('slime-level-txt', `(المستوى ${lv.lv})`);
+
+  const tex = c <= 18 ? '😱 سائل جداً (رح يذوب!)'
+            : c <= 44 ? '😟 مبلل يحتاج حماية!'
+            : c <= 78 ? '🫧 مطاطي ممتاز'
+            : '👑 قوام ملكي فاخر!';
+  setTxt('slime-texture-txt', tex);
+  setTxt('slime-state-lbl', `🫧 سلايم بو — ${slimeState.colorName}`);
+
+  const moodLabel = slimeState.scaredUntil > nowSec || c <= 22 ? '😱 خائف من الماء!'
+                  : slimeState.happyUntil > nowSec ? '😍 متحمس وسعيد جداً!'
+                  : (nowSec - slimeState.lastInteractAt) > 22 ? '😴 نعسان.. المسني!'
+                  : c >= 80 ? '👑 فخم ومرتاح!' : '😊 سعيد ومطاطي';
+  setTxt('slime-mood-chip', `${moodLabel} • ${lv.title}`);
+
+  const dot = document.getElementById('slime-color-dot');
+  if (dot) {
+    const rgb = `rgb(${Math.round(slimeState.color.r)},${Math.round(slimeState.color.g)},${Math.round(slimeState.color.b)})`;
+    dot.style.background = rgb;
+    dot.style.color = rgb;
+  }
+
+  const consBar = document.getElementById('slime-cons-bar');
+  if (consBar) {
+    consBar.style.width = c + '%';
+    if (c <= 25) { consBar.style.background = 'linear-gradient(90deg,#ef4444,#38bdf8)'; consBar.style.color = '#ef4444'; }
+    else if (c <= 55) { consBar.style.background = 'linear-gradient(90deg,#f59e0b,#fde047)'; consBar.style.color = '#f59e0b'; }
+    else { consBar.style.background = 'linear-gradient(90deg,#ec4899,#facc15,#22c55e)'; consBar.style.color = '#22c55e'; }
+  }
+  const wBar = document.getElementById('slime-weight-bar');
+  if (wBar) {
+    wBar.style.width = Math.min(100, Math.round((w / slimeState.targetWeight) * 100)) + '%';
+  }
+
+  const hStrip = document.getElementById('slime-heroes-strip');
+  if (hStrip) {
+    const ranked = getSortedContributors(true).slice(0, 3);
+    const medals = ['👑', '🥈', '🥉'];
+    if (ranked.length > 0) {
+      hStrip.innerHTML = ranked.map((s, i) => `<span class="slime-hero-chip">${medals[i]} ${s.name.slice(0, 9)}</span>`).join('');
+    } else {
+      hStrip.innerHTML = `<span class="slime-hero-chip">🖐️ المس بو أو اسحبه!</span>`;
+    }
+  }
+}
+
+function stepSlimePhysics(dt, nowSec) {
+  // Smooth color transition
+  slimeState.color.r += (slimeState.targetColor.r - slimeState.color.r) * Math.min(1, dt * 3.0);
+  slimeState.color.g += (slimeState.targetColor.g - slimeState.color.g) * Math.min(1, dt * 3.0);
+  slimeState.color.b += (slimeState.targetColor.b - slimeState.color.b) * Math.min(1, dt * 3.0);
+
+  // Pou happy hop & landing squash physics
+  if (slimeState.jumpY < 0 || slimeState.jumpVel < 0) {
+    slimeState.jumpVel += 780 * dt;
+    slimeState.jumpY += slimeState.jumpVel * dt;
+    if (slimeState.jumpY >= 0) {
+      slimeState.jumpY = 0;
+      slimeState.jumpVel = 0;
+      slimeState.squashX = 1.24;
+      slimeState.squashY = 0.78;
+      sfxSlimeSquish(230);
+    }
+  }
+  slimeState.squashX += (1 - slimeState.squashX) * Math.min(1, dt * 9);
+  slimeState.squashY += (1 - slimeState.squashY) * Math.min(1, dt * 9);
+
+  // Eye tracking & natural blinking (Pou signature!)
+  slimeState.lookX += (slimeState.lookTargetX - slimeState.lookX) * Math.min(1, dt * 7);
+  slimeState.lookY += (slimeState.lookTargetY - slimeState.lookY) * Math.min(1, dt * 7);
+  if (!slimeState.pointerDown && Math.random() < dt * 0.55) {
+    slimeState.lookTargetX = (Math.random() - 0.5) * 0.9;
+    slimeState.lookTargetY = (Math.random() - 0.5) * 0.6;
+  }
+  if (nowSec >= slimeState.nextBlinkAt) {
+    slimeState.blinkState = 1;
+    if (nowSec >= slimeState.nextBlinkAt + 0.13) {
+      slimeState.blinkState = 0;
+      slimeState.nextBlinkAt = nowSec + 2.4 + Math.random() * 3.2;
+    }
+  }
+
+  // Soft-body radial spring simulation
+  const stiff = 28 + (slimeState.consistency / 100) * 62;
+  const damp = 2.4 + (slimeState.consistency / 100) * 4.4;
+  const N = slimeState.nodes.length;
+  for (let i = 0; i < N; i++) {
+    const nd = slimeState.nodes[i];
+    const prev = slimeState.nodes[(i - 1 + N) % N];
+    const next = slimeState.nodes[(i + 1) % N];
+    const neighborForce = ((prev.disp + next.disp) * 0.5 - nd.disp) * 52;
+    const acc = (-stiff * nd.disp + neighborForce) - damp * nd.vel;
+    nd.vel += acc * dt;
+    nd.disp += nd.vel * dt;
+    nd.disp = Math.max(-36, Math.min(44, nd.disp));
+  }
+
+  for (const b of slimeState.beads) {
+    b.ang += dt * (0.14 + (1 - slimeState.consistency / 100) * 0.30);
+    b.phase += dt * 2.4;
+  }
+  for (const g of slimeState.glitters) {
+    g.twinkle += dt * 4.0;
+  }
+  for (let i = slimeState.streams.length - 1; i >= 0; i--) {
+    slimeState.streams[i].life -= dt;
+    if (slimeState.streams[i].life <= 0) slimeState.streams.splice(i, 1);
+  }
+  for (let i = slimeState.splashes.length - 1; i >= 0; i--) {
+    const p = slimeState.splashes[i];
+    p.x += p.vx * dt;
+    p.y += p.vy * dt;
+    p.vy += 310 * dt;
+    p.life -= dt;
+    if (p.life <= 0) slimeState.splashes.splice(i, 1);
+  }
+  for (let i = slimeState.ripples.length - 1; i >= 0; i--) {
+    const rp = slimeState.ripples[i];
+    rp.life -= dt;
+    rp.r = rp.maxR * (1 - rp.life / rp.maxLife);
+    if (rp.life <= 0) slimeState.ripples.splice(i, 1);
+  }
+  for (let i = slimeState.swirls.length - 1; i >= 0; i--) {
+    slimeState.swirls[i].angle += dt * 1.9;
+    slimeState.swirls[i].life -= dt;
+    if (slimeState.swirls[i].life <= 0) slimeState.swirls.splice(i, 1);
+  }
+  for (let i = slimeState.popups.length - 1; i >= 0; i--) {
+    const pop = slimeState.popups[i];
+    pop.y += pop.vy * dt;
+    pop.life -= dt;
+    if (pop.life <= 0) slimeState.popups.splice(i, 1);
+  }
+}
+
+function drawPouHeart(ctx, x, y, r, color) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(0, r * 0.35);
+  ctx.bezierCurveTo(-r, -r * 0.3, -r * 0.6, -r * 1.15, 0, -r * 0.45);
+  ctx.bezierCurveTo(r * 0.6, -r * 1.15, r, -r * 0.3, 0, r * 0.35);
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawPouStar(ctx, x, y, r, color) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  for (let i = 0; i < 5; i++) {
+    const a1 = (i * 2 * Math.PI) / 5 - Math.PI / 2;
+    const a2 = a1 + Math.PI / 5;
+    ctx.lineTo(Math.cos(a1) * r, Math.sin(a1) * r);
+    ctx.lineTo(Math.cos(a2) * r * 0.44, Math.sin(a2) * r * 0.44);
+  }
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawSlimeLab() {
+  const cv = document.getElementById('slime-canvas');
+  if (!cv) return;
+  const ctx = cv.getContext('2d');
+  const W = slimeState.w, H = slimeState.h, dpr = slimeState.dpr;
+  const nowSec = performance.now() / 1000;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+
+  const { cx, cy, dishRx, dishRy, pouR } = getSlimeBowlGeom();
+  const cr = Math.round(slimeState.color.r);
+  const cg = Math.round(slimeState.color.g);
+  const cb = Math.round(slimeState.color.b);
+  const watery = Math.max(0, 1 - slimeState.consistency / 100);
+  const isScared = slimeState.scaredUntil > nowSec || slimeState.consistency <= 26;
+  const isHappy = slimeState.happyUntil > nowSec;
+  const isSleepy = !isScared && !isHappy && (nowSec - slimeState.lastInteractAt) > 22;
+  const lv = getSlimeLevel();
+
+  // 1. Cozy Pou-Style Luxury Room Background (Glow matches Slime color!)
+  const roomGrad = ctx.createRadialGradient(cx, cy - 30, pouR * 0.2, cx, cy, Math.max(W, H) * 0.78);
+  roomGrad.addColorStop(0, `rgba(${cr},${cg},${cb},0.26)`);
+  roomGrad.addColorStop(0.55, 'rgba(18, 22, 44, 0.96)');
+  roomGrad.addColorStop(1, '#070914');
+  ctx.fillStyle = roomGrad;
+  ctx.fillRect(0, 0, W, H);
+
+  // Subtle decorative room wallpaper polka dots
+  ctx.fillStyle = 'rgba(255,255,255,0.035)';
+  const step = 36;
+  for (let gx = 18; gx < W; gx += step) {
+    for (let gy = 18; gy < H * 0.68; gy += step) {
+      ctx.beginPath();
+      ctx.arc(gx + ((gy / step) % 2) * 14, gy, 3.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  // Glossy Studio Countertop / Floor Horizon (Pou room feel!)
+  const tableY = cy + pouR * 0.56;
+  const tblGrad = ctx.createLinearGradient(0, tableY, 0, H);
+  tblGrad.addColorStop(0, '#1e2542');
+  tblGrad.addColorStop(0.18, '#13182e');
+  tblGrad.addColorStop(1, '#060812');
+  ctx.fillStyle = tblGrad;
+  ctx.fillRect(0, tableY, W, H - tableY);
+  ctx.strokeStyle = 'rgba(245,200,76,0.34)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(0, tableY); ctx.lineTo(W, tableY);
+  ctx.stroke();
+
+  // 2. Sleek Overhead Lab Mixer Nozzle (Top Center)
+  const pipeY = Math.max(24, cy - pouR - 72);
+  ctx.save();
+  ctx.fillStyle = 'rgba(30,41,59,0.9)';
+  ctx.strokeStyle = 'rgba(250,204,21,0.52)';
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(cx - 26, 0, 52, pipeY + 14, [0, 0, 14, 14]);
+  else ctx.rect(cx - 26, 0, 52, pipeY + 14);
+  ctx.fill(); ctx.stroke();
+  ctx.fillStyle = 'rgba(255,255,255,0.22)';
+  ctx.fillRect(cx - 16, 0, 8, pipeY + 10);
+  ctx.restore();
+
+  // 3. 3D Royal Crystal Mixing Dish under Pou-Slime
+  const dishY = cy + pouR * 0.78;
+  ctx.save();
+  // Drop shadow on studio table
+  ctx.beginPath();
+  ctx.ellipse(cx, dishY + 14, dishRx * 1.08, dishRy * 0.85, 0, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(0,0,0,0.58)';
+  ctx.fill();
+
+  // Back rim of crystal dish
+  const dishGrad = ctx.createRadialGradient(cx, dishY - 12, dishRx * 0.1, cx, dishY, dishRx);
+  dishGrad.addColorStop(0, 'rgba(56, 70, 108, 0.72)');
+  dishGrad.addColorStop(0.75, 'rgba(18, 24, 44, 0.88)');
+  dishGrad.addColorStop(1, 'rgba(255,255,255,0.22)');
+  ctx.beginPath();
+  ctx.ellipse(cx, dishY, dishRx, dishRy, 0, 0, Math.PI * 2);
+  ctx.fillStyle = dishGrad;
+  ctx.fill();
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = 'rgba(255,255,255,0.34)';
+  ctx.stroke();
+
+  // Watery puddle spreading in dish when consistency drops!
+  if (watery > 0.22) {
+    ctx.beginPath();
+    ctx.ellipse(cx, dishY - 2, dishRx * (0.68 + watery * 0.26), dishRy * (0.62 + watery * 0.24), 0, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(56,189,248,${(watery - 0.18) * 0.45})`;
+    ctx.fill();
+  }
+  ctx.restore();
+
+  // 4. LIVING POU-SLIME CHARACTER (Soft-Body Organic Dome + Breathing + Squash & Stretch!)
+  const shiverX = isScared ? Math.sin(nowSec * 44) * 3.2 : 0;
+  const breath = Math.sin(nowSec * 3.1) * 0.025;
+  const pCx = cx + shiverX;
+  const pCy = cy + slimeState.jumpY;
+
+  ctx.save();
+  ctx.translate(pCx, pCy);
+  ctx.scale(slimeState.squashX + breath, slimeState.squashY - breath);
+
+  const N = slimeState.nodes.length;
+  const pts = [];
+  for (let i = 0; i < N; i++) {
+    const nd = slimeState.nodes[i];
+    const baseShapeR = getPouShapeRadius(nd.angle, pouR, watery);
+    const idleWobble = Math.sin(nowSec * (2.6 + watery * 4.0) + i * 0.65) * (2.0 + watery * 4.5);
+    const rr = Math.max(26, baseShapeR + nd.disp + idleWobble);
+    pts.push({
+      x: Math.cos(nd.angle) * rr,
+      y: Math.sin(nd.angle) * rr
+    });
+  }
+
+  ctx.beginPath();
+  for (let i = 0; i < N; i++) {
+    const p0 = pts[i];
+    const p1 = pts[(i + 1) % N];
+    const mx = (p0.x + p1.x) * 0.5;
+    const my = (p0.y + p1.y) * 0.5;
+    if (i === 0) {
+      const pLast = pts[N - 1];
+      ctx.moveTo((pLast.x + p0.x) * 0.5, (pLast.y + p0.y) * 0.5);
+    }
+    ctx.quadraticCurveTo(p0.x, p0.y, mx, my);
+  }
+  ctx.closePath();
+
+  // Rich 3D Glossy Jelly Body Fill
+  const hiR = Math.min(255, cr + 88), hiG = Math.min(255, cg + 88), hiB = Math.min(255, cb + 88);
+  const dkR = Math.max(0, cr - 68), dkG = Math.max(0, cg - 68), dkB = Math.max(0, cb - 68);
+  const alphaBody = Math.max(0.62, 0.97 - watery * 0.30);
+  const bodyGrad = ctx.createRadialGradient(-pouR * 0.28, -pouR * 0.36, pouR * 0.08, 0, pouR * 0.12, pouR * 1.25);
+  bodyGrad.addColorStop(0, `rgba(${hiR},${hiG},${hiB},${alphaBody})`);
+  bodyGrad.addColorStop(0.50, `rgba(${cr},${cg},${cb},${alphaBody})`);
+  bodyGrad.addColorStop(1, `rgba(${dkR},${dkG},${dkB},${Math.min(1, alphaBody + 0.03)})`);
+  ctx.fillStyle = bodyGrad;
+  ctx.fill();
+
+  // Clip inner slime texture details (swirls, foam beads, glitters, wet shine)
+  ctx.save();
+  ctx.clip();
+
+  for (const sw of slimeState.swirls) {
+    ctx.globalAlpha = Math.max(0, sw.life / sw.maxLife) * 0.55;
+    ctx.strokeStyle = sw.color;
+    ctx.lineWidth = 14;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.arc(0, 10, pouR * 0.52, sw.angle, sw.angle + Math.PI * 1.2);
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+
+  for (const b of slimeState.beads) {
+    const bx = Math.cos(b.ang) * (pouR * b.dist);
+    const by = Math.sin(b.ang) * (pouR * b.dist) + pouR * 0.22;
+    ctx.beginPath();
+    ctx.arc(bx, by, b.r, 0, Math.PI * 2);
+    ctx.fillStyle = b.color;
+    ctx.globalAlpha = 0.80;
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(bx - b.r * 0.3, by - b.r * 0.3, b.r * 0.32, 0, Math.PI * 2);
+    ctx.fillStyle = '#fff';
+    ctx.fill();
+  }
+
+  for (const g of slimeState.glitters) {
+    const gx = Math.cos(g.ang) * (pouR * g.dist);
+    const gy = Math.sin(g.ang) * (pouR * g.dist);
+    const tw = 0.3 + 0.7 * Math.abs(Math.sin(g.twinkle));
+    ctx.globalAlpha = tw;
+    ctx.fillStyle = '#fffbeb';
+    ctx.beginPath();
+    ctx.arc(gx, gy, g.size * tw, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+
+  // Big Glossy Jelly Specular Highlights on Top-Left Dome
+  ctx.beginPath();
+  ctx.ellipse(-pouR * 0.34, -pouR * 0.42, pouR * 0.30, pouR * 0.14, -0.55, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(255,255,255,0.46)';
+  ctx.fill();
+  ctx.beginPath();
+  ctx.ellipse(-pouR * 0.48, -pouR * 0.20, pouR * 0.10, pouR * 0.055, -0.4, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(255,255,255,0.34)';
+  ctx.fill();
+
+  ctx.restore(); // end clip
+
+  // Crisp 3D Outline like classic Pou!
+  ctx.lineWidth = 3.2;
+  ctx.strokeStyle = `rgba(${Math.max(0, dkR - 25)},${Math.max(0, dkG - 25)},${Math.max(0, dkB - 25)},0.72)`;
+  ctx.stroke();
+
+  // ===== ICONIC EXPRESSIVE POU FACE (BIG TRACKING EYES, BLINK, BLUSH, DYNAMIC MOUTH!) =====
+  const eyeOff = pouR * 0.25;
+  const eyeY = -pouR * 0.14;
+  const eyeRx = pouR * 0.185;
+  const eyeRy = (isScared ? pouR * 0.22 : pouR * 0.205) * (slimeState.blinkState ? 0.08 : (isSleepy ? 0.55 : 1.0));
+
+  for (const side of [-1, 1]) {
+    const ex = side * eyeOff;
+    // White Sclera
+    ctx.beginPath();
+    ctx.ellipse(ex, eyeY, eyeRx, Math.max(2.2, eyeRy), 0, 0, Math.PI * 2);
+    ctx.fillStyle = '#ffffff';
+    ctx.fill();
+    ctx.lineWidth = 2.6;
+    ctx.strokeStyle = '#1e1b2e';
+    ctx.stroke();
+
+    if (!slimeState.blinkState) {
+      // Tracking Pupil
+      const px = ex + slimeState.lookX * (eyeRx * 0.36);
+      const py = eyeY + slimeState.lookY * (eyeRy * 0.32);
+      const pr = isScared ? eyeRx * 0.36 : eyeRx * 0.54;
+      ctx.beginPath();
+      ctx.arc(px, py, pr, 0, Math.PI * 2);
+      ctx.fillStyle = '#0f172a';
+      ctx.fill();
+
+      // Glossy Catchlights (Star glint when happy!)
+      ctx.fillStyle = '#ffffff';
+      if (isHappy) {
+        drawPouStar(ctx, px - pr * 0.28, py - pr * 0.28, pr * 0.48, '#fffbeb');
+      } else {
+        ctx.beginPath();
+        ctx.arc(px - pr * 0.3, py - pr * 0.32, pr * 0.34, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.beginPath();
+      ctx.arc(px + pr * 0.26, py + pr * 0.26, pr * 0.16, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  // Cute Rosy Blush Cheeks
+  ctx.fillStyle = isHappy ? 'rgba(244, 63, 94, 0.48)' : 'rgba(244, 114, 182, 0.32)';
+  ctx.beginPath(); ctx.ellipse(-eyeOff * 1.48, eyeY + pouR * 0.22, pouR * 0.13, pouR * 0.075, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(eyeOff * 1.48, eyeY + pouR * 0.22, pouR * 0.13, pouR * 0.075, 0, 0, Math.PI * 2); ctx.fill();
+
+  // Dynamic Pou Mouth
+  const mouthY = eyeY + pouR * 0.26;
+  ctx.strokeStyle = '#1e1b2e';
+  ctx.lineWidth = Math.max(3, pouR * 0.036);
+  ctx.lineCap = 'round';
+  if (isScared) {
+    // Worried/scared wavy O mouth + sweat drop!
+    ctx.fillStyle = '#4c0519';
+    ctx.beginPath();
+    ctx.ellipse(0, mouthY + 5, pouR * 0.11, pouR * 0.14, 0, 0, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+    // Cute cartoon sweat drop
+    ctx.fillStyle = '#38bdf8';
+    ctx.beginPath();
+    ctx.moveTo(pouR * 0.56, eyeY - pouR * 0.22);
+    ctx.quadraticCurveTo(pouR * 0.66, eyeY - pouR * 0.04, pouR * 0.56, eyeY + pouR * 0.02);
+    ctx.quadraticCurveTo(pouR * 0.46, eyeY - pouR * 0.04, pouR * 0.56, eyeY - pouR * 0.22);
+    ctx.fill();
+  } else if (isHappy) {
+    // Huge joyful Pou open smile with pink tongue!
+    ctx.fillStyle = '#9f1239';
+    ctx.beginPath();
+    ctx.arc(0, mouthY - 2, pouR * 0.22, 0.08 * Math.PI, 0.92 * Math.PI);
+    ctx.closePath();
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#fb7185';
+    ctx.beginPath();
+    ctx.ellipse(0, mouthY + pouR * 0.12, pouR * 0.11, pouR * 0.06, 0, 0, Math.PI * 2);
+    ctx.fill();
+  } else if (isSleepy) {
+    ctx.beginPath();
+    ctx.arc(0, mouthY + 4, pouR * 0.07, 0, Math.PI * 2);
+    ctx.stroke();
+  } else {
+    // Classic adorable Pou smile
+    ctx.beginPath();
+    ctx.arc(0, mouthY - 4, pouR * 0.18, 0.16 * Math.PI, 0.84 * Math.PI);
+    ctx.stroke();
+  }
+
+  // ===== POU EVOLUTION ACCESSORIES (LEVEL 2 BOW / LEVEL 3 SHADES / LEVEL 4 ROYAL CROWN!) =====
+  if (lv.hat === 'crown' || slimeState.consistency >= 85) {
+    const cyTop = -pouR * 0.94;
+    const cw = pouR * 0.44, ch = pouR * 0.28;
+    ctx.save();
+    ctx.translate(0, cyTop);
+    ctx.fillStyle = '#facc15';
+    ctx.strokeStyle = '#92400e';
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.moveTo(-cw, ch * 0.5);
+    ctx.lineTo(-cw * 1.1, -ch * 0.65);
+    ctx.lineTo(-cw * 0.42, -ch * 0.1);
+    ctx.lineTo(0, -ch * 0.95);
+    ctx.lineTo(cw * 0.42, -ch * 0.1);
+    ctx.lineTo(cw * 1.1, -ch * 0.65);
+    ctx.lineTo(cw, ch * 0.5);
+    ctx.closePath();
+    ctx.fill(); ctx.stroke();
+    // Ruby & sapphire crown gems
+    ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(0, ch * 0.05, 5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(-cw * 0.52, ch * 0.12, 3.8, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(cw * 0.52, ch * 0.12, 3.8, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  } else if (lv.hat === 'shades' && !isScared) {
+    // Cool Level 3 Star Shades!
+    ctx.fillStyle = 'rgba(15,23,42,0.88)';
+    ctx.strokeStyle = '#fde047';
+    ctx.lineWidth = 2.2;
+    for (const side of [-1, 1]) {
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(side * eyeOff - eyeRx * 1.1, eyeY - eyeRx * 0.68, eyeRx * 2.2, eyeRx * 1.35, 8);
+      else ctx.rect(side * eyeOff - eyeRx * 1.1, eyeY - eyeRx * 0.68, eyeRx * 2.2, eyeRx * 1.35);
+      ctx.fill(); ctx.stroke();
+    }
+    ctx.beginPath();
+    ctx.moveTo(-eyeOff + eyeRx * 1.1, eyeY - 2);
+    ctx.lineTo(eyeOff - eyeRx * 1.1, eyeY - 2);
+    ctx.stroke();
+  }
+
+  ctx.restore(); // end Pou-Slime transform
+
+  // 5. Golden Water-Protection Shield Bubble around Pou-Slime when Active!
+  if (slimeState.shieldUntil > nowSec) {
+    const pulse = 0.6 + 0.4 * Math.sin(nowSec * 7.5);
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(pCx, pCy, pouR * 1.24, 0, Math.PI * 2);
+    ctx.strokeStyle = `rgba(253,224,71,${0.55 + pulse * 0.4})`;
+    ctx.lineWidth = 4;
+    ctx.stroke();
+    ctx.fillStyle = `rgba(253,224,71,${0.05 + pulse * 0.05})`;
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // 6. Active Overhead Pouring Streams (Water / Glue / Powder / Paint)
+  for (const st of slimeState.streams) {
+    const al = Math.min(1, st.life / (st.maxLife * 0.4));
+    ctx.save();
+    ctx.globalAlpha = al;
+    ctx.strokeStyle = st.color;
+    ctx.lineWidth = st.width * (0.72 + 0.28 * Math.sin(nowSec * 24));
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(st.x, pipeY + 12);
+    ctx.quadraticCurveTo(st.x + Math.sin(nowSec * 18) * 9, (pipeY + pCy) * 0.5, st.x, pCy - pouR * 0.25);
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,0.65)';
+    ctx.lineWidth = Math.max(2, st.width * 0.28);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // 7. Surface Ripples & Splash Particles (Dots, Hearts, Stars!)
+  for (const rp of slimeState.ripples) {
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, rp.life / rp.maxLife);
+    ctx.beginPath();
+    ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+    ctx.strokeStyle = rp.color;
+    ctx.lineWidth = 2.6;
+    ctx.stroke();
+    ctx.restore();
+  }
+  for (const p of slimeState.splashes) {
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+    if (p.shape === 'heart') drawPouHeart(ctx, p.x, p.y, p.r * 1.45, p.color);
+    else if (p.shape === 'star') drawPouStar(ctx, p.x, p.y, p.r * 1.45, p.color);
+    else {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.color;
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  // 8. Crisp High-Contrast Floating Popups
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  for (const pop of slimeState.popups) {
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, Math.min(1, pop.life / (pop.maxLife * 0.65)));
+    ctx.font = `900 ${Math.round(13.5 * pop.scale)}px Cairo, sans-serif`;
+    ctx.lineWidth = 3.8;
+    ctx.strokeStyle = 'rgba(0,0,0,0.95)';
+    ctx.strokeText(pop.text, pop.x, pop.y);
+    ctx.fillStyle = pop.color;
+    ctx.fillText(pop.text, pop.x, pop.y);
+    ctx.restore();
+  }
+}
+
+function slimeLoop(ts) {
+  if (state.gameMode !== 'slime') {
+    slimeState.rafId = 0;
+    return;
+  }
+  if (!slimeState.lastTs) slimeState.lastTs = ts;
+  const dt = Math.min(0.05, Math.max(0.004, (ts - slimeState.lastTs) / 1000));
+  slimeState.lastTs = ts;
+  const nowSec = ts / 1000;
+
+  stepSlimePhysics(dt, nowSec);
+  drawSlimeLab();
+
+  slimeState.hudTimer += dt;
+  if (slimeState.hudTimer >= 0.45) {
+    slimeState.hudTimer = 0;
+    updateSlimeUI();
+  }
+  slimeState.rafId = requestAnimationFrame(slimeLoop);
+}
+
+function startSlimeLoop() {
+  resizeSlimeCanvas();
+  if (!slimeState.nodes.length) initSlimeNodes();
+  if (!slimeState.rafId) {
+    slimeState.lastTs = 0;
+    slimeState.rafId = requestAnimationFrame(slimeLoop);
+  }
+}
+
+function stopSlimeLoop() {
+  if (slimeState.rafId) {
+    cancelAnimationFrame(slimeState.rafId);
+    slimeState.rafId = 0;
+  }
+}
+
+// Host Direct Pou-Style Touch: Tap/Squish, Rub/Pet, Double-Tap Happy Jump!
+(function initSlimeTouchControls() {
+  const cv = document.getElementById('slime-canvas');
+  if (!cv) return;
+  const getPos = e => {
+    const r = cv.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  };
+  cv.addEventListener('pointerdown', e => {
+    if (state.gameMode !== 'slime') return;
+    slimeState.pointerDown = true;
+    const now = performance.now();
+    const p = getPos(e);
+    slimeState.lastPointerX = p.x;
+    slimeState.lastPointerY = p.y;
+    pokeSlimeAt(p.x, p.y, -24, 3.8);
+    if (now - slimeState.lastTapTime < 320) {
+      triggerPouHop(225);
+      sfxPouGiggle();
+      slimeState.happyUntil = now / 1000 + 2.4;
+      addSlimeSplash(p.x, p.y, '#fde047', 8, 150, 5, 'heart');
+    } else {
+      sfxSlimeSquish(275 + Math.random() * 100);
+      addSlimeSplash(p.x, p.y, '#fbcfe8', 5, 115, 4, 'heart');
+    }
+    slimeState.lastTapTime = now;
+    slimeState.consistency = Math.min(100, slimeState.consistency + 0.8);
+    updateSlimeUI();
+  });
+  cv.addEventListener('pointermove', e => {
+    if (!slimeState.pointerDown || state.gameMode !== 'slime') return;
+    const p = getPos(e);
+    const spd = Math.hypot(p.x - slimeState.lastPointerX, p.y - slimeState.lastPointerY);
+    if (spd > 6) {
+      pokeSlimeAt(p.x, p.y, Math.min(24, spd * 0.7), 3.4);
+      slimeState.happyUntil = performance.now() / 1000 + 1.5;
+      slimeState.lastPointerX = p.x;
+      slimeState.lastPointerY = p.y;
+    }
+  });
+  const endPtr = () => { slimeState.pointerDown = false; };
+  cv.addEventListener('pointerup', endPtr);
+  cv.addEventListener('pointercancel', endPtr);
+  cv.addEventListener('pointerleave', endPtr);
+})();
+
 function setGameMode(mode, announce = true) {
-  const target = mode === 'battle' ? 'battle' : 'race';
+  const target = mode === 'slime' ? 'slime' : (mode === 'battle' ? 'battle' : 'race');
   state.gameMode = target;
   document.body.classList.toggle('game-battle', target === 'battle');
+  document.body.classList.toggle('game-slime', target === 'slime');
 
   const swBtn = document.getElementById('btn-switch-game');
-  if (swBtn) swBtn.textContent = target === 'battle' ? '🐎 خيول' : '🌟 ساحة';
+  if (swBtn) {
+    swBtn.textContent = target === 'slime' ? '🐎 خيول' : (target === 'battle' ? '🫧 سلايم' : '🌟 ساحة');
+  }
 
   const ctaPill = document.getElementById('cta-hero-pill');
   if (ctaPill) {
@@ -7178,7 +8753,7 @@ function setGameMode(mode, announce = true) {
   if (typeof syncButtonStates === 'function') syncButtonStates();
 
   if (state.autoRoundTiming) {
-    const autoSec = target === 'battle' ? 900 : 90;
+    const autoSec = target === 'battle' ? 900 : (target === 'slime' ? 300 : 90);
     state.roundDuration = autoSec;
     if (!state.roundActive || state.timeLeft > autoSec || state.timeLeft <= 5) state.timeLeft = autoSec;
     const rngR = document.getElementById('rng-roundsec');
@@ -7188,7 +8763,17 @@ function setGameMode(mode, announce = true) {
     updateTimerUI();
   }
 
-  if (target === 'battle') {
+  if (target === 'slime') {
+    stopBattleLoop();
+    requestAnimationFrame(() => {
+      resizeSlimeCanvas();
+      if (!slimeState.nodes.length) resetSlimeBowl(false);
+      startSlimeLoop();
+      updateSlimeUI();
+    });
+    if (announce) showToast('🫧 تم التبديل إلى: سلايم بو الملكي التفاعلي!');
+  } else if (target === 'battle') {
+    stopSlimeLoop();
     renderScrollingQuickJoin();
     requestAnimationFrame(() => {
       resizeBattleCanvas();
@@ -7201,6 +8786,7 @@ function setGameMode(mode, announce = true) {
     }
   } else {
     stopBattleLoop();
+    stopSlimeLoop();
     renderAllLanes();
     renderScrollingQuickJoin();
     renderTop3Podium();
@@ -8045,6 +9631,10 @@ function finishRound(winnerCode) {
   document.body.classList.remove('final-10');
   hideHologram();
 
+  if (state.gameMode === 'slime') {
+    finishSlimeRound(null);
+    return;
+  }
   if (state.gameMode === 'battle') {
     finishBattleRound();
     return;
@@ -8365,7 +9955,7 @@ setInterval(() => {
     finishRound(null);
   } else {
     updateTimerUI();
-    if (state.gameMode !== 'battle') scheduleUI('lanes');
+    if (state.gameMode === 'race') scheduleUI('lanes');
   }
 }, 1000);
 
@@ -8477,6 +10067,10 @@ function handleTikTokEvent(d) {
       if (avatarFallbacks.length) state.supporters[userKey].avatarFallbacks = avatarFallbacks;
     }
 
+    if (state.gameMode === 'slime') {
+      showSlimeWelcomeViewer(user, bestAv);
+      sfxVipArrive();
+    }
     // أي شخص يدخل اللايف تنزل صورته مباشرة كبيرة في الحلبة حتى يلاحظ دخوله ثم تصغر وتبقى!
     if (state.gameMode === 'battle') {
       const existing = battleState.fighters.get(userKey);
@@ -8533,6 +10127,11 @@ function handleTikTokEvent(d) {
     }
     scheduleUI('engage');
 
+    if (state.gameMode === 'slime') {
+      const avBest = (sc && sc.avatar) ? sc.avatar : avatar;
+      handleSlimeCommentEvent(userKey, user, avBest, text);
+      return;
+    }
     if (state.gameMode === 'battle') {
       const avBest = (sc && sc.avatar) ? sc.avatar : avatar;
       const attacker = spawnOrPowerBattleFighter(userKey, {
@@ -8568,6 +10167,14 @@ function handleTikTokEvent(d) {
     const rawName = d.giftName || 'تيربو';
     const giftName = localizeGiftName(giftId, rawName);
 
+    if (state.gameMode === 'slime') {
+      const sCountry = state.userCountry[userKey] || 'sy';
+      recordContribution(userKey, { name: user, avatar, avatarFallbacks, country: sCountry, coins, gifterLevel });
+      const sb = state.supporters[userKey];
+      const avBest = (sb && sb.avatar) ? sb.avatar : avatar;
+      handleSlimeGiftEvent(userKey, user, avBest, giftId, rawName || giftName, coins);
+      return;
+    }
     if (state.gameMode === 'battle') {
       const bCountry = state.userCountry[userKey] || '';
       recordContribution(userKey, { name: user, avatar, avatarFallbacks, country: bCountry || 'sy', coins, gifterLevel });
@@ -8640,6 +10247,11 @@ function handleTikTokEvent(d) {
     }
     scheduleUI('engage');
 
+    if (state.gameMode === 'slime') {
+      const avBest = (sl && sl.avatar) ? sl.avatar : avatar;
+      handleSlimeTapEvent(userKey, user, avBest, cnt);
+      return;
+    }
     if (state.gameMode === 'battle') {
       const avBest = (sl && sl.avatar) ? sl.avatar : avatar;
       const avBacks = (sl && sl.avatarFallbacks && sl.avatarFallbacks.length) ? sl.avatarFallbacks : avatarFallbacks;
@@ -8683,6 +10295,11 @@ function handleTikTokEvent(d) {
     }
     scheduleUI('engage');
 
+    if (state.gameMode === 'slime') {
+      const avBest = (ss && ss.avatar) ? ss.avatar : avatar;
+      handleSlimeShareEvent(userKey, user, avBest);
+      return;
+    }
     if (state.gameMode === 'battle') {
       const avBest = (ss && ss.avatar) ? ss.avatar : avatar;
       const attacker = spawnOrPowerBattleFighter(userKey, {
@@ -8735,7 +10352,7 @@ function executeAdminCommand(cmd) {
   else if (a === 'resetRound') { initRound(!!cmd.resetWins); showToast('🔄 تم تصفير الجولة من الإدارة'); }
   else if (a === 'triggerWin') finishRound(cmd.code || null);
   else if (a === 'setTier') setGiftTier(Number(cmd.value));
-  else if (a === 'setGameMode') setGameMode(cmd.value === 'battle' ? 'battle' : 'race', true);
+  else if (a === 'setGameMode') setGameMode(cmd.value === 'slime' ? 'slime' : (cmd.value === 'battle' ? 'battle' : 'race'), true);
   else if (a === 'transferToRace') transferBattleResultsToRace();
   else if (a === 'setLanes') { state.laneCount = Number(cmd.value) === 6 ? 6 : 8; savePrefs(); initRound(false); applyLayoutAndOrientation(); }
   else if (a === 'setOrient') { state.orientMode = cmd.value || 'auto'; savePrefs(); applyLayoutAndOrientation(); }
@@ -8928,7 +10545,7 @@ function oneClickGoLive() {
 const DEMO_USERS = ['فهد العتيبي','نور الشام','سارة الملكية','أبو كرم','شيركو','يحيى مراد','أمير الخليج','ريماس'];
 setInterval(() => {
   if (!state.demoMode || !state.roundActive) return;
-  if (state.gameMode === 'battle') return;
+  if (state.gameMode === 'battle' || state.gameMode === 'slime') return;
   const u = DEMO_USERS[Math.floor(Math.random() * DEMO_USERS.length)];
   const lane = state.lanes[Math.floor(Math.random() * state.lanes.length)];
   if (!lane) return;
@@ -8977,8 +10594,9 @@ function syncButtonStates() {
   setAct('set-auto-orient', state.orientMode === 'auto');
   setAct('set-6-lanes', state.laneCount === 6);
   setAct('set-8-lanes', state.laneCount === 8);
-  setAct('set-game-race', state.gameMode !== 'battle');
+  setAct('set-game-race', state.gameMode === 'race');
   setAct('set-game-battle', state.gameMode === 'battle');
+  setAct('set-game-slime', state.gameMode === 'slime');
   document.querySelectorAll('[data-tier]').forEach(b => {
     b.classList.toggle('active', Number(b.dataset.tier) === state.tierIndex);
   });
@@ -9271,7 +10889,8 @@ document.getElementById('set-6-lanes').onclick = () => { state.laneCount = 6; sa
 document.getElementById('set-8-lanes').onclick = () => { state.laneCount = 8; savePrefs(); initRound(false); applyLayoutAndOrientation(); syncButtonStates(); showToast('✅ تم تفعيل 8 مسارات كاملة'); };
 
 document.getElementById('btn-switch-game').onclick = () => {
-  setGameMode(state.gameMode === 'battle' ? 'race' : 'battle', true);
+  const next = state.gameMode === 'battle' ? 'slime' : (state.gameMode === 'slime' ? 'race' : 'battle');
+  setGameMode(next, true);
 };
 document.getElementById('set-game-race').onclick = () => {
   setGameMode('race', true);
@@ -9279,6 +10898,42 @@ document.getElementById('set-game-race').onclick = () => {
 document.getElementById('set-game-battle').onclick = () => {
   setGameMode('battle', true);
 };
+const _setSlimeBtn = document.getElementById('set-game-slime');
+if (_setSlimeBtn) _setSlimeBtn.onclick = () => {
+  setGameMode('slime', true);
+};
+
+// Pou-Slime Quick Host Controls
+const _slimeKnead = document.getElementById('btn-slime-knead');
+if (_slimeKnead) _slimeKnead.onclick = () => {
+  const h = getHostIdentity();
+  handleSlimeTapEvent(h.key, h.name, h.avatar, 6);
+  triggerPouHop(175);
+  sfxPouGiggle();
+};
+const _slimeReset = document.getElementById('btn-slime-reset');
+if (_slimeReset) _slimeReset.onclick = () => {
+  resetSlimeBowl(true);
+  state.roundActive = true;
+  state.timeLeft = state.roundDuration;
+  updateTimerUI();
+  showToast('🫧 تم تجهيز سلايم بو جديد!');
+};
+
+// Pou-Slime Test Buttons in Settings (blocked during real Live so real stats stay 100% pure!)
+const _bindSlimeTest = (id, act, coins) => {
+  const b = document.getElementById(id);
+  if (b) b.onclick = () => {
+    if (state.tiktokLive) { showToast('🛡️ الاختبارات التجريبية متاحة خارج البث فقط حتى لا تختلط النتائج الحقيقية.'); return; }
+    closeSettings();
+    if (state.gameMode !== 'slime') setGameMode('slime', false);
+    setTimeout(() => triggerSlimeAction(act, { key: 'test_' + act, name: 'متابع تجريبي', coins }), 140);
+  };
+};
+_bindSlimeTest('btn-test-slime-protect', 'protect', 1);
+_bindSlimeTest('btn-test-slime-water', 'water', 1);
+_bindSlimeTest('btn-test-slime-powder', 'powder', 5);
+_bindSlimeTest('btn-test-slime-glue', 'glue', 30);
 document.getElementById('btn-battle-shock').onclick = () => {
   triggerBattleArenaShockwave();
   setTicker('✨ المذيع أطلق موجة نجوم ذهبية وسط الساحة! 🌟');
@@ -9763,6 +11418,15 @@ async function boot() {
 
   // One-time v21 migration: retained only for older race display preferences.
   try {
+    if (!localStorage.getItem('royal_v24_slime_pou_migrated')) {
+      state.gameMode = 'slime';
+      state.roundDuration = 300;
+      state.timeLeft = 300;
+      document.getElementById('rng-roundsec').value = 300;
+      document.getElementById('lbl-roundsec').textContent = '05:00';
+      localStorage.setItem('royal_v24_slime_pou_migrated', '1');
+      savePrefs();
+    }
     if (!localStorage.getItem('royal_v22_arena_pro_migrated')) {
       state.roundDuration = 900;
       state.timeLeft = 900;
@@ -9819,7 +11483,7 @@ async function boot() {
   applyCamDockVisibility();
   initRound(false);
   applyLayoutAndOrientation();
-  setGameMode(state.gameMode === 'battle' ? 'battle' : 'race', false);
+  setGameMode(state.gameMode === 'slime' ? 'slime' : (state.gameMode === 'battle' ? 'battle' : 'race'), false);
   syncHostAvatarEverywhere(true);
   syncButtonStates();
   updateLiveUIState();
