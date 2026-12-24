@@ -29,6 +29,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
   <label for="in-ws">عنوان الجسر</label>
   <input type="text" id="in-ws" autocomplete="off">
   <label><input type="checkbox" id="in-sound"> تشغيل الأصوات</label>
+  <button id="btn-full">ملء الشاشة</button>
   <button id="btn-test">تجربة اللعبة</button>
   <button id="btn-save">حفظ واتصال</button>
   <button id="btn-close">إغلاق</button>
@@ -48,7 +49,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 <script>
 "use strict";
 /* ===================== معركة الدوائر — لاعبون حقيقيون فقط ===================== */
-const ROUND_SEC=90, SUDDEN_SEC=20, BOSS_AT=50, RESULT_SEC=8, MAXF=60, MAXP=320, TAU=Math.PI*2;
+const ROUND_SEC=90, SUDDEN_SEC=20, BOSS_AT=50, RESULT_SEC=8, MAXF=90, MAXP=320, TAU=Math.PI*2;
 const cv=document.getElementById('cv'), ctx=cv.getContext('2d');
 const params=new URLSearchParams(location.search);
 let testing=false;
@@ -74,7 +75,7 @@ window.addEventListener('resize',resize); resize();
 const fighters=new Map(), parts=[], floats=[], waves=[], bolts=[], meteors=[], feed=[], pairCd=new Map();
 const palette=['#ffd35a','#3ec6ff','#ff5fb0','#4dff9a','#ff9440','#b68cff','#ff5d5d','#2ee8d0'];
 let phase='wait', timeLeft=ROUND_SEC, secAcc=0, resultLeft=0, winner=null, podiumEnd=[];
-let shake=0, flash=0, now=0, lastT=0, sessionCoins=0, banner=null, roundNo=1, bigBossDone=false;
+let slowUntil=0; let shake=0, flash=0, now=0, lastT=0, sessionCoins=0, banner=null, roundNo=1, bigBossDone=false;
 const boss={alive:true,big:false,hp:250,max:250,x:0,y:0,vx:40,vy:30,r:40,flash:0,wave:6,hitBy:new Set()};
 boss.x=L.cx; boss.y=L.cy;
 
@@ -222,10 +223,10 @@ function hurtBoss(amount,by,fromGift){
 
 /* ---------- gifts ---------- */
 const TIERS=[
-  {min:500,icon:'☄️',name:'نيزك',color:'#ff7a3d'},
-  {min:99, icon:'🔥',name:'عملاق',color:'#ff5d5d'},
-  {min:30, icon:'⚡',name:'صاعقة',color:'#3ec6ff'},
-  {min:5,  icon:'🛡️',name:'درع',color:'#4dff9a'},
+  {min:100,icon:'☄️',name:'نيزك',color:'#ff7a3d'},
+  {min:30, icon:'🔥',name:'عملاق',color:'#ff5d5d'},
+  {min:10, icon:'⚡',name:'صاعقة',color:'#3ec6ff'},
+  {min:3,  icon:'🛡️',name:'درع',color:'#4dff9a'},
   {min:1,  icon:'⚔️',name:'سيف',color:'#ffd35a'}
 ];
 function gift(f,coins){
@@ -237,20 +238,29 @@ function gift(f,coins){
   burst(f.x,f.y,tier.color,36,320*U); wave(f.x,f.y,tier.color,110*U); sfx.gift(); shake=Math.max(shake,Math.min(14,5+Math.sqrt(coins)));
   say(`${tier.icon} ${f.name} — ${tier.name}!`,'هدية '+coins+' 🪙',tier.color,2.2,f);
   if(tier.min===1) f.atk=Math.max(f.atk,now)+12;
-  else if(tier.min===5) f.shield=Math.max(f.shield,now)+8;
-  else if(tier.min===30){
+  else if(tier.min===3) f.shield=Math.max(f.shield,now)+8;
+  else if(tier.min===10){
     const targets=alive().filter(o=>o!==f).map(o=>({o,d:Math.hypot(o.x-f.x,o.y-f.y)})).sort((a,b)=>a.d-b.d).slice(0,5);
-    for(const {o} of targets){bolts.push({x1:f.x,y1:f.y,x2:o.x,y2:o.y,t:.45}); hurt(o,45,f)}
+    for(const {o} of targets){bolts.push({x1:f.x,y1:f.y,x2:o.x,y2:o.y,t:.45}); hurt(o,Math.min(80,25+coins*.5),f)}
     if(boss.alive&&phase==='fight'){bolts.push({x1:f.x,y1:f.y,x2:boss.x,y2:boss.y,t:.45}); hurtBoss(boss.max*.08,f,true)}
-  } else if(tier.min===99){ f.giant=Math.max(f.giant,now)+15; f.atk=Math.max(f.atk,now)+15; }
-  else { f.shield=Math.max(f.shield,now)+5; meteors.push({f,t:.8}); }
+  } else if(tier.min===30){ f.giant=Math.max(f.giant,now)+15; f.atk=Math.max(f.atk,now)+15; }
+  else { f.shield=Math.max(f.shield,now)+5; if(coins>=300) cosmicBlast(f,coins); else meteors.push({f,t:.8}); }
 }
-function meteorImpact(f){
-  flash=.9; shake=22; sfx.boom(); wave(L.cx,L.cy,'#ff7a3d',Math.max(L.aw,L.ah)*.8); burst(L.cx,L.cy,'#ff7a3d',110,480*U);
-  for(const o of alive()) if(o!==f) hurt(o,60,f);
-  hurtBoss(boss.max*.25,f,true);
+function meteorImpact(f,big){
+  flash=big?1:.9; shake=big?30:22; sfx.boom(); if(big) sfx.boss();
+  wave(L.cx,L.cy,'#ff7a3d',Math.max(L.aw,L.ah)*.8);
+  if(big){wave(L.cx,L.cy,'#ffd35a',Math.max(L.aw,L.ah)*1.1); wave(L.cx,L.cy,'#ff3d5c',Math.max(L.aw,L.ah)*.5)}
+  burst(L.cx,L.cy,'#ff7a3d',big?260:110,(big?620:480)*U);
+  for(const o of alive()) if(o!==f) hurt(o,big?90:60,f);
+  hurtBoss(boss.max*(big?.4:.25),f,true);
 }
 
+function cosmicBlast(f,coins){
+  slowUntil=now+1.4;
+  meteors.push({f,t:1.1,big:true});
+  wave(f.x,f.y,'#ff7a3d',160*U); sfx.boss(); shake=Math.max(shake,12);
+  say(`☄️ ${f.name} — ضربة كونية!`,`${coins} 🪙 — الساحة كلها بتهتز`,'#ff7a3d',3,f);
+}
 /* ---------- simulation ---------- */
 function radiusFor(f,base){
   const g=f.giant>now?1.75:1;
@@ -321,7 +331,7 @@ function fx(dt){
   for(const w of waves){w.r+=(w.max-w.r)*Math.min(1,dt*5);w.a-=dt*1.7}
   for(const b of bolts)b.t-=dt;
   for(const e of feed)e.t-=dt;
-  for(const m of meteors){m.t-=dt; if(m.t<=0) meteorImpact(m.f)}
+  for(const m of meteors){m.t-=dt; if(m.t<=0) meteorImpact(m.f,m.big)}
   for(const [arr,dead] of [[parts,p=>p.t<=0],[floats,p=>p.t<=0],[waves,p=>p.a<=0],[bolts,p=>p.t<=0],[feed,p=>p.t<=0],[meteors,p=>p.t<=0]])
     for(let i=arr.length-1;i>=0;i--) if(dead(arr[i])) arr.splice(i,1);
   if(banner){banner.t-=dt; if(banner.t<=0) banner=null}
@@ -438,8 +448,8 @@ function drawFighters(){
     if(f.shield>now||f.safe>now){ctx.beginPath();ctx.arc(x,y,R+6*U,0,TAU);ctx.lineWidth=3*U;ctx.strokeStyle=f.shield>now?'#4dff9a':'rgba(255,255,255,.55)';ctx.setLineDash([8,6]);ctx.lineDashOffset=-now*30;ctx.stroke();ctx.setLineDash([])}
     if(f.atk>now) txt('⚔️',x+R*.85,y-R*.7,Math.max(13,R*.6),'#fff',{stroke:0});
     const hs=clamp(R*.46,10*U,19*U);
-    pill(x,y+R*.72,Math.max(26*U,hs*2.6),hs*1.25,'rgba(8,4,22,.85)',f.color);
-    txt(f.hp>=1000?(f.hp/1000).toFixed(1)+'K':String(Math.ceil(f.hp)),x,y+R*.74,hs,'#fff',{ltr:1,stroke:0});
+    if(!many||R>=18*U||f===top) pill(x,y+R*.72,Math.max(26*U,hs*2.6),hs*1.25,'rgba(8,4,22,.85)',f.color);
+    if(!many||R>=18*U||f===top) txt(f.hp>=1000?(f.hp/1000).toFixed(1)+'K':String(Math.ceil(f.hp)),x,y+R*.74,hs,'#fff',{ltr:1,stroke:0});
     if(!many||f===top||f.giant>now) txt(f.name,x,y+R+11*U,clamp(R*.42,11*U,15*U),'#fff');
     if(f===top&&list.length>1) txt('👑',x,y-R-11*U+Math.sin(now*4)*2,clamp(R*.8,18*U,30*U),'#fff',{stroke:0});
     else if(f.wins) txt('🏆'+f.wins,x,y-R-8*U,11*U,'#ffd35a');
@@ -467,8 +477,8 @@ function drawEffects(){
   }
   ctx.globalAlpha=1;
   for(const m of meteors){
-    const k=clamp(1-m.t/.8,0,1), x=L.cx+(1-k)*L.aw*.6, y=L.cy-(1-k)*H*.6;
-    ctx.drawImage(glow('#ff7a3d'),x-70*U,y-70*U,140*U,140*U); txt('☄️',x,y,(40+40*k)*U,'#fff',{stroke:0});
+    const k=clamp(1-m.t/(m.big?1.1:.8),0,1), x=L.cx+(1-k)*L.aw*.6, y=L.cy-(1-k)*H*.6, S=m.big?1.9:1;
+    ctx.drawImage(glow('#ff7a3d'),x-70*U*S,y-70*U*S,140*U*S,140*U*S); txt('☄️',x,y,(40+40*k)*U*S,'#fff',{stroke:0});
   }
   for(const p of parts){ctx.globalAlpha=clamp(p.t*1.8,0,1);ctx.fillStyle=p.c;ctx.fillRect(p.x-p.s/2,p.y-p.s/2,p.s,p.s)}
   for(const o of floats){ctx.globalAlpha=clamp(o.t*1.6,0,1);txt(o.text,o.x,o.y,o.size*U,o.color,{ltr:1})}
@@ -502,8 +512,13 @@ function drawHud(){
   }
 }
 function drawFeed(){
-  let y=L.ay+16*U;
-  for(const e of feed){ctx.globalAlpha=clamp(e.t,0,1);txt(e.text,L.ax+L.aw-12*U,y,13*U,e.color,{align:'right',max:L.aw*.8});y+=20*U}
+  let y=L.ay+L.ah-44*U; const w=Math.min(L.aw*.72,300*U);
+  for(const e of feed.slice(0,3)){
+    ctx.globalAlpha=clamp(e.t,0,1)*.95;
+    pill(L.ax+12*U+w/2,y,w,22*U,'rgba(8,4,22,.85)',e.color);
+    txt(e.text,L.ax+12*U+w-10*U,y,12.5*U,e.color,{align:'right',max:w-20*U,stroke:0});
+    y-=27*U;
+  }
   ctx.globalAlpha=1;
 }
 function drawOverlay(){
@@ -519,7 +534,7 @@ function drawOverlay(){
     txt('👇 اكتب أي شي لتدخل أو ترجع  •  اللايك بيزيد دمك',0,0,13.5*U,'#ffe39a',{max:L.aw-10}); ctx.restore();
   }
   if(banner&&phase!=='result'){
-    const age=banner.max-banner.t, s=age<.18?1.5-age/.18*.5:1, y=L.ay+L.ah*.17;
+    const age=banner.max-banner.t, s=age<.18?1.5-age/.18*.5:1, y=L.ay+52*U;
     ctx.save(); ctx.globalAlpha=clamp(banner.t*3,0,1); ctx.translate(W/2,y); ctx.scale(s,s);
     ctx.fillStyle='rgba(8,4,22,.72)'; rr(-L.aw/2+10,-34*U,L.aw-20,72*U,18*U); ctx.fill(); ctx.lineWidth=3; ctx.strokeStyle=banner.color; ctx.stroke();
     if(banner.f) ctx.drawImage(banner.f.av,-24*U,-82*U,48*U,48*U);
@@ -564,8 +579,8 @@ function frame(ms){
   const t=ms/1000, dt=lastT?Math.min(.05,Math.max(0,t-lastT)):.016; lastT=t; now+=dt;
   if(phase==='fight'){secAcc+=dt; while(secAcc>=1&&phase==='fight'){secAcc-=1; secondTick()}}
   else if(phase==='result'){resultLeft-=dt; if(resultLeft<=0) nextRound()}
-  if(phase!=='result') step(dt);
-  fx(dt); draw();
+  const sd=dt*(now<slowUntil?.3:1); if(phase!=='result') step(sd);
+  fx(sd); draw();
   requestAnimationFrame(frame);
 }
 
@@ -640,11 +655,21 @@ keepAwake();
 cv.addEventListener('click',()=>{
   audioInit(); keepAwake();
   const el=document.documentElement;
-  if(!testing&&!document.fullscreenElement&&el.requestFullscreen) el.requestFullscreen().catch(()=>{});
+  if(!document.fullscreenElement&&el.requestFullscreen) el.requestFullscreen().catch(()=>{});
 });
 const panel=document.getElementById('panel'), $=id=>document.getElementById(id);
 $('gear').onclick=()=>{audioInit(); $('in-user').value=cfg.user; $('in-ws').value=cfg.ws; $('in-sound').checked=!muted; $('btn-test').textContent=testing?'إيقاف التجربة':'تجربة اللعبة'; panel.style.display='flex'};
 $('btn-close').onclick=()=>{panel.style.display='none'};
+$('btn-full').onclick=()=>{
+  if(document.fullscreenElement){document.exitFullscreen().catch(()=>{})}
+  else if(document.documentElement.requestFullscreen){document.documentElement.requestFullscreen().catch(()=>{})}
+  panel.style.display='none';
+};
+/* full screen gives the arena the whole phone: shrink the reserved strips */
+document.addEventListener('fullscreenchange',()=>{
+  const fs=!!document.fullscreenElement;
+  safeTop=fs?0.035:0.11; safeBottom=testing?0.16:(fs?0.05:0.10); resize();
+});
 $('btn-save').onclick=()=>{
   cfg.user=$('in-user').value.replace('@','').trim().toLowerCase(); cfg.ws=$('in-ws').value.trim()||'ws://127.0.0.1:8081';
   muted=!$('in-sound').checked; store.set('bc_user',cfg.user); store.set('bc_ws',cfg.ws); store.set('bc_sound',muted?'0':'1');
