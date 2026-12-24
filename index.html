@@ -10,7 +10,7 @@
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none}
 html,body{width:100%;height:100%;overflow:hidden;background:#0b0620;color:#fff;font-family:'Cairo',system-ui,sans-serif;touch-action:manipulation}
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
-#gear{position:fixed;left:6px;top:6px;width:30px;height:30px;border:0;background:transparent;z-index:5}
+#gear{position:fixed;left:0;top:0;width:52px;height:52px;border:0;background:transparent;z-index:5}
 #panel{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92vw,340px);background:#171033;border:2px solid #ffd35a;border-radius:18px;padding:16px;display:none;flex-direction:column;gap:8px;z-index:10}
 #panel label{font-weight:900;font-size:14px}
 #panel input[type=text]{width:100%;padding:10px;border-radius:10px;border:1px solid #55488a;background:#0b0620;color:#fff;font:700 15px 'Cairo',sans-serif;direction:ltr;text-align:left;user-select:text}
@@ -29,6 +29,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
   <label for="in-ws">عنوان الجسر</label>
   <input type="text" id="in-ws" autocomplete="off">
   <label><input type="checkbox" id="in-sound"> تشغيل الأصوات</label>
+  <button id="btn-test">تجربة اللعبة</button>
   <button id="btn-save">حفظ واتصال</button>
   <button id="btn-close">إغلاق</button>
 </div>
@@ -50,7 +51,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 const ROUND_SEC=90, SUDDEN_SEC=20, BOSS_AT=50, RESULT_SEC=8, MAXF=60, MAXP=320, TAU=Math.PI*2;
 const cv=document.getElementById('cv'), ctx=cv.getContext('2d');
 const params=new URLSearchParams(location.search);
-const TEST=params.get('test')==='1';
+let testing=false;
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
 let W=0,H=0,DPR=1,U=1;
@@ -172,7 +173,9 @@ function getFighter(key,name,photo){
      lastAct:now,lastHeal:0,spot:now+2.6,deadAt:0,killer:null,pulse:1,flash:0,photo:'',av:null};
   f.av=makeAvatar(f); loadPhoto(f,photo); fighters.set(key,f);
   burst(f.x,f.y,f.color,22,220*U); wave(f.x,f.y,f.color,70*U);
-  addFeed(`${f.name} دخل الساحة`,f.color); sfx.join(); startIfWaiting();
+  addFeed(`${f.name} دخل الساحة`,f.color); sfx.join();
+  if(phase==='fight'&&boss.alive){const more=bossHealth(boss.big,alive().length)-boss.max; if(more>0){boss.max+=more; boss.hp+=more}} /* newcomers toughen it */
+  startIfWaiting();
   return f;
 }
 function revive(f){
@@ -184,9 +187,12 @@ function revive(f){
 function startIfWaiting(){
   if(phase!=='wait') return;
   phase='fight'; timeLeft=ROUND_SEC; secAcc=0; bigBossDone=false;
-  resetBoss(250,false); say('قاتلوا! ⚔️','آخر بطل واقف بياخد التاج','#ff5d5d',1.2);
+  resetBoss(false); say('قاتلوا! ⚔️','آخر بطل واقف بياخد التاج','#ff5d5d',1.2);
 }
-function resetBoss(hp,big){Object.assign(boss,{alive:true,big,hp,max:hp,x:L.cx,y:L.cy,wave:5,flash:0});boss.hitBy.clear()}
+const BOSS_MIN_SEC=22; /* shortest life of the monster without gifts */
+const bossHealth=(big,n)=>Math.round((240+120*Math.sqrt(Math.max(1,n)))*(big?1.5:1));
+function resetBoss(big){const hp=bossHealth(big,alive().length);
+  Object.assign(boss,{alive:true,big,hp,max:hp,budget:hp/BOSS_MIN_SEC,x:L.cx,y:L.cy,wave:5,flash:0});boss.hitBy.clear()}
 
 function hurt(f,amount,by){
   if(!f.alive) return;
@@ -202,8 +208,9 @@ function kill(f,by){
   if(by){ by.kills++; by.hp=Math.min(3000,by.hp+30); floatText(by.x,by.y-by.r-14,'+30 ❤','#4dff9a',17) }
   addFeed(`💀 ${f.killer} طلّع ${f.name}`,'#ff8f8f');
 }
-function hurtBoss(amount,by){
+function hurtBoss(amount,by,fromGift){
   if(!boss.alive||phase!=='fight') return;
+  if(!fromGift){amount=Math.min(amount,boss.budget); if(amount<1) return; boss.budget-=amount}
   amount=Math.round(amount); boss.hp-=amount; boss.flash=1;
   if(by){ by.dmg+=amount; boss.hitBy.add(by.key) }
   floatText(boss.x+rnd(-20,20),boss.y-boss.r,'-'+amount,'#ffd35a',amount>=50?22:15);
@@ -234,14 +241,14 @@ function gift(f,coins){
   else if(tier.min===30){
     const targets=alive().filter(o=>o!==f).map(o=>({o,d:Math.hypot(o.x-f.x,o.y-f.y)})).sort((a,b)=>a.d-b.d).slice(0,5);
     for(const {o} of targets){bolts.push({x1:f.x,y1:f.y,x2:o.x,y2:o.y,t:.45}); hurt(o,45,f)}
-    if(boss.alive&&phase==='fight'){bolts.push({x1:f.x,y1:f.y,x2:boss.x,y2:boss.y,t:.45}); hurtBoss(90,f)}
+    if(boss.alive&&phase==='fight'){bolts.push({x1:f.x,y1:f.y,x2:boss.x,y2:boss.y,t:.45}); hurtBoss(boss.max*.08,f,true)}
   } else if(tier.min===99){ f.giant=Math.max(f.giant,now)+15; f.atk=Math.max(f.atk,now)+15; }
   else { f.shield=Math.max(f.shield,now)+5; meteors.push({f,t:.8}); }
 }
 function meteorImpact(f){
   flash=.9; shake=22; sfx.boom(); wave(L.cx,L.cy,'#ff7a3d',Math.max(L.aw,L.ah)*.8); burst(L.cx,L.cy,'#ff7a3d',110,480*U);
   for(const o of alive()) if(o!==f) hurt(o,60,f);
-  hurtBoss(200,f);
+  hurtBoss(boss.max*.25,f,true);
 }
 
 /* ---------- simulation ---------- */
@@ -253,7 +260,8 @@ function step(dt){
   const list=alive();
   const base=clamp(Math.sqrt(L.aw*L.ah/Math.max(9,list.length))*.19, 15*U, 31*U);
   const rush=(phase==='fight'&&timeLeft<=SUDDEN_SEC)?1.5:1;
-  boss.r=(boss.big?54:40)*U; boss.flash=Math.max(0,boss.flash-dt*5);
+  boss.r=(boss.big?54:40)*U;
+  const cap=boss.max/BOSS_MIN_SEC; boss.budget=Math.min(cap,(boss.budget||0)+cap*dt); boss.flash=Math.max(0,boss.flash-dt*5);
   if(boss.alive){
     if(phase==='wait'){ boss.x=L.cx+Math.sin(now*.7)*L.aw*.18; boss.y=L.cy+Math.cos(now*.9)*L.ah*.07; }
     else if(phase==='fight'){
@@ -267,7 +275,7 @@ function step(dt){
   }
   if(phase==='fight'&&!boss.alive&&list.length<3&&timeLeft>SUDDEN_SEC){
     boss.gone=(boss.gone||0)+dt;
-    if(boss.gone>6){boss.gone=0; resetBoss(250,false); sfx.boss(); say('👹 الوحش رجع!','مين بيوقفه؟','#b68cff',1.8)}
+    if(boss.gone>6){boss.gone=0; resetBoss(false); sfx.boss(); say('👹 الوحش رجع!','مين بيوقفه؟','#b68cff',1.8)}
   } else boss.gone=0;
   for(const f of list){
     f.r+=(radiusFor(f,base)-f.r)*Math.min(1,dt*7);
@@ -323,7 +331,7 @@ function fx(dt){
 /* ---------- round flow ---------- */
 function secondTick(){
   timeLeft--;
-  if(timeLeft===BOSS_AT&&!bigBossDone&&alive().length){bigBossDone=true; resetBoss(220+80*alive().length,true); sfx.boss(); shake=14; say('⚠️ الوحش الغاضب وصل!','اقتلوه واربحوا +150 دم','#b68cff',2.6)}
+  if(timeLeft===BOSS_AT&&!bigBossDone&&alive().length){bigBossDone=true; resetBoss(true); sfx.boss(); shake=14; say('⚠️ الوحش الغاضب وصل!','اقتلوه واربحوا +150 دم','#b68cff',2.6)}
   if(timeLeft===SUDDEN_SEC){say('💀 الساحة عم تضيق!','ما في مهرب','#ff5d5d',2.4); sfx.boss()}
   if(timeLeft<=5&&timeLeft>0) sfx.tick();
   if(timeLeft<=0) endRound();
@@ -342,7 +350,7 @@ function nextRound(){
     Object.assign(f,{kills:0,bossKills:0,dmg:0,atk:0,shield:0,giant:0,killer:null,inRound:true});
     const p=spawnPoint(); Object.assign(f,{alive:true,hp:100,x:p.x,y:p.y,safe:now+3,pulse:1,r:4});
   }
-  resetBoss(250,false);
+  resetBoss(false);
   if(fighters.size) startIfWaiting(); else timeLeft=ROUND_SEC;
 }
 
@@ -546,8 +554,9 @@ function draw(){
   if(phase==='result') drawEffects();
   if(flash>0){ctx.globalAlpha=flash*.6;ctx.fillStyle='#fff';ctx.fillRect(-30,-30,W+60,H+60);ctx.globalAlpha=1}
   ctx.restore();
-  ctx.beginPath();ctx.arc(14,14,4,0,TAU);ctx.fillStyle=(ws&&ws.readyState===1)?'#4dff9a':'#5a5278';ctx.fill();
-  if(TEST) txt('وضع التجربة — لا تبثّه',W/2,Math.max(14,H*safeTop*.45),13,'#ff8f8f');
+  txt('⚙️',22,24,20,'#fff',{stroke:0});
+  ctx.beginPath();ctx.arc(34,34,5,0,TAU);ctx.fillStyle=(ws&&ws.readyState===1)?'#4dff9a':'#8a82a8';ctx.fill();
+  if(testing) txt('وضع التجربة — لا تبثّه',W/2,Math.max(14,H*safeTop*.45),13,'#ff8f8f');
 }
 
 /* ---------- loop ---------- */
@@ -631,10 +640,10 @@ keepAwake();
 cv.addEventListener('click',()=>{
   audioInit(); keepAwake();
   const el=document.documentElement;
-  if(!TEST&&!document.fullscreenElement&&el.requestFullscreen) el.requestFullscreen().catch(()=>{});
+  if(!testing&&!document.fullscreenElement&&el.requestFullscreen) el.requestFullscreen().catch(()=>{});
 });
 const panel=document.getElementById('panel'), $=id=>document.getElementById(id);
-$('gear').onclick=()=>{audioInit(); $('in-user').value=cfg.user; $('in-ws').value=cfg.ws; $('in-sound').checked=!muted; panel.style.display='flex'};
+$('gear').onclick=()=>{audioInit(); $('in-user').value=cfg.user; $('in-ws').value=cfg.ws; $('in-sound').checked=!muted; $('btn-test').textContent=testing?'إيقاف التجربة':'تجربة اللعبة'; panel.style.display='flex'};
 $('btn-close').onclick=()=>{panel.style.display='none'};
 $('btn-save').onclick=()=>{
   cfg.user=$('in-user').value.replace('@','').trim().toLowerCase(); cfg.ws=$('in-ws').value.trim()||'ws://127.0.0.1:8081';
@@ -642,9 +651,17 @@ $('btn-save').onclick=()=>{
   panel.style.display='none'; connect();
 };
 
-/* ---------- test mode: add ?test=1 to the address ---------- */
-if(TEST){
-  const bar=$('testbar'); bar.style.display='flex'; safeBottom=Math.max(safeBottom,.14); resize();
+/* ---------- test mode: settings button, or ?test=1 in the address ---------- */
+{
+  const bar=$('testbar');
+  const startTest=()=>{testing=true; bar.style.display='flex'; safeBottom=Math.max(safeBottom,.16); resize()};
+  $('btn-test').onclick=()=>{
+    audioInit(); panel.style.display='none';
+    if(!testing){startTest();return}
+    const u=new URL(location.href); u.searchParams.delete('test'); /* reload so no test player reaches a live */
+    if(u.href===location.href) location.reload(); else location.replace(u.href);
+  };
+  if(params.get('test')==='1') startTest();
   const names=['علي','سارة','عمر','لينا','نور','فهد','منى','ياسر','ريم','هادي','دانة','كريم'];
   let n=0;
   const add=()=>{const i=n++; onEvent({type:'comment',user:names[i%names.length]+(i>=names.length?' '+(Math.floor(i/names.length)+1):''),uniqueId:'test'+i})};
