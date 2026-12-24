@@ -29,6 +29,10 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
   <label for="in-ws">عنوان الجسر</label>
   <input type="text" id="in-ws" autocomplete="off">
   <label><input type="checkbox" id="in-sound"> تشغيل الأصوات</label>
+  <label for="in-music">موسيقى من ملف على جوالك</label>
+  <input type="file" id="in-music" accept="audio/*">
+  <label>مستوى الموسيقى <input type="range" id="in-vol" min="0" max="100" value="40"></label>
+  <button id="btn-music">تشغيل الموسيقى</button>
   <button id="btn-full">ملء الشاشة</button>
   <button id="btn-test">تجربة اللعبة</button>
   <button id="btn-save">حفظ واتصال</button>
@@ -623,7 +627,7 @@ function admin(d){
   } else if(d.cmd==='triggerWin') endRound();
   else if(d.cmd==='setSafeZone'){ if(Number.isFinite(Number(d.top))) safeTop=clamp(Number(d.top)/100,0,.25); if(Number.isFinite(Number(d.bottom))) safeBottom=clamp(Number(d.bottom)/100,0,.35); resize() }
   else if(d.cmd==='setVolume'&&Number.isFinite(v)){volume=clamp(v/100,0,1); if(master) master.gain.value=volume}
-  else if(d.cmd==='toggleMute') muted=!!d.value;
+  else if(d.cmd==='toggleMute'){muted=!!d.value; bgm.muted=muted}
 }
 
 /* ---------- bridge (same address and messages as your admin page) ---------- */
@@ -665,6 +669,22 @@ $('btn-full').onclick=()=>{
   else if(document.documentElement.requestFullscreen){document.documentElement.requestFullscreen().catch(()=>{})}
   panel.style.display='none';
 };
+/* ---------- your own music file: plays inside the game, own volume, follows the mute switch ---------- */
+const bgm=new Audio(); bgm.loop=true; bgm.volume=.4; bgm.muted=muted;
+let bgmUrl='';
+$('in-music').onchange=e=>{
+  const f=e.target.files&&e.target.files[0]; if(!f) return;
+  if(bgmUrl) URL.revokeObjectURL(bgmUrl);
+  bgmUrl=URL.createObjectURL(f); bgm.src=bgmUrl; bgm.pause();
+  $('btn-music').textContent='تشغيل الموسيقى';
+};
+$('in-vol').oninput=e=>{bgm.volume=Number(e.target.value)/100};
+$('btn-music').onclick=()=>{
+  if(!bgm.src){$('in-music').click();return}
+  if(bgm.paused){bgm.play().catch(()=>{}); $('btn-music').textContent='إيقاف الموسيقى'}
+  else {bgm.pause(); $('btn-music').textContent='تشغيل الموسيقى'}
+};
+$('in-sound').onchange=()=>{muted=!$('in-sound').checked; bgm.muted=muted};
 /* full screen gives the arena the whole phone: shrink the reserved strips */
 document.addEventListener('fullscreenchange',()=>{
   const fs=!!document.fullscreenElement;
@@ -672,7 +692,7 @@ document.addEventListener('fullscreenchange',()=>{
 });
 $('btn-save').onclick=()=>{
   cfg.user=$('in-user').value.replace('@','').trim().toLowerCase(); cfg.ws=$('in-ws').value.trim()||'ws://127.0.0.1:8081';
-  muted=!$('in-sound').checked; store.set('bc_user',cfg.user); store.set('bc_ws',cfg.ws); store.set('bc_sound',muted?'0':'1');
+  muted=!$('in-sound').checked; bgm.muted=muted; store.set('bc_user',cfg.user); store.set('bc_ws',cfg.ws); store.set('bc_sound',muted?'0':'1');
   panel.style.display='none'; connect();
 };
 
